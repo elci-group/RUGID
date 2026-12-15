@@ -1,41 +1,46 @@
 # RUGID
 
-RUGID is a Rust-based vector physics engine and GUI framework with a custom scene description language called **RDF** (RUGID Definition File). It supports multiple rendering backends (Headless, WGPU) and includes an observer-centric physics solver (OCRS), aerodynamics, fluid, optics, and relativity modules.
+RUGID is a Rust vector physics engine and GUI framework. It has an RDF
+scene language (RUGID Definition File), a headless SVG path and a WGPU windowed
+backend. The repository also contains research modules for observer-centric
+physics (OCRS), aerodynamics, fluids, optics and relativity. These are not
+claims of validated simulation accuracy.
 
-## Prerequisites
+## Render a scene without a window
 
-- **Rust Toolchain**: Install via [rustup](https://rustup.rs). A recent stable toolchain (rustc >= 1.85, edition 2024) is required.
-- **System Dependencies** (Linux): `libx11-dev`, `libwayland-dev`, `libxkbcommon-dev` (standard winit deps). Windows/macOS need only standard build tools.
+From the repository root, run:
 
-## Quickstart
+```sh
+cargo run --no-default-features --bin rdf_render
+```
 
-```bash
-# Build the library and all binaries (wgpu enabled by default)
+The renderer loads [`demo.rdf`](demo.rdf) and writes `rdf_output.svg` in the
+working directory. It does not require a display or GPU. For the separate
+headless UI demo, use `cargo run --bin rugid`; its SVG frames go to `output/`.
+
+## Build and test
+
+Use a recent stable Rust toolchain with Edition 2024 support (Rust 1.85 or
+later; dependencies may require newer Rust). Install it with
+[rustup](https://rustup.rs). On Debian and Ubuntu the documented development
+packages are `libx11-dev`, `libwayland-dev` and `libxkbcommon-dev`. On Windows
+and macOS, start with the platform's standard build tools.
+
+```sh
 cargo build
-
-# Run the unit test suite
 cargo test
-
-# Run the main demo (headless: generates SVG frames in output/)
-cargo run
 ```
 
-### Rendering an RDF Scene
+| Configuration | Purpose |
+| --- | --- |
+| Default (`wgpu`) | Builds the WGPU backend and windowed demos. Running them requires a display session and a compatible graphics adapter. |
+| `--no-default-features` | Disables the WGPU backend for headless work. |
+| `cargo build --features rgpum` | Enables experimental dynamic Vulkan loading and makes the `rgpum_test` binary available. Running that path requires a compatible Vulkan runtime and device. |
 
-The `rdf_render` binary renders the scene in `demo.rdf` to an SVG file, fully headless (no display required):
+For windowed demos and graphics adapter troubleshooting, see
+[RUNNING.md](RUNNING.md). The [documentation book](docs/book/) covers the
+engine and RDF.
 
-```bash
-cargo run --bin rdf_render
-# writes rdf_output.svg in the current directory
-```
+## Licence
 
-## Feature Flags
-
-- `wgpu` (default): hardware-accelerated WGPU backend.
-- `rgpum`: experimental dynamic-Vulkan platform (requires the `libloading` crate and a Vulkan-capable GPU at runtime). Build with `cargo build --features rgpum`; the `rgpum_test` binary is only built when this feature is on.
-- `--no-default-features`: builds the headless-only configuration.
-
-## Further Reading
-
-- [RUNNING.md](RUNNING.md) — running windowed apps, GPU troubleshooting, headless environment notes.
-- [docs/book/](docs/book/) — the RUGID documentation book.
+[MIT](LICENSE).

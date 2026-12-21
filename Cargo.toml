@@ -1,6 +1,6 @@
 [package]
 name = "rugid"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "RUGID vector physics engine and GUI framework with RDF scene language"
 license = "MIT"

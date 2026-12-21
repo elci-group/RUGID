@@ -39,3 +39,39 @@ cargo run --bin rdf_render
 
 - [RUNNING.md](RUNNING.md) — running windowed apps, GPU troubleshooting, headless environment notes.
 - [docs/book/](docs/book/) — the RUGID documentation book.
+
+## Anti-parallelism in rigid-body physics
+
+Use `PhysicsSystem::new()` and `register` to create bodies. Re-registering a
+cell cancels its pending transitions. The runtime advances 16 ms per tick,
+but each body moves only during its own free intervals. For example, given
+a detected collision and a supported positive-mass sweet, schedule the
+arrival of the disturbance and then transfer momentum at the same instant.
+
+```rust
+use rugid::{cell::CellId, geometry3d::Point3D, physics::*};
+use std::time::Duration;
+
+fn release(p: &mut PhysicsSystem, sweet: CellId, hit: &CollisionEvent,
+           travel: Duration) -> Result<(), TimingError> {
+    let step = Duration::from_millis(16);
+    p.schedule(sweet, Duration::ZERO, Transition::Support)?;
+    p.schedule_from_impact(sweet, hit, step, travel, Transition::Release)?;
+    p.schedule_from_impact(sweet, hit, step, travel,
+        Transition::Impulse(Point3D::new(0.02, 0.0, 0.0)))?;
+    Ok(())
+}
+```
+
+Supply a sweep beginning at the current clock and a propagation delay for
+each path. Call this once per sweet before advancing the world. The caller
+determines contact, material travel time and impulse. The timeline does
+not infer fracture or solve coupled contacts. Inspect `last_events()` after
+each advance for timestamps including the end boundary. Equal-time actions
+on one body run in submission order. A supported body absorbs impulses.
+
+Use `advance(Duration)` for precise boundaries. The clock uses nanoseconds
+and body vectors remain f32. Free motion now uses constant acceleration
+over each segment, including steps without events. This changes positions
+relative to the former velocity-first Euler update. Reapply continuous
+forces each step.

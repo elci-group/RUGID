@@ -22,6 +22,7 @@ pub mod spacetime;
 pub mod system;
 pub mod tessellator;
 pub mod thermodynamics;
+pub mod timeline;
 pub mod wind;
 
 // Re-export commonly used types
@@ -40,4 +41,5 @@ pub use spacetime::{MassiveBody, SpacetimeConfig, SpacetimeNode, SpacetimeSystem
 pub use system::PhysicsSystem;
 pub use tessellator::{TessellatedTriangle, TessellationConfig, Tessellator};
 pub use thermodynamics::{HeatSource, PhaseState, Thermodynamics, ThermodynamicsSystem};
+pub use timeline::{TimedEvent, TimingError, Transition};
 pub use wind::{WindConfig, WindSystem};

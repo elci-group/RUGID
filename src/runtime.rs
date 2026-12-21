@@ -397,7 +397,9 @@ impl Runtime {
             || {
                 rayon::join(
                     || {
-                        physics.tick(0.016); // Fixed dt 60fps
+                        physics
+                            .advance(std::time::Duration::from_millis(16))
+                            .expect("physics clock overflow");
                         physics.get_deltas()
                     },
                     || {

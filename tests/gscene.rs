@@ -11,7 +11,7 @@ use std::path::Path;
 /// Written flat, like the models Goya ships.
 const MODEL: &str = "window:::title[Model]::sdims[956,608,100]\n\
     pane:::id[stage]::parent[Model]::origin[0,0]::extent[1.0,1.0]\n\
-    shape3d:::id[solid]::parent[stage]::type[octahedron]::origin[0.5,0.5]::size[0.65]\n";
+    shape3d:::id[solid]::parent[stage]::type[octahedron]::origin[0.5,0.5]::size[0.5]\n";
 
 /// The picture of `source` in a window of 800 by 600.
 fn render(source: &str) -> String {

@@ -42,6 +42,7 @@ RUGID is a Rust-based GUI framework and rendering engine. It features a custom s
 - **Testing**: Unit tests are co-located in modules (e.g., `#[cfg(test)] mod tests`). Behaviour users rely on is covered in `tests/`: `rdf_parser`, `gscene`, `rendering`, `scenes` and `cli`.
 
 ## Agent Instructions
+0. **Read [`docs/engineering_directive.md`](docs/engineering_directive.md) first.** Its rules (section 3) and merge gates (section 4) apply to every change. Open pull requests; leave merging to a person.
 1. **Running Demos**: To render a scene headlessly, use `cargo run --bin rdf_render -- SCENE -o OUT.svg` (defaults: `demo.rdf` → `rdf_output.svg`; see `--help`) or `demos/run_quick_demo.sh`. For new simulations, modify `src/main.rs`. On display-less systems, use the headless binaries and `HeadlessPlatform` — do not expect wgpu windowed apps to open.
 2. **Visual Verification**: The system outputs SVGs to `output/`. Use `ls -l output/` to verify generation.
 3. **Dependencies**: `wgpu` is optional but default. For headless environments, ensure code falls back gracefully or explicitly uses `HeadlessPlatform`.

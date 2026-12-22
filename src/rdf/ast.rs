@@ -18,6 +18,9 @@ pub struct RdfNode {
     pub element: ElementClass,
     /// Attributes parsed from the line
     pub attributes: HashMap<String, AttributeValue>,
+    /// Each unanimated attribute's text exactly as written. `attributes` holds
+    /// a best guess at its type; a label such as `42` or `12:30` needs this.
+    pub source: HashMap<String, String>,
     /// Child nodes (determined by indentation)
     pub children: Vec<RdfNode>,
     /// Source line number for error reporting
@@ -31,14 +34,18 @@ impl RdfNode {
         Self {
             element,
             attributes: HashMap::new(),
+            source: HashMap::new(),
             children: Vec::new(),
             line,
             indent,
         }
     }
 
-    /// Get a required string attribute
+    /// Get an attribute as text, whatever type its value looks like
     pub fn get_str(&self, key: &str) -> Option<&str> {
+        if let Some(source) = self.source.get(key) {
+            return Some(source);
+        }
         self.attributes.get(key).and_then(|v| {
             if let AttributeValue::String(s) = v {
                 Some(s.as_str())
@@ -133,6 +140,18 @@ pub enum AttributeValue {
     Object(HashMap<String, f32>),
     /// Flex sizing
     Flex,
+}
+
+impl AttributeValue {
+    /// The numbers in this value, or a single zero if it has none.
+    pub(super) fn floats(&self) -> Vec<f32> {
+        match self {
+            Self::Float(f) => vec![*f],
+            Self::Point2D(x, y) => vec![*x, *y],
+            Self::Point3D(x, y, z) => vec![*x, *y, *z],
+            _ => vec![0.0],
+        }
+    }
 }
 
 /// Animation value with type and parameters

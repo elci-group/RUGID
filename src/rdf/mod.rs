@@ -16,34 +16,59 @@ pub mod loader;
 mod parser;
 
 pub use animation::{AnimationSpec, AnimationType, parse_animation};
-pub use ast::{AttributeValue, ElementClass, RdfDocument, RdfNode};
+pub use ast::{
+    AnimationModifier, AnimationValue, AttributeValue, ElementClass, RdfDocument, RdfNode,
+};
 pub use converter::RdfConverter;
 pub use lexer::{Lexer, Token, TokenType};
 pub use loader::{
     AttributeAction, LoadedScene, RdfExtension, RdfLoader, SceneMetadata,
     extract_animations_from_rdf,
 };
-pub use parser::Parser;
+pub use parser::{MAX_DEPTH, Parser};
 
-use std::fs;
+use std::fs::File;
+use std::io::Read;
 use std::path::Path;
+
+/// Largest RDF source accepted, in bytes. The bundled template is about 16 KiB.
+pub const MAX_SOURCE_BYTES: usize = 4 * 1024 * 1024;
 
 /// Parse an RDF file and convert to OntologicalNode tree
 pub fn parse_file(path: impl AsRef<Path>) -> Result<crate::ontology::OntologicalNode, RdfError> {
-    let content = fs::read_to_string(path.as_ref()).map_err(|e| RdfError::Io(e.to_string()))?;
-    parse_string(&content)
+    parse_string(&read_source(path.as_ref())?)
 }
 
 /// Parse RDF content from a string
 pub fn parse_string(content: &str) -> Result<crate::ontology::OntologicalNode, RdfError> {
-    let lexer = Lexer::new(content);
-    let tokens: Vec<Token> = lexer.collect();
+    RdfConverter::new().convert(parse_document(content)?)
+}
 
-    let mut parser = Parser::new(tokens);
-    let ast = parser.parse()?;
+/// Parse RDF content to its syntax tree
+pub fn parse_document(content: &str) -> Result<RdfDocument, RdfError> {
+    if content.len() > MAX_SOURCE_BYTES {
+        return Err(too_large());
+    }
+    Parser::new(Lexer::new(content).collect()).parse()
+}
 
-    let converter = RdfConverter::new();
-    converter.convert(ast)
+/// Read an RDF file without letting an oversized one exhaust memory.
+fn read_source(path: &Path) -> Result<String, RdfError> {
+    let io_error = |e: std::io::Error| RdfError::Io(format!("{}: {e}", path.display()));
+
+    let mut source = String::new();
+    File::open(path)
+        .map_err(io_error)?
+        .take(MAX_SOURCE_BYTES as u64 + 1)
+        .read_to_string(&mut source)
+        .map_err(io_error)?;
+    Ok(source) // parse_document reports a source that hit the limit
+}
+
+fn too_large() -> RdfError {
+    RdfError::Io(format!(
+        "RDF source is larger than {MAX_SOURCE_BYTES} bytes"
+    ))
 }
 
 /// Errors that can occur during RDF processing

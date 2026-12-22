@@ -4,6 +4,7 @@
 
 use super::RdfError;
 use super::ast::{AttributeValue, ElementClass, RdfDocument, RdfNode};
+use super::parser::{excerpt, parse_finite};
 use crate::cell::CellId;
 use crate::ontology::{
     OntologicalNode, RelativeSize, RelativeText, StackDirection, TextAlign, TextBaseline,
@@ -29,6 +30,13 @@ impl RdfConverter {
 
         // For now, return the first window as root
         // In a multi-window scenario, we'd need a different approach
+        if let Some(ignored) = doc.roots.get(1) {
+            log::warn!(
+                "RDF: only the first of {} root elements is used (line {} onwards is ignored)",
+                doc.roots.len(),
+                ignored.line
+            );
+        }
         let mut converter = RdfConverter::new();
         converter.convert_node(&doc.roots[0], None)
     }
@@ -77,12 +85,12 @@ impl RdfConverter {
         let stack_dir = self.parse_stack_direction(node);
 
         // Parse geometry
-        let (extent_p, extent_s) = self.parse_extents(node);
+        let (extent_p, extent_s) = parse_extents(node)?;
 
         let mut pane = OntologicalNode::pane(id, parent, stack_dir, extent_p, extent_s);
 
         // Apply origin if specified
-        if let Some((ox, oy)) = node.get_point("origin") {
+        if let Some((ox, oy)) = point(node, "origin")? {
             pane.local_space.origin_s = ox;
             pane.local_space.origin_p = oy;
         }
@@ -126,12 +134,12 @@ impl RdfConverter {
         self.id_map.insert(id.to_string(), cell_id);
 
         // Parse geometry
-        let (extent_p, extent_s) = self.parse_extents(node);
+        let (extent_p, extent_s) = parse_extents(node)?;
 
         let mut widget = OntologicalNode::widget(cell_id, parent, extent_p, extent_s);
 
         // Apply origin if specified (for absolute positioning)
-        if let Some((ox, oy)) = node.get_point("origin") {
+        if let Some((ox, oy)) = point(node, "origin")? {
             widget.local_space.origin_s = ox;
             widget.local_space.origin_p = oy;
             widget.position_mode = crate::ontology::PositionMode::Absolute;
@@ -144,17 +152,17 @@ impl RdfConverter {
 
         // Apply shape
         if let Some(shape_str) = node.get_str("shape") {
-            widget.local_space.shape = self.parse_shape(shape_str);
+            widget.local_space.shape = parse_shape(node, shape_str)?;
         }
 
         // Apply corner radius
-        if let Some(radius) = node.get_float("radius") {
+        if let Some(radius) = number(node, "radius")? {
             widget.local_space.shape =
                 Some(crate::morphism::ShapeType::RoundedRectangle { radius });
         }
 
         // Apply opacity
-        if let Some(opacity) = node.get_float("opacity") {
+        if let Some(opacity) = number(node, "opacity")? {
             widget.local_space.opacity = opacity;
         }
 
@@ -176,11 +184,15 @@ impl RdfConverter {
         let cell_id = CellId::next();
 
         // Build RelativeText
-        let content = node.get_str("value").unwrap_or("");
+        // The book documents `content`, the design guide `value`; accept both.
+        let content = node
+            .get_str("value")
+            .or_else(|| node.get_str("content"))
+            .unwrap_or("");
         let mut text = RelativeText::new(content);
 
         // Font size (as percentage of parent height)
-        if let Some(size) = node.get_float("size") {
+        if let Some(size) = number(node, "size")? {
             text = text.size(size);
         }
 
@@ -211,14 +223,7 @@ impl RdfConverter {
 
         // Create text content node
         // Text typically fills its parent
-        let extent_p = node
-            .get_float("extent_p")
-            .map(RelativeSize::Percent)
-            .unwrap_or(RelativeSize::Percent(1.0));
-        let extent_s = node
-            .get_float("extent_s")
-            .map(RelativeSize::Percent)
-            .unwrap_or(RelativeSize::Percent(1.0));
+        let (extent_p, extent_s) = parse_extents(node)?;
 
         Ok(OntologicalNode::text_content(
             cell_id, parent, text, extent_p, extent_s,
@@ -239,22 +244,23 @@ impl RdfConverter {
         // Parse shape type
         let shape_type = node
             .get_str("type")
-            .map(|s| self.parse_3d_shape_type(s))
+            .map(|name| parse_3d_shape_type(node, name))
+            .transpose()?
             .unwrap_or(crate::shapes3d::ShapeType::Cube);
 
         // Parse size
-        let size = node.get_float("size").unwrap_or(0.2);
+        let size = number(node, "size")?.unwrap_or(0.2);
 
         // Parse opacity
-        let opacity = node.get_float("opacity").unwrap_or(1.0);
+        let opacity = number(node, "opacity")?.unwrap_or(1.0);
 
         // Parse rotation speeds
-        let rot_x = self.parse_rotation_speed(node, "rotatex");
-        let rot_y = self.parse_rotation_speed(node, "rotatey");
-        let rot_z = self.parse_rotation_speed(node, "rotatez");
+        let rot_x = parse_rotation_speed(node, "rotatex")?;
+        let rot_y = parse_rotation_speed(node, "rotatey")?;
+        let rot_z = parse_rotation_speed(node, "rotatez")?;
 
         // Create the shape node
-        let (extent_p, extent_s) = self.parse_extents(node);
+        let (extent_p, extent_s) = parse_extents(node)?;
 
         let mut shape_node = OntologicalNode::shape3d_rotating(
             cell_id, parent, shape_type, extent_p, extent_s, size, rot_x, rot_y, rot_z,
@@ -264,7 +270,7 @@ impl RdfConverter {
         shape_node.local_space.opacity = opacity;
 
         // Handle origin for positioning
-        if let Some((ox, oy)) = node.get_point("origin") {
+        if let Some((ox, oy)) = point(node, "origin")? {
             shape_node.local_space.origin_s = ox;
             shape_node.local_space.origin_p = oy;
             shape_node.position_mode = crate::ontology::PositionMode::Absolute;
@@ -274,7 +280,15 @@ impl RdfConverter {
         if let Some(AttributeValue::Object(orbit_params)) = node.attributes.get("orbit") {
             let radius = orbit_params.get("radius").copied().unwrap_or(0.1);
             let speed = orbit_params.get("speed").copied().unwrap_or(0.01);
-            let axis_str = node.get_str("orbit_axis").unwrap_or("y");
+            // `axis` is not a number, so it is missing from `orbit_params`.
+            let inline_axis = node.get_str("orbit").and_then(|orbit| {
+                orbit
+                    .split(',')
+                    .filter_map(|pair| pair.split_once(':'))
+                    .find(|(key, _)| key.trim() == "axis")
+                    .map(|(_, axis)| axis.trim())
+            });
+            let axis_str = node.get_str("orbit_axis").or(inline_axis).unwrap_or("y");
             let axis = match axis_str {
                 "x" => crate::motion3d::OrbitAxis::X,
                 "z" => crate::motion3d::OrbitAxis::Z,
@@ -288,87 +302,10 @@ impl RdfConverter {
 
     // Helper methods
 
-    fn parse_extents(&self, node: &RdfNode) -> (RelativeSize, RelativeSize) {
-        // Check for point-style extent
-        if let Some((ex, ey)) = node.get_point("extent") {
-            return (RelativeSize::Percent(ey), RelativeSize::Percent(ex));
-        }
-
-        // Check for flex
-        if let Some(AttributeValue::Flex) = node.attributes.get("extent") {
-            return (RelativeSize::Flex(1.0), RelativeSize::Flex(1.0));
-        }
-
-        // Check for individual extent values
-        let extent_s = match node.attributes.get("extent_s") {
-            Some(AttributeValue::Flex) => RelativeSize::Flex(1.0),
-            Some(AttributeValue::Float(f)) => RelativeSize::Percent(*f),
-            _ => {
-                // Try to get from point
-                if let Some((w, _)) = node.get_point("extent") {
-                    RelativeSize::Percent(w)
-                } else {
-                    RelativeSize::Percent(1.0)
-                }
-            }
-        };
-
-        let extent_p = match node.attributes.get("extent_p") {
-            Some(AttributeValue::Flex) => RelativeSize::Flex(1.0),
-            Some(AttributeValue::Float(f)) => RelativeSize::Percent(*f),
-            _ => {
-                if let Some((_, h)) = node.get_point("extent") {
-                    RelativeSize::Percent(h)
-                } else {
-                    RelativeSize::Percent(1.0)
-                }
-            }
-        };
-
-        (extent_p, extent_s)
-    }
-
     fn parse_stack_direction(&self, node: &RdfNode) -> StackDirection {
         match node.get_str("stack") {
             Some("s") | Some("secondary") | Some("horizontal") => StackDirection::Secondary,
             _ => StackDirection::Primary,
-        }
-    }
-
-    fn parse_shape(&self, shape_str: &str) -> Option<crate::morphism::ShapeType> {
-        match shape_str.to_lowercase().as_str() {
-            "circle" => Some(crate::morphism::ShapeType::Circle),
-            "rounded" => Some(crate::morphism::ShapeType::RoundedRectangle { radius: 0.1 }),
-            "rectangle" | "rect" => None, // Default
-            _ => None,
-        }
-    }
-
-    fn parse_3d_shape_type(&self, type_str: &str) -> crate::shapes3d::ShapeType {
-        match type_str.to_lowercase().as_str() {
-            "cube" => crate::shapes3d::ShapeType::Cube,
-            "pyramid" => crate::shapes3d::ShapeType::Pyramid,
-            "tetrahedron" => crate::shapes3d::ShapeType::Tetrahedron,
-            "octahedron" => crate::shapes3d::ShapeType::Octahedron,
-            "torus" => crate::shapes3d::ShapeType::Torus,
-            "f1car" | "f1" => crate::shapes3d::ShapeType::F1Car,
-            "jabulani" | "ball" => crate::shapes3d::ShapeType::Jabulani,
-            "mercedes" | "w14" => crate::shapes3d::ShapeType::MercedesW14,
-            "cornellbox" | "cornell" => crate::shapes3d::ShapeType::CornellBox,
-            "sphere" => crate::shapes3d::ShapeType::Sphere,
-            "icosahedron" | "dodecahedron" => crate::shapes3d::ShapeType::Jabulani,
-            _ => crate::shapes3d::ShapeType::Cube,
-        }
-    }
-
-    fn parse_rotation_speed(&self, node: &RdfNode, attr: &str) -> f32 {
-        match node.attributes.get(attr) {
-            Some(AttributeValue::Float(f)) => *f,
-            Some(AttributeValue::Animation(anim)) => {
-                // For continuous rotation, use the 'to' value as speed
-                anim.to.first().copied().unwrap_or(0.0)
-            }
-            _ => 0.0,
         }
     }
 
@@ -388,6 +325,107 @@ impl RdfConverter {
         };
 
         (h_align, v_align)
+    }
+}
+
+fn invalid(node: &RdfNode, key: &str, expected: &str) -> RdfError {
+    let found = node.get_str(key).unwrap_or("an animation");
+    RdfError::Validation(
+        format!("`{key}` expects {expected}, found `{}`", excerpt(found)),
+        node.line,
+    )
+}
+
+/// A numeric attribute. Absent and animated values are `None`; anything else
+/// that is not a number is an error rather than a silent default.
+fn number(node: &RdfNode, key: &str) -> Result<Option<f32>, RdfError> {
+    match node.attributes.get(key) {
+        None | Some(AttributeValue::Animation(_)) => Ok(None),
+        Some(AttributeValue::Float(value)) => Ok(Some(*value)),
+        Some(_) => Err(invalid(node, key, "a number")),
+    }
+}
+
+/// An `x,y` attribute, with the same rules as [`number`].
+fn point(node: &RdfNode, key: &str) -> Result<Option<(f32, f32)>, RdfError> {
+    match node.attributes.get(key) {
+        None | Some(AttributeValue::Animation(_)) => Ok(None),
+        Some(AttributeValue::Point2D(x, y)) => Ok(Some((*x, *y))),
+        Some(_) => Err(invalid(node, key, "two numbers")),
+    }
+}
+
+/// One axis of an extent: a fraction of the parent, or `flex`.
+fn parse_extent(raw: &str) -> Option<RelativeSize> {
+    if raw.trim().eq_ignore_ascii_case("flex") {
+        return Some(RelativeSize::Flex(1.0));
+    }
+    parse_finite(raw).map(RelativeSize::Percent)
+}
+
+/// Resolve `extent[w,h]`, `extent[flex]`, `extent_s[w]` and `extent_p[h]` to
+/// (primary, secondary) = (height, width). `extent` wins if both are given.
+fn parse_extents(node: &RdfNode) -> Result<(RelativeSize, RelativeSize), RdfError> {
+    let axis = |key: &str| match node.attributes.get(key) {
+        None | Some(AttributeValue::Animation(_)) => Ok(RelativeSize::Percent(1.0)),
+        Some(_) => node
+            .get_str(key)
+            .and_then(parse_extent)
+            .ok_or_else(|| invalid(node, key, "a number or `flex`")),
+    };
+
+    match node.attributes.get("extent") {
+        None | Some(AttributeValue::Animation(_)) => Ok((axis("extent_p")?, axis("extent_s")?)),
+        Some(AttributeValue::Flex) => Ok((RelativeSize::Flex(1.0), RelativeSize::Flex(1.0))),
+        Some(_) => node
+            .get_str("extent")
+            .and_then(|raw| raw.split_once(','))
+            .and_then(|(width, height)| Some((parse_extent(height)?, parse_extent(width)?)))
+            .ok_or_else(|| invalid(node, "extent", "`width,height`, each a number or `flex`")),
+    }
+}
+
+fn parse_shape(node: &RdfNode, name: &str) -> Result<Option<crate::morphism::ShapeType>, RdfError> {
+    use crate::morphism::ShapeType;
+    match name.to_lowercase().as_str() {
+        "circle" => Ok(Some(ShapeType::Circle)),
+        "rounded" => Ok(Some(ShapeType::RoundedRectangle { radius: 0.1 })),
+        "rectangle" | "rect" => Ok(None), // Default
+        _ => Err(invalid(node, "shape", "circle, rounded or rectangle")),
+    }
+}
+
+fn parse_3d_shape_type(node: &RdfNode, name: &str) -> Result<crate::shapes3d::ShapeType, RdfError> {
+    use crate::shapes3d::ShapeType;
+    Ok(match name.to_lowercase().as_str() {
+        "cube" => ShapeType::Cube,
+        "pyramid" => ShapeType::Pyramid,
+        "tetrahedron" => ShapeType::Tetrahedron,
+        "octahedron" => ShapeType::Octahedron,
+        "torus" => ShapeType::Torus,
+        "f1car" | "f1" => ShapeType::F1Car,
+        "jabulani" | "ball" => ShapeType::Jabulani,
+        "mercedes" | "w14" => ShapeType::MercedesW14,
+        "cornellbox" | "cornell" => ShapeType::CornellBox,
+        "sphere" => ShapeType::Sphere,
+        // Approximated until these solids have geometry of their own.
+        "icosahedron" | "dodecahedron" => ShapeType::Jabulani,
+        _ => {
+            return Err(invalid(
+                node,
+                "type",
+                "cube, pyramid, tetrahedron, octahedron, icosahedron, dodecahedron, torus, \
+                 sphere, jabulani, cornellbox, f1car or mercedes",
+            ));
+        }
+    })
+}
+
+fn parse_rotation_speed(node: &RdfNode, key: &str) -> Result<f32, RdfError> {
+    match node.attributes.get(key) {
+        // For continuous rotation, use the 'to' value as speed
+        Some(AttributeValue::Animation(anim)) => Ok(anim.to.first().copied().unwrap_or(0.0)),
+        _ => Ok(number(node, key)?.unwrap_or(0.0)),
     }
 }
 

@@ -8,6 +8,7 @@ pub mod diffuser;
 pub mod filters;
 pub mod geometry;
 pub mod geometry3d;
+pub mod gscene;
 pub mod imbm;
 pub mod input;
 pub mod ironbeam;

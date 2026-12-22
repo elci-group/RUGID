@@ -57,6 +57,8 @@ pub enum SvgAttribute {
     Filter(String),
     /// Horizontal and vertical corner radii of a rect, in pixels
     CornerRadius(f32, f32),
+    /// Keep runs of spaces in text
+    PreserveSpace,
 }
 
 impl fmt::Display for SvgAttribute {
@@ -75,6 +77,7 @@ impl fmt::Display for SvgAttribute {
             }
             SvgAttribute::LetterSpacing(val) => write!(f, "letter-spacing=\"{:.2}px\"", val),
             SvgAttribute::Filter(val) => write!(f, "filter=\"{}\"", escape_xml(val)),
+            SvgAttribute::PreserveSpace => write!(f, "xml:space=\"preserve\""),
             SvgAttribute::CornerRadius(rx, ry) => write!(f, "rx=\"{}\" ry=\"{}\"", rx, ry),
         }
     }
@@ -166,6 +169,14 @@ pub enum SvgNode {
         y: f32,
         content: String,
     },
+    /// Shows only what falls inside a rectangle. Coordinates are not affected.
+    Clip {
+        x: f32,
+        y: f32,
+        width: f32,
+        height: f32,
+        children: Vec<SvgNode>,
+    },
     /// Raw SVG markup (for pre-rendered content like 3D objects).
     /// Emitted verbatim: never build one from untrusted text without
     /// [`escape_xml`].
@@ -183,7 +194,7 @@ impl SvgNode {
             SvgNode::Rect { attributes, .. } => attributes,
             SvgNode::Path { attributes, .. } => attributes,
             SvgNode::Text { attributes, .. } => attributes,
-            SvgNode::RawSvg(_) => return, // Raw SVG doesn't have attributes
+            SvgNode::Clip { .. } | SvgNode::RawSvg(_) => return, // These have no attributes
         };
         let incoming = std::mem::discriminant(&attr);
         attributes.retain(|existing| std::mem::discriminant(existing) != incoming);
@@ -196,7 +207,7 @@ impl SvgNode {
             SvgNode::Rect { attributes, .. } => attributes,
             SvgNode::Path { attributes, .. } => attributes,
             SvgNode::Text { attributes, .. } => attributes,
-            SvgNode::RawSvg(_) => return, // Raw SVG doesn't have attributes
+            SvgNode::Clip { .. } | SvgNode::RawSvg(_) => return, // These have no attributes
         };
         attributes.retain(|attr| !matches!(attr, SvgAttribute::Fill(_)));
         attributes.push(SvgAttribute::Fill(color));
@@ -263,6 +274,23 @@ impl fmt::Display for SvgNode {
                     write!(f, " {}", attr)?;
                 }
                 write!(f, ">{}</text>", escape_xml(content))
+            }
+            SvgNode::Clip {
+                x,
+                y,
+                width,
+                height,
+                children,
+            } => {
+                write!(
+                    f,
+                    "<svg x=\"{x}\" y=\"{y}\" width=\"{width}\" height=\"{height}\" \
+                     viewBox=\"{x} {y} {width} {height}\">"
+                )?;
+                for child in children {
+                    write!(f, "{child}")?;
+                }
+                write!(f, "</svg>")
             }
             SvgNode::RawSvg(svg) => {
                 // Output raw SVG as-is

@@ -156,8 +156,11 @@ impl Runtime {
             });
             self.renderer.register_motion_3d(id, None, orbit);
         } else {
-            self.renderer
-                .register_cell(id, None, Self::resolved_cell_node(resolved));
+            let node = resolved
+                .drawing
+                .clone()
+                .unwrap_or_else(|| Self::resolved_cell_node(resolved));
+            self.renderer.register_cell(id, None, node);
         }
 
         // Spatial hashing

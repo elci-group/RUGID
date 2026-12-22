@@ -7,6 +7,8 @@
 //! ```text
 //! .rdf file → Lexer → Tokens → Parser → RdfAst → Converter → OntologicalNode
 //! ```
+//!
+//! [`RdfLoader`] also loads `@ontology` scenes, which [`crate::gscene`] parses.
 
 mod animation;
 mod ast;
@@ -25,6 +27,7 @@ pub use loader::{
     AttributeAction, LoadedScene, RdfExtension, RdfLoader, SceneMetadata,
     extract_animations_from_rdf,
 };
+pub(crate) use parser::excerpt;
 pub use parser::{MAX_DEPTH, Parser};
 
 use std::fs::File;
@@ -49,11 +52,18 @@ pub fn parse_document(content: &str) -> Result<RdfDocument, RdfError> {
     if content.len() > MAX_SOURCE_BYTES {
         return Err(too_large());
     }
+    if crate::gscene::is_ontology(content) {
+        return Err(RdfError::Conversion(
+            "this is an `@ontology` scene, which has no RDF tree; \
+             load it with RdfLoader or gscene::parse"
+                .to_string(),
+        ));
+    }
     Parser::new(Lexer::new(content).collect()).parse()
 }
 
 /// Read an RDF file without letting an oversized one exhaust memory.
-fn read_source(path: &Path) -> Result<String, RdfError> {
+pub(crate) fn read_source(path: &Path) -> Result<String, RdfError> {
     let io_error = |e: std::io::Error| RdfError::Io(format!("{}: {e}", path.display()));
 
     let mut source = String::new();
@@ -62,12 +72,12 @@ fn read_source(path: &Path) -> Result<String, RdfError> {
         .take(MAX_SOURCE_BYTES as u64 + 1)
         .read_to_string(&mut source)
         .map_err(io_error)?;
-    Ok(source) // parse_document reports a source that hit the limit
+    Ok(source) // whoever parses it reports a source that hit the limit
 }
 
-fn too_large() -> RdfError {
+pub(crate) fn too_large() -> RdfError {
     RdfError::Io(format!(
-        "RDF source is larger than {MAX_SOURCE_BYTES} bytes"
+        "the source is larger than {MAX_SOURCE_BYTES} bytes"
     ))
 }
 

@@ -499,7 +499,7 @@ impl Renderer {
                                     }
                                 })
                             }
-                            SvgNode::RawSvg(_) => None,
+                            SvgNode::Clip { .. } | SvgNode::RawSvg(_) => None,
                         };
 
                         if let Some(SvgAttribute::Fill(color_str)) = fill_attr_option

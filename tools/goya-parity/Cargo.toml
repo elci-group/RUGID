@@ -1,0 +1,14 @@
+[package]
+name = "goya-parity"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Checks that RUGID and Goya read and lay out @ontology scenes alike"
+
+[dependencies]
+rugid = { path = "../..", default-features = false }
+goya-lang = { path = "goya/crates/goya-lang" } # run.sh fetches it
+
+# Not part of RUGID's own build: Goya depends on RUGID.
+[workspace]
+exclude = ["goya"]

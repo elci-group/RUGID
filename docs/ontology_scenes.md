@@ -65,6 +65,7 @@ RUGID draws scenes and does not run them.
   application behaviour, `text-anchor`, and properties the language does not
   define. They are listed in `LoadedScene::metadata.ignored`. RUGID does not check
   what is inside these blocks, so check applications with Goya.
+- **Not clipped:** a 3D model that is larger than its cell shows outside it.
 - **Refused:** whatever would change the picture but is not supported. That is
   `@graphic`, `@draw`, `@link`, `@desktop`, `@platform`, `@spatial.viewport`,
   `present-when`, `fill-to`, `appear-s` and per-device text.

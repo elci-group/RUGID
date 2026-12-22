@@ -1,86 +1,150 @@
 name: CI
 
+# No branch filter on pull_request: stacked PRs target each other, not master,
+# and must be gated just the same.
 on:
   push:
     branches: [master]
   pull_request:
-    branches: [master]
+  schedule:
+    # Weekly, so toolchain drift and new advisories surface here instead of in
+    # an unrelated contributor's PR.
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
+  APT_PACKAGES: pkg-config libwayland-dev libx11-dev libxkbcommon-dev
 
+# Toolchains are selected with RUSTUP_TOOLCHAIN because rust-toolchain.toml
+# outranks `rustup default`. Relying on the default is how the old "beta" job
+# spent its life compiling with stable.
 jobs:
-  checks:
-    name: fmt & clippy
+  lint:
+    name: fmt, clippy & docs
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
-          components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libwayland-dev libx11-dev
-      - name: cargo fmt
-        run: cargo fmt --all -- --check
-      - name: cargo clippy
-        run: cargo clippy --all-targets -- -D warnings
+        run: sudo apt-get update && sudo apt-get install -y $APT_PACKAGES
+      - run: cargo fmt --all -- --check
+      - name: clippy (default features)
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: clippy (all features)
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: clippy (headless)
+        run: cargo clippy --locked --all-targets --no-default-features -- -D warnings
+      - name: rustdoc
+        run: cargo doc --locked --no-deps --all-features
+        env:
+          RUSTDOCFLAGS: -D warnings
 
   test:
-    name: test (${{ matrix.toolchain }})
+    name: test (${{ matrix.name }})
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Beta is an early warning, not a merge gate.
+    continue-on-error: ${{ matrix.name == 'beta' }}
     strategy:
       fail-fast: false
       matrix:
-        toolchain: [stable, beta]
+        include:
+          - name: pinned
+            toolchain: ""
+          - name: beta
+            toolchain: beta
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: ${{ matrix.toolchain }}
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: ${{ matrix.toolchain }}
-      - name: Install system dependencies
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Select toolchain
         run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libwayland-dev libx11-dev
-      - name: cargo test
-        run: cargo test --lib
+          if [ -n "$TOOLCHAIN" ]; then
+            rustup toolchain install "$TOOLCHAIN" --profile minimal
+            echo "RUSTUP_TOOLCHAIN=$TOOLCHAIN" >> "$GITHUB_ENV"
+          else
+            rustup toolchain install
+          fi
+        env:
+          TOOLCHAIN: ${{ matrix.toolchain }}
+      - name: Confirm the compiler under test
+        run: |
+          rustc --version
+          if [ "$NAME" = beta ]; then rustc --version | grep -q beta; fi
+        env:
+          NAME: ${{ matrix.name }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: ${{ matrix.name }}
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y $APT_PACKAGES
+      # --all-targets also builds every binary and smoke-runs the benches.
+      - run: cargo test --locked --all-targets
+      - run: cargo test --locked --doc
 
   features:
-    name: feature builds
+    name: headless & Vulkan features
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libwayland-dev libx11-dev
-      - name: Build without default features
-        run: cargo build --no-default-features
+        run: sudo apt-get update && sudo apt-get install -y $APT_PACKAGES
+      - name: Test without default features
+        run: cargo test --locked --no-default-features
       - name: Build with all features
-        run: cargo build --all-features
+        run: cargo build --locked --all-features
 
-  bench-compile:
-    name: bench compile check
+  msrv:
+    name: minimum supported Rust
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: stable
-      - uses: Swatinem/rust-cache@v2
-      - name: Install system dependencies
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install the version declared in Cargo.toml
         run: |
-          sudo apt-get update
-          sudo apt-get install -y pkg-config libwayland-dev libx11-dev
-      - name: Compile benches
-        run: cargo bench --no-run
+          msrv=$(sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
+          test -n "$msrv"
+          rustup toolchain install "$msrv" --profile minimal
+          echo "RUSTUP_TOOLCHAIN=$msrv" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: msrv
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y $APT_PACKAGES
+      - run: cargo check --locked --lib --bins
+
+  supply-chain:
+    name: advisories, licences & sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
+
+  toolchain-drift:
+    name: latest stable (scheduled)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: rustup toolchain install stable --profile minimal -c clippy
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y $APT_PACKAGES
+      - run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - run: cargo test --locked --all-targets

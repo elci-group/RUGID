@@ -1224,6 +1224,17 @@ pub struct ResolvedText {
     pub font_weight: String,
 }
 
+/// A 3D shape resolved from its node, ready to hand to the renderer
+#[derive(Debug, Clone, PartialEq)]
+pub struct ResolvedShape3D {
+    /// Which solid to draw
+    pub shape_type: crate::shapes3d::ShapeType,
+    /// Edge length in absolute pixels
+    pub size_px: f32,
+    /// Rotation speed in degrees per frame
+    pub spin: crate::geometry3d::Rotation3D,
+}
+
 /// A fully resolved cell with transform and optional text
 #[derive(Debug, Clone, PartialEq)]
 pub struct ResolvedCell {
@@ -1239,6 +1250,12 @@ pub struct ResolvedCell {
     pub physics: Option<crate::physics::core::PhysicsState>,
     /// Optional fill color
     pub fill: Option<String>,
+    /// Opacity (0.0 to 1.0)
+    pub opacity: f32,
+    /// Optional 2D outline; `None` is a plain rectangle
+    pub shape: Option<crate::morphism::ShapeType>,
+    /// Set if this cell is a 3D shape
+    pub shape_3d: Option<ResolvedShape3D>,
 }
 
 impl ResolvedCell {
@@ -1251,6 +1268,9 @@ impl ResolvedCell {
             orbit_3d: None,
             physics: None,
             fill: None,
+            opacity: 1.0,
+            shape: None,
+            shape_3d: None,
         }
     }
 
@@ -1268,6 +1288,9 @@ impl ResolvedCell {
             orbit_3d: orbit,
             physics,
             fill: None,
+            opacity: 1.0,
+            shape: None,
+            shape_3d: None,
         }
     }
 
@@ -1310,6 +1333,9 @@ impl ResolvedCell {
             orbit_3d: None,
             physics: None,
             fill: None,
+            opacity: 1.0,
+            shape: None,
+            shape_3d: None,
         }
     }
 }
@@ -1331,6 +1357,23 @@ impl OntologyResolver {
             .collect()
     }
 
+    /// Cell ids in document order: each node before its children, siblings as
+    /// written. This is the order to paint in, which the resolved map lacks.
+    pub fn paint_order(root: &OntologicalNode) -> Vec<CellId> {
+        let mut order = Vec::new();
+        let mut pending = vec![root];
+        while let Some(node) = pending.pop() {
+            match &node.content {
+                NodeContent::Cell(cell_id)
+                | NodeContent::TextCell { cell_id, .. }
+                | NodeContent::Shape3D { cell_id, .. } => order.push(*cell_id),
+                NodeContent::Container(_) | NodeContent::Structural => {}
+            }
+            pending.extend(node.children.iter().rev());
+        }
+        order
+    }
+
     /// Resolve the entire tree, producing ResolvedCells with text info
     pub fn resolve_with_text(
         root: &OntologicalNode,
@@ -1341,6 +1384,51 @@ impl OntologyResolver {
         results
     }
 
+    /// Record a node's resolved cell, if it has one. Every layout path goes
+    /// through here so that none of them can lose part of a node's appearance.
+    fn record_cell(
+        node: &OntologicalNode,
+        transform: ResolvedTransform,
+        results: &mut HashMap<CellId, ResolvedCell>,
+    ) {
+        let space = &node.local_space;
+        let (cell_id, base) = match &node.content {
+            NodeContent::Cell(cell_id) | NodeContent::Shape3D { cell_id, .. } => {
+                (*cell_id, ResolvedCell::from_transform(transform))
+            }
+            NodeContent::TextCell { cell_id, text } => (
+                *cell_id,
+                ResolvedCell::with_text(transform, text, transform.height),
+            ),
+            NodeContent::Container(_) | NodeContent::Structural => return,
+        };
+
+        let shape_3d = match &node.content {
+            NodeContent::Shape3D {
+                shape_type, size, ..
+            } => Some(ResolvedShape3D {
+                shape_type: *shape_type,
+                size_px: size * transform.width.min(transform.height),
+                spin: space.rotation_3d.unwrap_or_default(),
+            }),
+            _ => None,
+        };
+
+        results.insert(
+            cell_id,
+            ResolvedCell {
+                motion_3d: space.motion_3d,
+                orbit_3d: space.orbit_3d.clone(),
+                physics: space.physics.clone(),
+                fill: space.fill.clone(),
+                opacity: space.opacity,
+                shape: space.shape.clone(),
+                shape_3d,
+                ..base
+            },
+        );
+    }
+
     fn resolve_node_with_text(
         node: &OntologicalNode,
         parent: &ResolvedTransform,
@@ -1349,25 +1437,7 @@ impl OntologyResolver {
         // Compute this node's transform
         let this_transform = Self::compute_transform(node, parent);
 
-        // Record this node if it has a cell
-        match &node.content {
-            NodeContent::Cell(cell_id) => {
-                let mut cell = ResolvedCell::from_transform(this_transform);
-                cell.fill = node.local_space.fill.clone();
-                results.insert(*cell_id, cell);
-            }
-            NodeContent::TextCell { cell_id, text } => {
-                results.insert(
-                    *cell_id,
-                    ResolvedCell::with_text(this_transform, text, parent.height),
-                );
-            }
-            NodeContent::Shape3D { cell_id, .. } => {
-                // Shape3D uses regular transform resolution
-                results.insert(*cell_id, ResolvedCell::from_transform(this_transform));
-            }
-            _ => {}
-        }
+        Self::record_cell(node, this_transform, results);
 
         // If no children, we're done
         if node.children.is_empty() {
@@ -1565,38 +1635,7 @@ impl OntologyResolver {
                 },
             };
 
-            // Record cell with text info if applicable
-            match &child.content {
-                NodeContent::Cell(cell_id) => {
-                    results.insert(
-                        *cell_id,
-                        ResolvedCell::with_motion(
-                            child_transform,
-                            child.local_space.motion_3d,
-                            child.local_space.orbit_3d.clone(),
-                            child.local_space.physics.clone(),
-                        ),
-                    );
-                }
-                NodeContent::TextCell { cell_id, text } => {
-                    results.insert(
-                        *cell_id,
-                        ResolvedCell::with_text(child_transform, text, parent.height),
-                    );
-                }
-                NodeContent::Shape3D { cell_id, .. } => {
-                    results.insert(
-                        *cell_id,
-                        ResolvedCell::with_motion(
-                            child_transform,
-                            child.local_space.motion_3d,
-                            child.local_space.orbit_3d.clone(),
-                            child.local_space.physics.clone(),
-                        ),
-                    );
-                }
-                _ => {}
-            }
+            Self::record_cell(child, child_transform, results);
 
             // Recursively resolve grandchildren
             if !child.children.is_empty() {

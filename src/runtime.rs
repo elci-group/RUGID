@@ -9,11 +9,13 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use crate::imbm::ImbmSystem;
+use crate::morphism::ShapeType;
 use crate::ontology::{ResolvedCell, ResolvedTransform};
 use crate::physics::system::PhysicsSystem;
 use crate::platform::{Platform, PlatformEvent};
 use crate::rdf::{LoadedScene, RdfError, RdfLoader};
 use crate::spatial::SpatialHasher;
+use crate::svg::{SvgAttribute, SvgNode};
 
 pub struct Runtime {
     pub beacon: BeaconWatcher,
@@ -30,10 +32,14 @@ pub struct Runtime {
 
 impl Runtime {
     pub fn new(max_megacells: usize, platform: Box<dyn Platform>) -> Self {
+        let (width, height) = platform.dimensions();
+        let mut renderer = Renderer::new();
+        renderer.set_viewport(width, height);
+
         Self {
             beacon: BeaconWatcher::new(),
             temporal: TemporalMemory::new(max_megacells),
-            renderer: Renderer::new(),
+            renderer,
             input: InputDispatcher::new(),
             spatial: SpatialHasher::new(100.0),
             physics: PhysicsSystem::new(),
@@ -64,16 +70,11 @@ impl Runtime {
 
         let scene = loader.load(path.as_ref(), screen)?;
 
-        // Set window title if available
-        if let Some(title) = &scene.metadata.title {
-            self.platform.set_title(title);
-        }
-
-        self.register_scene(scene);
+        self.replace_scene(scene, (width, height));
         Ok(())
     }
 
-    /// Load an RDF scene from a string
+    /// Load an RDF scene from a string, replacing the current one
     pub fn load_rdf_string(&mut self, content: &str) -> Result<(), RdfError> {
         let loader = RdfLoader::new();
         let (width, height) = self.platform.dimensions();
@@ -81,18 +82,44 @@ impl Runtime {
 
         let scene = loader.load_string(content, screen)?;
 
+        self.replace_scene(scene, (width, height));
+        Ok(())
+    }
+
+    /// Swap in a scene that has already loaded successfully, so a failed load
+    /// leaves the current scene untouched.
+    fn replace_scene(&mut self, scene: LoadedScene, (width, height): (f32, f32)) {
+        self.clear_cells();
+        self.renderer.set_viewport(width, height);
+        self.renderer
+            .set_background(scene.metadata.background.clone());
         if let Some(title) = &scene.metadata.title {
             self.platform.set_title(title);
         }
-
         self.register_scene(scene);
-        Ok(())
+    }
+
+    /// Remove every cell and all state attached to one.
+    pub fn clear_cells(&mut self) {
+        for id in self.renderer.cell_states.keys() {
+            self.input.unregister_focusable(*id);
+        }
+        if self.input.signal().payload.focused.is_some() {
+            self.input.dispatch(crate::input::InputEvent::ClearFocus);
+        }
+        self.renderer.clear_cells();
+        self.temporal.clear();
+        self.beacon.clear_subscriptions();
+        self.projectors.clear();
+        self.physics.states.clear();
     }
 
     /// Register all cells from a loaded scene
     fn register_scene(&mut self, scene: LoadedScene) {
-        for (cell_id, resolved) in scene.cells {
-            self.register_resolved_cell(cell_id, &resolved);
+        for cell_id in &scene.paint_order {
+            if let Some(resolved) = scene.cells.get(cell_id) {
+                self.register_resolved_cell(*cell_id, resolved);
+            }
         }
 
         // Add animation programs to temporal memory
@@ -108,62 +135,97 @@ impl Runtime {
         let width = resolved.transform.width;
         let height = resolved.transform.height;
 
-        // Create SVG node based on resolved cell
-        let node = if let Some(text) = &resolved.text {
-            // Text cell - create group with rect and text
-            crate::svg::SvgNode::Group {
-                attributes: vec![],
-                transform: None,
-                children: vec![
-                    crate::svg::SvgNode::Rect {
-                        attributes: vec![crate::svg::SvgAttribute::Fill("#333333".to_string())],
-                        x,
-                        y,
-                        width,
-                        height,
-                    },
-                    crate::svg::SvgNode::Text {
-                        attributes: vec![
-                            crate::svg::SvgAttribute::Fill(text.color.clone()),
-                            crate::svg::SvgAttribute::FontSize(text.font_size_px),
-                            crate::svg::SvgAttribute::TextAnchor(text.text_anchor.clone()),
-                            crate::svg::SvgAttribute::DominantBaseline(
-                                text.dominant_baseline.clone(),
-                            ),
-                        ],
-                        x: text.x,
-                        y: text.y,
-                        content: text.content.clone(),
-                    },
-                ],
-            }
-        } else {
-            // Regular cell - just a rect
-            let id_val = (id.0 % 256) as u32;
-            let r = 50 + (id_val.wrapping_mul(40)) % 200;
-            let g = 80 + (id_val.wrapping_mul(30)) % 150;
-            let b = 100 + (id_val.wrapping_mul(50)) % 150;
-            let color = resolved
-                .fill
-                .clone()
-                .unwrap_or_else(|| format!("rgb({},{},{})", r, g, b));
-
-            crate::svg::SvgNode::Rect {
-                attributes: vec![crate::svg::SvgAttribute::Fill(color)],
+        if let Some(shape) = &resolved.shape_3d {
+            let spin = shape.spin;
+            self.renderer.register_shape_3d(
+                id,
+                None,
+                shape.shape_type,
                 x,
                 y,
                 width,
                 height,
-            }
-        };
-
-        self.renderer.register_cell(id, None, node);
+                shape.size_px,
+                crate::cell::Rotation3DState::new(spin.pitch, spin.yaw, spin.roll)
+                    .with_opacity(resolved.opacity),
+            );
+            // Orbit radius is relative to the cell, like every other RDF size.
+            let orbit = resolved.orbit_3d.clone().map(|mut orbit| {
+                orbit.radius *= width.min(height);
+                orbit
+            });
+            self.renderer.register_motion_3d(id, None, orbit);
+        } else {
+            self.renderer
+                .register_cell(id, None, Self::resolved_cell_node(resolved));
+        }
 
         // Spatial hashing
         let center_x = x + width / 2.0;
         let center_y = y + height / 2.0;
         let mc_id = self.spatial.hash(center_x, center_y);
         self.temporal.update_cell_location(id, mc_id);
+    }
+
+    /// The SVG for a resolved 2D cell. A cell without a fill paints nothing.
+    fn resolved_cell_node(resolved: &ResolvedCell) -> SvgNode {
+        let transform = &resolved.transform;
+        let (width, height) = (transform.width, transform.height);
+
+        let mut attributes = vec![SvgAttribute::Fill(
+            resolved.fill.clone().unwrap_or_else(|| "none".to_string()),
+        )];
+        match resolved.shape {
+            // As in `morphism`, a circle fills its bounds.
+            Some(ShapeType::Circle) => {
+                attributes.push(SvgAttribute::CornerRadius(width / 2.0, height / 2.0));
+            }
+            Some(ShapeType::RoundedRectangle { radius }) => {
+                let radius = radius.clamp(0.0, 0.5) * width.min(height);
+                attributes.push(SvgAttribute::CornerRadius(radius, radius));
+            }
+            _ => {}
+        }
+        if resolved.opacity < 1.0 {
+            attributes.push(SvgAttribute::Opacity(resolved.opacity.max(0.0)));
+        }
+
+        let rect = SvgNode::Rect {
+            attributes,
+            x: transform.x,
+            y: transform.y,
+            width,
+            height,
+        };
+        let Some(text) = &resolved.text else {
+            return rect;
+        };
+
+        let mut attributes = vec![
+            SvgAttribute::Fill(text.color.clone()),
+            SvgAttribute::FontSize(text.font_size_px),
+            SvgAttribute::FontWeight(text.font_weight.clone()),
+            SvgAttribute::TextAnchor(text.text_anchor.clone()),
+            SvgAttribute::DominantBaseline(text.dominant_baseline.clone()),
+        ];
+        if let Some(family) = &text.font_family {
+            attributes.push(SvgAttribute::FontFamily(family.clone()));
+        }
+
+        // The rect stays even when unfilled: it is what gives the cell bounds.
+        SvgNode::Group {
+            attributes: vec![],
+            transform: None,
+            children: vec![
+                rect,
+                SvgNode::Text {
+                    attributes,
+                    x: text.x,
+                    y: text.y,
+                    content: text.content.clone(),
+                },
+            ],
+        }
     }
 
     pub fn register_cell(
@@ -350,8 +412,9 @@ impl Runtime {
                 PlatformEvent::Input(input_event) => {
                     self.input.dispatch(input_event);
                 }
-                PlatformEvent::Resize(_w, _h) => {
-                    // Handle resize (update renderer viewport etc.)
+                PlatformEvent::Resize(width, height) => {
+                    // Cells keep their layout; only the canvas changes.
+                    self.renderer.set_viewport(width, height);
                 }
                 _ => {}
             }

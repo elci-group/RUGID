@@ -367,6 +367,10 @@ impl Platform for WgpuPlatform {
         events
     }
 
+    fn dimensions(&self) -> (f32, f32) {
+        (self.size.width as f32, self.size.height as f32)
+    }
+
     fn handle_event(&mut self, event: &Event<()>) {
         if let Event::WindowEvent { event, .. } = event {
             match event {
@@ -794,15 +798,14 @@ impl SimpleSvgParser {
         // fill="#RRGGBB"
         if let Some(start) = tag.find("fill=\"#") {
             let rest = &tag[start + 7..];
-            if rest.len() >= 6 {
-                let hex = &rest[..6];
-                if let (Ok(r), Ok(g), Ok(b)) = (
+            if let Some(hex) = rest.get(..6).filter(|hex| hex.is_ascii())
+                && let (Ok(r), Ok(g), Ok(b)) = (
                     u8::from_str_radix(&hex[0..2], 16),
                     u8::from_str_radix(&hex[2..4], 16),
                     u8::from_str_radix(&hex[4..6], 16),
-                ) {
-                    return Some([r as f32 / 255.0, g as f32 / 255.0, b as f32 / 255.0, alpha]);
-                }
+                )
+            {
+                return Some([r as f32 / 255.0, g as f32 / 255.0, b as f32 / 255.0, alpha]);
             }
         }
         None
@@ -828,6 +831,10 @@ impl SimpleSvgParser {
             remaining = &remaining[start..];
             let end = remaining.find("/>").unwrap_or(remaining.len());
             let tag = &remaining[..end];
+            remaining = &remaining[end..];
+            if tag.contains("fill=\"none\"") {
+                continue;
+            }
 
             let x = Self::extract_attr(tag, "x").unwrap_or(0.0);
             let y = Self::extract_attr(tag, "y").unwrap_or(0.0);
@@ -844,7 +851,6 @@ impl SimpleSvgParser {
                 fill,
                 rotation,
             });
-            remaining = &remaining[end..];
         }
         rects
     }
@@ -874,7 +880,7 @@ impl SimpleSvgParser {
 
             if !content.is_empty() {
                 texts.push(TextElement {
-                    content: content.to_string(),
+                    content: crate::svg::unescape_xml(content),
                     x,
                     y,
                     font_size,
@@ -889,5 +895,24 @@ impl SimpleSvgParser {
         }
 
         texts
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SimpleSvgParser;
+
+    #[test]
+    fn reads_back_what_the_renderer_writes() {
+        let svg = r##"<rect x="1" y="2" width="3" height="4" fill="none" />
+            <rect x="5" y="6" width="7" height="8" fill="#ff0000" />
+            <text x="9" y="10" fill="#aéabc">A &amp; &lt;B&gt;</text>"##;
+
+        let rects = SimpleSvgParser::parse_rects(svg);
+        assert_eq!(rects.len(), 1, "an unfilled rect paints nothing");
+        assert_eq!((rects[0].x, rects[0].fill), (5.0, [1.0, 0.0, 0.0, 1.0]));
+
+        let texts = SimpleSvgParser::parse_texts(svg);
+        assert_eq!(texts[0].content, "A & <B>");
     }
 }

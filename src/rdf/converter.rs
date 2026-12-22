@@ -93,13 +93,14 @@ impl RdfConverter {
         if let Some((ox, oy)) = point(node, "origin")? {
             pane.local_space.origin_s = ox;
             pane.local_space.origin_p = oy;
+            pane.position_mode = crate::ontology::PositionMode::Absolute;
         }
 
         // Store ID
         self.id_map.insert(id.to_string(), CellId::next());
 
         // Apply fill color via a background widget
-        if let Some(fill) = node.get_str("fill") {
+        if let Some(fill) = color(node, "fill")? {
             let bg_id = CellId::next();
             let mut bg = OntologicalNode::widget(
                 bg_id,
@@ -146,7 +147,7 @@ impl RdfConverter {
         }
 
         // Apply fill color
-        if let Some(fill) = node.get_str("fill") {
+        if let Some(fill) = color(node, "fill")? {
             widget.local_space.fill = Some(fill.to_string());
         }
 
@@ -202,8 +203,8 @@ impl RdfConverter {
         }
 
         // Color
-        if let Some(color) = node.get_str("color") {
-            text = text.color(color);
+        if let Some(value) = color(node, "color")? {
+            text = text.color(value);
         }
 
         // Weight
@@ -294,7 +295,8 @@ impl RdfConverter {
                 "z" => crate::motion3d::OrbitAxis::Z,
                 _ => crate::motion3d::OrbitAxis::Y,
             };
-            shape_node = shape_node.with_orbit(radius, speed, axis);
+            // RDF gives orbit speed in radians per frame; the engine uses degrees.
+            shape_node = shape_node.with_orbit(radius, speed.to_degrees(), axis);
         }
 
         Ok(shape_node)
@@ -353,6 +355,21 @@ fn point(node: &RdfNode, key: &str) -> Result<Option<(f32, f32)>, RdfError> {
         Some(AttributeValue::Point2D(x, y)) => Ok(Some((*x, *y))),
         Some(_) => Err(invalid(node, key, "two numbers")),
     }
+}
+
+/// A colour: a name, `#hex`, or a function such as `rgb(0,122,204)`.
+///
+/// SVG paint also accepts `url(…)`, which would let a scene file make every
+/// viewer of the output fetch an address of its choosing.
+fn color<'a>(node: &'a RdfNode, key: &str) -> Result<Option<&'a str>, RdfError> {
+    let Some(value) = node.get_str(key) else {
+        return Ok(None);
+    };
+    let allowed = |c: char| c.is_ascii_alphanumeric() || "#(),.% -+/".contains(c);
+    if value.is_empty() || !value.chars().all(allowed) || value.to_lowercase().contains("url") {
+        return Err(invalid(node, key, "a colour"));
+    }
+    Ok(Some(value))
 }
 
 /// One axis of an extent: a fraction of the parent, or `flex`.

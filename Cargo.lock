@@ -1558,6 +1558,7 @@ dependencies = [
  "log",
  "pollster",
  "rayon",
+ "roxmltree",
  "sha2",
  "tempfile",
  "wgpu",

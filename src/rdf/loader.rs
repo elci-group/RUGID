@@ -21,6 +21,8 @@ pub struct LoadedScene {
     pub root: OntologicalNode,
     /// All resolved cells ready for rendering
     pub cells: HashMap<CellId, ResolvedCell>,
+    /// The order to paint `cells` in: parents first, siblings as written
+    pub paint_order: Vec<CellId>,
     /// Animation programs to add to temporal memory
     pub animations: Vec<DeltaProgram>,
     /// Scene metadata extracted from the window element
@@ -155,12 +157,15 @@ impl RdfLoader {
         // Resolve to cells
         let cells = OntologyResolver::resolve_with_text(&root, screen);
 
+        let paint_order = OntologyResolver::paint_order(&root);
+
         // Extract animations from the tree
         let animations = self.extract_all_animations(&root);
 
         Ok(LoadedScene {
             root,
             cells,
+            paint_order,
             animations,
             metadata,
         })

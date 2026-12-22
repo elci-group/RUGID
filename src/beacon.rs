@@ -51,6 +51,11 @@ impl BeaconWatcher {
         self.dependencies.entry(signal).or_default().insert(cell);
     }
 
+    /// Drop every cell subscription, keeping the tracked signal versions.
+    pub fn clear_subscriptions(&mut self) {
+        self.dependencies.clear();
+    }
+
     /// Identify cells that need to be re-evaluated due to a signal change.
     /// This should be called after `track` returns true.
     pub fn invalidate(&self, signal: SignalId) -> Vec<CellId> {

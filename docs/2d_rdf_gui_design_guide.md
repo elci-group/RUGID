@@ -116,7 +116,7 @@ widget:::id[btn]::fill[red]  # Comments should be on their own line
 
 - Use **tabs** or **4 spaces** (be consistent)
 - Each level of indentation = one level of parent-child hierarchy
-- Misaligned indentation will break parent-child relationships
+- Misaligned indentation is an error, reported with its line number
 
 ---
 

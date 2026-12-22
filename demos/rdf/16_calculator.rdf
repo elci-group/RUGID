@@ -1,82 +1,45 @@
-@ontology calculator {
-    @cell window {
-        position: (0, 0, 0)
-        extent: (400, 600, 0)
-        fill: #1a1a1a
-        
-        // Display panel
-        @cell display {
-            position: (20, 20, 0)
-            extent: (360, 100, 0)
-            fill: #2a2a2a
-            stroke: #444444
-            stroke-width: 2
-            
-            @cell result_text {
-                position_p: (0.95, 0.5, 0)
-                text: "42"
-                text-size: 48
-                fill: #00ff88
-                text-anchor: end
-            }
-        }
-        
-        // Button grid (4x5)
-        @cell button_grid {
-            position: (20, 140, 0)
-            extent: (360, 440, 0)
-            
-            // Row 1
-            @button btn_clear { position: (0, 0, 0); extent: (80, 80, 0); text: "C"; fill: #ff4444 }
-            @button btn_sign { position: (90, 0, 0); extent: (80, 80, 0); text: "±"; fill: #888888 }
-            @button btn_percent { position: (180, 0, 0); extent: (80, 80, 0); text: "%"; fill: #888888 }
-            @button btn_divide { position: (270, 0, 0); extent: (80, 80, 0); text: "÷"; fill: #ff8800 }
-            
-            // Row 2
-            @button btn_7 { position: (0, 90, 0); extent: (80, 80, 0); text: "7"; fill: #555555 }
-            @button btn_8 { position: (90, 90, 0); extent: (80, 80, 0); text: "8"; fill: #555555 }
-            @button btn_9 { position: (180, 90, 0); extent: (80, 80, 0); text: "9"; fill: #555555 }
-            @button btn_multiply { position: (270, 90, 0); extent: (80, 80, 0); text: "×"; fill: #ff8800 }
-            
-            // Row 3
-            @button btn_4 { position: (0, 180, 0); extent: (80, 80, 0); text: "4"; fill: #555555 }
-            @button btn_5 { position: (90, 180, 0); extent: (80, 80, 0); text: "5"; fill: #555555 }
-            @button btn_6 { position: (180, 180, 0); extent: (80, 80, 0); text: "6"; fill: #555555 }
-            @button btn_minus { position: (270, 180, 0); extent: (80, 80, 0); text: "−"; fill: #ff8800 }
-            
-            // Row 4
-            @button btn_1 { position: (0, 270, 0); extent: (80, 80, 0); text: "1"; fill: #555555 }
-            @button btn_2 { position: (90, 270, 0); extent: (80, 80, 0); text: "2"; fill: #555555 }
-            @button btn_3 { position: (180, 270, 0); extent: (80, 80, 0); text: "3"; fill: #555555 }
-            @button btn_plus { position: (270, 270, 0); extent: (80, 80, 0); text: "+"; fill: #ff8800 }
-            
-            // Row 5
-            @button btn_0 { position: (0, 360, 0); extent: (170, 80, 0); text: "0"; fill: #555555 }
-            @button btn_decimal { position: (180, 360, 0); extent: (80, 80, 0); text: "."; fill: #555555 }
-            @button btn_equals { position: (270, 360, 0); extent: (80, 80, 0); text: "="; fill: #00cc66 }
-        }
-    }
-}
+# A calculator face. Designed for a portrait window: --size 400x600
+window:::title[Calculator]::fill[#1a1a1a]
+    pane:::id[display]::origin[0.05,0.033]::extent[0.9,0.167]::fill[#2a2a2a]
+        widget:::id[result]::origin[0.05,0]::extent[0.9,1]
+            text:::value[42]::size[0.48]::color[#00ff88]::align[end]
 
-// Button template (would be defined in RDF spec)
-@template button {
-    type: cell
-    stroke: #666666
-    stroke-width: 1
-    
-    @cell label {
-        position_p: (0.5, 0.5, 0)
-        text-size: 32
-        fill: #ffffff
-        text-anchor: middle
-    }
-    
-    @interaction hover {
-        fill: lighten(fill, 10%)
-    }
-    
-    @interaction press {
-        fill: darken(fill, 10%)
-        transform: scale(0.95)
-    }
-}
+    pane:::id[keys]::origin[0.05,0.233]::extent[0.9,0.733]
+        widget:::id[key_clear]::origin[0,0]::extent[0.222,0.182]::fill[#ff4444]::radius[0.1]
+            text:::value[C]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_sign]::origin[0.25,0]::extent[0.222,0.182]::fill[#888888]::radius[0.1]
+            text:::value[±]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_percent]::origin[0.5,0]::extent[0.222,0.182]::fill[#888888]::radius[0.1]
+            text:::value[%]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_divide]::origin[0.75,0]::extent[0.222,0.182]::fill[#ff8800]::radius[0.1]
+            text:::value[÷]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_7]::origin[0,0.2045]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[7]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_8]::origin[0.25,0.2045]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[8]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_9]::origin[0.5,0.2045]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[9]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_multiply]::origin[0.75,0.2045]::extent[0.222,0.182]::fill[#ff8800]::radius[0.1]
+            text:::value[×]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_4]::origin[0,0.409]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[4]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_5]::origin[0.25,0.409]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[5]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_6]::origin[0.5,0.409]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[6]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_minus]::origin[0.75,0.409]::extent[0.222,0.182]::fill[#ff8800]::radius[0.1]
+            text:::value[−]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_1]::origin[0,0.6135]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[1]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_2]::origin[0.25,0.6135]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[2]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_3]::origin[0.5,0.6135]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[3]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_plus]::origin[0.75,0.6135]::extent[0.222,0.182]::fill[#ff8800]::radius[0.1]
+            text:::value[+]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_0]::origin[0,0.818]::extent[0.472,0.182]::fill[#555555]::radius[0.1]
+            text:::value[0]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_point]::origin[0.5,0.818]::extent[0.222,0.182]::fill[#555555]::radius[0.1]
+            text:::value[.]::size[0.4]::color[#ffffff]::align[center]
+        widget:::id[key_equals]::origin[0.75,0.818]::extent[0.222,0.182]::fill[#00cc66]::radius[0.1]
+            text:::value[=]::size[0.4]::color[#ffffff]::align[center]

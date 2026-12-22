@@ -1,25 +1,6 @@
-@ontology nested_boxes {
-    @cell outer {
-        position: (100, 100, 0)
-        extent: (600, 400, 0)
-        fill: #2a4a7a
-        stroke: #ffffff
-        stroke-width: 4
-        
-        @cell middle {
-            position_p: (0.1, 0.1, 0)
-            extent_p: (0.8, 0.8, 0)
-            fill: #4a7a2a
-            stroke: #ffffff
-            stroke-width: 3
-            
-            @cell inner {
-                position_p: (0.2, 0.2, 0)
-                extent_p: (0.6, 0.6, 0)
-                fill: #7a2a4a
-                stroke: #ffffff
-                stroke-width: 2
-            }
-        }
-    }
-}
+# Every size is a fraction of the parent, so the boxes keep their proportions
+# whatever the window size. Try --size 1200x400.
+window:::title[Nested Boxes]::fill[#1a1a1a]
+    pane:::id[outer]::origin[0.125,0.1667]::extent[0.75,0.6667]::fill[#2a4a7a]
+        pane:::id[middle]::origin[0.1,0.1]::extent[0.8,0.8]::fill[#4a7a2a]
+            pane:::id[inner]::origin[0.2,0.2]::extent[0.6,0.6]::fill[#7a2a4a]

@@ -6,6 +6,11 @@
 **Scope:** All items marked ❌/⚠️ in `RUGID-ass.txt` (the "Great Engine Matrix"), verified against the codebase at commit `183d8ed` plus 8 uncommitted modified files.
 **Audience:** Engineering leads, contributors, roadmap planners.
 
+> **Amended by [RGD-DIR-002](engineering_directive.md)**, which replaces Phase 0
+> and sets the conditions for starting Phase 1. Some statements in section 2 did
+> not hold up: `demos/run_quick_demo.sh` ran, but it rendered `demo.rdf` every
+> time, and none of the demo scenes could be loaded.
+
 ---
 
 ## 1. Executive Summary

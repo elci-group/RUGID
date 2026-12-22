@@ -46,6 +46,44 @@ pub fn render_shape_animated(
     scene: &crate::physics::optics::Scene,
     _reflection_svg: Option<String>,
 ) -> String {
+    render_shape_scoped(
+        "",
+        shape_type,
+        center_x,
+        center_y,
+        size,
+        rotation,
+        opacity,
+        offset,
+        component_angle,
+        scene,
+    )
+}
+
+/// Render a 3D shape whose gradient and pattern ids all start with `id_scope`.
+///
+/// SVG ids are global to the document and the first definition wins, so two
+/// shapes drawn with the same scope would share the first one's colours.
+#[allow(clippy::too_many_arguments)]
+pub fn render_shape_scoped(
+    id_scope: &str,
+    shape_type: ShapeType,
+    center_x: f32,
+    center_y: f32,
+    size: f32,
+    rotation: Rotation3D,
+    opacity: f32,
+    offset: Point3D,
+    component_angle: f32,
+    scene: &crate::physics::optics::Scene,
+) -> String {
+    let id_scope = crate::svg::escape_xml(id_scope);
+    // Flat fills carry opacity in their own alpha; url() fills cannot.
+    let opacity_attr = if opacity < 1.0 {
+        format!(r#" opacity="{opacity}""#)
+    } else {
+        String::new()
+    };
     let focal_length = 400.0;
     let (vertices, faces, colors) = get_shape_data_animated(shape_type, size, component_angle);
 
@@ -66,8 +104,10 @@ pub fn render_shape_animated(
     let mut face_data: Vec<(f32, String)> = Vec::new();
     let mut defs = String::new();
     let mut grad_counter = 0;
-    let view_direction = Point3D::new(0.0, 0.0, 1.0); // Camera is looking down -Z, so +Z is "away" from camera
-    let view_pos = Point3D::new(0.0, 0.0, -focal_length);
+    // `Point3D::project` magnifies points as z grows, so +Z is towards the
+    // camera, which sits at z = focal_length.
+    let view_direction = Point3D::new(0.0, 0.0, 1.0);
+    let view_pos = Point3D::new(0.0, 0.0, focal_length);
 
     // Initialize Tessellator
     let tessellator =
@@ -76,7 +116,8 @@ pub fn render_shape_animated(
     for (i, indices) in faces.iter().enumerate() {
         let normal = rotate_3d(normals[i], rotation).normalize();
 
-        // Back-face culling (only if opaque)
+        // Back-face culling (only if opaque). Faces are wound so that these
+        // normals point into the solid.
         if opacity >= 1.0 && normal.dot(&view_direction) > 0.0 {
             continue;
         }
@@ -108,9 +149,14 @@ pub fn render_shape_animated(
             _ => crate::physics::light::OpticalMaterial::plastic(base_color),
         };
 
+        // Light the side the camera sees: the outside of a solid, or the inside
+        // of an open box. The raw normal would leave every front face unlit.
+        let facing = (view_pos - face_center_world).dot(&normal);
+        let shading_normal = if facing < 0.0 { normal * -1.0 } else { normal };
+
         let render_face = crate::physics::optics::RenderFace {
             vertices: face_vertices_world.clone(),
-            normal: rotate_3d(normals[i], rotation).normalize(), // World normal
+            normal: shading_normal,
             center: face_center_world,
             material: material.clone(),
             parent_id: None,
@@ -128,7 +174,7 @@ pub fn render_shape_animated(
 
             for tri in tessellated {
                 grad_counter += 1;
-                let grad_id = format!("grad_{}_{}", i, grad_counter);
+                let grad_id = format!("{}grad_{}_{}", id_scope, i, grad_counter);
 
                 // Create gradient for this micro-triangle
                 // We use the vertex colors calculated by the tessellator
@@ -154,9 +200,10 @@ pub fn render_shape_animated(
                 }
 
                 let svg_face = format!(
-                    r##"<polygon points="{}" fill="url(#{})" stroke="none" />"##,
+                    r##"<polygon points="{}" fill="url(#{})" stroke="none"{} />"##,
                     points_str.trim(),
-                    grad_id
+                    grad_id,
+                    opacity_attr
                 );
 
                 // Use the original face depth for sorting (approximation)
@@ -177,7 +224,7 @@ pub fn render_shape_animated(
                     scale,
                 } => {
                     grad_counter += 1;
-                    let pat_id = format!("pat_check_{}_{}", i, grad_counter);
+                    let pat_id = format!("{}pat_check_{}_{}", id_scope, i, grad_counter);
                     let s = scale; // Scale in pixels
 
                     defs.push_str(&format!(
@@ -198,20 +245,20 @@ pub fn render_shape_animated(
                     opacity: img_opacity,
                 } => {
                     grad_counter += 1;
-                    let pat_id = format!("pat_img_{}_{}", i, grad_counter);
+                    let pat_id = format!("{}pat_img_{}_{}", id_scope, i, grad_counter);
 
                     defs.push_str(&format!(
                         r##"<pattern id="{}" width="1" height="1" patternContentUnits="objectBoundingBox">
                             <image href="{}" width="1" height="1" preserveAspectRatio="none" opacity="{}" />
                         </pattern>"##,
-                        pat_id, path, img_opacity
+                        pat_id, crate::svg::escape_xml(path), img_opacity
                     ));
                     format!("url(#{})", pat_id)
                 }
                 crate::physics::light::TextureType::None => {
                     if gradient.is_gradient {
                         grad_counter += 1;
-                        let grad_id = format!("grad_{}_{}", i, grad_counter); // Unique ID
+                        let grad_id = format!("{}grad_{}_{}", id_scope, i, grad_counter); // Unique ID
 
                         if gradient.radial {
                             defs.push_str(&format!(
@@ -268,9 +315,14 @@ pub fn render_shape_animated(
                 .collect::<Vec<_>>()
                 .join(" ");
 
+            let face_opacity = if fill_attr.starts_with("url(") {
+                opacity_attr.as_str()
+            } else {
+                ""
+            };
             let svg_face = format!(
-                r##"<polygon points="{}" fill="{}" />"##,
-                points_str, fill_attr
+                r##"<polygon points="{}" fill="{}"{} />"##,
+                points_str, fill_attr, face_opacity
             );
 
             face_data.push((face_center_world.z, svg_face));
@@ -278,7 +330,7 @@ pub fn render_shape_animated(
     }
 
     // Sort by depth (painter's algorithm: far to near)
-    face_data.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    face_data.sort_by(|a, b| a.0.total_cmp(&b.0));
 
     let faces_svg = face_data
         .iter()

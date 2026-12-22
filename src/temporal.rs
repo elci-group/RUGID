@@ -202,6 +202,9 @@ pub struct TemporalMemory {
     programs: HashMap<CellId, Vec<DeltaProgram>>,
     // Map of CellId -> MegaCellId (Spatial Location)
     cell_locations: HashMap<CellId, MegaCellId>,
+    // Last tick applied to each cell with programs. It lags `current_time`
+    // while the scheduler defers the cell.
+    applied_until: HashMap<CellId, u64>,
     current_time: u64,
     scheduler: Scheduler,
 }
@@ -211,16 +214,29 @@ impl TemporalMemory {
         Self {
             programs: HashMap::new(),
             cell_locations: HashMap::new(),
+            applied_until: HashMap::new(),
             current_time: 0,
             scheduler: Scheduler::new(max_megacells),
         }
     }
 
     pub fn add_program(&mut self, program: DeltaProgram) {
+        // A cell already waiting for its turn keeps its place in time.
+        self.applied_until
+            .entry(program.target)
+            .or_insert(self.current_time);
         self.programs
             .entry(program.target)
             .or_default()
             .push(program);
+    }
+
+    /// Forget every program and cell location. The clock keeps running.
+    pub fn clear(&mut self) {
+        self.programs.clear();
+        self.applied_until.clear();
+        self.cell_locations.clear();
+        self.scheduler.clear();
     }
 
     pub fn update_cell_location(&mut self, cell_id: CellId, mega_cell: MegaCellId) {
@@ -229,6 +245,10 @@ impl TemporalMemory {
 
     /// Advance time and return the NET deltas for each affected cell for this tick.
     /// Net Delta = (Sum of active Adhesive Δs) + (Sum of active Greasy Δs) - (Sum of finished Greasy accumulations)
+    ///
+    /// When there are more active MegaCells than the budget allows, some cells
+    /// wait. A cell that waited receives everything it missed at its next turn,
+    /// so the budget limits how often a cell updates, not how far it moves.
     pub fn tick(&mut self) -> HashMap<CellId, DeltaFrame> {
         self.current_time += 1;
         let mut frame_outputs = HashMap::new();
@@ -249,6 +269,7 @@ impl TemporalMemory {
             }
         }
 
+        self.scheduler.retain(|id| active_megacells.contains(&id));
         for mc in active_megacells {
             self.scheduler.schedule(mc);
         }
@@ -270,19 +291,25 @@ impl TemporalMemory {
                 continue;
             }
 
+            let missed_from = self
+                .applied_until
+                .insert(*cell_id, self.current_time)
+                .map_or(self.current_time, |applied| applied + 1);
+
             let mut net_delta = DeltaFrame::zero(self.current_time, self.current_time + 1);
             let mut active_cell = false;
 
             let mut finished_indices = Vec::new();
 
             for (i, prog) in programs.iter_mut().enumerate() {
-                // Find frame for current time
-                let frame = prog
-                    .schedule
-                    .iter()
-                    .find(|f| self.current_time >= f.t_start && self.current_time < f.t_end);
-
-                if let Some(f) = frame {
+                for time in missed_from..=self.current_time {
+                    let Some(f) = prog
+                        .schedule
+                        .iter()
+                        .find(|f| time >= f.t_start && time < f.t_end)
+                    else {
+                        continue;
+                    };
                     net_delta.add(f);
 
                     // Track accumulation for Greasy deltas
@@ -314,8 +341,13 @@ impl TemporalMemory {
             }
         }
 
+        self.programs.retain(|_, programs| !programs.is_empty());
+        self.applied_until
+            .retain(|cell_id, _| self.programs.contains_key(cell_id));
+
         frame_outputs
     }
+
     pub fn get_programs(&self, cell_id: CellId) -> Option<&Vec<DeltaProgram>> {
         self.programs.get(&cell_id)
     }
@@ -416,6 +448,88 @@ mod tests {
         let out3 = memory.tick();
         // Should be empty or zero if no other programs
         assert!(!out3.contains_key(&cell.id));
+    }
+
+    /// Total horizontal movement of each of `cells` cells, each in a MegaCell of
+    /// its own and asked to move by 1.0 over 10 ticks.
+    fn movement_under_budget(budget: usize, cells: u64, kind: fn() -> DeltaType) -> Vec<f32> {
+        let mut memory = TemporalMemory::new(budget);
+        let ids: Vec<CellId> = (0..cells).map(|_| CellId::next()).collect();
+        for (i, id) in ids.iter().enumerate() {
+            memory.update_cell_location(*id, MegaCellId(i as u64));
+            let mut frame = DeltaFrame::zero(1, 11);
+            frame.delta_origin_s = 0.1;
+            memory.add_program(DeltaProgram::new(*id, vec![frame], kind()));
+        }
+
+        let mut moved: HashMap<CellId, f32> = HashMap::new();
+        for _ in 0..100 {
+            for (id, delta) in memory.tick() {
+                *moved.entry(id).or_default() += delta.delta_origin_s;
+            }
+        }
+        assert!(memory.get_active_cell_ids().is_empty(), "programs leaked");
+        ids.iter().map(|id| moved[id]).collect()
+    }
+
+    #[test]
+    fn test_budget_delays_movement_but_never_loses_it() {
+        let adhesive = || DeltaType::Adhesive {
+            inverse: Box::new(DeltaFrame::zero(0, 0)),
+        };
+        for budget in [1, 2, 3, 100] {
+            for moved in movement_under_budget(budget, 4, adhesive) {
+                assert!((moved - 1.0).abs() < 1e-5, "budget {budget}: moved {moved}");
+            }
+            for moved in movement_under_budget(budget, 4, || DeltaType::Greasy) {
+                assert!(moved.abs() < 1e-5, "budget {budget}: residue {moved}");
+            }
+        }
+    }
+
+    #[test]
+    fn test_idle_megacells_do_not_use_up_the_budget() {
+        let mut memory = TemporalMemory::new(1);
+        let (brief, long) = (CellId::next(), CellId::next());
+        memory.update_cell_location(brief, MegaCellId(0));
+        memory.update_cell_location(long, MegaCellId(1));
+        memory.add_program(DeltaProgram::new(
+            brief,
+            vec![DeltaFrame::zero(1, 2)],
+            DeltaType::Greasy,
+        ));
+        memory.add_program(DeltaProgram::new(
+            long,
+            vec![DeltaFrame::zero(1, 100)],
+            DeltaType::Greasy,
+        ));
+
+        for _ in 0..10 {
+            memory.tick();
+        }
+        for _ in 0..10 {
+            assert!(
+                memory.tick().contains_key(&long),
+                "skipped with room to run"
+            );
+        }
+    }
+
+    #[test]
+    fn test_programs_never_see_time_before_they_were_added() {
+        let mut memory = TemporalMemory::new(100);
+        for _ in 0..50 {
+            memory.tick();
+        }
+        let id = CellId::next();
+        memory.add_program(DeltaProgram::new(
+            id,
+            vec![DeltaFrame::zero(1, 5)],
+            DeltaType::Greasy,
+        ));
+        // Entirely in the past: it finishes at once with nothing to revert.
+        assert_eq!(memory.tick()[&id].delta_origin_s, 0.0);
+        assert!(memory.tick().is_empty());
     }
 
     #[test]

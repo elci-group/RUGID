@@ -36,6 +36,17 @@ impl Scheduler {
         self.active_megacells.remove(&id);
     }
 
+    /// Remove the MegaCells that `keep` rejects, so that idle ones stop using
+    /// up the budget.
+    pub fn retain(&mut self, keep: impl Fn(MegaCellId) -> bool) {
+        self.active_megacells.retain(|id, _| keep(*id));
+    }
+
+    /// Remove every MegaCell.
+    pub fn clear(&mut self) {
+        self.active_megacells.clear();
+    }
+
     /// Get the next batch of MegaCells to process.
     /// Updates the age of deferred MegaCells.
     pub fn next_batch(&mut self) -> Vec<MegaCellId> {
@@ -43,13 +54,14 @@ impl Scheduler {
             return Vec::new();
         }
 
-        // Sort by age (descending)
+        // Sort by age (descending). HashMap order is random, so break ties by id
+        // to keep the schedule reproducible.
         let mut entries: Vec<(MegaCellId, u64)> = self
             .active_megacells
             .iter()
             .map(|(k, v)| (*k, *v))
             .collect();
-        entries.sort_by_key(|a| std::cmp::Reverse(a.1));
+        entries.sort_unstable_by_key(|(id, age)| (std::cmp::Reverse(*age), *id));
 
         let count = self.max_megacells_per_tick.min(entries.len());
         let (scheduled, deferred) = entries.split_at(count);

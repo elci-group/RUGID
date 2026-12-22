@@ -1,6 +1,7 @@
 //! Behavioural contract of the RDF front end: it terminates on any input,
 //! reports what it cannot understand, and honours the documented syntax.
 
+use rugid::motion3d::OrbitAxis;
 use rugid::ontology::{NodeContent, OntologicalNode, RelativeSize};
 use rugid::rdf::{
     AnimationModifier, AttributeValue, Lexer, MAX_DEPTH, MAX_SOURCE_BYTES, RdfDocument, RdfError,
@@ -346,16 +347,15 @@ fn hyphenated_attributes_and_flags_do_not_end_the_line() {
 }
 
 #[test]
-fn orbit_axis_can_be_given_inline() {
-    let axis = |attributes: &str| {
+fn orbit_reads_an_inline_axis_and_radians_per_frame() {
+    let orbit = |attributes: &str| {
         first_child(&format!("window:::\n\tshape3d:::{attributes}\n"))
             .local_space
             .orbit_3d
-            .map(|orbit| format!("{:?}", orbit.axis))
+            .unwrap()
     };
-    assert_eq!(
-        axis("orbit[radius:0.2,speed:0.02,axis:x]").as_deref(),
-        Some("X")
-    );
-    assert_eq!(axis("orbit[radius:0.2]").as_deref(), Some("Y"));
+    let full = orbit("orbit[radius:0.2,speed:0.02,axis:x]");
+    assert_eq!(full.axis, OrbitAxis::X);
+    assert!((full.speed - 0.02_f32.to_degrees()).abs() < 1e-5);
+    assert_eq!(orbit("orbit[radius:0.2]").axis, OrbitAxis::Y);
 }

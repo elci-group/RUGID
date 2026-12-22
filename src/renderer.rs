@@ -24,9 +24,12 @@ pub struct Renderer {
     lights: Vec<crate::physics::light::LightSource>,
     // Post-processing stack
     pub post_process: crate::filters::FilterStack,
+    // Canvas size in pixels
+    viewport: (f32, f32),
+    // Painted across the whole canvas, beneath every cell
+    background: Option<String>,
 }
 
-#[derive(Clone)]
 struct SceneObject {
     id: CellId,
     shape_type: crate::shapes3d::ShapeType,
@@ -58,7 +61,34 @@ impl Renderer {
             orbit_states: HashMap::new(),
             lights: Vec::new(),
             post_process: crate::filters::FilterStack::default(),
+            viewport: (800.0, 600.0),
+            background: None,
         }
+    }
+
+    /// Set the canvas size in pixels. Sizes that are not positive and finite,
+    /// such as those of a minimised window, are ignored.
+    pub fn set_viewport(&mut self, width: f32, height: f32) {
+        if width > 0.0 && height > 0.0 && width.is_finite() && height.is_finite() {
+            self.viewport = (width, height);
+        }
+    }
+
+    /// Set the color painted beneath every cell, or `None` for transparent.
+    pub fn set_background(&mut self, color: Option<String>) {
+        self.background = color;
+    }
+
+    /// Remove every cell. Lights, filters and the viewport are kept.
+    pub fn clear_cells(&mut self) {
+        self.cell_states.clear();
+        self.render_order.clear();
+        self.parent_map.clear();
+        self.initial_bounds.clear();
+        self.shape_metadata.clear();
+        self.rotation_states.clear();
+        self.translation_states.clear();
+        self.orbit_states.clear();
     }
 
     pub fn register_cell(&mut self, id: CellId, parent: Option<CellId>, initial_node: SvgNode) {
@@ -340,65 +370,6 @@ impl Renderer {
         }
     }
 
-    fn render_scene_recursive(
-        &self,
-        objects: Vec<SceneObject>,
-        scene: &crate::physics::optics::Scene,
-        depth: usize,
-    ) -> String {
-        if depth > 2 {
-            return String::new();
-        } // Max recursion depth
-
-        let mut output = String::new();
-
-        // Sort objects by depth (Painter's Algorithm)
-        // We need to sort based on the furthest point or center?
-        // Simple center-Z sorting for now.
-        // Note: In RUGID, +Z is "away" (or "towards"?).
-        // shapes3d.rs says: "Camera is looking down -Z, so +Z is 'away' from camera"??
-        // Wait, shapes3d.rs line 64: "View direction (0,0,1)".
-        // Line 119: "View pos (0,0,-400)".
-        // So Camera is at -400. Looking towards +Z.
-        // Objects at 0 are in front. Objects at +100 are further away.
-        // Painter's algorithm: Draw furthest first.
-        // So sort by Z descending (Large Z first).
-
-        let mut sorted_objects = objects.clone();
-        sorted_objects.sort_by(|a, b| {
-            b.position
-                .z
-                .partial_cmp(&a.position.z)
-                .unwrap_or(std::cmp::Ordering::Equal)
-        });
-
-        for obj in sorted_objects {
-            // Render the object
-            let shape_svg = crate::shapes3d::render_shape_animated(
-                obj.shape_type,
-                obj.center_x,
-                obj.center_y,
-                obj.size,
-                obj.rotation,
-                obj.opacity,
-                obj.position,
-                obj.component_angle,
-                scene,
-                None, // Recursion reflection not yet implemented
-            );
-
-            output.push_str(&shape_svg);
-
-            // TODO: Reflection Logic Here
-            // If obj is reflective, we need to:
-            // 1. Define clip path (obj shape)
-            // 2. Reflect all OTHER objects
-            // 3. Recurse
-        }
-
-        output
-    }
-
     pub fn render_tick(
         &mut self,
         deltas: HashMap<CellId, DeltaFrame>,
@@ -628,7 +599,6 @@ impl Renderer {
         }
 
         // PASS 4: Render 3D shapes
-        // PASS 4: Render 3D shapes
         // Collect all objects first
         let mut scene_objects = Vec::new();
 
@@ -677,82 +647,12 @@ impl Renderer {
             ));
         }
 
-        // Render Scene Recursively
-        let _rendered_svg = self.render_scene_recursive(scene_objects.clone(), &scene, 0);
-
-        // Update cell states with the rendered SVG
-        // Wait, render_scene_recursive returns a single String of ALL shapes.
-        // But the Renderer architecture expects each cell to have its own SvgNode in `cell_states`.
-        // If I merge them into one SVG string, I break the cell structure (e.g. for hit testing or individual updates).
-
-        // However, for correct 3D sorting and reflection, they MUST be rendered together.
-        // The current architecture (independent cells) prevents correct 3D composition (Painter's algorithm across cells).
-        // So, I should probably render them all into a single "Scene Layer" cell?
-        // OR, I can just update the individual cell states, but that prevents reflections of one object onto another if they are separate SVG nodes.
-
-        // Compromise:
-        // For now, `render_scene_recursive` will just return the SVG strings.
-        // But `render_tick` needs to put them back into `cell_states`.
-        // Actually, if I want reflections, I need to render the reflection *inside* the mirror object's SVG.
-        // So `render_scene_recursive` should probably return a map of `CellId -> String`?
-        // No, because the reflection of Object A in Mirror B needs to be drawn *inside* Mirror B's SVG.
-
-        // Let's stick to the plan:
-        // `render_scene_recursive` returns the full SVG string of the scene.
-        // But `Renderer` outputs `cell_states`.
-        // I can create a "Virtual 3D Layer" cell that contains all 3D shapes?
-        // Or I can just update the `cell_states` with the *individual* rendered shapes, but that loses the reflection context.
-
-        // Wait, if I use `render_scene_recursive`, I am effectively rendering the whole 3D scene as one block.
-        // I can insert this block as a `RawSvg` into a special "Scene" cell, or just append it to output.
-        // But `render_tick` iterates `render_order`.
-
-        // Let's modify `render_tick` to:
-        // 1. Render 2D cells as usual.
-        // 2. Render 3D scene as a composite layer.
-        // 3. Combine.
-
-        // But the user might want 3D objects mixed with 2D UI.
-        // RUGID architecture seems to treat 3D shapes as individual cells.
-
-        // If I want to support reflections, Object A needs to be rendered *twice*:
-        // Once at its position, and once "inside" Mirror B.
-        // The "inside Mirror B" version is part of Mirror B's visual representation.
-
-        // So, when rendering Mirror B, we need to generate the SVG for Object A (reflected).
-        // This means `render_shape_animated` for Mirror B needs to return the SVG for the mirror surface AND the reflected objects.
-
-        // Okay, so `render_scene_recursive` is actually just a helper to generate the SVG for the *reflection*.
-        // The primary rendering loop should still update individual cells.
-
-        // REVISED PLAN for this block:
-        // Iterate shapes.
-        // For each shape:
-        //   Check if it's a mirror.
-        //   If yes:
-        //     Call `render_scene_recursive` (with reflected objects) to get the "reflection SVG".
-        //     Pass this "reflection SVG" to `render_shape_animated` (I need to add a param for it).
-        //   If no:
-        //     Pass empty string.
-
-        // This keeps the cell architecture intact!
-
+        // Each shape is its own cell, so it keeps its place in the paint order
+        // among 2D cells. Shapes are therefore not depth-sorted against each
+        // other, and reflections are not implemented.
         for obj in &scene_objects {
-            // Check if mirror (CornellBox is the only one for now, or maybe specific surfaces?)
-            // Let's assume CornellBox walls are reflective?
-            // Or maybe I add a specific "Mirror" shape type?
-            // For now, let's say CornellBox is the test case.
-
-            let reflection_svg = if obj.shape_type == crate::shapes3d::ShapeType::CornellBox {
-                // Cornell Box has reflective walls? Actually usually matte.
-                // Let's make a new shape "Mirror" or just hack it for now.
-                // Let's assume `Jabulani` is a mirror for testing.
-                String::new() // Placeholder
-            } else {
-                String::new()
-            };
-
-            let shape_svg = crate::shapes3d::render_shape_animated(
+            let shape_svg = crate::shapes3d::render_shape_scoped(
+                &format!("c{}_", obj.id.0),
                 obj.shape_type,
                 obj.center_x,
                 obj.center_y,
@@ -762,19 +662,15 @@ impl Renderer {
                 obj.position,
                 obj.component_angle,
                 &scene,
-                if !reflection_svg.is_empty() {
-                    Some(reflection_svg)
-                } else {
-                    None
-                },
             );
-
-            let shape_node = SvgNode::RawSvg(shape_svg);
-            self.cell_states.insert(obj.id, shape_node);
+            self.cell_states.insert(obj.id, SvgNode::RawSvg(shape_svg));
         }
 
         // Generate full SVG output
-        output.push_str(r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">"#);
+        let (width, height) = self.viewport;
+        output.push_str(&format!(
+            r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">"#
+        ));
 
         // Add Definitions (Gradients, Filters)
         output.push_str("<defs>");
@@ -799,6 +695,17 @@ impl Renderer {
         );
 
         output.push_str("</defs>");
+
+        if let Some(color) = &self.background {
+            let background = SvgNode::Rect {
+                attributes: vec![SvgAttribute::Fill(color.clone())],
+                x: 0.0,
+                y: 0.0,
+                width,
+                height,
+            };
+            output.push_str(&background.to_string());
+        }
 
         // Render Cells
         for cell_id in &self.render_order {

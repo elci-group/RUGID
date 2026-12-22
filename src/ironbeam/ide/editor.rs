@@ -108,7 +108,7 @@ impl CodeEditor {
                 y,
                 self.config.font_family,
                 self.config.font_size,
-                line.replace("<", "&lt;").replace(">", "&gt;")
+                crate::svg::escape_xml(line)
             ));
         }
 

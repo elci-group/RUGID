@@ -1,4 +1,39 @@
+use std::borrow::Cow;
 use std::fmt;
+
+/// Escape text for use as XML content or inside a quoted attribute.
+///
+/// Characters XML 1.0 cannot represent at all, such as NUL, become U+FFFD.
+pub fn escape_xml(text: &str) -> Cow<'_, str> {
+    let is_illegal = |c: char| matches!(c, '\0'..='\u{8}' | '\u{b}' | '\u{c}' | '\u{e}'..='\u{1f}' | '\u{fffe}' | '\u{ffff}');
+    if !text.contains(|c| matches!(c, '&' | '<' | '>' | '"' | '\'') || is_illegal(c)) {
+        return Cow::Borrowed(text);
+    }
+
+    let mut escaped = String::with_capacity(text.len() + 16);
+    for c in text.chars() {
+        match c {
+            '&' => escaped.push_str("&amp;"),
+            '<' => escaped.push_str("&lt;"),
+            '>' => escaped.push_str("&gt;"),
+            '"' => escaped.push_str("&quot;"),
+            '\'' => escaped.push_str("&apos;"),
+            c if is_illegal(c) => escaped.push('\u{fffd}'),
+            c => escaped.push(c),
+        }
+    }
+    Cow::Owned(escaped)
+}
+
+/// Reverse [`escape_xml`], for backends that read the generated SVG back.
+pub fn unescape_xml(text: &str) -> String {
+    // `&amp;` last, or `&amp;lt;` would be unescaped twice.
+    text.replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&quot;", "\"")
+        .replace("&apos;", "'")
+        .replace("&amp;", "&")
+}
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum SvgAttribute {
@@ -20,22 +55,27 @@ pub enum SvgAttribute {
     LetterSpacing(f32),
     /// Filter ID reference (e.g., "url(#goo)")
     Filter(String),
+    /// Horizontal and vertical corner radii of a rect, in pixels
+    CornerRadius(f32, f32),
 }
 
 impl fmt::Display for SvgAttribute {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            SvgAttribute::Fill(val) => write!(f, "fill=\"{}\"", val),
-            SvgAttribute::Stroke(val) => write!(f, "stroke=\"{}\"", val),
+            SvgAttribute::Fill(val) => write!(f, "fill=\"{}\"", escape_xml(val)),
+            SvgAttribute::Stroke(val) => write!(f, "stroke=\"{}\"", escape_xml(val)),
             SvgAttribute::Opacity(val) => write!(f, "opacity=\"{}\"", val),
-            SvgAttribute::Transform(val) => write!(f, "transform=\"{}\"", val),
+            SvgAttribute::Transform(val) => write!(f, "transform=\"{}\"", escape_xml(val)),
             SvgAttribute::FontSize(val) => write!(f, "font-size=\"{:.1}px\"", val),
-            SvgAttribute::FontFamily(val) => write!(f, "font-family=\"{}\"", val),
-            SvgAttribute::FontWeight(val) => write!(f, "font-weight=\"{}\"", val),
-            SvgAttribute::TextAnchor(val) => write!(f, "text-anchor=\"{}\"", val),
-            SvgAttribute::DominantBaseline(val) => write!(f, "dominant-baseline=\"{}\"", val),
+            SvgAttribute::FontFamily(val) => write!(f, "font-family=\"{}\"", escape_xml(val)),
+            SvgAttribute::FontWeight(val) => write!(f, "font-weight=\"{}\"", escape_xml(val)),
+            SvgAttribute::TextAnchor(val) => write!(f, "text-anchor=\"{}\"", escape_xml(val)),
+            SvgAttribute::DominantBaseline(val) => {
+                write!(f, "dominant-baseline=\"{}\"", escape_xml(val))
+            }
             SvgAttribute::LetterSpacing(val) => write!(f, "letter-spacing=\"{:.2}px\"", val),
-            SvgAttribute::Filter(val) => write!(f, "filter=\"{}\"", val),
+            SvgAttribute::Filter(val) => write!(f, "filter=\"{}\"", escape_xml(val)),
+            SvgAttribute::CornerRadius(rx, ry) => write!(f, "rx=\"{}\" ry=\"{}\"", rx, ry),
         }
     }
 }
@@ -126,7 +166,9 @@ pub enum SvgNode {
         y: f32,
         content: String,
     },
-    /// Raw SVG markup (for pre-rendered content like 3D objects)
+    /// Raw SVG markup (for pre-rendered content like 3D objects).
+    /// Emitted verbatim: never build one from untrusted text without
+    /// [`escape_xml`].
     RawSvg(String),
     // Add more primitives as needed
 }
@@ -204,7 +246,7 @@ impl fmt::Display for SvgNode {
                 write!(f, " />")
             }
             SvgNode::Path { attributes, d } => {
-                write!(f, "<path d=\"{}\"", d)?;
+                write!(f, "<path d=\"{}\"", escape_xml(d))?;
                 for attr in attributes {
                     write!(f, " {}", attr)?;
                 }
@@ -220,7 +262,7 @@ impl fmt::Display for SvgNode {
                 for attr in attributes {
                     write!(f, " {}", attr)?;
                 }
-                write!(f, ">{}</text>", content)
+                write!(f, ">{}</text>", escape_xml(content))
             }
             SvgNode::RawSvg(svg) => {
                 // Output raw SVG as-is
@@ -250,16 +292,14 @@ pub fn parse_rgb_color(color: &str) -> Option<(f32, f32, f32)> {
         }
     }
 
-    // Parse #RRGGBB format
-    if color.starts_with("#")
-        && color.len() == 7
-        && let (Ok(r), Ok(g), Ok(b)) = (
-            u8::from_str_radix(&color[1..3], 16),
-            u8::from_str_radix(&color[3..5], 16),
-            u8::from_str_radix(&color[5..7], 16),
-        )
+    // Parse #RRGGBB format. The hex check also keeps the slicing on character
+    // boundaries.
+    if let Some(hex) = color.strip_prefix('#')
+        && hex.len() == 6
+        && hex.bytes().all(|b| b.is_ascii_hexdigit())
     {
-        return Some((r as f32 / 255.0, g as f32 / 255.0, b as f32 / 255.0));
+        let channel = |i: usize| Some(u8::from_str_radix(&hex[i..i + 2], 16).ok()? as f32 / 255.0);
+        return Some((channel(0)?, channel(2)?, channel(4)?));
     }
 
     None
@@ -300,6 +340,22 @@ pub fn path_to_svg_d(points: &[(f32, f32)], closed: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_escaping_round_trips() {
+        for text in [
+            "plain",
+            "a & b",
+            "<b>\"q\" 'q'</b>",
+            "&lt;",
+            "&amp;lt;",
+            "é🏠",
+        ] {
+            let escaped = escape_xml(text);
+            assert!(!escaped.contains(['<', '>', '"', '\'']), "{escaped}");
+            assert_eq!(unescape_xml(&escaped), text);
+        }
+    }
 
     #[test]
     fn test_svg_generation() {

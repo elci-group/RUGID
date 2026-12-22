@@ -8,8 +8,10 @@ use rugid::rdf::{LoadedScene, RdfError, RdfLoader, parse_string};
 use rugid::runtime::Runtime;
 use std::path::Path;
 
-const CUBE: &str = "window:::title[Model]::sdims[100,100]\n\
-    \tshape3d:::id[cube]::parent[Model]::type[cube]::size[0.5]::extent[1.0,1.0]\n";
+/// Written flat, like the models Goya ships.
+const MODEL: &str = "window:::title[Model]::sdims[956,608,100]\n\
+    pane:::id[stage]::parent[Model]::origin[0,0]::extent[1.0,1.0]\n\
+    shape3d:::id[solid]::parent[stage]::type[octahedron]::origin[0.5,0.5]::size[0.65]\n";
 
 /// The picture of `source` in a window of 800 by 600.
 fn render(source: &str) -> String {
@@ -296,7 +298,7 @@ fn extreme_values_are_drawn_without_trouble() {
 fn a_model_is_drawn_inside_its_element() {
     let directory = tempfile::tempdir().unwrap();
     let scene = directory.path().join("scene.rdf");
-    std::fs::write(directory.path().join("cube.rdf"), CUBE).unwrap();
+    std::fs::write(directory.path().join("cube.rdf"), MODEL).unwrap();
     std::fs::write(&scene, model("cube.rdf")).unwrap();
 
     let mut runtime = Runtime::from_rdf(&scene, Box::new(HeadlessPlatform::new())).unwrap();
@@ -321,7 +323,7 @@ fn a_model_is_drawn_inside_its_element() {
 #[test]
 fn a_model_must_be_an_rdf_file_beside_the_scene() {
     let outside = tempfile::tempdir().unwrap();
-    std::fs::write(outside.path().join("cube.rdf"), CUBE).unwrap();
+    std::fs::write(outside.path().join("cube.rdf"), MODEL).unwrap();
     let directory = outside.path().join("scenes");
     std::fs::create_dir(&directory).unwrap();
     let scene = directory.join("scene.rdf");

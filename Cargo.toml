@@ -17,6 +17,7 @@ winit = "0.29"
 glyphon = { version = "0.5", optional = true }
 rayon = "1.8"
 sha2 = "0.10"
+unicode-segmentation = "1.12"
 
 # RGPUM dependencies
 libloading = { version = "0.8", optional = true }  # Dynamic Vulkan library loading

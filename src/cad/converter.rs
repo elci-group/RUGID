@@ -55,7 +55,7 @@ impl RugidShape {
             })
             .collect();
 
-        sorted_faces.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+        sorted_faces.sort_by(|a, b| a.0.total_cmp(&b.0));
 
         let mut svg = String::new();
 

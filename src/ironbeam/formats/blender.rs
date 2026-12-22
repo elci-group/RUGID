@@ -11,6 +11,8 @@ pub enum ConvertError {
     Io(std::io::Error),
     BlenderFailed(Option<i32>),
     ParseError(String),
+    /// The conversion is not implemented
+    Unsupported(&'static str),
 }
 
 impl From<std::io::Error> for ConvertError {
@@ -35,7 +37,10 @@ impl BlenderConverter {
         }
     }
 
-    /// Import a .blend file into RUGID
+    /// Import a .blend file into RUGID.
+    ///
+    /// Not finished: this runs Blender's glTF export, then always fails, because
+    /// nothing reads the result yet.
     pub fn import(&self, blend_path: &Path) -> Result<RgdDocument, ConvertError> {
         // 1. Export from Blender to glTF using Python script
         let gltf_path = self.temp_dir.join("export.gltf");
@@ -52,7 +57,8 @@ impl BlenderConverter {
             std::fs::remove_file(&gltf_path)?;
         }
 
-        Ok(RgdDocument::new())
+        // An empty document here would look like a successful import.
+        Err(ConvertError::Unsupported("converting glTF to RGD"))
     }
 
     fn run_blender_script(
@@ -65,14 +71,14 @@ impl BlenderConverter {
         std::fs::write(&script_path, script)?;
 
         let status = Command::new(&self.blender_path)
-            .args([
-                "--background",
-                input.to_str().unwrap(),
-                "--python",
-                script_path.to_str().unwrap(),
-                "--",
-                output.to_str().unwrap(),
-            ])
+            // .blend files can carry scripts; never run one from a file we import.
+            .arg("--disable-autoexec")
+            .arg("--background")
+            .arg(input)
+            .arg("--python")
+            .arg(script_path)
+            .arg("--")
+            .arg(output)
             .status()?;
 
         if !status.success() {

@@ -6,6 +6,6 @@ pub struct GltfParser;
 
 impl GltfParser {
     pub fn parse(_path: &std::path::Path) -> Result<(), String> {
-        Ok(())
+        Err("glTF is not supported yet".to_string())
     }
 }

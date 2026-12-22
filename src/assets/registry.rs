@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use crate::rdf::RdfDocument;
+use crate::rdf::{AttributeValue, RdfDocument, RdfNode};
 
 /// Content hash (SHA-256) used to uniquely identify assets
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -39,7 +39,9 @@ impl AssetHash {
 
     /// Parse from hex string
     pub fn from_hex(hex: &str) -> Result<Self, AssetError> {
-        if hex.len() != 64 {
+        // Checking the characters first also keeps the slicing below on
+        // character boundaries.
+        if hex.len() != 64 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
             return Err(AssetError::InvalidHash(
                 "Hash must be 64 hex characters".into(),
             ));
@@ -74,17 +76,109 @@ pub enum Asset {
 }
 
 impl Asset {
-    /// Calculate the content hash of this asset
+    /// Calculate the content hash of this asset.
+    ///
+    /// Equal assets always hash equally, in this process or any other. The kind
+    /// of asset is part of the hash, so an SVG and a text file with the same
+    /// characters stay separate. RDF is hashed by meaning: comments, line
+    /// numbers and attribute order make no difference.
     pub fn hash(&self) -> AssetHash {
+        let mut hasher = Sha256::new();
         match self {
             Asset::Rdf(doc) => {
-                // Hash the serialized RDF
-                // For now, we'll use a simplified approach
-                // In production, we'd serialize the entire document
-                AssetHash::from_text(&format!("{:?}", doc))
+                hash_text(&mut hasher, "rdf");
+                hash_nodes(&mut hasher, &doc.roots);
             }
-            Asset::Svg(content) | Asset::Text(content) => AssetHash::from_text(content),
+            Asset::Svg(content) => {
+                hash_text(&mut hasher, "svg");
+                hash_text(&mut hasher, content);
+            }
+            Asset::Text(content) => {
+                hash_text(&mut hasher, "text");
+                hash_text(&mut hasher, content);
+            }
         }
+        AssetHash(hasher.finalize().into())
+    }
+}
+
+// Everything variable-length is preceded by its length, so that no two
+// different documents can feed the hasher the same bytes.
+
+fn hash_len(hasher: &mut Sha256, len: usize) {
+    hasher.update((len as u64).to_le_bytes());
+}
+
+fn hash_text(hasher: &mut Sha256, text: &str) {
+    hash_len(hasher, text.len());
+    hasher.update(text);
+}
+
+fn hash_floats(hasher: &mut Sha256, values: &[f32]) {
+    hash_len(hasher, values.len());
+    for value in values {
+        hasher.update(value.to_le_bytes());
+    }
+}
+
+/// The entries of a map in key order; `HashMap`'s own order is random.
+fn sorted<V>(map: &HashMap<String, V>) -> Vec<(&String, &V)> {
+    let mut entries: Vec<_> = map.iter().collect();
+    entries.sort_unstable_by_key(|(key, _)| *key);
+    entries
+}
+
+fn hash_nodes(hasher: &mut Sha256, nodes: &[RdfNode]) {
+    hash_len(hasher, nodes.len());
+    for node in nodes {
+        hash_text(hasher, &node.element.to_string());
+
+        hash_len(hasher, node.attributes.len());
+        for (name, value) in sorted(&node.attributes) {
+            hash_text(hasher, name);
+            // The text as written, or empty if only the typed value exists.
+            hash_text(hasher, node.source.get(name).map_or("", String::as_str));
+            hash_value(hasher, value);
+        }
+
+        hash_nodes(hasher, &node.children);
+    }
+}
+
+fn hash_value(hasher: &mut Sha256, value: &AttributeValue) {
+    match value {
+        AttributeValue::String(text) => {
+            hash_text(hasher, "string");
+            hash_text(hasher, text);
+        }
+        AttributeValue::Float(x) => {
+            hash_text(hasher, "float");
+            hash_floats(hasher, &[*x]);
+        }
+        AttributeValue::Point2D(x, y) => {
+            hash_text(hasher, "point2");
+            hash_floats(hasher, &[*x, *y]);
+        }
+        AttributeValue::Point3D(x, y, z) => {
+            hash_text(hasher, "point3");
+            hash_floats(hasher, &[*x, *y, *z]);
+        }
+        AttributeValue::Animation(animation) => {
+            hash_text(hasher, "animation");
+            hash_text(hasher, &format!("{:?}", animation.anim_type));
+            hash_floats(hasher, &animation.from);
+            hash_floats(hasher, &animation.to);
+            hash_text(hasher, &format!("{:?}", animation.duration));
+        }
+        AttributeValue::Object(fields) => {
+            hash_text(hasher, "object");
+            hash_len(hasher, fields.len());
+            for (name, x) in sorted(fields) {
+                hash_text(hasher, name);
+                hash_floats(hasher, &[*x]);
+            }
+        }
+        AttributeValue::Flex => hash_text(hasher, "flex"),
     }
 }
 
@@ -118,7 +212,8 @@ pub struct AssetRegistry {
     path_index: HashMap<PathBuf, AssetHash>,
     /// Dependency graph: asset → list of dependency hashes
     dependencies: HashMap<AssetHash, Vec<AssetHash>>,
-    /// Reverse dependency graph: asset → list of dependent hashes
+    /// Reverse dependency graph: asset → list of dependent hashes.
+    /// Always the exact inverse of `dependencies`.
     dependents: HashMap<AssetHash, Vec<AssetHash>>,
 }
 
@@ -176,21 +271,33 @@ impl AssetRegistry {
         // Remove from path index
         self.path_index.retain(|_, h| h != hash);
 
-        // Remove from dependency graphs
-        self.dependencies.remove(hash);
-        self.dependents.remove(hash);
+        // Remove what this asset depended on. Assets that depend on it still
+        // do, and must still be found when it comes back.
+        self.set_dependencies(*hash, Vec::new());
 
         asset
     }
 
-    /// Register dependencies for an asset
+    /// Set the dependencies of an asset, replacing any it had before
     pub fn set_dependencies(&mut self, asset: AssetHash, deps: Vec<AssetHash>) {
-        // Update forward dependencies
-        self.dependencies.insert(asset, deps.clone());
+        for old in self.dependencies.remove(&asset).unwrap_or_default() {
+            if let Some(dependents) = self.dependents.get_mut(&old) {
+                dependents.retain(|dependent| *dependent != asset);
+                if dependents.is_empty() {
+                    self.dependents.remove(&old);
+                }
+            }
+        }
 
-        // Update reverse dependencies
+        let mut unique = Vec::with_capacity(deps.len());
         for dep in deps {
-            self.dependents.entry(dep).or_default().push(asset);
+            if !unique.contains(&dep) {
+                unique.push(dep);
+                self.dependents.entry(dep).or_default().push(asset);
+            }
+        }
+        if !unique.is_empty() {
+            self.dependencies.insert(asset, unique);
         }
     }
 
@@ -319,6 +426,87 @@ mod tests {
         let dependents = registry.get_dependents(&dep1).unwrap();
         assert_eq!(dependents.len(), 1);
         assert_eq!(dependents[0], parent);
+    }
+
+    fn rdf(source: &str) -> Asset {
+        Asset::Rdf(crate::rdf::parse_document(source).unwrap())
+    }
+
+    #[test]
+    fn test_rdf_hash_is_stable_across_parses() {
+        // Six attributes give HashMap 720 orders to choose from.
+        let source = "window:::title[a]::sdims[1,1]::fill[#fff]::stack[p]::id[q]::orbit[a:1,b:2]";
+        let first = rdf(source).hash();
+        for _ in 0..50 {
+            assert_eq!(rdf(source).hash(), first);
+        }
+        // Pinned, so that an accidental change to the encoding is noticed:
+        // stored hashes would stop matching.
+        assert_eq!(
+            rdf("window:::title[a]").hash().to_hex(),
+            "b262eba709409b586aefcf8c0b13a293619bf564d36ffff545a0995202a13b46"
+        );
+    }
+
+    #[test]
+    fn test_rdf_hash_follows_meaning() {
+        let base = rdf("window:::title[a]::id[b]\n\tpane:::id[p]\n").hash();
+        for same in [
+            "window:::id[b]::title[a]\n\tpane:::id[p]\n",
+            "# note\n\nwindow:::title[a]::id[b]\n    pane:::id[p]\n",
+        ] {
+            assert_eq!(rdf(same).hash(), base, "{same:?}");
+        }
+        for different in [
+            "window:::title[b]::id[a]\n\tpane:::id[p]\n",
+            "window:::title[a]::id[b]\npane:::id[p]\n",
+            "window:::title[a]::id[b]\n\twidget:::id[p]\n",
+            "window:::title[ab]::id[]\n\tpane:::id[p]\n",
+        ] {
+            assert_ne!(rdf(different).hash(), base, "{different:?}");
+        }
+        // The same number, but a different label.
+        assert_ne!(
+            rdf("text:::value[1]").hash(),
+            rdf("text:::value[1.0]").hash()
+        );
+    }
+
+    #[test]
+    fn test_asset_kinds_do_not_collide() {
+        let mut registry = AssetRegistry::new();
+        let svg = registry.insert(Asset::Svg("same".into()));
+        let text = registry.insert(Asset::Text("same".into()));
+        assert!(matches!(*registry.get(&svg).unwrap(), Asset::Svg(_)));
+        assert!(matches!(*registry.get(&text).unwrap(), Asset::Text(_)));
+    }
+
+    #[test]
+    fn test_from_hex_rejects_malformed_input() {
+        let multibyte = format!("a{}a", "é".repeat(31)); // 64 bytes
+        let signs = "+1".repeat(32); // from_str_radix accepts a sign
+        for bad in ["", "abc", &multibyte, &signs, &"g".repeat(64)] {
+            assert!(AssetHash::from_hex(bad).is_err(), "{bad}");
+        }
+    }
+
+    #[test]
+    fn test_changing_dependencies_drops_the_old_ones() {
+        let mut registry = AssetRegistry::new();
+        let [a, b, parent] = ["a", "b", "parent"].map(|t| registry.insert(Asset::Text(t.into())));
+
+        registry.set_dependencies(parent, vec![a, a]);
+        assert_eq!(registry.get_dependents(&a), Some(&[parent][..]));
+
+        registry.set_dependencies(parent, vec![b]);
+        assert_eq!(registry.get_cascade_reload(&a), [a]);
+        assert_eq!(registry.get_cascade_reload(&b), [b, parent]);
+
+        // The parent still needs `b` after `b` is removed, but not vice versa.
+        registry.remove(&b);
+        assert_eq!(registry.get_dependents(&b), Some(&[parent][..]));
+        registry.remove(&parent);
+        assert_eq!(registry.get_dependents(&b), None);
     }
 
     #[test]

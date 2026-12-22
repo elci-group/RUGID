@@ -194,7 +194,7 @@ has to be written twice, once as SVG and once as code that parses that SVG.
 | **D2** | Protect `master`? Anyone with write access can push to it today, and CI does not block merging. | Yes. Require the CI jobs now. Require an approval only once there is a second reviewer, because GitHub does not let authors approve their own pull requests. |
 | **D3** | Turn on private vulnerability reporting? It is off, and `SECURITY.md` relies on it. | Yes, before merging this document. |
 | **D4** | What is the core product? The repository holds a UI framework, a physics engine, a CAD importer, an IDE and a Vulkan driver layer. | The scene language, layout and headless renderer. Put `ironbeam`, `rgpum`, `imbm` and `ocrs` behind an `experimental` feature. |
-| **D5** | May agents write to this repository? `.elci/project.toml` says `agent_write_authority = false`, but this work was prepared by an agent at the maintainer's request. | **Decided 2026-12-22:** agents may open PRs. People merge them. Still to do: record that in the manifest. |
+| **D5** | May agents write to this repository? `.elci/project.toml` says `agent_write_authority = false`, but this work was prepared by an agent at the maintainer's request. | **Partly decided 2026-12-22:** the maintainer allowed this agent to open PRs wherever they fit. Still open: keep merging for people, and record both in the manifest. |
 | **D6** | Which manifest is right? `.elci/project.toml` says *experiment* and *prototype*. `ELCI.toml` says *research* and *M1*, and that there is no library. | Reconcile them. |
 
 ## 8. Risks

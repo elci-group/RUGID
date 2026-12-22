@@ -1,6 +1,7 @@
 # ADR-0001: Scenes are written in `@ontology`, as Goya defines it
 
-**Status:** Accepted by the maintainer. **Date:** 2026-12-22.
+**Status:** Accepted. The maintainer decided on 2026-12-22 that `@ontology`
+mirrors Goya. How RUGID does that, below, is proposed with this record.
 
 ## Context
 
@@ -22,7 +23,7 @@ in Goya's `docs/contracts.md` and tested there. Goya calls the first syntax
 ## Decision
 
 `@ontology` is the scene language, and Goya defines what it means. RUGID reads
-the same scenes and puts every element in the same place.
+the same scenes and puts every element in the same place. To do that:
 
 - RUGID has its own parser, in `src/gscene`. It cannot use Goya's, because Goya
   depends on RUGID.

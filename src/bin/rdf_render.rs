@@ -1,21 +1,24 @@
-//! Render an RDF scene to an SVG file. Needs no display or GPU.
+//! Render a scene to an SVG file. Needs no display or GPU.
 
+use rugid::ontology::ResolvedTransform;
 use rugid::platform::HeadlessPlatform;
+use rugid::rdf::RdfLoader;
 use rugid::runtime::Runtime;
 use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 const USAGE: &str = "\
-Render an RDF scene to SVG.
+Render a scene to SVG.
 
 Usage: rdf_render [OPTIONS] [SCENE]
 
-  SCENE                RDF file to render [default: demo.rdf]
+  SCENE                `@ontology` or RDF file to render [default: demo.rdf]
   -o, --output FILE    Where to write the SVG [default: rdf_output.svg]
       --size WxH       Canvas size in pixels [default: 800x600]
       --frames N       Advance the scene to frame N first [default: 1]
-      --check          Report errors in the scene without writing anything
+      --check          Report errors, and anything in the scene that has no
+                       effect in RUGID, without writing a file
   -h, --help           Print this help
 
 Exit status: 0 on success, 1 if the scene could not be rendered, 2 if the
@@ -85,14 +88,23 @@ fn parse_size(text: &str) -> Option<(f32, f32)> {
 
 fn render(options: &Options) -> Result<(), String> {
     let (width, height) = options.size;
-    let platform = Box::new(HeadlessPlatform::with_dimensions(width, height));
-    let mut runtime = Runtime::from_rdf(&options.scene, platform)
-        .map_err(|e| format!("{}: {e}", options.scene.display()))?;
+    let name = options.scene.display();
 
     if options.check {
-        println!("{}: OK", options.scene.display());
+        let screen = ResolvedTransform::new(0.0, 0.0, width, height);
+        let scene = RdfLoader::new()
+            .load(&options.scene, screen)
+            .map_err(|e| format!("{name}: {e}"))?;
+        for ignored in scene.metadata.ignored {
+            println!("{name}:{}: {} has no effect", ignored.line, ignored.what);
+        }
+        println!("{name}: OK");
         return Ok(());
     }
+
+    let platform = Box::new(HeadlessPlatform::with_dimensions(width, height));
+    let mut runtime =
+        Runtime::from_rdf(&options.scene, platform).map_err(|e| format!("{name}: {e}"))?;
 
     let mut svg = runtime.tick();
     for _ in 1..options.frames {
@@ -100,11 +112,7 @@ fn render(options: &Options) -> Result<(), String> {
     }
     std::fs::write(&options.output, svg)
         .map_err(|e| format!("cannot write {}: {e}", options.output.display()))?;
-    println!(
-        "{} -> {}",
-        options.scene.display(),
-        options.output.display()
-    );
+    println!("{name} -> {}", options.output.display());
     Ok(())
 }
 

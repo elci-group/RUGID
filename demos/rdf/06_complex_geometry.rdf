@@ -1,5 +1,0 @@
-# The Jabulani ball: a sphere built from thermally bonded panels.
-# 0.6 degrees per frame is one turn every 10 seconds at 60 fps.
-window:::title[Complex Geometry]::fill[#0d1117]
-    pane:::id[viewport]
-        shape3d:::id[ball]::type[jabulani]::size[0.6]::rotatex[0.6]::rotatey[0.6]::rotatez[0.6]

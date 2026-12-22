@@ -32,16 +32,16 @@ RUGID is a Rust-based GUI framework and rendering engine. It features a custom s
 - **`src/widgets/`**: UI widget implementations.
 
 ### Demos
-- `demos/rdf/`: Working `.rdf` scenes, all rendered by `tests/scenes.rs`.
-- `demos/rdf/proposed/`: Scenes for features RDF lacks. They do not load, by design.
+- `demos/rdf/`: Working `.gscene` scenes, all rendered by `tests/scenes.rs`, and the RDF models they show.
+- `demos/rdf/proposed/`: Scenes for features the language lacks. They do not load, by design.
 - `demos/run_quick_demo.sh`: Renders every working demo to `output/demos/`.
 
 ## Conventions
-- **RDF Syntax**: `type:::key[value]::key2[value]` with indentation for hierarchy.
+- **Scene syntax**: Write scenes in `@ontology { … }`, in `.gscene` files. Goya defines the language, so RUGID must read it exactly as Goya does (`docs/ontology_scenes.md`; checked by `tools/goya-parity/run.sh`). The older RDF syntax, `type:::key[value]::key2[value]` with indentation for hierarchy, stays supported: Goya's 3D models are written in it.
 - **Error Handling**: Custom error types (e.g., `RdfError` in `src/rdf/mod.rs`).
-- **Testing**: Unit tests are co-located in modules (e.g., `#[cfg(test)] mod tests`). Behaviour users rely on is covered in `tests/`: `rdf_parser`, `rendering`, `scenes` and `cli`.
+- **Testing**: Unit tests are co-located in modules (e.g., `#[cfg(test)] mod tests`). Behaviour users rely on is covered in `tests/`: `rdf_parser`, `gscene`, `rendering`, `scenes` and `cli`.
 
 ## Agent Instructions
-1. **Running Demos**: To render an RDF scene headlessly, use `cargo run --bin rdf_render -- SCENE -o OUT.svg` (defaults: `demo.rdf` → `rdf_output.svg`; see `--help`) or `demos/run_quick_demo.sh`. For new simulations, modify `src/main.rs`. On display-less systems, use the headless binaries and `HeadlessPlatform` — do not expect wgpu windowed apps to open.
+1. **Running Demos**: To render a scene headlessly, use `cargo run --bin rdf_render -- SCENE -o OUT.svg` (defaults: `demo.rdf` → `rdf_output.svg`; see `--help`) or `demos/run_quick_demo.sh`. For new simulations, modify `src/main.rs`. On display-less systems, use the headless binaries and `HeadlessPlatform` — do not expect wgpu windowed apps to open.
 2. **Visual Verification**: The system outputs SVGs to `output/`. Use `ls -l output/` to verify generation.
 3. **Dependencies**: `wgpu` is optional but default. For headless environments, ensure code falls back gracefully or explicitly uses `HeadlessPlatform`.

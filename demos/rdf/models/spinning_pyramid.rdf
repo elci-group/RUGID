@@ -1,0 +1,3 @@
+window:::title[Spinning pyramid]
+    pane:::id[stage]
+        shape3d:::id[pyramid]::type[pyramid]::size[0.5]::rotatex[1.5]::rotatey[1.5]::rotatez[1.5]

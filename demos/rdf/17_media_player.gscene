@@ -1,0 +1,84 @@
+// Try --size 1200x800.
+@ontology media_player {
+    @cell window {
+        id: "window"
+        extent: (1200, 800)
+        fill: #0a0a0a
+
+        @cell sidebar {
+            id: "sidebar"
+            extent: (250, 800)
+            fill: #151515
+            stroke: #333333
+            stroke-width: 1
+
+            @cell logo { id: "logo" position: (20, 24) extent: (210, 32) text: "RUGID Player" text-size: 24 }
+
+            @cell menu {
+                id: "menu"
+                position: (0, 80)
+                extent: (250, 720)
+
+                @cell home { id: "home" position: (20, 20) extent: (210, 30) text: "🏠 Home" text-size: 18 }
+                @cell search { id: "search" position: (20, 70) extent: (210, 30) text: "🔍 Search" text-size: 18 }
+                @cell library { id: "library" position: (20, 120) extent: (210, 30) text: "📚 Library" text-size: 18 }
+                @cell playlists { id: "playlists" position: (20, 170) extent: (210, 30) text: "🎵 Playlists" text-size: 18 }
+            }
+        }
+
+        @cell content {
+            id: "content"
+            position: (250, 0)
+            extent: (950, 700)
+
+            @cell album_art {
+                id: "album_art"
+                position: (275, 100)
+                extent: (400, 400)
+                fill: #ff00ff
+                stroke: #ffffff
+                stroke-width: 2
+            }
+
+            @cell track_info {
+                id: "track_info"
+                position: (275, 540)
+                extent: (600, 90)
+
+                @cell title { id: "title" extent: (600, 40) text: "Observer-Centric Symphony No. 1" text-size: 28 }
+                @cell artist { id: "artist" position: (0, 44) extent: (600, 30) text: "RUGID Orchestra" text-size: 18 }
+            }
+        }
+
+        @cell player_bar {
+            id: "player_bar"
+            position: (250, 700)
+            extent: (950, 100)
+            fill: #151515
+            stroke: #333333
+            stroke-width: 1
+
+            @cell progress {
+                id: "progress"
+                position: (50, 20)
+                extent: (850, 8)
+                fill: #333333
+
+                @cell elapsed { id: "elapsed" extent_p: (0.37, 1) fill: #00ff88 }
+            }
+
+            @cell controls {
+                id: "controls"
+                position: (400, 45)
+                extent: (150, 40)
+
+                @button previous { id: "previous" extent: (40, 40) text: "⏮" text-size: 20 fill: #333333 }
+                @button pause { id: "pause" position: (55, 0) extent: (40, 40) text: "⏸" text-size: 20 fill: #00885a }
+                @button next { id: "next" position: (110, 0) extent: (40, 40) text: "⏭" text-size: 20 fill: #333333 }
+            }
+
+            @cell time { id: "time" position: (50, 40) extent: (60, 20) text: "1:23" text-size: 14 }
+            @cell duration { id: "duration" position: (872, 40) extent: (40, 20) text: "3:45" text-size: 14 }
+        }
+    }
+}

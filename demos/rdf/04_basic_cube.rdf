@@ -1,4 +1,0 @@
-# A still 3D shape. size is a fraction of the shorter side of its cell.
-window:::title[Basic Cube]::fill[#000000]
-    pane:::id[viewport]
-        shape3d:::id[cube]::type[cube]::size[0.4]

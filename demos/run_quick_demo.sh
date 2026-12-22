@@ -1,5 +1,5 @@
 #!/bin/bash
-# Render every RDF demo to output/demos/. Stops at the first failure.
+# Render every demo to output/demos/. Stops at the first failure.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -17,8 +17,8 @@ cargo build --quiet --no-default-features --bin rdf_render
 mkdir -p output/demos
 
 count=0
-for scene in demos/rdf/*.rdf; do
-    name=$(basename "$scene" .rdf)
+for scene in demos/rdf/*.gscene; do
+    name=$(basename "$scene" .gscene)
     # Frame 20 shows the 3D shapes turned, rather than face on.
     cargo run --quiet --no-default-features --bin rdf_render -- "$scene" \
         --size "$(size_of "$name")" --frames 20 --output "output/demos/$name.svg"

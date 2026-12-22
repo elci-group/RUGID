@@ -540,7 +540,7 @@ RDF offers a powerful, declarative way to build 2D GUIs with RUGID. By embracing
 5. Text sizes are relative to parent height
 
 **Next Steps:**
-- Study the example `.rdf` files in `/demos/rdf/`
+- Study `template.rdf`. The scenes in `/demos/rdf/` use the newer [`@ontology` syntax](ontology_scenes.md)
 - Read the full RUGID documentation in `/docs/book/`
 - Experiment with layouts and animations
 - Build your first RUGID application!

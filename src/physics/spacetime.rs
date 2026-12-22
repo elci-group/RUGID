@@ -190,16 +190,11 @@ impl SpacetimeSystem {
 
     /// Generate vertices for rendering the grid as a mesh
     pub fn generate_mesh_vertices(&self) -> Vec<Point3D> {
-        let mut vertices = Vec::new();
-        let res = self.config.resolution;
-
-        for i in 0..res {
-            for j in 0..res {
-                vertices.push(self.grid[i][j].position);
-            }
-        }
-
-        vertices
+        self.grid
+            .iter()
+            .flatten()
+            .map(|node| node.position)
+            .collect()
     }
 
     /// Generate indices for a triangle mesh (for rendering)

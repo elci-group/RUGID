@@ -53,7 +53,7 @@ impl FilterStack {
         self.effects.push(effect);
     }
 
-    /// Generate the <filter> definition string
+    /// Generate the `<filter>` definition string
     pub fn generate_svg_defs(&self) -> String {
         if self.effects.is_empty() {
             return String::new();

@@ -1,6 +1,5 @@
 use super::observer::ObserverCone;
 use super::projection::{LatticeBundle, Point3D, StaticMesh};
-use nalgebra::DVector;
 
 /// Minimal solver for OCRS PoC
 ///
@@ -65,9 +64,9 @@ impl MinimalSolver {
     /// effectively never terminate. Solving each node's decoupled
     /// weighted-least-squares problem in closed form (x = sum(w*b) / sum(w^2))
     /// gives the identical result in O(n) time.
-    fn solve_constraints(&self, bundle: &LatticeBundle) -> DVector<f64> {
+    fn solve_constraints(&self, bundle: &LatticeBundle) -> Vec<f64> {
         let total_nodes = bundle.total_node_count();
-        let mut solution = DVector::zeros(total_nodes);
+        let mut solution = vec![0.0; total_nodes];
 
         let mut col = 0;
 
@@ -98,11 +97,7 @@ impl MinimalSolver {
     }
 
     /// Map solution vector to 3D mesh vertices
-    fn solution_to_vertices(
-        &self,
-        solution: &DVector<f64>,
-        bundle: &LatticeBundle,
-    ) -> Vec<Point3D> {
+    fn solution_to_vertices(&self, solution: &[f64], bundle: &LatticeBundle) -> Vec<Point3D> {
         let mut vertices = Vec::new();
         let mut idx = 0;
 

@@ -16,6 +16,29 @@ pub struct Instance {
     get_queue_family_properties: ffi::PFN_vkGetPhysicalDeviceQueueFamilyProperties,
 }
 
+/// Resolve a Vulkan entry point as the function pointer type `F`.
+///
+/// `vkGetInstanceProcAddr` returns null for anything the driver lacks, and a
+/// null `fn` pointer is undefined behaviour even if it is never called, so the
+/// null check has to happen before the conversion.
+///
+/// # Safety
+/// `F` must be the `PFN_*` type that matches `name`.
+unsafe fn load_fn<F: Copy>(
+    get_proc_addr: ffi::PFN_vkGetInstanceProcAddr,
+    instance: ffi::VkInstance,
+    name: &CStr,
+) -> Result<F, VkError> {
+    const { assert!(size_of::<F>() == size_of::<ffi::PFN_vkVoidFunction>()) };
+
+    let address = unsafe { get_proc_addr(instance, name.as_ptr()) };
+    if address.is_null() {
+        log::error!("Vulkan entry point missing: {}", name.to_string_lossy());
+        return Err(VkError(ffi::VK_ERROR_INITIALIZATION_FAILED));
+    }
+    Ok(unsafe { std::mem::transmute_copy(&address) })
+}
+
 impl Instance {
     /// Create a new Vulkan instance with real dynamic loading
     pub fn new(app_name: &str, enable_validation: bool) -> Result<Self, VkError> {
@@ -44,11 +67,8 @@ impl Instance {
                 .map_err(|_| VkError(ffi::VK_ERROR_INITIALIZATION_FAILED))?;
 
             // Load vkCreateInstance
-            let create_instance_name = CString::new("vkCreateInstance").unwrap();
-            let create_instance: ffi::PFN_vkCreateInstance = std::mem::transmute(get_proc_addr(
-                ptr::null_mut(),
-                create_instance_name.as_ptr(),
-            ));
+            let create_instance: ffi::PFN_vkCreateInstance =
+                load_fn(*get_proc_addr, ptr::null_mut(), c"vkCreateInstance")?;
 
             // Prepare application info
             let app_name_c = CString::new(app_name).unwrap();
@@ -66,29 +86,26 @@ impl Instance {
 
             // Extensions
             #[cfg(target_os = "linux")]
-            let extensions = vec![
-                b"VK_KHR_surface\0".as_ptr() as *const i8,
-                b"VK_KHR_xlib_surface\0".as_ptr() as *const i8,
-                b"VK_KHR_xcb_surface\0".as_ptr() as *const i8,
-                b"VK_KHR_wayland_surface\0".as_ptr() as *const i8,
+            let extensions = [
+                c"VK_KHR_surface".as_ptr(),
+                c"VK_KHR_xlib_surface".as_ptr(),
+                c"VK_KHR_xcb_surface".as_ptr(),
+                c"VK_KHR_wayland_surface".as_ptr(),
             ];
 
             #[cfg(target_os = "windows")]
-            let extensions = vec![
-                b"VK_KHR_surface\0".as_ptr() as *const i8,
+            let extensions = [
+                c"VK_KHR_surface".as_ptr(),
                 b"VK_KHR_win32_surface\0".as_ptr() as *const i8,
             ];
 
             #[cfg(target_os = "macos")]
-            let extensions = vec![
-                b"VK_KHR_surface\0".as_ptr() as *const i8,
-                b"VK_EXT_metal_surface\0".as_ptr() as *const i8,
-            ];
+            let extensions = [c"VK_KHR_surface".as_ptr(), c"VK_EXT_metal_surface".as_ptr()];
 
             // Validation layers
             let layers: Vec<*const i8> = if enable_validation {
                 log::info!("🛡️  Enabling validation layers");
-                vec![b"VK_LAYER_KHRONOS_validation\0".as_ptr() as *const i8]
+                vec![c"VK_LAYER_KHRONOS_validation".as_ptr()]
             } else {
                 vec![]
             };
@@ -116,21 +133,13 @@ impl Instance {
             log::info!("✅ Vulkan instance created");
 
             // Load instance-level functions
-            let destroy_name = CString::new("vkDestroyInstance").unwrap();
-            let destroy_instance =
-                std::mem::transmute(get_proc_addr(handle, destroy_name.as_ptr()));
-
-            let enum_name = CString::new("vkEnumeratePhysicalDevices").unwrap();
-            let enumerate_physical_devices =
-                std::mem::transmute(get_proc_addr(handle, enum_name.as_ptr()));
-
-            let props_name = CString::new("vkGetPhysicalDeviceProperties").unwrap();
+            let get = *get_proc_addr;
+            let destroy_instance = load_fn(get, handle, c"vkDestroyInstance")?;
+            let enumerate_physical_devices = load_fn(get, handle, c"vkEnumeratePhysicalDevices")?;
             let get_physical_device_properties =
-                std::mem::transmute(get_proc_addr(handle, props_name.as_ptr()));
-
-            let queue_name = CString::new("vkGetPhysicalDeviceQueueFamilyProperties").unwrap();
+                load_fn(get, handle, c"vkGetPhysicalDeviceProperties")?;
             let get_queue_family_properties =
-                std::mem::transmute(get_proc_addr(handle, queue_name.as_ptr()));
+                load_fn(get, handle, c"vkGetPhysicalDeviceQueueFamilyProperties")?;
 
             Ok(Self {
                 handle,
@@ -180,8 +189,7 @@ impl Instance {
             // Extract device name
             let name_bytes: &[u8] =
                 std::slice::from_raw_parts(props.deviceName.as_ptr() as *const u8, 256);
-            let name_cstr = CStr::from_bytes_until_nul(name_bytes)
-                .unwrap_or(CStr::from_bytes_with_nul(b"Unknown\0").unwrap());
+            let name_cstr = CStr::from_bytes_until_nul(name_bytes).unwrap_or(c"Unknown");
             let name = name_cstr.to_string_lossy().to_string();
 
             // Parse API version
@@ -210,8 +218,11 @@ impl Instance {
             }
 
             let mut props: Vec<ffi::VkQueueFamilyProperties> = Vec::with_capacity(count as usize);
-            props.set_len(count as usize);
             (self.get_queue_family_properties)(device, &mut count, props.as_mut_ptr());
+            // The driver has now initialised `count` elements, and may have
+            // lowered `count`. Setting the length before the call would expose
+            // uninitialised memory.
+            props.set_len((count as usize).min(props.capacity()));
 
             props
                 .into_iter()

@@ -1256,6 +1256,8 @@ pub struct ResolvedCell {
     pub shape: Option<crate::morphism::ShapeType>,
     /// Set if this cell is a 3D shape
     pub shape_3d: Option<ResolvedShape3D>,
+    /// A finished picture, painted in place of `fill`, `shape` and `text`
+    pub drawing: Option<crate::svg::SvgNode>,
 }
 
 impl ResolvedCell {
@@ -1271,6 +1273,7 @@ impl ResolvedCell {
             opacity: 1.0,
             shape: None,
             shape_3d: None,
+            drawing: None,
         }
     }
 
@@ -1291,6 +1294,7 @@ impl ResolvedCell {
             opacity: 1.0,
             shape: None,
             shape_3d: None,
+            drawing: None,
         }
     }
 
@@ -1336,6 +1340,7 @@ impl ResolvedCell {
             opacity: 1.0,
             shape: None,
             shape_3d: None,
+            drawing: None,
         }
     }
 }

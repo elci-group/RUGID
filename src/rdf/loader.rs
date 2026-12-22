@@ -17,8 +17,8 @@ use super::{AttributeValue, RdfConverter, RdfDocument, RdfError, RdfNode};
 /// Result of loading an RDF file
 #[derive(Debug)]
 pub struct LoadedScene {
-    /// The root ontological node
-    pub root: OntologicalNode,
+    /// The root ontological node, or `None` for an `@ontology` scene
+    pub root: Option<OntologicalNode>,
     /// All resolved cells ready for rendering
     pub cells: HashMap<CellId, ResolvedCell>,
     /// The order to paint `cells` in: parents first, siblings as written
@@ -38,6 +38,8 @@ pub struct SceneMetadata {
     pub dimensions: Option<(f32, f32)>,
     /// Background color
     pub background: Option<String>,
+    /// What an `@ontology` scene holds that has no effect in RUGID
+    pub ignored: Vec<crate::gscene::Ignored>,
 }
 
 /// Action to take when handling a custom attribute
@@ -101,14 +103,18 @@ impl RdfLoader {
         self.extensions.push(ext);
     }
 
-    /// Load an RDF file and resolve it against a screen transform
+    /// Load a scene file and resolve it against a screen transform. It holds
+    /// either RDF or an `@ontology`; extensions apply only to RDF.
     pub fn load(
         &mut self,
         path: &Path,
         screen: ResolvedTransform,
     ) -> Result<LoadedScene, RdfError> {
-        // Parse the file
-        let ast = super::parse_document(&super::read_source(path)?)?;
+        let source = super::read_source(path)?;
+        if crate::gscene::is_ontology(&source) {
+            return load_ontology(&source, screen, path.parent());
+        }
+        let ast = super::parse_document(&source)?;
 
         // Cache for potential hot-reload
         if let Ok(metadata) = std::fs::metadata(path)
@@ -132,6 +138,9 @@ impl RdfLoader {
         content: &str,
         screen: ResolvedTransform,
     ) -> Result<LoadedScene, RdfError> {
+        if crate::gscene::is_ontology(content) {
+            return load_ontology(content, screen, None);
+        }
         let ast = super::parse_document(content)?;
         self.convert_and_resolve(ast, screen)
     }
@@ -163,7 +172,7 @@ impl RdfLoader {
         let animations = self.extract_all_animations(&root);
 
         Ok(LoadedScene {
-            root,
+            root: Some(root),
             cells,
             paint_order,
             animations,
@@ -222,6 +231,17 @@ impl Default for RdfLoader {
     fn default() -> Self {
         Self::new()
     }
+}
+
+fn load_ontology(
+    source: &str,
+    screen: ResolvedTransform,
+    directory: Option<&Path>,
+) -> Result<LoadedScene, RdfError> {
+    if source.len() > super::MAX_SOURCE_BYTES {
+        return Err(super::too_large());
+    }
+    crate::gscene::load(source, screen, directory)
 }
 
 /// Extract animations from an RDF node's attributes

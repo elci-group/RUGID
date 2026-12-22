@@ -242,7 +242,7 @@ impl Parser {
 }
 
 /// Shorten source text for an error message; a value can be megabytes long.
-pub(super) fn excerpt(text: &str) -> String {
+pub(crate) fn excerpt(text: &str) -> String {
     const LIMIT: usize = 60;
     match text.char_indices().nth(LIMIT) {
         Some((end, _)) => format!("{}…", &text[..end]),

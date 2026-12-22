@@ -8,7 +8,7 @@
 //! revision, variants of each with a few tokens changed, and random scenes. A
 //! scene that Goya accepts must load in RUGID, with the same elements in the
 //! same places. One that Goya refuses must not, unless RUGID says that it left
-//! part unchecked.
+//! part unchecked. Scenes given as arguments must also be valid.
 
 use rugid::gscene;
 use std::path::{Path, PathBuf};
@@ -25,6 +25,7 @@ fn main() -> ExitCode {
     for path in &arguments {
         tally.compare(&path.display().to_string(), &read(path));
     }
+    let all_valid = arguments.is_empty() || tally.valid == arguments.len();
 
     if arguments.is_empty() {
         let mut scenes = Vec::new();
@@ -55,7 +56,7 @@ fn main() -> ExitCode {
         "{} scenes compared: {} valid, {} left unchecked, {} read differently",
         tally.compared, tally.valid, tally.unchecked, tally.different
     );
-    if tally.different == 0 {
+    if tally.different == 0 && all_valid {
         ExitCode::SUCCESS
     } else {
         ExitCode::FAILURE

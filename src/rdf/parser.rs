@@ -2,6 +2,10 @@
 //!
 //! Parses the hierarchical structure based on indentation and
 //! attribute syntax.
+//!
+//! The parser is iterative and bounded: nesting is capped at [`MAX_DEPTH`],
+//! which also bounds the recursive passes that later walk the tree. Anything
+//! it does not understand is an error with a line number, never a skipped line.
 
 use super::RdfError;
 use super::ast::{
@@ -10,6 +14,9 @@ use super::ast::{
 use super::lexer::{Token, TokenType};
 use std::collections::HashMap;
 use std::str::FromStr;
+
+/// Deepest element nesting the parser accepts.
+pub const MAX_DEPTH: usize = 128;
 
 pub struct Parser {
     tokens: Vec<Token>,
@@ -26,438 +33,289 @@ impl Parser {
         }
     }
 
-    fn peek(&self) -> Option<&Token> {
-        self.tokens.get(self.position)
-    }
-
     fn peek_type(&self) -> Option<TokenType> {
-        self.peek().map(|t| t.token_type.clone())
+        self.tokens
+            .get(self.position)
+            .map(|token| token.token_type.clone())
     }
 
-    fn advance(&mut self) -> Option<&Token> {
-        let token = self.tokens.get(self.position);
-        if let Some(t) = token {
-            self.current_line = t.line;
+    /// Consume the next token if it has the given type.
+    fn accept(&mut self, wanted: TokenType) -> Option<Token> {
+        let token = self.tokens.get(self.position)?;
+        if token.token_type != wanted {
+            return None;
         }
+        self.current_line = token.line;
         self.position += 1;
-        token
+        Some(token.clone())
     }
 
-    #[allow(dead_code)]
-    fn expect(&mut self, expected: TokenType) -> Result<&Token, RdfError> {
-        if let Some(token) = self.peek() {
-            if token.token_type == expected {
-                return Ok(self.advance().unwrap());
+    fn expect(&mut self, wanted: TokenType, description: &str) -> Result<Token, RdfError> {
+        self.accept(wanted)
+            .ok_or_else(|| self.unexpected(description))
+    }
+
+    /// Error for the token at the current position.
+    fn unexpected(&self, expected: &str) -> RdfError {
+        match self.tokens.get(self.position) {
+            Some(token) if token.token_type == TokenType::Invalid => {
+                RdfError::Lexer(token.value.clone(), token.line)
             }
-            return Err(RdfError::Parser(
-                format!("Expected {:?}, found {:?}", expected, token.token_type),
+            Some(token) if token.token_type == TokenType::Newline => RdfError::Parser(
+                format!("expected {expected}, found end of line"),
                 token.line,
-            ));
-        }
-        Err(RdfError::Parser(
-            "Unexpected end of input".to_string(),
-            self.current_line,
-        ))
-    }
-
-    fn skip_whitespace_and_comments(&mut self) {
-        while let Some(token) = self.peek() {
-            match token.token_type {
-                TokenType::Newline | TokenType::Comment => {
-                    self.advance();
-                }
-                _ => break,
-            }
+            ),
+            Some(token) => RdfError::Parser(
+                format!("expected {expected}, found `{}`", excerpt(&token.value)),
+                token.line,
+            ),
+            None => RdfError::Parser(
+                format!("expected {expected}, found end of input"),
+                self.current_line,
+            ),
         }
     }
 
     pub fn parse(&mut self) -> Result<RdfDocument, RdfError> {
         let mut roots = Vec::new();
+        // The path from a root to the most recent node: `open[n]` is at level n.
+        let mut open: Vec<RdfNode> = Vec::new();
 
-        self.skip_whitespace_and_comments();
-
-        while self.peek().is_some() {
-            // Parse nodes at root level (indent = 0)
-            if let Some(node) = self.parse_node_if_present(0)? {
-                roots.push(node);
-            } else {
-                // Skip lines we can't parse
-                self.skip_whitespace_and_comments();
-                if self.peek().is_some()
-                    && self.peek_type() != Some(TokenType::Indent)
-                    && self.peek_type() != Some(TokenType::Element)
-                {
-                    self.advance();
-                }
+        loop {
+            while self.accept(TokenType::Newline).is_some()
+                || self.accept(TokenType::Comment).is_some()
+            {}
+            if self.peek_type().is_none() {
+                break;
             }
-            self.skip_whitespace_and_comments();
+
+            let indent = match self.accept(TokenType::Indent) {
+                Some(token) => token.value.parse().unwrap_or(0),
+                None => 0,
+            };
+
+            if self.accept(TokenType::AttributeSeparator).is_some() {
+                // `::attr[…]` on its own line continues the element above it.
+                let Some(node) = open.last_mut() else {
+                    return Err(RdfError::Parser(
+                        "`::` continues an element, but there is none above it".to_string(),
+                        self.current_line,
+                    ));
+                };
+                self.parse_attributes(node)?;
+            } else {
+                let node = self.parse_element(indent)?;
+                if indent > open.len() {
+                    return Err(RdfError::Parser(
+                        format!(
+                            "indented {indent} levels, but the line above allows at most {}",
+                            open.len()
+                        ),
+                        node.line,
+                    ));
+                }
+                if indent >= MAX_DEPTH {
+                    return Err(RdfError::Parser(
+                        format!("nested deeper than {MAX_DEPTH} levels"),
+                        node.line,
+                    ));
+                }
+                close_to_level(indent, &mut open, &mut roots);
+                open.push(node);
+            }
+
+            if !matches!(
+                self.peek_type(),
+                None | Some(TokenType::Newline | TokenType::Comment)
+            ) {
+                return Err(self.unexpected("`::` or end of line"));
+            }
         }
 
+        close_to_level(0, &mut open, &mut roots);
         Ok(RdfDocument { roots })
     }
 
-    fn parse_node_if_present(
-        &mut self,
-        expected_indent: usize,
-    ) -> Result<Option<RdfNode>, RdfError> {
-        self.skip_whitespace_and_comments();
-
-        // Check indentation
-        let actual_indent = if let Some(token) = self.peek() {
-            if token.token_type == TokenType::Indent {
-                let indent: usize = token.value.parse().unwrap_or(0);
-                self.advance();
-                indent
-            } else {
-                0
-            }
-        } else {
-            return Ok(None);
-        };
-
-        // If indentation is less than expected, this node belongs to a parent
-        if actual_indent < expected_indent {
-            // Back up so parent can process
-            self.position -= 1;
-            return Ok(None);
-        }
-
-        // If indentation is more than expected, skip (orphaned content)
-        if actual_indent > expected_indent {
-            // Skip to end of line
-            while let Some(token) = self.peek() {
-                if token.token_type == TokenType::Newline {
-                    break;
-                }
-                self.advance();
-            }
-            return self.parse_node_if_present(expected_indent);
-        }
-
-        // Parse the node at this level
-        self.parse_node(actual_indent)
-    }
-
-    fn parse_node(&mut self, indent: usize) -> Result<Option<RdfNode>, RdfError> {
-        // Get element name
-        let element_token = match self.peek() {
-            Some(t) if t.token_type == TokenType::Element => self.advance().unwrap().clone(),
-            Some(t) if t.token_type == TokenType::AttributeName => {
-                // Could be a continuation line (just attributes)
-                // Skip for now
-                while let Some(token) = self.peek() {
-                    if token.token_type == TokenType::Newline {
-                        break;
-                    }
-                    self.advance();
-                }
-                return Ok(None);
-            }
-            _ => return Ok(None),
-        };
-
-        let element_class = ElementClass::from_str(&element_token.value).map_err(|_| {
+    fn parse_element(&mut self, indent: usize) -> Result<RdfNode, RdfError> {
+        let name = self.expect(TokenType::Element, "an element such as `widget:::`")?;
+        let element = ElementClass::from_str(&name.value).map_err(|_| {
             RdfError::Parser(
-                format!("Unknown element type: {}", element_token.value),
-                element_token.line,
+                format!("Unknown element type: {}", excerpt(&name.value)),
+                name.line,
             )
         })?;
 
-        let mut node = RdfNode::new(element_class, element_token.line, indent);
-
-        // Expect :::
-        if self.peek_type() == Some(TokenType::ElementSeparator) {
-            self.advance();
+        let mut node = RdfNode::new(element, name.line, indent);
+        self.expect(TokenType::ElementSeparator, "`:::`")?;
+        // `window:::` with no attributes is allowed.
+        if self.peek_type() == Some(TokenType::AttributeName) {
+            self.parse_attributes(&mut node)?;
         }
-
-        // Parse attributes
-        self.parse_attributes(&mut node)?;
-
-        // Skip to end of line
-        while let Some(token) = self.peek() {
-            if token.token_type == TokenType::Newline {
-                self.advance();
-                break;
-            }
-            self.advance();
-        }
-
-        // Parse children (nodes with higher indentation)
-        loop {
-            self.skip_whitespace_and_comments();
-            if let Some(child) = self.parse_node_if_present(indent + 1)? {
-                node.children.push(child);
-            } else {
-                break;
-            }
-        }
-
-        Ok(Some(node))
+        Ok(node)
     }
 
+    /// attributes := attribute ( `::` attribute )*
     fn parse_attributes(&mut self, node: &mut RdfNode) -> Result<(), RdfError> {
         loop {
-            // Look for attribute name
-            let attr_name = match self.peek() {
-                Some(t) if t.token_type == TokenType::AttributeName => {
-                    self.advance().unwrap().value.clone()
-                }
-                _ => break,
-            };
-
-            // Check for value in brackets
-            if self.peek_type() == Some(TokenType::OpenBracket) {
-                self.advance(); // consume [
-
-                let value = if let Some(token) = self.peek() {
-                    if token.token_type == TokenType::Value {
-                        let v = self.advance().unwrap().value.clone();
-                        self.parse_value(&attr_name, &v)?
-                    } else {
-                        // Empty brackets
-                        AttributeValue::String(String::new())
-                    }
-                } else {
-                    AttributeValue::String(String::new())
-                };
-
-                // Consume closing bracket if present
-                if self.peek_type() == Some(TokenType::CloseBracket) {
-                    self.advance();
-                }
-
-                // Check for animation modifiers after this value
-                let value = self.check_for_animation_modifier(&attr_name, value)?;
-
-                node.attributes.insert(attr_name, value);
-            } else if self.peek_type() == Some(TokenType::Tilde) {
-                // Continuous rotation like ::rotatez[2.0] without brackets
-                // Or animation like ::rotatex~90
-                self.advance(); // consume ~
-
-                if self.peek_type() == Some(TokenType::OpenBracket) {
-                    self.advance();
-                    if let Some(token) = self.peek()
-                        && token.token_type == TokenType::Value
-                    {
-                        let target = token.value.parse::<f32>().unwrap_or(0.0);
-                        self.advance();
-
-                        if self.peek_type() == Some(TokenType::CloseBracket) {
-                            self.advance();
-                        }
-
-                        node.attributes.insert(
-                            attr_name,
-                            AttributeValue::Animation(AnimationValue {
-                                anim_type: AnimationModifier::Singular,
-                                from: vec![0.0],
-                                to: vec![target],
-                                duration: None,
-                            }),
-                        );
-                    }
-                }
-            }
-
-            // Check for :: separator to next attribute
-            if self.peek_type() == Some(TokenType::AttributeSeparator) {
-                self.advance();
-            } else {
-                break;
+            self.parse_attribute(node)?;
+            if self.accept(TokenType::AttributeSeparator).is_none() {
+                return Ok(());
             }
         }
+    }
 
+    /// attribute := name | name value | name [ value ] modifier value
+    fn parse_attribute(&mut self, node: &mut RdfNode) -> Result<(), RdfError> {
+        let name = self
+            .expect(TokenType::AttributeName, "an attribute name")?
+            .value;
+
+        // `rotatex~[90]` has no starting value; it animates from zero.
+        let raw_from = match self.parse_modifier()? {
+            Some(anim_type) => {
+                let to = parse_floats(&self.parse_target()?);
+                let from = vec![0.0; to.len().max(1)];
+                node.source.remove(&name);
+                node.attributes.insert(name, animation(anim_type, from, to));
+                return Ok(());
+            }
+            None if self.peek_type() == Some(TokenType::OpenBracket) => self.parse_bracketed()?,
+            None => String::new(), // A flag, such as `clip`.
+        };
+
+        let value = parse_value(&raw_from);
+        if let Some(anim_type) = self.parse_modifier()? {
+            let from = value.floats();
+            let to = parse_floats(&self.parse_target()?);
+            node.source.remove(&name);
+            node.attributes.insert(name, animation(anim_type, from, to));
+        } else {
+            node.source.insert(name.clone(), raw_from);
+            node.attributes.insert(name, value);
+        }
         Ok(())
     }
 
-    fn parse_value(&self, _attr_name: &str, raw: &str) -> Result<AttributeValue, RdfError> {
-        let trimmed = raw.trim();
-
-        // Check for "flex" keyword
-        if trimmed.eq_ignore_ascii_case("flex") {
-            return Ok(AttributeValue::Flex);
+    /// value := `[` text? `]`
+    fn parse_bracketed(&mut self) -> Result<String, RdfError> {
+        self.expect(TokenType::OpenBracket, "`[`")?;
+        let raw = match self.peek_type() {
+            // `value[~]` with nothing after it is just the text "~".
+            Some(TokenType::Tilde) => self.accept(TokenType::Tilde),
+            _ => self.accept(TokenType::Value),
         }
-
-        // Check for object syntax: key:value,key:value
-        if trimmed.contains(':') && !trimmed.starts_with('#') && !trimmed.starts_with('@') {
-            let mut map = HashMap::new();
-            for pair in trimmed.split(',') {
-                if let Some((k, v)) = pair.split_once(':')
-                    && let Ok(f) = v.trim().parse::<f32>()
-                {
-                    map.insert(k.trim().to_string(), f);
-                }
-            }
-            if !map.is_empty() {
-                return Ok(AttributeValue::Object(map));
-            }
-        }
-
-        // Check for point syntax: x,y or x,y,z
-        if trimmed.contains(',') {
-            let parts: Vec<&str> = trimmed.split(',').collect();
-            if parts.len() == 2 {
-                if let (Ok(x), Ok(y)) = (
-                    parts[0].trim().parse::<f32>(),
-                    parts[1].trim().parse::<f32>(),
-                ) {
-                    return Ok(AttributeValue::Point2D(x, y));
-                }
-            } else if parts.len() == 3
-                && let (Ok(x), Ok(y), Ok(z)) = (
-                    parts[0].trim().parse::<f32>(),
-                    parts[1].trim().parse::<f32>(),
-                    parts[2].trim().parse::<f32>(),
-                )
-            {
-                return Ok(AttributeValue::Point3D(x, y, z));
-            }
-        }
-
-        // Check for single float
-        if let Ok(f) = trimmed.parse::<f32>() {
-            return Ok(AttributeValue::Float(f));
-        }
-
-        // Default to string
-        Ok(AttributeValue::String(trimmed.to_string()))
+        .map(|token| token.value.trim().to_string())
+        .unwrap_or_default();
+        self.expect(TokenType::CloseBracket, "`]`")?;
+        Ok(raw)
     }
 
-    fn check_for_animation_modifier(
-        &mut self,
-        _attr_name: &str,
-        value: AttributeValue,
-    ) -> Result<AttributeValue, RdfError> {
-        // Check for animation syntax after a value
-        // e.g., [0,0]~[1,1] or [0,0]{~}[1,1] or [0,0][~][1,1]
-
-        // Look for ~ {~ or [~
-        match self.peek_type() {
-            Some(TokenType::Tilde) => {
-                self.advance();
-
-                // This is singular animation: from ~ to
-                if self.peek_type() == Some(TokenType::OpenBracket) {
-                    self.advance();
-                    if let Some(token) = self.peek()
-                        && token.token_type == TokenType::Value
-                    {
-                        let to_raw = token.value.clone();
-                        self.advance();
-
-                        if self.peek_type() == Some(TokenType::CloseBracket) {
-                            self.advance();
-                        }
-
-                        let from = self.extract_floats(&value);
-                        let to = self.parse_float_list(&to_raw);
-
-                        return Ok(AttributeValue::Animation(AnimationValue {
-                            anim_type: AnimationModifier::Singular,
-                            from,
-                            to,
-                            duration: None,
-                        }));
-                    }
-                }
-            }
-            Some(TokenType::OpenBrace) => {
-                // Check for {~}
-                self.advance();
-                if self.peek_type() == Some(TokenType::Tilde) {
-                    self.advance();
-                    if self.peek_type() == Some(TokenType::CloseBrace) {
-                        self.advance();
-
-                        // Now get the target
-                        if self.peek_type() == Some(TokenType::OpenBracket) {
-                            self.advance();
-                            if let Some(token) = self.peek()
-                                && token.token_type == TokenType::Value
-                            {
-                                let to_raw = token.value.clone();
-                                self.advance();
-
-                                if self.peek_type() == Some(TokenType::CloseBracket) {
-                                    self.advance();
-                                }
-
-                                let from = self.extract_floats(&value);
-                                let to = self.parse_float_list(&to_raw);
-
-                                return Ok(AttributeValue::Animation(AnimationValue {
-                                    anim_type: AnimationModifier::Rebound,
-                                    from,
-                                    to,
-                                    duration: None,
-                                }));
-                            }
-                        }
-                    }
-                }
-            }
-            Some(TokenType::OpenBracket) => {
-                // Check if this starts [~]
-                let saved_pos = self.position;
-                self.advance();
-                if self.peek_type() == Some(TokenType::Tilde) {
-                    self.advance();
-                    if self.peek_type() == Some(TokenType::CloseBracket) {
-                        self.advance();
-
-                        // Now get the target
-                        if self.peek_type() == Some(TokenType::OpenBracket) {
-                            self.advance();
-                            if let Some(token) = self.peek()
-                                && token.token_type == TokenType::Value
-                            {
-                                let to_raw = token.value.clone();
-                                self.advance();
-
-                                if self.peek_type() == Some(TokenType::CloseBracket) {
-                                    self.advance();
-                                }
-
-                                let from = self.extract_floats(&value);
-                                let to = self.parse_float_list(&to_raw);
-
-                                return Ok(AttributeValue::Animation(AnimationValue {
-                                    anim_type: AnimationModifier::Sawtooth,
-                                    from,
-                                    to,
-                                    duration: None,
-                                }));
-                            }
-                        }
-                    } else {
-                        // Not [~], restore position
-                        self.position = saved_pos;
-                    }
-                } else {
-                    // Not [~], restore position
-                    self.position = saved_pos;
-                }
-            }
-            _ => {}
-        }
-
-        Ok(value)
-    }
-
-    fn extract_floats(&self, value: &AttributeValue) -> Vec<f32> {
-        match value {
-            AttributeValue::Float(f) => vec![*f],
-            AttributeValue::Point2D(x, y) => vec![*x, *y],
-            AttributeValue::Point3D(x, y, z) => vec![*x, *y, *z],
-            _ => vec![0.0],
+    /// An animation's destination: `[90]`, or the bare number in `rotatey~90`.
+    fn parse_target(&mut self) -> Result<String, RdfError> {
+        match self.accept(TokenType::Value) {
+            Some(number) => Ok(number.value),
+            None => self.parse_bracketed(),
         }
     }
 
-    fn parse_float_list(&self, raw: &str) -> Vec<f32> {
-        raw.split(',')
-            .filter_map(|s| s.trim().parse::<f32>().ok())
-            .collect()
+    /// modifier := `~` | `{~}` | `[~]` (the last only when a value follows)
+    fn parse_modifier(&mut self) -> Result<Option<AnimationModifier>, RdfError> {
+        use TokenType::{CloseBrace, CloseBracket, OpenBrace, OpenBracket, Tilde};
+
+        if self.accept(Tilde).is_some() {
+            return Ok(Some(AnimationModifier::Singular));
+        }
+        if self.accept(OpenBrace).is_some() {
+            self.expect(Tilde, "`~` in `{~}`")?;
+            self.expect(CloseBrace, "`}` in `{~}`")?;
+            return Ok(Some(AnimationModifier::Rebound));
+        }
+
+        let sawtooth = [OpenBracket, Tilde, CloseBracket, OpenBracket];
+        let upcoming = self.tokens[self.position..].iter().map(|t| &t.token_type);
+        if upcoming.take(sawtooth.len()).eq(sawtooth.iter()) {
+            self.position += 3;
+            return Ok(Some(AnimationModifier::Sawtooth));
+        }
+        Ok(None)
+    }
+}
+
+/// Shorten source text for an error message; a value can be megabytes long.
+pub(super) fn excerpt(text: &str) -> String {
+    const LIMIT: usize = 60;
+    match text.char_indices().nth(LIMIT) {
+        Some((end, _)) => format!("{}…", &text[..end]),
+        None => text.to_string(),
+    }
+}
+
+/// Finish every open node at `level` or deeper, attaching it to its parent.
+fn close_to_level(level: usize, open: &mut Vec<RdfNode>, roots: &mut Vec<RdfNode>) {
+    while open.len() > level {
+        let Some(mut node) = open.pop() else { return };
+
+        // `duration` is written as a sibling of the animation it times, and may
+        // arrive on a continuation line, so it can only be applied at the end.
+        if let Some(frames) = node.get_float("duration").filter(|f| *f >= 1.0) {
+            for value in node.attributes.values_mut() {
+                if let AttributeValue::Animation(anim) = value {
+                    anim.duration = Some(frames as u64);
+                }
+            }
+        }
+
+        match open.last_mut() {
+            Some(parent) => parent.children.push(node),
+            None => roots.push(node),
+        }
+    }
+}
+
+fn animation(anim_type: AnimationModifier, from: Vec<f32>, to: Vec<f32>) -> AttributeValue {
+    AttributeValue::Animation(AnimationValue {
+        anim_type,
+        from,
+        to,
+        duration: None,
+    })
+}
+
+/// Parse a number, rejecting `nan`, `inf` and overflow: none of them is a
+/// meaningful coordinate, and all of them are plausible text.
+pub(super) fn parse_finite(raw: &str) -> Option<f32> {
+    raw.trim().parse::<f32>().ok().filter(|f| f.is_finite())
+}
+
+fn parse_floats(raw: &str) -> Vec<f32> {
+    raw.split(',').filter_map(parse_finite).collect()
+}
+
+/// Interpret an attribute's text. The original text stays available through
+/// [`RdfNode::get_str`], so guessing "number" here never loses a label.
+fn parse_value(raw: &str) -> AttributeValue {
+    if raw.eq_ignore_ascii_case("flex") {
+        return AttributeValue::Flex;
+    }
+
+    // key:value,key:value
+    if raw.contains(':') && !raw.starts_with('#') && !raw.starts_with('@') {
+        let map: HashMap<String, f32> = raw
+            .split(',')
+            .filter_map(|pair| pair.split_once(':'))
+            .filter_map(|(k, v)| Some((k.trim().to_string(), parse_finite(v)?)))
+            .collect();
+        if !map.is_empty() {
+            return AttributeValue::Object(map);
+        }
+    }
+
+    let numbers: Option<Vec<f32>> = raw.split(',').map(parse_finite).collect();
+    match numbers.as_deref() {
+        Some([x]) => AttributeValue::Float(*x),
+        Some([x, y]) => AttributeValue::Point2D(*x, *y),
+        Some([x, y, z]) => AttributeValue::Point3D(*x, *y, *z),
+        _ => AttributeValue::String(raw.to_string()),
     }
 }
 

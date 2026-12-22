@@ -106,10 +106,7 @@ impl RdfLoader {
         screen: ResolvedTransform,
     ) -> Result<LoadedScene, RdfError> {
         // Parse the file
-        let content = std::fs::read_to_string(path)
-            .map_err(|e| RdfError::Io(format!("{}: {}", path.display(), e)))?;
-
-        let ast = self.parse_content(&content)?;
+        let ast = super::parse_document(&super::read_source(path)?)?;
 
         // Cache for potential hot-reload
         if let Ok(metadata) = std::fs::metadata(path)
@@ -133,20 +130,8 @@ impl RdfLoader {
         content: &str,
         screen: ResolvedTransform,
     ) -> Result<LoadedScene, RdfError> {
-        let ast = self.parse_content(content)?;
+        let ast = super::parse_document(content)?;
         self.convert_and_resolve(ast, screen)
-    }
-
-    /// Parse RDF content to AST
-    fn parse_content(&self, content: &str) -> Result<RdfDocument, RdfError> {
-        use super::lexer::Lexer;
-        use super::parser::Parser;
-
-        let lexer = Lexer::new(content);
-        let tokens: Vec<_> = lexer.collect();
-
-        let mut parser = Parser::new(tokens);
-        parser.parse()
     }
 
     /// Convert AST and resolve to cells
@@ -185,12 +170,13 @@ impl RdfLoader {
     fn extract_metadata(&self, ast: &RdfDocument) -> SceneMetadata {
         let mut metadata = SceneMetadata::default();
 
-        for root in &ast.roots {
-            if root.element == super::ast::ElementClass::Window {
-                metadata.title = root.get_str("title").map(|s| s.to_string());
-                metadata.dimensions = root.get_point("sdims");
-                metadata.background = root.get_str("fill").map(|s| s.to_string());
-            }
+        // The converter renders the first root, so describe that one.
+        if let Some(root) = ast.roots.first()
+            && root.element == super::ast::ElementClass::Window
+        {
+            metadata.title = root.get_str("title").map(|s| s.to_string());
+            metadata.dimensions = root.get_point("sdims");
+            metadata.background = root.get_str("fill").map(|s| s.to_string());
         }
 
         metadata

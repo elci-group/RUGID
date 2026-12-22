@@ -4,7 +4,11 @@
 //! - ::: separates element from attributes
 //! - :: separates attributes
 //! - [value] contains attribute values
-//! - Indentation (tabs) for hierarchy
+//! - ~, {~} and [~] are animation modifiers
+//! - Indentation (tabs, or 4 spaces per level) for hierarchy
+//!
+//! The lexer never fails and always terminates: malformed input becomes an
+//! [`TokenType::Invalid`] token, which the parser reports with its line number.
 
 /// A token produced by the lexer
 #[derive(Debug, Clone, PartialEq)]
@@ -30,7 +34,7 @@ pub enum TokenType {
     OpenBracket,
     /// ] closing bracket
     CloseBracket,
-    /// Value inside brackets
+    /// Value inside brackets, or a bare number after ~
     Value,
     /// { opening brace (for {~})
     OpenBrace,
@@ -38,7 +42,7 @@ pub enum TokenType {
     CloseBrace,
     /// ~ tilde (animation modifier)
     Tilde,
-    /// Indentation (tabs at start of line)
+    /// Indentation level of a line that has content
     Indent,
     /// End of line
     Newline,
@@ -46,27 +50,29 @@ pub enum TokenType {
     Eof,
     /// Comment line (starts with #)
     Comment,
+    /// Malformed input; the token value is the error message
+    Invalid,
 }
 
 /// Lexer state machine
 pub struct Lexer<'a> {
-    _input: &'a str,
     chars: std::iter::Peekable<std::str::Chars<'a>>,
     line: usize,
     column: usize,
     at_line_start: bool,
-    bracket_depth: usize,
+    in_brackets: bool,
 }
 
 impl<'a> Lexer<'a> {
     pub fn new(input: &'a str) -> Self {
+        // Editors on Windows commonly prepend a byte order mark.
+        let input = input.strip_prefix('\u{feff}').unwrap_or(input);
         Self {
-            _input: input,
             chars: input.chars().peekable(),
             line: 1,
             column: 0,
             at_line_start: true,
-            bracket_depth: 0,
+            in_brackets: false,
         }
     }
 
@@ -74,21 +80,31 @@ impl<'a> Lexer<'a> {
         self.chars.peek().copied()
     }
 
+    /// Whether the unread input starts with `prefix`.
+    fn lookahead(&self, prefix: &str) -> bool {
+        let mut rest = self.chars.clone();
+        prefix.chars().all(|expected| rest.next() == Some(expected))
+    }
+
     fn advance(&mut self) -> Option<char> {
-        let ch = self.chars.next();
-        if let Some(c) = ch {
-            if c == '\n' {
-                self.line += 1;
-                self.column = 0;
-                self.at_line_start = true;
-            } else {
-                self.column += 1;
-                if c != '\t' && c != ' ' {
-                    self.at_line_start = false;
-                }
-            }
+        let ch = self.chars.next()?;
+        if ch == '\n' {
+            self.line += 1;
+            self.column = 0;
+            self.at_line_start = true;
+        } else {
+            self.column += 1;
         }
-        ch
+        Some(ch)
+    }
+
+    fn take_while(&mut self, keep: impl Fn(char) -> bool) -> String {
+        let mut taken = String::new();
+        while let Some(c) = self.peek().filter(|c| keep(*c)) {
+            taken.push(c);
+            self.advance();
+        }
+        taken
     }
 
     fn make_token(&self, token_type: TokenType, value: impl Into<String>) -> Token {
@@ -100,187 +116,134 @@ impl<'a> Lexer<'a> {
         }
     }
 
-    fn skip_whitespace_not_indent(&mut self) {
-        while let Some(c) = self.peek() {
-            if c == ' ' && !self.at_line_start {
-                self.advance();
-            } else {
-                break;
-            }
+    /// Consume one character as a token of its own.
+    fn symbol(&mut self, token_type: TokenType) -> Token {
+        let value = self.advance().map(String::from).unwrap_or_default();
+        self.make_token(token_type, value)
+    }
+
+    /// Read leading whitespace. Blank and comment-only lines carry no
+    /// structure, so they produce no indent token however they are indented.
+    fn read_indent(&mut self) -> Option<Token> {
+        let whitespace = self.take_while(|c| c == '\t' || c == ' ');
+        if whitespace.is_empty() || matches!(self.peek(), None | Some('\n' | '\r' | '#')) {
+            return None;
+        }
+
+        let tabs = whitespace.chars().filter(|c| *c == '\t').count();
+        let spaces = whitespace.len() - tabs;
+        // Continuation lines (`::attr[…]`) attach to the line above, so people
+        // align them by eye; only element lines need exact levels.
+        if !spaces.is_multiple_of(4) && self.peek() != Some(':') {
+            return Some(self.make_token(
+                TokenType::Invalid,
+                format!("indented by {spaces} spaces; use tabs or 4 spaces per level"),
+            ));
+        }
+        Some(self.make_token(TokenType::Indent, (tabs + spaces / 4).to_string()))
+    }
+
+    fn read_name(&mut self) -> Token {
+        let name = self.take_while(|c| c.is_alphanumeric() || c == '_' || c == '-');
+        if self.lookahead(":::") {
+            self.make_token(TokenType::Element, name)
+        } else {
+            self.make_token(TokenType::AttributeName, name)
         }
     }
 
-    fn read_indent(&mut self) -> Token {
-        let mut count = 0;
-        while let Some(c) = self.peek() {
-            if c == '\t' {
-                count += 1;
-                self.advance();
-            } else if c == ' ' {
-                // Convert 4 spaces to 1 tab
-                let start = count;
-                while let Some(' ') = self.peek() {
-                    count += 1;
+    /// Read the next token inside `[…]`. Every path either consumes input or
+    /// leaves the brackets, so an unclosed bracket cannot loop.
+    fn read_bracket_content(&mut self) -> Token {
+        match self.peek() {
+            Some(']') => {
+                self.in_brackets = false;
+                self.symbol(TokenType::CloseBracket)
+            }
+            None | Some('\n') => {
+                self.in_brackets = false;
+                self.make_token(
+                    TokenType::Invalid,
+                    "unclosed `[`: expected `]` on this line",
+                )
+            }
+            Some('~') if self.lookahead("~]") => self.symbol(TokenType::Tilde),
+            Some(_) => {
+                let mut value = String::new();
+                let mut depth = 0usize;
+                while let Some(c) = self.peek() {
+                    match c {
+                        '\n' => break,
+                        ']' if depth == 0 => break,
+                        ']' => depth -= 1,
+                        '[' => depth += 1,
+                        _ => {}
+                    }
+                    value.push(c);
                     self.advance();
                 }
-                count = start + (count - start) / 4;
-                break;
-            } else {
-                break;
+                self.make_token(TokenType::Value, value)
             }
         }
-        self.at_line_start = false;
-        self.make_token(TokenType::Indent, count.to_string())
-    }
-
-    fn read_element_or_attribute(&mut self) -> Token {
-        let mut value = String::new();
-        while let Some(c) = self.peek() {
-            if c.is_alphanumeric() || c == '_' {
-                value.push(c);
-                self.advance();
-            } else {
-                break;
-            }
-        }
-
-        // Check if this is followed by ::: (element) or :: (attribute)
-        if self.peek() == Some(':') {
-            // Peek ahead to see if it's ::: or ::
-            let remaining: String = self.chars.clone().take(3).collect();
-            if remaining.starts_with(":::") {
-                self.make_token(TokenType::Element, value)
-            } else {
-                self.make_token(TokenType::AttributeName, value)
-            }
-        } else {
-            self.make_token(TokenType::AttributeName, value)
-        }
-    }
-
-    fn read_value_content(&mut self) -> Token {
-        let mut value = String::new();
-        let mut depth = 0;
-
-        while let Some(c) = self.peek() {
-            if c == '[' {
-                depth += 1;
-                value.push(c);
-                self.advance();
-            } else if c == ']' {
-                if depth == 0 {
-                    break;
-                }
-                depth -= 1;
-                value.push(c);
-                self.advance();
-            } else if c == '\n' {
-                // Values shouldn't span lines typically, but let's allow it or break?
-                // If we break, we might leave the parser in a bad state.
-                // Let's break for now as RDF is line-based.
-                break;
-            } else {
-                value.push(c);
-                self.advance();
-            }
-        }
-
-        self.make_token(TokenType::Value, value)
-    }
-
-    fn read_comment(&mut self) -> Token {
-        let mut value = String::new();
-        while let Some(c) = self.peek() {
-            if c == '\n' {
-                break;
-            }
-            value.push(c);
-            self.advance();
-        }
-        self.make_token(TokenType::Comment, value)
     }
 
     fn next_token(&mut self) -> Option<Token> {
-        // Handle indentation at start of line
+        if self.in_brackets {
+            return Some(self.read_bracket_content());
+        }
+
         if self.at_line_start {
-            if let Some(c) = self.peek() {
-                if c == '\t' || c == ' ' {
-                    return Some(self.read_indent());
-                } else if c == '\n' {
-                    self.advance();
-                    return Some(self.make_token(TokenType::Newline, "\n"));
-                } else if c == '#' {
-                    return Some(self.read_comment());
-                }
-            }
             self.at_line_start = false;
+            if let Some(indent) = self.read_indent() {
+                return Some(indent);
+            }
         }
 
-        // If we are inside brackets, read value content
-        if self.bracket_depth > 0
-            && let Some(c) = self.peek()
-            && c != ']'
-        {
-            return Some(self.read_value_content());
-        }
+        self.take_while(|c| matches!(c, ' ' | '\t' | '\r'));
 
-        self.skip_whitespace_not_indent();
-
-        let c = self.peek()?;
-
-        match c {
-            '#' => Some(self.read_comment()),
+        Some(match self.peek()? {
+            '#' => {
+                let comment = self.take_while(|c| c != '\n');
+                self.make_token(TokenType::Comment, comment)
+            }
             '\n' => {
+                let token = self.make_token(TokenType::Newline, "\n");
                 self.advance();
-                Some(self.make_token(TokenType::Newline, "\n"))
+                token
             }
             ':' => {
-                // Check for ::: or ::
-                self.advance();
-                if self.peek() == Some(':') {
-                    self.advance();
-                    if self.peek() == Some(':') {
-                        self.advance();
-                        Some(self.make_token(TokenType::ElementSeparator, ":::"))
-                    } else {
-                        Some(self.make_token(TokenType::AttributeSeparator, "::"))
-                    }
-                } else {
-                    // Single colon in value context
-                    Some(self.make_token(TokenType::Value, ":"))
+                let colons = self.take_while(|c| c == ':');
+                match colons.len() {
+                    2 => self.make_token(TokenType::AttributeSeparator, colons),
+                    3 => self.make_token(TokenType::ElementSeparator, colons),
+                    _ => self.make_token(
+                        TokenType::Invalid,
+                        format!("`{colons}` is not a separator; use `:::` or `::`"),
+                    ),
                 }
             }
             '[' => {
-                self.advance();
-                self.bracket_depth += 1;
-                Some(self.make_token(TokenType::OpenBracket, "["))
+                self.in_brackets = true;
+                self.symbol(TokenType::OpenBracket)
             }
-            ']' => {
-                self.advance();
-                if self.bracket_depth > 0 {
-                    self.bracket_depth -= 1;
-                }
-                Some(self.make_token(TokenType::CloseBracket, "]"))
+            ']' => self.symbol(TokenType::CloseBracket),
+            '{' => self.symbol(TokenType::OpenBrace),
+            '}' => self.symbol(TokenType::CloseBrace),
+            '~' => self.symbol(TokenType::Tilde),
+            c if c.is_alphabetic() || c == '_' => self.read_name(),
+            c if c.is_ascii_digit() || matches!(c, '-' | '+' | '.') => {
+                let number =
+                    self.take_while(|c| c.is_ascii_digit() || matches!(c, '-' | '+' | '.'));
+                self.make_token(TokenType::Value, number)
             }
-            '{' => {
+            c => {
                 self.advance();
-                Some(self.make_token(TokenType::OpenBrace, "{"))
+                self.make_token(
+                    TokenType::Invalid,
+                    format!("unexpected character `{}`", c.escape_default()),
+                )
             }
-            '}' => {
-                self.advance();
-                Some(self.make_token(TokenType::CloseBrace, "}"))
-            }
-            '~' => {
-                self.advance();
-                Some(self.make_token(TokenType::Tilde, "~"))
-            }
-            _ if c.is_alphabetic() || c == '_' => Some(self.read_element_or_attribute()),
-            _ => {
-                // Skip unknown characters
-                self.advance();
-                self.next_token()
-            }
-        }
+        })
     }
 }
 

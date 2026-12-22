@@ -28,7 +28,7 @@ impl Mask {
 
     /// Sample the mask at a normalized coordinate (0.0-1.0)
     pub fn sample(&self, u: f32, v: f32) -> f32 {
-        if u < 0.0 || u >= 1.0 || v < 0.0 || v >= 1.0 {
+        if !(0.0..1.0).contains(&u) || !(0.0..1.0).contains(&v) {
             return 0.0;
         }
 

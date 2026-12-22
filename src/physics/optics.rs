@@ -317,7 +317,7 @@ fn intersect_triangle(ray: &Ray, v0: Point3D, v1: Point3D, v2: Point3D) -> Optio
     );
     let u = f * s.dot(&h);
 
-    if u < 0.0 || u > 1.0 {
+    if !(0.0..=1.0).contains(&u) {
         return None;
     }
 

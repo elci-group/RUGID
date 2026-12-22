@@ -1,2 +1,6 @@
+# Pinned so that a new Rust release cannot turn CI red on unrelated changes.
+# Bump deliberately; the weekly "latest stable" job says when it is safe.
 [toolchain]
-channel = "stable"
+channel = "1.100.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

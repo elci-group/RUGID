@@ -1,6 +1,9 @@
 //! IronBeam RGD Format
 //!
 //! Native binary format for RUGID assets.
+//!
+//! Only the header is implemented. Documents with content are refused in both
+//! directions, so that nothing can be lost by saving to this format.
 
 use crate::cad::BoundingBox;
 use std::fs::File;
@@ -58,7 +61,22 @@ pub enum RgdError {
     Io(io::Error),
     InvalidMagic,
     InvalidVersion,
+    /// The document has content this version cannot read or write
+    Unsupported(&'static str),
 }
+
+impl std::fmt::Display for RgdError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            RgdError::Io(e) => write!(f, "I/O error: {e}"),
+            RgdError::InvalidMagic => write!(f, "not an RGD file"),
+            RgdError::InvalidVersion => write!(f, "unsupported RGD version"),
+            RgdError::Unsupported(what) => write!(f, "RGD {what} are not implemented yet"),
+        }
+    }
+}
+
+impl std::error::Error for RgdError {}
 
 impl From<io::Error> for RgdError {
     fn from(err: io::Error) -> Self {
@@ -94,14 +112,16 @@ impl RgdDocument {
         }
     }
 
+    /// Write the document. Fails, before touching `path`, if it has meshes.
     pub fn save(&self, path: &Path) -> Result<(), RgdError> {
+        if !self.meshes.is_empty() {
+            return Err(RgdError::Unsupported("meshes"));
+        }
+
         let mut file = File::create(path)?;
 
         // Write header
         file.write_all(bytemuck::bytes_of(&self.header))?;
-
-        // Placeholder for full implementation
-        // Would write chunk table and chunks here
 
         Ok(())
     }
@@ -110,17 +130,77 @@ impl RgdDocument {
         let mut file = File::open(path)?;
 
         // Read and validate header
-        let mut header_bytes = [0u8; 32];
-        file.read_exact(&mut header_bytes)?;
-        let header: RgdHeader = *bytemuck::from_bytes(&header_bytes);
+        let mut header: RgdHeader = bytemuck::Zeroable::zeroed();
+        file.read_exact(bytemuck::bytes_of_mut(&mut header))?;
 
         if &header.magic != b"RUGID\0\0\0" {
             return Err(RgdError::InvalidMagic);
+        }
+        if header.version[0] != 1 {
+            return Err(RgdError::InvalidVersion);
+        }
+        if header.mesh_count != 0 || header.material_count != 0 || header.animation_count != 0 {
+            return Err(RgdError::Unsupported("chunks"));
         }
 
         Ok(Self {
             header,
             meshes: Vec::new(),
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn load_bytes(bytes: &[u8]) -> Result<RgdDocument, RgdError> {
+        let file = tempfile::NamedTempFile::new().unwrap();
+        std::fs::write(file.path(), bytes).unwrap();
+        RgdDocument::load(file.path())
+    }
+
+    #[test]
+    fn test_empty_document_round_trips() {
+        let file = tempfile::NamedTempFile::new().unwrap();
+        RgdDocument::new().save(file.path()).unwrap();
+        let loaded = RgdDocument::load(file.path()).unwrap();
+        assert_eq!(loaded.header.version, [1, 0, 0, 0]);
+    }
+
+    #[test]
+    fn test_saving_meshes_fails_without_touching_the_file() {
+        let mut document = RgdDocument::new();
+        document.meshes.push(RgdMeshChunk {
+            name: "part".into(),
+            vertices: Vec::new(),
+            indices: Vec::new(),
+            bounds: BoundingBox::new(),
+            material_id: 0,
+        });
+        let file = tempfile::NamedTempFile::new().unwrap();
+        std::fs::write(file.path(), "precious").unwrap();
+        assert!(matches!(
+            document.save(file.path()),
+            Err(RgdError::Unsupported(_))
+        ));
+        assert_eq!(std::fs::read(file.path()).unwrap(), b"precious");
+    }
+
+    #[test]
+    fn test_unreadable_files_are_errors() {
+        let mut header = RgdDocument::new().header;
+        header.mesh_count = 1;
+        assert!(matches!(
+            load_bytes(bytemuck::bytes_of(&header)),
+            Err(RgdError::Unsupported(_))
+        ));
+        header.version = [2, 0, 0, 0];
+        assert!(matches!(
+            load_bytes(bytemuck::bytes_of(&header)),
+            Err(RgdError::InvalidVersion)
+        ));
+        assert!(matches!(load_bytes(&[0; 64]), Err(RgdError::InvalidMagic)));
+        assert!(matches!(load_bytes(b"RUGID"), Err(RgdError::Io(_))));
     }
 }

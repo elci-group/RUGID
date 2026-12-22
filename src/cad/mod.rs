@@ -125,10 +125,14 @@ impl CADMesh {
         }
     }
 
-    /// Normalize mesh to fit in a unit cube (-0.5 to 0.5)
+    /// Normalize mesh to fit in a unit cube (-0.5 to 0.5).
+    /// A mesh with no size, such as an empty one, is only centred.
     pub fn normalize(&mut self) {
         self.center_at_origin();
         let scale = 1.0 / self.bounds.max_dimension();
+        if !scale.is_finite() || scale <= 0.0 {
+            return;
+        }
         for v in &mut self.vertices {
             v.x *= scale;
             v.y *= scale;

@@ -15,8 +15,8 @@ scene language, and a renderer that needs no GPU. Its algorithms are mostly
 sound. **What it lacks is any check on whether it works.** The same failure
 appears at every level: something reports success that nobody verified.
 
-- All 16 demo scenes were written in a syntax the parser rejects. The demo
-  script printed "Complete" for each of them.
+- All 16 demo scenes were written in `@ontology`, which RUGID had no parser for.
+  The demo script printed "Complete" for each of them.
 - The CI job called "beta" compiled with stable.
 - The parser dropped 32 of the 59 elements in the project's own template, and
   returned success.
@@ -27,8 +27,8 @@ Adding features on top of this multiplies the problem. So this directive puts
 one rule above the rest, **never report success you have not checked**, and
 orders the work so that existing claims become true before new ones are made.
 
-Wave W1 is done, in pull requests #2 to #6. Section 7 lists the decisions only
-the maintainer can make.
+Wave W1 is done, in pull requests #2 to #6 and #8. Section 7 lists the decisions
+only the maintainer can make.
 
 ## 2. Findings
 
@@ -52,6 +52,8 @@ Severity: **S1** crash, code injection or data loss from ordinary input;
 | Deferred cells lose up to 80% of their motion | S2 | #4 |
 | One document hashes to a different address on nearly every parse | S2 | #5 |
 | Binary STL almost never loads; corrupt ASCII STL loads as zeros | S2 | #5 |
+| RUGID cannot read `@ontology`, the language its demos are written in | S2 | #8 |
+| A scene that lists its elements flat, as Goya's model does, renders empty; 3D shapes with an `origin` are off centre | S2 | #8 |
 | No demo scene loads; `rdf_render` ignores its arguments and exits 0 on failure | S3 | #6 |
 | CI is red on current stable, tests only `--lib`, and never runs beta | S3 | #2 |
 | 7 known vulnerabilities in the lockfile, none reachable from RUGID's own input as far as we can tell (*read*) | S3 | #2 |
@@ -66,6 +68,7 @@ Severity: **S1** crash, code injection or data loss from ordinary input;
 | O-4 | Collision detection exists, but nothing calls it; bodies pass through each other (*read*) | S2 | W2-3 |
 | O-5 | The WGPU backend re-parses the SVG text every frame, loses gradients, and draws every rectangle over every polygon (*read*) | S2 | W3-3 |
 | O-6 | `WgpuPlatform::new` panics on a machine with no usable GPU (*read*) | S2 | W3-2 |
+| O-15 | The WGPU backend reads text positions as percentages of the window, so text from any scene file is misplaced (*read*) | S2 | W3-3 |
 | O-7 | The Gemini client returns placeholder text as a successful answer (*read*) | S2 | W2-6 |
 | O-8 | `FluidSystem::register` adds 100 test particles to every fluid (*read*) | S2 | W2-6 |
 | O-9 | `cornell_box_physics` cannot start: its scene file is XML | S3 | W2-6 |
@@ -83,7 +86,7 @@ names what enforces it.
 | | Rule | Enforced by |
 |---|---|---|
 | **R1** | **Never report success you have not checked.** Unfinished code must return an error or sit behind a feature flag. It must not return `Ok` with a placeholder. Programs must exit non-zero on failure. | Review; `tests/cli.rs` |
-| **R2** | **Input that is not understood is an error**, with a file and line. No skipping, and no silent defaults for a value of the wrong type. | `tests/rdf_parser.rs` |
+| **R2** | **Input that is not understood is an error**, with a file and line. No skipping, and no silent defaults for a value of the wrong type. | `tests/rdf_parser.rs`, `tests/gscene.rs` |
 | **R3** | **Untrusted input has limits** on size, depth and time. Lengths and counts in a file must be checked before they are used to allocate. Scenes, meshes and assets are untrusted. | Random-input test; W4-3 |
 | **R4** | **Text is escaped where it leaves the program.** Only `RawSvg` skips this, and never with text from a file. | `tests/rendering.rs` |
 | **R5** | **The same input gives the same output.** `HashMap` order must not reach output, hashes or scheduling. | Repeat-render tests |
@@ -98,13 +101,14 @@ names what enforces it.
 ### Before a change merges
 
 1. These CI jobs pass: lint and docs on all three feature sets, tests on the
-   pinned toolchain, headless and all-feature builds, minimum Rust version, and
-   supply chain. Beta is advisory.
+   pinned toolchain, headless and all-feature builds, parity with Goya, minimum
+   Rust version, and supply chain. Beta is advisory.
 2. A person has read it and chosen to merge it. Automated review does not count.
 3. Changes to behaviour are described in the PR and in `CHANGELOG.md`.
 4. Changes to drawing include a before and after image.
-5. A change to the RDF language updates the parser tests, the book and
-   `template.rdf` together.
+5. `@ontology` changes in Goya first. RUGID then raises the revision that
+   `tools/goya-parity` is pinned to, and matches it. See
+   [ADR-0001](adr/0001-scene-syntax.md).
 6. A decision that would be expensive to reverse has a record in `docs/adr/`.
 
 ### Before a release
@@ -127,7 +131,7 @@ minor release, with a changelog entry.
 Sizes are relative: **S** is one small PR, **M** is a few, **L** needs a design
 first. They are not time estimates.
 
-### W1: Stop the bleeding (done, #2 to #6)
+### W1: Stop the bleeding (done, #2 to #6 and #8)
 
 **Exit test:** CI is green, no known S1 findings remain, and every shipped scene
 renders.
@@ -142,6 +146,7 @@ renders.
 | W2-4 | Log through `log` | No `println!` in library code. Telemetry is either connected or deleted. | S |
 | W2-5 | Test the untested physics | Each module is checked against known results, such as time dilation at a given speed or momentum before and after. | M |
 | W2-6 | Remove false fronts | O-7, O-8 and O-9 are fixed, and empty `ironbeam` modules are deleted. | S |
+| W2-7 | Teach `@ontology` | The book and the design guide use it, and cover `:::` only for 3D models. | M |
 
 **Exit test:** no open S2 findings except those assigned to W3. RGD-DIR-001's
 Phase 1 may then begin.
@@ -167,13 +172,13 @@ has to be written twice, once as SVG and once as code that parses that SVG.
 |---|---|---|---|
 | W4-1 | Define the public API | Internals are private, public items are documented, and CI detects breaking changes. | L |
 | W4-2 | Release 0.2.0 | It is tagged, with release notes, and passes the release gate. | S |
-| W4-3 | Fuzz continuously | Scheduled jobs fuzz the RDF and STL readers and keep what they find as test cases. | M |
+| W4-3 | Fuzz continuously | Scheduled jobs fuzz the scene and STL readers and keep what they find as test cases. | M |
 | W4-4 | Set performance budgets | CI fails when a benchmark regresses beyond an agreed margin. | M |
 | W4-5 | Measure coverage | There is a baseline, and it may not fall. | S |
 
 ## 6. Security
 
-- **What is untrusted:** RDF scenes, STL and RGD files, and `.blend` files.
+- **What is untrusted:** scene files in either syntax, STL and RGD files, and `.blend` files.
 - **What an attacker could want:** to crash or hang a program that loads a scene,
   or to run script in the browser of whoever views the SVG.
 - **Report problems** as described in [`SECURITY.md`](../SECURITY.md).
@@ -185,11 +190,11 @@ has to be written twice, once as SVG and once as code that parses that SVG.
 
 | | Decision | Recommendation |
 |---|---|---|
-| **D1** | Is `element:::attr[value]` the RDF syntax? Three were in use. | Yes. See [ADR-0001](adr/0001-rdf-syntax.md). |
+| **D1** | Which scene syntax is RUGID's? Three were in use. | **Decided 2026-12-22:** `@ontology`, as Goya defines it. See [ADR-0001](adr/0001-scene-syntax.md). |
 | **D2** | Protect `master`? Anyone with write access can push to it today, and CI does not block merging. | Yes. Require the CI jobs now. Require an approval only once there is a second reviewer, because GitHub does not let authors approve their own pull requests. |
 | **D3** | Turn on private vulnerability reporting? It is off, and `SECURITY.md` relies on it. | Yes, before merging this document. |
 | **D4** | What is the core product? The repository holds a UI framework, a physics engine, a CAD importer, an IDE and a Vulkan driver layer. | The scene language, layout and headless renderer. Put `ironbeam`, `rgpum`, `imbm` and `ocrs` behind an `experimental` feature. |
-| **D5** | May agents write to this repository? `.elci/project.toml` says `agent_write_authority = false`, but this work was prepared by an agent at the maintainer's request. | Allow agents to open PRs, and keep merging for people. Record that in the manifest. |
+| **D5** | May agents write to this repository? `.elci/project.toml` says `agent_write_authority = false`, but this work was prepared by an agent at the maintainer's request. | **Decided 2026-12-22:** agents may open PRs. People merge them. Still to do: record that in the manifest. |
 | **D6** | Which manifest is right? `.elci/project.toml` says *experiment* and *prototype*. `ELCI.toml` says *research* and *M1*, and that there is no library. | Reconcile them. |
 
 ## 8. Risks
@@ -210,3 +215,4 @@ wave, re-run every claim in section 2 and record the date here.
 | Date | Checked |
 |---|---|
 | 2026-12-22 | All findings, against `1660da7` and the W1 branches |
+| 2026-12-22 | `@ontology` parity, against Goya `25beda9` |

@@ -24,8 +24,8 @@ cargo deny check     # cargo install cargo-deny
 
 - A fix needs a test that fails without it.
 - A change to drawing needs a before and after image.
-- A change to the RDF language updates `tests/rdf_parser.rs`, the book and
-  `template.rdf`.
+- `@ontology` is defined by Goya, so changes to it start there. After any change to
+  `src/gscene`, run `tools/goya-parity/run.sh`.
 - Add a line to `CHANGELOG.md` if users will notice the change.
 
 ## Where things are tested
@@ -33,7 +33,9 @@ cargo deny check     # cargo install cargo-deny
 | File | Covers |
 |---|---|
 | `src/**` | Units, next to the code |
-| `tests/rdf_parser.rs` | What the scene language accepts and rejects |
+| `tests/rdf_parser.rs` | What RDF accepts and rejects |
+| `tests/gscene.rs` | `@ontology` scenes, from source to picture |
+| `tools/goya-parity` | That RUGID and Goya read `@ontology` alike |
 | `tests/rendering.rs` | What a scene looks like as SVG |
 | `tests/scenes.rs` | Every shipped scene and documented example |
 | `tests/cli.rs` | `rdf_render` |

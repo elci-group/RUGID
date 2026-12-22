@@ -107,6 +107,22 @@ jobs:
       - name: Build with all features
         run: cargo build --locked --all-features
 
+  goya-parity:
+    name: "@ontology parity with Goya"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: tools/goya-parity
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y $APT_PACKAGES
+      # The Goya revision is pinned in the script.
+      - run: tools/goya-parity/run.sh
+
   msrv:
     name: minimum supported Rust
     runs-on: ubuntu-latest

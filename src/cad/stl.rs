@@ -186,8 +186,8 @@ fn binary_mesh(data: &[u8]) -> Result<CADMesh, STLError> {
         .unwrap_or("binary_stl");
     let mut mesh = CADMesh::new(name);
 
-    let triangles = data[BINARY_PREAMBLE..].chunks_exact(BINARY_TRIANGLE);
-    for (index, triangle) in triangles.take(count as usize).enumerate() {
+    let (triangles, _) = data[BINARY_PREAMBLE..].as_chunks::<BINARY_TRIANGLE>();
+    for (index, triangle) in triangles.iter().take(count as usize).enumerate() {
         let vector = |n: usize| {
             let component = |axis: usize| {
                 let at = n * 12 + axis * 4;

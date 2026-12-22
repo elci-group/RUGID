@@ -1,97 +1,53 @@
-# RDF Demo Suite - README
+# Demos
 
-## Overview
+Each scene here renders with no display or GPU. CI renders all of them on every
+change (`tests/scenes.rs`), and checks with Goya's own parser that they are valid
+(`tools/goya-parity`).
 
-This directory contains 20 progressive .rdf demonstration files showcasing RUGID's capabilities.
-
-## Demo Categories
-
-### Foundation (01-03)
-- `01_hello_world.rdf` - Basic ontology and text rendering
-- `02_nested_boxes.rdf` - Cell hierarchy and relative positioning
-- `03_grid_layout.rdf` - Spatial organization and layout
-
-### Geometry (04-06)
-- `04_basic_cube.rdf` - First 3D shape with orthographic projection
-- `05_platonic_solids.rdf` - All basic 3D primitives
-- `06_complex_geometry.rdf` - Advanced meshes (Jabulani ball)
-
-### Motion & Animation (07-10)
-- `07_rotating_cube.rdf` - Basic animation system
-- `08_multi_rotation.rdf` - Multiple simultaneous animations
-- `09_morphism.rdf` - Shape transformation
-- `10_text_morphism.rdf` - Text typewriter effects
-
-### Physics (11-12)
-- `11_collision.rdf` - Collision detection and bounce physics
-- `12_cornell_box.rdf` - Full 3D physics simulation
-
-### Advanced Features (13-15)
-- `13_cad_modeling.rdf` - CAD-like precision design
-- `14_surface_differential.rdf` - Advanced surface rendering
-- `15_filters.rdf` - Visual filters and post-processing
-
-### Showcase Applications (16-20)
-- `16_calculator.rdf` - Interactive calculator application
-- `17_media_player.rdf` - Complex media player UI
-- `18_f1_telemetry.rdf` - Real-time F1 data visualization
-- `19_windowed_shapes.rdf` - Multi-window capabilities
-- `20_motion_3d.rdf` - Complete 3D showcase
-
-## Running Demos
-
-### Single Demo
 ```bash
-cargo run --bin rdf_render -- demos/rdf/01_hello_world.rdf
+# One scene
+cargo run --no-default-features --bin rdf_render -- demos/rdf/16_calculator.gscene --size 400x600
+
+# All of them, to output/demos/
+demos/run_quick_demo.sh
 ```
 
-### Quick Demo (1 minute)
-```bash
-./run_quick_demo.sh
-```
+`rdf_render --help` lists the options. `--frames N` renders a later moment of a
+moving scene. `--check` reports errors, and anything that has no effect in RUGID,
+without writing a file.
 
-### Full Suite (8 minutes)
-```bash
-./run_full_suite.sh
-```
+The scenes are written in [`@ontology`](../../docs/ontology_scenes.md), the language
+RUGID shares with Goya. The 3D shapes in `models/` are RDF, which is what
+`@spatial.model` refers to. For a complete RDF scene, see
+[`template.rdf`](../../template.rdf).
 
-## Demo Times
+| Scene | Shows |
+|---|---|
+| `01_hello_world` | A cell with text |
+| `02_nested_boxes` | Sizes relative to the parent, and strokes |
+| `03_grid_layout` | Positions in points |
+| `04_basic_cube` | A still 3D model |
+| `05_platonic_solids` | Several models side by side |
+| `06_complex_geometry` | A many-faced shape, turning |
+| `07_rotating_cube` | Rotation speeds |
+| `08_multi_rotation` | Rotation about different axes |
+| `16_calculator` | A complete interface with buttons |
+| `17_media_player` | Nested panels |
 
-- Foundation: 15 seconds (3 demos)
-- Geometry: 19 seconds (3 demos)
-- Motion: 48 seconds (4 demos)
-- Physics: 35 seconds (2 demos)
-- Advanced: 32 seconds (3 demos)
-- Showcase: 150 seconds (5 demos)
+Numbers are kept from the original plan, so there are gaps.
 
-**Total:** ~6-8 minutes for complete suite
+## Proposed scenes
 
-## Feature Coverage
+`proposed/` holds six scenes that need features neither RUGID nor Goya has, so they
+do not load. They are kept as a record of what the language could grow into:
 
-27 RUGID features demonstrated across 20 demos:
-- Ontology declaration ✓
-- Cell hierarchy ✓
-- 3D shapes (6 types) ✓
-- Animations ✓
-- Physics simulation ✓
-- Text rendering ✓
-- Filters & effects ✓
-- Interactive UI ✓
-- And more...
+| Scene | Needs |
+|---|---|
+| `09_morphism` | Keyframes over shape type, size and color |
+| `10_text_morphism` | Text reveal and keyframed text size |
+| `11_collision` | Physics bodies and collision response |
+| `12_cornell_box` | A camera, and planes placed in 3D |
+| `15_filters` | Filter effects |
+| `20_motion_3d` | A camera, cylinders, and keyframed position |
 
-## Validation
-
-Each demo includes validation criteria:
-- RDF parses correctly
-- All elements render
-- Animations run at 60 FPS
-- Visual output matches specification
-
-## Next Steps
-
-1. Implement remaining demos (05-20)
-2. Create demo runner script
-3. Record full suite video
-4. Build interactive demo selector
-
-Created: 2025-12-18
+New syntax has to be agreed in Goya first, since Goya defines the language.

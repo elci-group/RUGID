@@ -1,0 +1,4 @@
+# 0.6 degrees per frame is one turn every 10 seconds at 60 fps.
+window:::title[Spinning jabulani]
+    pane:::id[stage]
+        shape3d:::id[jabulani]::type[jabulani]::size[0.6]::rotatex[0.6]::rotatey[0.6]::rotatez[0.6]

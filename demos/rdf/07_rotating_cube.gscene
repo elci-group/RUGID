@@ -1,0 +1,13 @@
+// The model sets the speed. Render a later moment with --frames 60.
+@ontology rotating_cube {
+    @cell viewport {
+        id: "viewport"
+        fill: #000000
+
+        @spatial.model {
+            source: "models/spinning_cube.rdf"
+            observation { domain: spherical; interaction: orbit }
+            rendering { strategy: hybrid; fallback: live }
+        }
+    }
+}

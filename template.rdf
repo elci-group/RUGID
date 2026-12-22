@@ -220,8 +220,8 @@ window:::title[RUGID Player]::sdims[100,100]
 			text:::parent[menu_file]::value[File]::size[0.5]::color[#cccccc]::align[center]::baseline[middle]
 		widget:::id[menu_view]::parent[menubar]::extent[0.05,1.0]::fill[#1e1e1e]
 			text:::parent[menu_view]::value[View]::size[0.5]::color[#cccccc]::align[center]::baseline[middle]
-		widget:::id[spacer1]::parent[menubar]::extent[flex,1.0]
-		widget:::id[search]::parent[menubar]::extent[0.2,0.8]::fill[#3c3c3c]::radius[0.4]::origin[0,0.1]
+		# origin takes a widget out of the stack and places it in the parent directly
+		widget:::id[search]::parent[menubar]::origin[0.79,0.1]::extent[0.2,0.8]::fill[#3c3c3c]::radius[0.4]
 			text:::parent[search]::value[Search...]::size[0.4]::color[#808080]::align[start]
 
 	# Left sidebar - vertical stack  
@@ -247,5 +247,5 @@ window:::title[RUGID Player]::sdims[100,100]
 			text:::parent[btn_play]::value[▶]::size[0.5]::color[#ffffff]::align[center]::baseline[middle]
 		widget:::id[btn_next]::parent[transport]::extent[0.08,1.0]
 			text:::parent[btn_next]::value[⏭]::size[0.5]::color[#ffffff]::align[center]::baseline[middle]
-		widget:::id[progress_bar]::parent[transport]::extent[flex,0.3]::fill[#3c3c3c]::radius[0.5]::origin[0,0.35]
-		widget:::id[volume]::parent[transport]::extent[0.1,0.3]::fill[#3c3c3c]::radius[0.5]::origin[0,0.35]
+		widget:::id[progress_bar]::parent[transport]::origin[0.26,0.35]::extent[0.6,0.3]::fill[#3c3c3c]::radius[0.5]
+		widget:::id[volume]::parent[transport]::origin[0.88,0.35]::extent[0.1,0.3]::fill[#3c3c3c]::radius[0.5]

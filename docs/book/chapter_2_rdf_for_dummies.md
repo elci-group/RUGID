@@ -47,7 +47,7 @@ In this example:
 
 ### `window`
 The root of your application.
-- **Attributes**: `title`, `sdims` (screen dimensions, mostly for initial setup).
+- **Attributes**: `title`, `sdims` (screen dimensions, mostly for initial setup), `fill` (background color).
 - **Example**: `window:::title[RUGID Demo]`
 
 ### `pane`
@@ -68,8 +68,9 @@ Renders text.
 
 ### `shape3d`
 A 3D object.
-- **Attributes**: `type` (cube, sphere, mercedes), `pos` (x,y,z), `rot` (x,y,z), `scale`.
-- **Example**: `shape3d:::type[sphere]::pos[0,0,-5]`
+- **Attributes**: `type` (cube, pyramid, tetrahedron, octahedron, torus, sphere, jabulani, ...), `size` (fraction of the cell's shorter side), `origin`, `extent`, `opacity`, `rotatex`/`rotatey`/`rotatez` (degrees per frame), `orbit`.
+- **Example**: `shape3d:::type[cube]::size[0.4]::rotatey[1.5]`
+- The shape is drawn in the middle of its cell.
 
 ## 4. Attributes in Detail
 
@@ -124,6 +125,7 @@ window:::title[RDF Demo]::sdims[100,100,100]
 
 ## Troubleshooting
 
+- **Something wrong?** Run `cargo run --bin rdf_render -- your_scene.rdf --check`. Mistakes are reported with their line number.
 - **Empty Screen?** Check if your elements have `fill` or content. A transparent pane is invisible.
-- **Wrong Layout?** Check indentation. One wrong space can detach a child from its parent.
+- **Wrong Layout?** Check attribute names. A misspelled one is ignored.
 - **Parsing Errors?** Ensure you use `[` and `]` for values. `origin[0,0]` is correct. `origin=0,0` is wrong.

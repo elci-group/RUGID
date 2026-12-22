@@ -1,0 +1,3 @@
+window:::title[Tumbling tetrahedron]
+    pane:::id[stage]
+        shape3d:::id[tetrahedron]::type[tetrahedron]::size[0.5]::rotatex[0.5]::rotatey[1]

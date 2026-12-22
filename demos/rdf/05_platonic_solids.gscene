@@ -1,0 +1,41 @@
+// Three of the five platonic solids. RUGID draws an icosahedron or a
+// dodecahedron as a ball until they have geometry of their own.
+@ontology platonic_solids {
+    @cell row {
+        id: "row"
+        fill: #1a1a2a
+
+        @cell tetrahedron {
+            id: "tetrahedron"
+            position_p: (0, 0)
+            extent_p: (0.3333, 1)
+            @spatial.model {
+                source: "models/tumbling_tetrahedron.rdf"
+                observation { domain: spherical; interaction: orbit }
+                rendering { strategy: hybrid; fallback: live }
+            }
+        }
+
+        @cell cube {
+            id: "cube"
+            position_p: (0.3333, 0)
+            extent_p: (0.3333, 1)
+            @spatial.model {
+                source: "models/tumbling_cube.rdf"
+                observation { domain: spherical; interaction: orbit }
+                rendering { strategy: hybrid; fallback: live }
+            }
+        }
+
+        @cell octahedron {
+            id: "octahedron"
+            position_p: (0.6667, 0)
+            extent_p: (0.3333, 1)
+            @spatial.model {
+                source: "models/tumbling_octahedron.rdf"
+                observation { domain: spherical; interaction: orbit }
+                rendering { strategy: hybrid; fallback: live }
+            }
+        }
+    }
+}

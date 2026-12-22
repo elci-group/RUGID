@@ -1,0 +1,51 @@
+// Four shapes, each turning about a different axis. Try --size 1200x400.
+@ontology multi_rotation {
+    @cell row {
+        id: "row"
+        fill: #0a0a1a
+
+        @cell tetrahedron {
+            id: "tetrahedron"
+            position_p: (0, 0)
+            extent_p: (0.25, 1)
+            @spatial.model {
+                source: "models/spinning_tetrahedron.rdf"
+                observation { domain: spherical; interaction: orbit }
+                rendering { strategy: hybrid; fallback: live }
+            }
+        }
+
+        @cell cube {
+            id: "cube"
+            position_p: (0.25, 0)
+            extent_p: (0.25, 1)
+            @spatial.model {
+                source: "models/turning_cube.rdf"
+                observation { domain: spherical; interaction: orbit }
+                rendering { strategy: hybrid; fallback: live }
+            }
+        }
+
+        @cell octahedron {
+            id: "octahedron"
+            position_p: (0.5, 0)
+            extent_p: (0.25, 1)
+            @spatial.model {
+                source: "models/spinning_octahedron.rdf"
+                observation { domain: spherical; interaction: orbit }
+                rendering { strategy: hybrid; fallback: live }
+            }
+        }
+
+        @cell pyramid {
+            id: "pyramid"
+            position_p: (0.75, 0)
+            extent_p: (0.25, 1)
+            @spatial.model {
+                source: "models/spinning_pyramid.rdf"
+                observation { domain: spherical; interaction: orbit }
+                rendering { strategy: hybrid; fallback: live }
+            }
+        }
+    }
+}

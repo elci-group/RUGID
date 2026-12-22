@@ -1,0 +1,62 @@
+// position and extent are in points, from the parent's top left.
+@ontology grid_layout {
+    @cell container {
+        id: "container"
+        extent: (800, 600)
+        fill: #1a1a1a
+
+        @cell square_1 {
+            id: "square_1"
+            position: (125, 125)
+            extent: (150, 150)
+            fill: #ff0000
+            stroke: #ffffff
+            stroke-width: 2
+        }
+
+        @cell square_2 {
+            id: "square_2"
+            position: (325, 125)
+            extent: (150, 150)
+            fill: #00ff00
+            stroke: #ffffff
+            stroke-width: 2
+        }
+
+        @cell square_3 {
+            id: "square_3"
+            position: (525, 125)
+            extent: (150, 150)
+            fill: #0000ff
+            stroke: #ffffff
+            stroke-width: 2
+        }
+
+        @cell square_4 {
+            id: "square_4"
+            position: (125, 325)
+            extent: (150, 150)
+            fill: #ffff00
+            stroke: #ffffff
+            stroke-width: 2
+        }
+
+        @cell square_5 {
+            id: "square_5"
+            position: (325, 325)
+            extent: (150, 150)
+            fill: #ff00ff
+            stroke: #ffffff
+            stroke-width: 2
+        }
+
+        @cell square_6 {
+            id: "square_6"
+            position: (525, 325)
+            extent: (150, 150)
+            fill: #00ffff
+            stroke: #ffffff
+            stroke-width: 2
+        }
+    }
+}

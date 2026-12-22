@@ -1,0 +1,13 @@
+// The Jabulani ball: a sphere built from thermally bonded panels.
+@ontology complex_geometry {
+    @cell viewport {
+        id: "viewport"
+        fill: #0d1117
+
+        @spatial.model {
+            source: "models/spinning_jabulani.rdf"
+            observation { domain: spherical; interaction: orbit }
+            rendering { strategy: hybrid; fallback: live }
+        }
+    }
+}

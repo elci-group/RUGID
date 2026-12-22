@@ -1,25 +1,27 @@
 #!/bin/bash
-# RUGID RDF Demo Suite Runner
-# Quick demo sequence (1 minute)
+# Render every demo to output/demos/. Stops at the first failure.
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-echo "=== RUGID RDF Quick Demo (1 minute) ==="
-echo ""
+# Some demos are designed for a particular window shape.
+size_of() {
+    case "$1" in
+        08_multi_rotation) echo 1200x400 ;;
+        16_calculator) echo 400x600 ;;
+        17_media_player) echo 1200x800 ;;
+        *) echo 800x600 ;;
+    esac
+}
 
-demos=(
-    "01_hello_world.rdf:5"
-    "07_rotating_cube.rdf:12"
-    "05_platonic_solids.rdf:8"
-)
+cargo build --quiet --no-default-features --bin rdf_render
+mkdir -p output/demos
 
-for demo_spec in "${demos[@]}"; do
-    IFS=':' read -r demo duration <<< "$demo_spec"
-    echo "▶ Running: $demo (${duration}s)"
-    cargo run --quiet --bin rdf_render -- "demos/rdf/$demo" &
-    PID=$!
-    sleep "$duration"
-    kill $PID 2>/dev/null
-    echo "✓ Complete"
-    echo ""
+count=0
+for scene in demos/rdf/*.gscene; do
+    name=$(basename "$scene" .gscene)
+    # Frame 20 shows the 3D shapes turned, rather than face on.
+    cargo run --quiet --no-default-features --bin rdf_render -- "$scene" \
+        --size "$(size_of "$name")" --frames 20 --output "output/demos/$name.svg"
+    count=$((count + 1))
 done
-
-echo "=== Quick Demo Complete ==="
+echo "Rendered $count demos to output/demos/"

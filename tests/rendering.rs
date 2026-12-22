@@ -290,3 +290,61 @@ fn a_failed_load_keeps_the_current_scene() {
     assert!(runtime.load_rdf_string("window:::title[broken").is_err());
     assert_eq!(runtime.tick(), before);
 }
+
+#[test]
+fn a_flat_scene_is_joined_by_parent() {
+    let flat = "window:::title[W]\n\
+        pane:::id[p]::parent[W]::origin[0,0]::extent[1.0,1.0]::fill[#0a101d]\n\
+        widget:::id[w]::parent[p]::origin[0.25,0.5]::extent[0.5,0.25]::fill[#ff0000]\n\
+        widget:::id[lost]::parent[nobody]::fill[#00ff00]\n\
+        window:::title[Other]::parent[W]::fill[#0000ff]\n";
+    let svg = render(flat);
+    let doc = parse(&svg);
+    assert_eq!(bounds(rect(&doc, "#0a101d")), [0.0, 0.0, 800.0, 600.0]);
+    assert_eq!(bounds(rect(&doc, "#ff0000")), [200.0, 300.0, 400.0, 150.0]);
+    assert!(!svg.contains("#00ff00") && !svg.contains("#0000ff"));
+}
+
+#[test]
+fn a_flat_scene_cannot_nest_without_limit() {
+    let mut source = String::from("window:::title[0]\n");
+    for i in 1..50_000 {
+        source += &format!("pane:::id[{i}]::parent[{}]\n", i - 1);
+    }
+    let mut runtime = Runtime::new(1, Box::new(HeadlessPlatform::new()));
+    let error = runtime.load_rdf_string(&source).unwrap_err().to_string();
+    assert!(error.contains("nested more than"), "{error}");
+}
+
+#[test]
+fn the_origin_of_a_3d_shape_is_its_center() {
+    let center = |attributes: &str| {
+        let svg = render(&in_pane(&[&format!(
+            "shape3d:::type[octahedron]::size[0.3]{attributes}"
+        )]));
+        let points: Vec<(f32, f32)> = elements(&parse(&svg), "polygon")
+            .iter()
+            .flat_map(|polygon| polygon.attribute("points").unwrap().split_whitespace())
+            .map(|point| {
+                let (x, y) = point.split_once(',').unwrap();
+                (x.parse().unwrap(), y.parse().unwrap())
+            })
+            .collect();
+        let middle = |values: Vec<f32>| {
+            (values.iter().copied().fold(f32::MAX, f32::min)
+                + values.iter().copied().fold(f32::MIN, f32::max))
+                / 2.0
+        };
+        (
+            middle(points.iter().map(|p| p.0).collect()).round(),
+            middle(points.iter().map(|p| p.1).collect()).round(),
+        )
+    };
+    assert_eq!(center(""), (400.0, 300.0));
+    assert_eq!(center("::origin[0.5,0.5]"), (400.0, 300.0));
+    assert_eq!(center("::origin[0.25,0.75]"), (200.0, 450.0));
+    assert_eq!(
+        center("::origin[0.25,0.5]::extent[0.5,0.5]"),
+        (200.0, 300.0)
+    );
+}

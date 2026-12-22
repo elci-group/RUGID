@@ -1,0 +1,3 @@
+window:::title[Turning cube]
+    pane:::id[stage]
+        shape3d:::id[cube]::type[cube]::size[0.5]::rotatey[2]

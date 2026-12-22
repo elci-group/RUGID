@@ -24,21 +24,9 @@ impl RdfConverter {
     }
 
     pub fn convert(&self, doc: RdfDocument) -> Result<OntologicalNode, RdfError> {
-        if doc.roots.is_empty() {
-            return Err(RdfError::Conversion("No root elements found".to_string()));
-        }
-
-        // For now, return the first window as root
-        // In a multi-window scenario, we'd need a different approach
-        if let Some(ignored) = doc.roots.get(1) {
-            log::warn!(
-                "RDF: only the first of {} root elements is used (line {} onwards is ignored)",
-                doc.roots.len(),
-                ignored.line
-            );
-        }
+        let root = join_roots(doc.roots)?;
         let mut converter = RdfConverter::new();
-        converter.convert_node(&doc.roots[0], None)
+        converter.convert_node(&root, None)
     }
 
     fn convert_node(
@@ -270,10 +258,14 @@ impl RdfConverter {
         // Set opacity
         shape_node.local_space.opacity = opacity;
 
-        // Handle origin for positioning
+        // Unlike a pane's, a shape's origin is its center, as in Goya.
         if let Some((ox, oy)) = point(node, "origin")? {
-            shape_node.local_space.origin_s = ox;
-            shape_node.local_space.origin_p = oy;
+            let half = |extent: &RelativeSize| match extent {
+                RelativeSize::Percent(fraction) => fraction / 2.0,
+                RelativeSize::Flex(_) | RelativeSize::Aspect(_) => 0.5,
+            };
+            shape_node.local_space.origin_s = ox - half(&shape_node.local_space.extent_s);
+            shape_node.local_space.origin_p = oy - half(&shape_node.local_space.extent_p);
             shape_node.position_mode = crate::ontology::PositionMode::Absolute;
         }
 
@@ -382,6 +374,62 @@ fn parse_extent(raw: &str) -> Option<RelativeSize> {
 
 /// Resolve `extent[w,h]`, `extent[flex]`, `extent_s[w]` and `extent_p[h]` to
 /// (primary, secondary) = (height, width). `extent` wins if both are given.
+/// Scenes may be written flat, with each element naming its `parent`. Move every
+/// root that names an element in the first one to where it belongs.
+fn join_roots(roots: Vec<RdfNode>) -> Result<RdfNode, RdfError> {
+    let mut roots = roots.into_iter();
+    let mut first = roots
+        .next()
+        .ok_or_else(|| RdfError::Conversion("No root elements found".to_string()))?;
+    if roots.len() == 0 {
+        return Ok(first);
+    }
+
+    // The child indices that lead to each named element
+    let mut paths = HashMap::new();
+    record_paths(&first, &mut Vec::new(), &mut paths);
+    for node in roots {
+        let parent = node.get_str("parent").and_then(|name| paths.get(name));
+        let Some(path) = parent.filter(|_| node.element != ElementClass::Window) else {
+            log::warn!(
+                "RDF: line {} is not part of the first window, so it is not used",
+                node.line
+            );
+            continue;
+        };
+        if path.len() + 1 >= super::MAX_DEPTH {
+            return Err(RdfError::Validation(
+                format!("elements are nested more than {} deep", super::MAX_DEPTH),
+                node.line,
+            ));
+        }
+
+        let mut path = path.clone();
+        let parent = path.iter().fold(&mut first, |at, i| &mut at.children[*i]);
+        path.push(parent.children.len());
+        record_paths(&node, &mut path, &mut paths);
+        parent.children.push(node);
+    }
+    Ok(first)
+}
+
+fn record_paths(node: &RdfNode, path: &mut Vec<usize>, paths: &mut HashMap<String, Vec<usize>>) {
+    let key = match node.element {
+        ElementClass::Window => "title",
+        _ => "id",
+    };
+    if let Some(name) = node.get_str(key) {
+        paths
+            .entry(name.to_string())
+            .or_insert_with(|| path.clone());
+    }
+    for (i, child) in node.children.iter().enumerate() {
+        path.push(i);
+        record_paths(child, path, paths);
+        path.pop();
+    }
+}
+
 fn parse_extents(node: &RdfNode) -> Result<(RelativeSize, RelativeSize), RdfError> {
     let axis = |key: &str| match node.attributes.get(key) {
         None | Some(AttributeValue::Animation(_)) => Ok(RelativeSize::Percent(1.0)),

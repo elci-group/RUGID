@@ -76,7 +76,7 @@ A 3D object.
 
 ### Geometry (`origin`, `extent`)
 RUGID uses **Relative Coordinates**.
-- `origin[x,y]`: Position relative to parent top-left. `0.0` is 0%, `1.0` is 100%.
+- `origin[x,y]`: Position relative to parent top-left. `0.0` is 0%, `1.0` is 100%. For a `shape3d` it is where the center goes.
 - `extent[w,h]`: Size relative to parent size.
   - `extent[0.5, 0.5]`: 50% width, 50% height.
   - `extent[flex, 1.0]`: Fills remaining width, 100% height.

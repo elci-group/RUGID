@@ -1,0 +1,16 @@
+// fill is always a background. Text is in the host's colour.
+@ontology hello_world {
+    @cell root {
+        id: "root"
+        extent: (800, 600)
+        fill: #1a1a1a
+
+        @cell greeting {
+            id: "greeting"
+            position: (240, 260)
+            extent: (400, 80)
+            text: "Hello, RUGID!"
+            text-size: 48
+        }
+    }
+}

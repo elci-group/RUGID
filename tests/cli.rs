@@ -74,6 +74,17 @@ fn failures_are_reported_in_the_exit_status() {
 }
 
 #[test]
+fn check_lists_what_has_no_effect() {
+    let dir = workspace();
+    let scene = "@ontology s {\n  @interaction go { }\n  @cell c { fill: #fff }\n}\n";
+    std::fs::write(dir.path().join("s.gscene"), scene).unwrap();
+    let output = rdf_render(dir.path(), &["s.gscene", "--check"]);
+    assert!(output.status.success());
+    let message = String::from_utf8(output.stdout).unwrap();
+    assert!(message.contains("s.gscene:2: @interaction go"), "{message}");
+}
+
+#[test]
 fn check_writes_nothing() {
     let dir = workspace();
     let output = rdf_render(dir.path(), &["scene.rdf", "--check"]);

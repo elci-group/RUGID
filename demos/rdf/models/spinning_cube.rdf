@@ -1,0 +1,4 @@
+# Speeds are in degrees per frame: 1.5 is one turn every 4 seconds at 60 fps.
+window:::title[Spinning cube]
+    pane:::id[stage]
+        shape3d:::id[cube]::type[cube]::size[0.4]::rotatex[1.5]::rotatey[1.5]

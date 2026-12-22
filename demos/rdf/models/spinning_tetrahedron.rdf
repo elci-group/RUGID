@@ -1,0 +1,3 @@
+window:::title[Spinning tetrahedron]
+    pane:::id[stage]
+        shape3d:::id[tetrahedron]::type[tetrahedron]::size[0.5]::rotatex[2]

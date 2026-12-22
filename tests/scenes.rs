@@ -1,9 +1,11 @@
 //! Every scene and every complete example the project ships must work. The
-//! demos were once all written in a syntax the parser had never supported, and
+//! demos were once all written in a syntax that RUGID could not read, and
 //! nothing noticed.
 
+use rugid::gscene::BACKGROUND;
+use rugid::ontology::ResolvedTransform;
 use rugid::platform::HeadlessPlatform;
-use rugid::rdf::parse_string;
+use rugid::rdf::{LoadedScene, RdfError, RdfLoader, parse_string};
 use rugid::runtime::Runtime;
 use std::path::{Path, PathBuf};
 
@@ -21,12 +23,14 @@ fn files(dir: &str, extension: &str) -> Vec<PathBuf> {
     files
 }
 
-/// Render `source` and check that something is visible within the canvas.
-fn check_scene(name: &str, source: &str) {
+fn load(scene: &Path) -> Result<LoadedScene, RdfError> {
+    RdfLoader::new().load(scene, ResolvedTransform::new(0.0, 0.0, 800.0, 600.0))
+}
+
+/// Render a scene and check that something is visible within the canvas.
+fn check_scene(name: &str, load: impl FnOnce(&mut Runtime) -> Result<(), RdfError>) {
     let mut runtime = Runtime::new(1, Box::new(HeadlessPlatform::new()));
-    runtime
-        .load_rdf_string(source)
-        .unwrap_or_else(|e| panic!("{name}: {e}"));
+    load(&mut runtime).unwrap_or_else(|e| panic!("{name}: {e}"));
     let svg = runtime.tick();
     let doc = roxmltree::Document::parse(&svg).unwrap_or_else(|e| panic!("{name}: {e}"));
 
@@ -38,6 +42,7 @@ fn check_scene(name: &str, source: &str) {
         "text" => node.text().is_some_and(|text| !text.trim().is_empty()),
         "rect" => {
             node.attribute("fill") != Some("none")
+                && node.attribute("fill") != Some(BACKGROUND)
                 && node.attribute("x").is_some()
                 && number(node, "x") < 800.0
                 && number(node, "y") < 600.0
@@ -52,13 +57,27 @@ fn check_scene(name: &str, source: &str) {
 
 #[test]
 fn shipped_scenes_render() {
-    let mut scenes = files("demos/rdf", "rdf");
+    let mut scenes = files("demos/rdf", "gscene");
     assert!(scenes.len() >= 10, "demos went missing");
     scenes.push(root().join("demo.rdf"));
 
     for scene in scenes {
-        let source = std::fs::read_to_string(&scene).unwrap();
-        check_scene(&scene.display().to_string(), &source);
+        check_scene(&scene.display().to_string(), |runtime| {
+            runtime.load_rdf(&scene)
+        });
+        assert_eq!(load(&scene).unwrap().metadata.ignored, [], "{scene:?}");
+    }
+}
+
+#[test]
+fn every_model_is_used() {
+    let scenes: String = files("demos/rdf", "gscene")
+        .iter()
+        .map(|scene| std::fs::read_to_string(scene).unwrap())
+        .collect();
+    for model in files("demos/rdf/models", "rdf") {
+        let name = model.file_name().unwrap().to_str().unwrap();
+        assert!(scenes.contains(&format!("models/{name}")), "{name}");
     }
 }
 
@@ -72,7 +91,9 @@ fn every_window_in_the_template_renders() {
     assert_eq!(starts.len(), 3);
     for (i, &start) in starts.iter().enumerate() {
         let end = starts.get(i + 1).copied().unwrap_or(source.len());
-        check_scene(&format!("template.rdf window {i}"), &source[start..end]);
+        check_scene(&format!("template.rdf window {i}"), |runtime| {
+            runtime.load_rdf_string(&source[start..end])
+        });
     }
 }
 
@@ -99,12 +120,13 @@ fn documented_examples_load() {
     assert!(examples >= 10, "found only {examples} examples");
 }
 
-/// These need features RDF does not have. When one starts to load, it belongs
-/// with the working demos.
+/// These need features the language does not have. When one starts to load, it
+/// belongs with the working demos.
 #[test]
 fn proposed_scenes_are_refused_cleanly() {
-    for scene in files("demos/rdf/proposed", "rdf") {
-        let source = std::fs::read_to_string(&scene).unwrap();
-        assert!(parse_string(&source).is_err(), "{}", scene.display());
+    let scenes = files("demos/rdf/proposed", "gscene");
+    assert!(!scenes.is_empty());
+    for scene in scenes {
+        assert!(load(&scene).is_err(), "{}", scene.display());
     }
 }

@@ -1,5 +1,0 @@
-# The smallest useful scene: a window, a pane, a widget and some text.
-window:::title[Hello World]::fill[#1a1a1a]
-    pane:::id[main]
-        widget:::id[greeting]::origin[0,0.4]::extent[1,0.2]
-            text:::value[Hello, RUGID!]::size[0.4]::color[#00ff88]::align[center]

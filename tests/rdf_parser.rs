@@ -150,7 +150,7 @@ fn arbitrary_input_never_panics_or_hangs() {
 
 #[test]
 fn lines_that_are_not_understood_are_reported() {
-    assert_eq!(error_line("@ontology x {\n}\n"), 1);
+    assert_eq!(error_line("scene x {\n}\n"), 1);
     assert_eq!(error_line("window:::title[a]\nhello\n"), 2);
     assert_eq!(error_line("window:::title[a]\n\tpane::id[p]\n"), 2);
     assert_eq!(error_line("window:::title[a] trailing\n"), 1);

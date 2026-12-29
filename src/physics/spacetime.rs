@@ -342,7 +342,9 @@ mod tests {
         system.grid[1][0].position = Point3D::new(7.0, 8.0, 9.0);
         system.grid[1][1].position = Point3D::new(10.0, 11.0, 12.0);
         system.grid[0].push(SpacetimeNode::new(99.0, 99.0, 99.0));
-        system.grid.push(vec![SpacetimeNode::new(99.0, 99.0, 99.0); 2]);
+        system
+            .grid
+            .push(vec![SpacetimeNode::new(99.0, 99.0, 99.0); 2]);
         assert_eq!(
             system.generate_mesh_vertices(),
             vec![

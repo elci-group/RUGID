@@ -1,0 +1,204 @@
+#pragma once
+#include <cmath>
+#include <array>
+#include <vector>
+#include <fstream>
+#include <limits>
+#include <cassert>
+#include <type_traits>
+#include <utility>
+namespace race {
+#include "boing/boing.h"
+constexpr double step=1./240.,g=9.80665,wheelR=.315,cg=.100,wb=2.50,track=1.54;
+struct Near {double s=0,d=0;V p{},t{};};
+struct Course {
+ std::vector<V> p;std::vector<double>s;double length=0;
+ bool load(const char* path){std::ifstream f(path);float x,z;while(f>>x>>z)p.push_back({x,0,z});if(p.size()<8)return false;
+ for(size_t i=0;i<p.size();i++){s.push_back(length);length+=(p[(i+1)%p.size()]-p[i]).span();}return length>20;}
+ V at(double d)const{d=fmod(d+length,length);if(d<0)d+=length;auto i=std::upper_bound(s.begin(),s.end(),d)-s.begin();size_t k=i?i-1:p.size()-1;V a=p[k],b=p[(k+1)%p.size()];return a+(b-a)*float((d-s[k])/(k+1<p.size()?s[k+1]-s[k]:length-s[k]));}
+ Near nearest(V q)const{Near r;r.d=1e9;for(size_t i=0;i<p.size();i++){V a=p[i],d=p[(i+1)%p.size()]-a;q.y=0;float t=clamp((q-a).dot(d)/d.dot(d));V b=a+d*t;float dd=(q-b).span();if(dd<r.d)r={s[i]+t*d.span(),dd,b,d.normal()};}return r;}
+};
+struct InputCmd {double steer=0,throttle=0,brake=0;int direction=1;};
+ // Optional physical per-contact grip scale, only consulted by opt-in Pilot05.
+ // Existing ground API and material-role semantics remain byte exact.
+ template<class T,class=void>struct GroundGrip{static double get(const T&){return 1.;}};
+ template<class T>struct GroundGrip<T,std::void_t<decltype(std::declval<T>().gripScale)>>{static double get(const T& t){return double(t.gripScale);}};
+#include "bus-torque.hpp"
+#include "ice-native.hpp"
+#include "ice-control.hpp"
+#include "ice-transmission.hpp"
+struct Vehicle {
+ Setup cfg{};State state{};Input last{};Output bo{};
+ bool candidateBus=false,candidateIce=false,controlledIce=false,multiIce=false;BusTorque bus{}; Ice ice{}; IceAssist assist{}; IceTransmission transmission{}; double iceWheelResidual=0; double singleForceResidual=0,maxEllipseExcess=0;
+ double X=0,Z=0,Y0=0,U=0,W=0,yaw=0,yawRate=0,steer=0,omega[4]{},spin[4]{},loads[4]{},slip[4]{},fxs[4]{},fys[4]{},steerW[4]{};
+ double mass=0,Iz=0,clock=0,lastS=0,progress=0,lapStart=0,best=0,energy=0,maxV=0,maxA=0,maxRoll=0,maxPitch=0,maxDist=0,minLoad=1e9,maxLoad=0;
+ double lastAx=0,lastAy=0,baseOffset=0;int ticks=0,laps=0,gate=0,off=0,barrier=0,rejected=0,invalid=0;bool lapClean=true;
+ void setup(const Course&c,double h){boing_preset(SPORT,&cfg);cfg.mass=1020;cfg.front=wb*.46;cfg.rear=wb*.54;cfg.track[0]=cfg.track[1]=track;cfg.height=.48;
+  cfg.pitch_inertia=cfg.mass*.21*wb*wb;cfg.roll_inertia=cfg.mass*.18*track*track;
+  mass=cfg.mass;for(int i=0;i<4;i++){cfg.wheel[i].mass=34;mass+=34;last.health[i]=1;}
+  Iz=mass*(4.05*4.05+1.82*1.82)/12.*.83;
+  X=c.p[0].x;Z=c.p[0].z;V d=(c.at(2)-c.p[0]).normal();yaw=atan2(d.z,d.x);Y0=h;lastS=c.nearest(pos()).s;
+ }
+ // Opt-in only, never selected by the existing title or browser UI.
+ bool configureGenericBus(double soc,bool controlled=false){if(ticks||candidateIce||!std::isfinite(soc)||soc<0||soc>1)return false;candidateBus=true;if(!boing_preset(BUS,&cfg))return false;
+  // Earlier generic bus total mass includes the four unsprung corners;
+  // rotor reflected inertia is in wheel integration, not added to chassis mass.
+  mass=13500.;double unsprung=0;for(int i=0;i<4;i++)unsprung+=cfg.wheel[i].mass;double scale=(mass-unsprung)/cfg.mass;cfg.mass=mass-unsprung;cfg.pitch_inertia*=scale;cfg.roll_inertia*=scale;
+  Iz=mass*(10.5*10.5+2.5*2.5)/12.*.83;bus.stored=bus.initialStored=soc*bus.capacity;bus.controlled=controlled;return true;}
+ bool configureGenericIce(bool assistEnabled=false){if(ticks||candidateBus)return false;candidateIce=true;controlledIce=assistEnabled;multiIce=false;return true;}
+ bool configureTransmission(){if(!configureGenericIce(true))return false;multiIce=true;return true;}
+ bool requestGear(int requested){if(!multiIce||requested< -1||requested>6)return false;if(requested>0&&IceTransmission::rpm(std::max(0.,(omega[0]+omega[1])*.5)*IceTransmission::ratios[requested])>6100.)return false;return transmission.requestGear(requested);}
+ double wheelbase()const{return candidateBus?cfg.front+cfg.rear:wb;}
+ double axleTrack(int i)const{return candidateBus?cfg.track[i/2]:track;}
+ template<class Ground>bool initialise(Ground ground){
+  double road[4];for(int i=0;i<4;i++){auto at=ground(hub(i));if(!at.valid||at.role!=31)return false;road[i]=at.h-Y0;last.road[i]=road[i];state.q[3+i]=road[i];}
+  state.q[1]=((road[0]+road[1])-(road[2]+road[3]))/(2*wheelbase());
+  state.q[2]=((road[0]+road[2])-(road[1]+road[3]))/(2*axleTrack(0));
+  state.q[0]=(road[0]+road[1]+road[2]+road[3])/4.+cg*state.q[1];
+  for(int i=0;i<240;i++)if(!boing_step(&cfg,&state,&last,&last,step,&bo))return false;
+  return true;
+ }
+ V pos()const{return{float(X),0,float(Z)};}
+ V heading()const{return dir(float(yaw));}
+ V hub(int i)const{double a=i<2?cfg.front:-cfg.rear;double s=(i%2?-.5:.5)*axleTrack(i);return pos()+heading()*float(a)+heading().side()*float(s);}
+ double speed()const{return hypot(U,W);}
+ template<class Ground>bool advance(const InputCmd&cmd,const Course&c,Ground ground){
+   if(candidateIce){
+     if(!std::isfinite(cmd.steer)||!std::isfinite(cmd.throttle)||!std::isfinite(cmd.brake)||cmd.direction!=1)return false;
+     Vehicle pending=*this;if(!pending.advanceImpl(cmd,c,ground))return false;*this=pending;return true;
+   }
+   if(!candidateBus)return advanceImpl(cmd,c,ground);
+   if(!std::isfinite(cmd.steer+cmd.throttle+cmd.brake)||!bus.validate())return false;
+   // Candidate opt-in transaction: a late invalid surface, plant or physical
+   // state cannot publish a partially updated suspension/wheel/battery.
+   Vehicle pending=*this;
+   if(bus.controlled){
+      if(cmd.direction<-1||cmd.direction>1)return false;
+      if(cmd.direction!=bus.direction){
+        if(speed()>.12||std::max({std::abs(omega[0]),std::abs(omega[1]),std::abs(omega[2]),std::abs(omega[3])})>.25)return false;
+        pending.bus.direction=cmd.direction;
+      }
+   }
+   if(!pending.advanceImpl(cmd,c,ground))return false;
+   *this=pending;return true;
+ }
+ private:
+ template<class Ground>bool advanceImpl(const InputCmd&cmd,const Course&c,Ground ground){
+   V f=heading(),l=f.side();double target=clamp(float(cmd.steer),-1,1)*.49;
+   steer+=std::clamp(target-steer,-1.6*step,1.6*step);
+   Input in{};in.ax=lastAx;in.ay=lastAy;
+   int roles[4]{};double gripScale[4]{1.,1.,1.,1.};
+   for(int i=0;i<4;i++){in.health[i]=1;auto q=ground(hub(i));if(!q.valid)return false;in.road[i]=q.h-Y0;roles[i]=q.role;
+     if(candidateIce||(candidateBus&&bus.controlled)){gripScale[i]=GroundGrip<decltype(q)>::get(q);if(!std::isfinite(gripScale[i])||gripScale[i]<0.||gripScale[i]>1.25)return false;}
+   }
+   if(!boing_step(&cfg,&state,&last,&in,step,&bo)){rejected++;return false;}last=in;
+   const double speed0=speed(),air=candidateBus?5.5*speed0*speed0:.5*1.225*.69*speed0*speed0;
+   if(candidateBus&&bus.controlled){
+     double longitudinal[4]{},limitTorque[4]{};
+     for(int i=0;i<4;i++){
+       const double ax=i<2?cfg.front:-cfg.rear,side=(i%2?-.5:.5)*axleTrack(i);
+       double d=0.;if(i<2&&fabs(steer)>1e-7){const double R=wheelbase()/tan(steer);d=atan(wheelbase()/(R-side));}
+       const double u=U-yawRate*side,v=W+yawRate*ax,cs=cos(d),sn=sin(d),a=cs*u+sn*v,b=-sn*u+cs*v;
+       const double traction=(roles[i]==31?.92:roles[i]==26?.74:.45)*gripScale[i];
+       const double cap=std::max(0.,bo.normal[i])*traction,Cy=9000./(1.+fabs(a)*.20)*(mass/1156.);
+       const double lateral=std::min(cap,std::abs(Cy*b));
+       longitudinal[i]=a;limitTorque[i]=sqrt(std::max(0.,cap*cap-lateral*lateral))*bus.rad;
+     }
+     bus.requestControlled(cmd.throttle,cmd.brake,omega,longitudinal,limitTorque,gripScale,U,step);
+   } else if(candidateBus)bus.request(cmd.throttle,cmd.brake,omega,step);
+   if(candidateIce){
+     if(controlledIce){
+       for(int i=0;i<4;i++){
+         const double ax=i<2?cfg.front:-cfg.rear,side=(i%2?-.5:.5)*axleTrack(i);
+         double d=0.;if(i<2&&fabs(steer)>1e-7){const double R=wheelbase()/tan(steer);d=atan(wheelbase()/(R-side));}
+         const double u=U-yawRate*side,v=W+yawRate*ax,cs=cos(d),sn=sin(d),a=cs*u+sn*v,b=-sn*u+cs*v;
+         const double cap=std::max(0.,bo.normal[i])*(roles[i]==31?.92:roles[i]==26?.74:.45)*gripScale[i];
+         assist.contacts[i]={a,b,cap,7800./(1.+fabs(a)*.12),9000./(1.+fabs(a)*.20),omega[i]};
+       }
+       assist.predict(cmd.throttle,cmd.brake,step);
+       if(multiIce){if(!transmission.step(ice,cmd.throttle,cmd.brake,omega,step,assist.driveCap,assist.dragCap))return false;}
+       else if(!ice.request(cmd.throttle,cmd.brake,omega,step,true,assist.driveCap,assist.dragCap))return false;
+       assist.requestBrake(cmd.brake,ice.drive,step);
+       if(ice.rpm()<760.)assist.stallTicks++;
+     }else if(!ice.request(cmd.throttle,cmd.brake,omega,step))return false;
+   }
+   double initialU=U,initialW=W,initialYawRate=yawRate;
+   double totalX=0,totalY=0,mom=0;double nf=0;
+   // Wheel rotation and signed per-contact velocities. Implicit longitudinal tyre compliance, then shared friction ellipse.
+   for(int i=0;i<4;i++){
+     double ax=i<2?cfg.front:-cfg.rear,side=(i%2?-.5:.5)*axleTrack(i);
+     double d=0;if(i<2&&fabs(steer)>1e-7){double R=wheelbase()/tan(steer);d=atan(wheelbase()/(R-side));}
+     steerW[i]=d;
+     double u=U-yawRate*side,v=W+yawRate*ax;
+     double cs=cos(d),sn=sin(d),a=cs*u+sn*v,b=-sn*u+cs*v;
+     double normal=std::max(0.,bo.normal[i]);loads[i]=normal;nf+=normal;if(normal<minLoad)minLoad=normal;maxLoad=std::max(maxLoad,normal);
+     double traction=roles[i]==31?.92:roles[i]==26?.74:.45;
+     if(candidateIce||(candidateBus&&bus.controlled))traction*=gripScale[i];
+     double cap=normal*traction, Cx=7800./(1.+fabs(a)*.12),Cy=9000./(1.+fabs(a)*.20);
+     if(candidateBus){Cx*=mass/1156.;Cy*=mass/1156.;}
+     double torque=candidateIce?ice.drive[i]:candidateBus?bus.drive[i]:(i<2?std::clamp(cmd.throttle,0.,1.)*370:0.);
+     // brake applied through actual wheel torque, preserving momentum and static hold
+     double brake=candidateBus?bus.regen[i]+bus.fric[i]:controlledIce?assist.brake[i]:std::clamp(cmd.brake,0.,1.)*(i<2?700:420);
+     double I=candidateBus?bus.inertia(i):1.05, r=candidateBus?bus.rad:wheelR;
+     double oldOmega=omega[i],drive=omega[i]+step*torque/I;
+     double coupled=candidateBus&&bus.controlled?drive+step*bus.diff[i]/I:drive;
+     double br=std::clamp(coupled,-brake*step/I,brake*step/I);
+     double free=coupled-br;double tx=Cx*(r*free-a)/(1+Cx*r*r*step/I),ty=-Cy*b;
+     double mag=hypot(tx,ty);if(mag>cap&&mag>0){tx*=cap/mag;ty*=cap/mag;}
+     omega[i]=free-step*r*tx/I;spin[i]+=omega[i]*step;
+     if(candidateBus){if(bus.controlled)bus.accountControlled(i,oldOmega,drive,coupled,free,omega[i],step);else bus.account(i,oldOmega,drive,free,omega[i],step);maxEllipseExcess=std::max(maxEllipseExcess,hypot(tx,ty)-cap);}
+     if(candidateIce){ const double work=(drive-oldOmega)*I*(drive+oldOmega)*.5+(free-drive)*I*(free+drive)*.5+(omega[i]-free)*I*(omega[i]+free)*.5; iceWheelResidual=std::max(iceWheelResidual,std::abs(.5*I*(omega[i]*omega[i]-oldOmega*oldOmega)-work));maxEllipseExcess=std::max(maxEllipseExcess,hypot(tx,ty)-cap);}
+     if(!candidateBus&&!candidateIce&&cmd.brake>.8&&fabs(a)<.04&&fabs(omega[i])<.2)omega[i]=0;
+     slip[i]=(r*omega[i]-a)/std::max(.5,fabs(a));fxs[i]=tx;fys[i]=ty;
+     if(controlledIce){
+       const double error=std::abs(omega[i]-assist.contacts[i].finalOmega(torque,brake,step));
+       assist.maxPredictionError=std::max(assist.maxPredictionError,error);
+       assist.brakeHeat+=(drive-free)*I*(drive+free)*.5;
+       assist.maxPredictedSlip=std::max(assist.maxPredictedSlip,std::abs(slip[i]));
+       if(std::abs(a)>=.65)assist.maxHighSpeedSlip=std::max(assist.maxHighSpeedSlip,std::abs(slip[i]));
+       if(error>1e-9||assist.brakeHeat<0.||!(std::isfinite(assist.brakeHeat)))return false;
+     }
+     double rolling=normal*(candidateBus?.009:.013)*tanh(a/.35);
+     double fx=cs*(tx-rolling)-sn*ty,fy=sn*(tx-rolling)+cs*ty;
+     totalX+=fx;totalY+=fy;mom+=ax*fy-side*fx;energy+=std::max(0.,torque*omega[i])*step;
+   }
+   if(candidateBus&&!(bus.controlled?bus.settleControlled(step):bus.settle(step)))return false;
+   if(speed0>1e-6){totalX-=air*U/speed0;totalY-=air*W/speed0;}
+   // Terrain-gradient gravity. The same sampled terrain provides wheel heights.
+   double slopeX=((in.road[0]+in.road[1])-(in.road[2]+in.road[3]))/(2*wheelbase());
+   double slopeY=((in.road[0]+in.road[2])-(in.road[1]+in.road[3]))/(2*axleTrack(0));
+   totalX-=mass*g*slopeX;totalY-=mass*g*slopeY;
+   Near n=c.nearest(pos());maxDist=std::max(maxDist,n.d);
+   bool anyOff=false;for(int role:roles)if(role!=31)anyOff=true;
+   if(anyOff){off++;lapClean=false;}
+   // Fictional closed handling-course containment: one dissipative virtual wall,
+   // force only; never rewrites pose or velocity. Can invalidate a lap.
+   if(n.d>1.20){V outward=(pos()-n.p).normal();V vel=f*float(U)+l*float(W);double out=vel.dot(outward);
+     double F=std::clamp(24000*(n.d-1.20)+3400*std::max(0.,out),0.,42000.);
+     totalX-=F*outward.dot(f);totalY-=F*outward.dot(l);barrier++;lapClean=false;}
+   lastAx=std::clamp(totalX/mass,-20.,20.);lastAy=std::clamp(totalY/mass,-20.,20.);
+   double priorYaw=yaw;
+   // integrate momentum in rotating body frame; yaw determined only by tire moments.
+   U+=step*(totalX/mass+yawRate*W); W+=step*(totalY/mass-yawRate*U);
+   if(candidateBus||candidateIce){singleForceResidual=std::max({singleForceResidual,std::abs((U-initialU)*mass-step*(totalX+mass*initialYawRate*initialW)),std::abs((W-initialW)*mass-step*(totalY-mass*initialYawRate*U))});}
+   yawRate+=step*(mom/Iz);yaw+=step*yawRate;
+   V forward=dir(float((yaw+priorYaw)*.5));X+=step*(forward.x*U+forward.side().x*W);Z+=step*(forward.z*U+forward.side().z*W);
+   clock+=step;ticks++;maxV=std::max(maxV,speed());maxA=std::max(maxA,hypot(lastAx,lastAy));maxRoll=std::max(maxRoll,fabs(state.q[2]));maxPitch=std::max(maxPitch,fabs(state.q[1]));
+   if(!std::isfinite(X+Z+U+W+yaw)||speed()>80||n.d>6)return false;
+   Near k=c.nearest(pos());double ds=k.s-lastS;if(ds>c.length*.5)ds-=c.length;if(ds<-c.length*.5)ds+=c.length;lastS=k.s;
+   if(fabs(ds)<1.5&&k.d<1.6){progress+=ds;while(gate<3&&progress>=(gate+1)*c.length/4)gate++;
+    if(progress>=c.length&&gate==3){double lap=clock-lapStart;if(lapClean){laps++;if(best==0||lap<best)best=lap;}else invalid++;lapStart=clock;progress-=c.length;gate=0;lapClean=true;}
+   }
+   return true;
+ }
+ public:
+ InputCmd autopilot(const Course&c)const{
+   auto n=c.nearest(pos());double look=std::clamp(1.9+speed()*.2,1.9,3.7);V q=c.at(n.s+look)-pos();double angle=wrap(atan2(q.z,q.x)-yaw);
+   double turning=wrap(atan2((c.at(n.s+5)-c.at(n.s+3)).z,(c.at(n.s+5)-c.at(n.s+3)).x)-atan2(n.t.z,n.t.x));
+   double want=std::clamp(6.3-6.8*fabs(turning),3.15,6.3);
+   double desired=atan2(2*wb*sin(angle),std::max(.5,double(q.span())));
+   double err=want-U;
+   return {std::clamp(desired/.49,-1.,1.),std::clamp(err*.32,0.,1.),std::clamp(-err*.45,0.,1.)};
+ }
+};
+}

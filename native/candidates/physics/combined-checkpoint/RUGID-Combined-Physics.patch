@@ -1,0 +1,3872 @@
+diff --git a/deliver-rugid-ai-001-release.toml b/deliver-rugid-ai-001-release.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..c30bae8b72de7394dcda0a57bb5bd627f4dcc437
+--- /dev/null
++++ b/deliver-rugid-ai-001-release.toml
+@@ -0,0 +1,7 @@
++extends = "deliver-rugid-ai-001.toml"
++
++[[command]]
++name = "All RUGID-AI-001 release gates have qualified evidence"
++cmd = ["python3", "tools/rugid-ai-001-release.py"]
++expect_exit = 0
++timeout_secs = 10
+diff --git a/deliver-rugid-ai-001.toml b/deliver-rugid-ai-001.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..90d2efde5d1240b2aab719a3f0c5db73a9e354fc
+--- /dev/null
++++ b/deliver-rugid-ai-001.toml
+@@ -0,0 +1,20 @@
++[[file]]
++path = "docs/RUGID-AI-001-P0.md"
++required = true
++forbid_symlinks = true
++
++[[file]]
++path = "docs/rugid-ai-001-gates.json"
++required = true
++forbid_symlinks = true
++
++[[file]]
++path = "demos/assets/doorway.rugid-boxes"
++required = true
++forbid_symlinks = true
++
++[[command]]
++name = "Native static asset, Vault, geometry, collision and raster acceptance"
++cmd = ["sh", "tools/rugid-ai-001-qualify.sh"]
++expect_exit = 0
++timeout_secs = 600
+diff --git a/deliver-rugid-moving.toml b/deliver-rugid-moving.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..9221f50773a3857a41010cbb9f0f4fc78e422eab
+--- /dev/null
++++ b/deliver-rugid-moving.toml
+@@ -0,0 +1,16 @@
++[[file]]
++path = "docs/RUGID-MOVING-CONTACTS.md"
++required = true
++forbid_symlinks = true
++
++[[command]]
++name = "RUGID headless library and moving-body contact regressions"
++cmd = ["cargo", "test", "--locked", "--no-default-features", "--lib"]
++expect_exit = 0
++timeout_secs = 600
++
++[[command]]
++name = "Two-minute moving-body replay and collision workload"
++cmd = ["sh", "tools/rugid-moving-bench.sh"]
++expect_exit = 0
++timeout_secs = 120
+diff --git a/deliver-rugid-physics.toml b/deliver-rugid-physics.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..4c5ce5bb4104f0d281bf5614c745ecf1a2bb173c
+--- /dev/null
++++ b/deliver-rugid-physics.toml
+@@ -0,0 +1,16 @@
++[[file]]
++path = "docs/RUGID-PHYSICS-001.md"
++required = true
++forbid_symlinks = true
++
++[[command]]
++name = "Opt-in static solver, cooked geometry and regression tests"
++cmd = ["cargo", "test", "--locked", "--no-default-features", "--lib", "--test", "asset_ingestion", "--test", "gameplay_physics"]
++expect_exit = 0
++timeout_secs = 600
++
++[[command]]
++name = "Two-minute synthetic static-contact soak and deterministic replay"
++cmd = ["cargo", "run", "--release", "--locked", "--no-default-features", "--example", "gameplay_physics", "--", "--ticks", "14400"]
++expect_exit = 0
++timeout_secs = 600
+diff --git a/demos/assets/doorway.rugid-boxes b/demos/assets/doorway.rugid-boxes
+new file mode 100644
+index 0000000000000000000000000000000000000000..a0fbd6a5fe232ff3143b99bcd5e142dc5b785b7e
+--- /dev/null
++++ b/demos/assets/doorway.rugid-boxes
+@@ -0,0 +1,5 @@
++RUGID-BOXES-1 mm y-up
++left-jamb 1 fixed -650 0 -90 -500 2000 90 -575 0 0
++right-jamb 1 fixed 500 0 -90 650 2000 90 575 0 0
++lintel 1 fixed -500 1900 -90 500 2000 90 0 1950 0
++panel 2 removable -490 20 -25 490 1890 25 -470 35 0
+diff --git a/docs/RUGID-AI-001-P0.md b/docs/RUGID-AI-001-P0.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b470a6951555a8546685f29982fd64a7008a9bb
+--- /dev/null
++++ b/docs/RUGID-AI-001-P0.md
+@@ -0,0 +1,45 @@
++# RUGID-AI-001: Linux doorway proof
++
++## Result and reproduction
++
++Pinned RUGID baseline 1660da7d0d5ac620ec0935bebbb79aae9e6db97a. The implementation is a candidate patch, not a mainline publication. It does not modify Cargo dependencies or the lockfile. This application explicitly uses the Linux headless renderer.
++
++Run the following from the RUGID repository with Rust, Inkscape and Pillow installed:
++
++    sh tools/rugid-ai-001-qualify.sh
++    deliver --spec deliver-rugid-ai-001.toml --strict --format json
++    deliver --spec deliver-rugid-ai-001-release.toml --strict --format json
++
++The qualification must succeed. The separate release command is expected to fail until P1–P10 are admitted. To inspect interactively with an SVG viewer:
++
++    cargo build --locked --no-default-features --bin rugid_asset
++    B=target/debug/rugid_asset
++    source=demos/assets/doorway.rugid-boxes
++    "$B" validate "$source"
++    manifest=$("$B" cook "$source" work-vault)
++    "$B" inspect work-vault "$manifest"
++    "$B" render work-vault "$manifest" fine open doorway.svg
++    "$B" activate work-vault none "$manifest"  # optional, only on an empty active slot
++    "$B" active work-vault
++
++RUGID renders the indexed native mesh into SVG paths using the existing Renderer. Inkscape is only used for independent visual raster checks. The original P0 proof used standalone static sweeps. The later opt-in [gameplay physics slice](RUGID-PHYSICS-001.md) uses the same cooker output during tick() for registered sphere bodies; it does not add dynamic pair or hinge response. Panel present/removed is an explicit instance configuration, not a hinge simulation.
++
++## Design and contract
++
++- The owned recipe declares integer millimetres and a Y-up basis. The cooker validates inputs and writes metres into a bounded little-endian component table with distinct IDs, material slots, collision policy and pivots. The runtime does not read the source recipe.
++- RGD v2 writes bounded little-endian static indexed meshes; one reader preserves exact empty-header v1 compatibility without accepting an absent claimed payload. LOD fine subdivides box faces into four quads; LOD coarse uses one. This is a procedural test, not a general simplifier.
++- The local Vault keys immutable objects by kind plus SHA-256 of bytes, verifies digest on load, syncs staged data and links each blob without overwrite. Manifest publication occurs last. An explicit local compare-and-swap activation validates every dependency, then syncs and atomically replaces the selection pointer under an exclusive lock. Stale promotion refuses and old roots remain available for rollback. Production release management and garbage collection are outside this patch. The Vault directory must be privately controlled by the developer.
++- The independent contact oracle sweeps a 0.48 m radius sphere through the 1 m aperture (20 mm clearance per side). A separate radius 0.04 m sweep hits the right jamb at half-open timestep fraction 0.435 (within 0.001) with contact depth −0.09 m (within 2 mm). Both LODs use the same physical parts. The present panel blocks the centre path; removing it retains the authored off-centre pivot in the asset record.
++- Every open raster sample checks aperture background, jamb, lintel and exterior; a present-panel capture checks the centre material. The verified candidate changed only 13 out of 560,000 pixels between the two open LOD renders (tiny edge raster differences).
++
++## Dependency and release notes
++
++| Boundary | Verified finding or limitation |
++| --- | --- |
++| RUGID / IronBeam | Verified checked-out legacy writer only wrote its native header, with no payload. The old loader read 32 bytes into a 40-byte header type. V2 fixes the static data path; existing Blender import still returns an empty document on this baseline and is not claimed supported. CAD conversion is not qualified. |
++| Gavi 6d1819199485edbd798d34fd4b0d330d2764fb10 | Existing GY-GVA/0 is a graphical vector array (paths, styles, instances, opacity), not a raster PBR texture or mip container. Its public contract stays unchanged. |
++| P1 next decision | Keep GVA vector material sources; the separate TXM companion candidate in Gavi provides typed albedo/normal/ORM planes and bounded supplied mip tables. RGD resource binding, GVI comparisons and GPU upload remain open. A material ID or coloured test swatch is not P1 texture qualification. Independently verify linear normals/ORM and sRGB albedo before target GPU admission. |
++| Padagonia 203ec05eed8340f9a8b8fd91a489e944e33ad5a0 / VVF acb495985fa11b9af7130132e07303f6ae685402 | Reference commits identified; neither integrated or asserted as runtime-ready in this proof. VVFA can be evaluated through the pinned VVF tree media capability separately. |
++| Release | No mainline edits, package upload, GPU or PS4 hardware run. Not a LMA/Teef production integration. |
++
++Owned doorway fixture is distributed with the source under RUGID's MIT licence.
+diff --git a/docs/RUGID-MOVING-CONTACTS.md b/docs/RUGID-MOVING-CONTACTS.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..5ce6da1cd9b18f840890de0707abd2360898a23b
+--- /dev/null
++++ b/docs/RUGID-MOVING-CONTACTS.md
+@@ -0,0 +1,58 @@
++# RUGID moving-body contact gate
++
++Opt-in Rust API: `physics::gameplay::GameplayWorld`. Register bodies
++with stable `CellId` values and SI positions, radii, mass and velocity;
++set gravity (default is zero); call `step(dt)` on the same fixed-clock
++input stream used by gameplay. A zero-mass sphere is an anchor. Fixed
++inward-facing planes and anchors participate on the same time-of-impact
++clock as moving sphere pairs.
++
++- Relative-motion spherical CCD resolves the earliest impact before
++  advancing the unused portion of the tick. It tests missed corners of
++  the swept broadphase, and pure tangencies do not transfer an impulse.
++- Mass splits positional correction and the impulse; restitution is the
++  lower of the two materials, friction uses their geometric mean and a
++  Coulomb impulse cap. This is linear response only, with no rolling
++  friction or spin. Low closing speed suppresses bounce.
++- Swept intervals are sorted on the dominant axis; other axes are
++  checked before the exact narrow phase. Equal times resolve in stable
++  ID order. Use recorded contacts, impulses and timestamps to replay
++  behavior. The deterministic claim is for the same pinned build/host.
++- The limits are 1,024 spheres, 16 planes, 512 contacts and 100,000
++  candidate checks in a step of at most 0.1 s. An impossible starting
++  geometry or overload returns an error and **does not advance** any
++  body, so a game must handle that error and may choose to reduce the
++  step without treating it as extra elapsed time. Do not silently
++  ignore the result. World positions/velocities are bounded to ±100 km
++  and ±100 km/s per axis; calculations are f64 internally.
++- This is a separate solver, not wired into the earlier static AABB/Vault
++  solver or the default RDF runtime. It has no moving convex meshes,
++  stacking/contact manifolds, articulation, tyre contact model or
++  console qualification.
++
++## Acceptance
++
++`deliver --spec deliver-rugid-moving.toml --strict`
++
++The library suite covers fast crossing, grazing misses, equal- and
++unequal-mass impulses, a moving pair and fixed obstacle above a floor,
++stationary overlap, Z-aligned sparse loads and atomic overload rejection.
++The timed harness builds the exact module at opt-level 3 with the
++unchanged RUGID geometry and identifier types, then runs two same-host
++replays with opposite registration orders. It checks every lane for
++missed contacts/tunnelling and compares its replay fingerprint. It is
++not a title frame, console, or dense-scrum benchmark.
++
++Next: merge the moving-pair chronology with cooked static AABBs, qualify
++resting multi-contact islands, and then test an articulated wheel and
++suspension model before enabling bike handling in a game.
++
++### Reference result (Linux, 19 Dec 2026)
++
++Two 14,400-tick runs at 120 Hz, with 128 moving spheres and 128 anchored
++spheres in 64 isolated lanes. Both runs reported 32,896 contacts with
++identical contact times/IDs and sampled state replay fingerprints
++(`017f412e3399e2e4`). No lane crossed or violated its boundary. The
++optimized module-only p99 step was 0.687–0.689 ms, max 2.519–3.195 ms.
++The library gate passed 126 tests with no skips. These are synthetic
++workload numbers, not a promise for a simultaneous collision pile-up.
+diff --git a/docs/RUGID-PHYSICS-001.md b/docs/RUGID-PHYSICS-001.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..69127381d4ab9b6f1900fdf38e532002e49551c8
+--- /dev/null
++++ b/docs/RUGID-PHYSICS-001.md
+@@ -0,0 +1,21 @@
++# RUGID-PHYSICS-001: dependable gameplay contacts
++**Status:** opt-in static contact slice. Linux x86-64 validation only.
++
++## Contract
++- Scope: moving world-space spheres versus fixed AABBs and half-space planes. Assets are cooked before runtime; shape opt-in is explicit. Render geometry and collision proxies remain separate.
++- Keep a fixed caller-owned tick (1/120 s in the load test). Public `step` reports rejected invalid timesteps and bad body inputs; valid steps are >0 and ≤0.1 seconds. The same contact path is used by `tick`. Ordinary position-only bodies keep force integration without contact unless registered via `set_sphere`.
++- Use a reproducible static bounding-volume hierarchy. Infinite planes are tested separately. Call `prepare_static_world` at level load or after a batch of static changes, not during gameplay if avoidable. Queries cannot use stale geometry after edits.
++- Find the earliest sweep impact and break equal-time ties by collider ID. Move to the contact with a small separation margin, apply restitution and Coulomb-style tangential friction, and resolve the unspent fraction of the step. Depenetrate initial overlaps and suppress tiny resting bounces. After eight impacts, halt movement if another impact remains and report the cap; impossible placements still require correction by the caller.
++- `step_observed` supplies stable body/contact ordering, collider IDs, local substep time, contact point, normal and incoming normal speed. The replay claim is same build and host, not cross-platform lockstep.
++- The sphere solver is for position in metres, bounded to ±100,000 per axis, and 0.001–100 m radii. Legacy default gravity points +Y; games importing Y-up geometry set gravity explicitly. This solver has no angular dynamics, rolling friction, solver islands, sleeping, moving platforms, dynamic pair contacts, articulations, or tyre model. It is not a full game engine physics qualification.
++
++## Verification
++Run `deliver --spec deliver-rugid-physics.toml --strict` with the pinned toolchain and dependencies. For timing, run the release example separately on an idle host; record model, build profile, workload, p50/p95/p99/max and contacts/cap counts. The gate checks replay and physical invariants, not a time threshold on a shared cloud host.
++
++The cooked doorway gate uses the same 120 m/s sphere and source-free Vault asset with the panel on and off. The stress benchmark uses isolated lanes: it exercises many simultaneous contacts with static surfaces but does not exercise interactions among the actors. Counter “narrow_tests” counts candidate body/shape visits, not individual predicates inside the narrow phase.
++
++## Next gate
++Add dynamic contact manifolds with deterministic symmetric impulses, friction and angular inertia. Qualify a two-body crossing, a mixed static/dynamic corner, resting stacks, moving barriers and an articulated wheel/body rig, then use identical-input tuned/untuned runs to show a measurable change in contact forces and trajectory. No console or title readiness claim until tested in-game on target hardware.
++
++## Reference result
++AMD EPYC 9V74 shared Linux host, rustc 1.100.1, optimized headless build. Two 14,400-tick runs simulated 120 s each with 128 radius-0.25 m spheres, 1,280 AABBs and one plane. Each run recorded 1,833,485 contacts with no lane or floor violations, invalid bodies, or capped steps. Registration order was reversed on the second run; the full same-host replay digest matched. Steady-step p99 was 0.129–0.166 ms across the two runs; maxima were 2.472 and 10.694 ms. The latter exceeded a 120 Hz interval (8.33 ms), so this is not an every-frame deadline guarantee. Index build took 0.322–0.739 ms separately. These timings exclude render, audio, AI, game code and telemetry hashing/invariant checks.
+diff --git a/docs/rugid-ai-001-gates.json b/docs/rugid-ai-001-gates.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..1c01a60e823bfc388ef5a3becaa4f654e868ea8f
+--- /dev/null
++++ b/docs/rugid-ai-001-gates.json
+@@ -0,0 +1,13 @@
++[
++  {"id":"P0","state":"verified","profile":"linux-headless, static box doorway subset","evidence":"Locked native test suites and independent visual sample oracle in deliver-rugid-ai-001.toml"},
++  {"id":"P1","state":"partial","evidence":"Separate Gavi TXM raster companion and host mip builder verified; GY-GVA/0 remains unchanged","blocker":"RUGID bindings, GVI variation comparison and GPU upload are not qualified"},
++  {"id":"P2","state":"partial","evidence":"Typed SHA-256 staging, concurrent dedup, atomic root activation and rollback tested; dependency cache invalidation and retention policy remain"},
++  {"id":"P3","state":"open"},
++  {"id":"P4","state":"open"},
++  {"id":"P5","state":"partial","evidence":"Two deterministic static-box meshes; general simplification and streaming remain"},
++  {"id":"P6","state":"partial","evidence":"Native bounded sphere-versus-box queries; candidate ranking and adaptive collision remain"},
++  {"id":"P7","state":"partial","evidence":"Static component, off-centre pivot and removable panel; articulated joints and inheritance remain"},
++  {"id":"P8","state":"open"},
++  {"id":"P9","state":"open"},
++  {"id":"P10","state":"open"}
++]
+diff --git a/examples/gameplay_moving_contacts.rs b/examples/gameplay_moving_contacts.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..ea867db9276d22effc1ad83f4c74ba011110f3b6
+--- /dev/null
++++ b/examples/gameplay_moving_contacts.rs
+@@ -0,0 +1,99 @@
++//! Comparative deterministic stress of the opt-in contact module, not a game-frame benchmark.
++use rugid::{cell::CellId, geometry3d::Point3D, physics::gameplay::*};
++use std::time::Instant;
++const LANES: u64 = 64;
++const STEPS: usize = 14_400;
++
++fn p(x: f32, y: f32, z: f32) -> Point3D {
++    Point3D::new(x, y, z)
++}
++fn build(reverse: bool) -> GameplayWorld {
++    let mut world = GameplayWorld::default();
++    // Horizontal lanes isolate repeatability. Plane and gravity are qualified
++    // by the mixed-contact regression rather than multiplying resting work here.
++    let mut entries = Vec::new();
++    for lane in 0..LANES {
++        let x = lane as f32 * 10.;
++        for (i, offset, vx, mass) in [
++            (0, -2., 0., 0.),
++            (1, -0.8, 4., 1.),
++            (2, 0.8, -4., 1.),
++            (3, 2., 0., 0.),
++        ] {
++            entries.push((
++                CellId(4 * lane + i + 1),
++                SphereDesc {
++                    position: p(x + offset, 0., 0.),
++                    velocity: p(vx, 0., 0.),
++                    radius: 0.2,
++                    mass,
++                    restitution: 1.,
++                    friction: 0.,
++                },
++            ));
++        }
++    }
++    if reverse {
++        entries.reverse();
++    }
++    for (id, b) in entries {
++        world.insert(id, b).unwrap();
++    }
++    world
++}
++fn hash(h: &mut u64, n: u64) {
++    *h = (*h ^ n).wrapping_mul(0x100000001b3);
++}
++fn run(reverse: bool, ticks: usize) -> (u64, usize, Vec<u128>) {
++    let mut w = build(reverse);
++    let mut times = Vec::with_capacity(ticks);
++    let mut digest = 0xcbf29ce484222325;
++    let mut hits = 0;
++    for _ in 0..ticks {
++        let t = Instant::now();
++        let report = w.step(1. / 120.).unwrap();
++        times.push(t.elapsed().as_nanos());
++        hits += report.contacts.len();
++        for c in report.contacts {
++            hash(&mut digest, c.body.0);
++            hash(
++                &mut digest,
++                match c.other {
++                    ContactKind::Pair(id) => id.0,
++                    _ => unreachable!(),
++                },
++            );
++            hash(&mut digest, c.seconds.to_bits());
++        }
++        for lane in 0..LANES {
++            let a = w.state(CellId(4 * lane + 2)).unwrap();
++            let b = w.state(CellId(4 * lane + 3)).unwrap();
++            let origin = lane as f32 * 10.;
++            assert!(a.0.x >= origin - 1.6001 && b.0.x <= origin + 1.6001);
++            assert!(b.0.x - a.0.x >= 0.3999);
++            for v in [a.0.x, a.1.x, b.0.x, b.1.x] {
++                hash(&mut digest, u64::from(v.to_bits()));
++            }
++        }
++    }
++    times.sort_unstable();
++    (digest, hits, times)
++}
++fn main() {
++    run(false, 240);
++    let a = run(false, STEPS);
++    let b = run(true, STEPS);
++    assert_eq!((a.0, a.1), (b.0, b.1));
++    assert!(a.1 > 1000);
++    let ms =
++        |r: &(u64, usize, Vec<u128>), p: usize| r.2[(STEPS * p).div_ceil(100) - 1] as f64 / 1e6;
++    println!(
++        "{{\"moving\":128,\"anchors\":128,\"ticks_each\":{STEPS},\"hz\":120,\"contacts_each\":{},\"replay\":\"{:016x}\",\"p99_ms\":[{},{}],\"max_ms\":[{},{}]}}",
++        a.1,
++        a.0,
++        ms(&a, 99),
++        ms(&b, 99),
++        ms(&a, 100),
++        ms(&b, 100)
++    );
++}
+diff --git a/examples/gameplay_physics.rs b/examples/gameplay_physics.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c6bf266733eb20d52c28238f4f00a8bf1eccb6fd
+--- /dev/null
++++ b/examples/gameplay_physics.rs
+@@ -0,0 +1,205 @@
++//! Run: cargo run --release --locked --no-default-features --example gameplay_physics
++//! Headless Linux throughput probe; not a total title-frame or console claim.
++
++use rugid::cell::CellId;
++use rugid::geometry3d::Point3D;
++use rugid::physics::{collision::Collider, core::PhysicsState, system::PhysicsSystem};
++use sha2::{Digest, Sha256};
++use std::time::Instant;
++
++const ACTORS: usize = 128;
++const DECOYS: usize = 1024;
++const STATIC_BOXES: usize = 2 * ACTORS + DECOYS;
++const WARM_TICKS: usize = 120;
++const DEFAULT_TICKS: usize = 720;
++const MAX_TICKS: usize = 72_000;
++const DT: f32 = 1. / 120.;
++const RADIUS: f32 = 0.25;
++
++fn p(x: f32, y: f32, z: f32) -> Point3D {
++    Point3D::new(x, y, z)
++}
++
++fn world(reversed: bool) -> PhysicsSystem {
++    let mut system = PhysicsSystem::new();
++    system.gravity = p(0., -9.81, 0.);
++    let mut bodies = Vec::new();
++    let mut statics = vec![(
++        CellId(1000),
++        Collider::Plane {
++            point: p(0., 0., 0.),
++            normal: p(0., 1., 0.),
++        },
++    )];
++    for i in 0..ACTORS {
++        let x = (i % 16) as f32 * 6.;
++        let z = (i / 16) as f32 * 6.;
++        let mut state = PhysicsState::new(1.);
++        state.position = p(x, 0.5 + (i % 7) as f32 * 0.125, z);
++        let direction = if i % 2 == 0 { 1. } else { -1. };
++        state.velocity = p(direction * (6. + (i % 5) as f32 * 0.5), 0., 0.);
++        state.material.restitution = 0.35;
++        state.material.friction = 0.0;
++        bodies.push((CellId(i as u64 + 1), state));
++        for (side, at) in [-1.75, 1.50].into_iter().enumerate() {
++            statics.push((
++                CellId(1001 + (2 * i + side) as u64),
++                Collider::Aabb {
++                    min: p(x + at, 0., z - 1.),
++                    max: p(x + at + 0.25, 2., z + 1.),
++                },
++            ));
++        }
++    }
++    for i in 0..DECOYS {
++        let x = (i % 32) as f32 * 3. - 120.;
++        let z = (i / 32) as f32 * 3. + 100.;
++        statics.push((
++            CellId(5000 + i as u64),
++            Collider::Aabb {
++                min: p(x, 0., z),
++                max: p(x + 1., 3.0, z + 1.),
++            },
++        ));
++    }
++    if reversed {
++        bodies.reverse();
++        statics.reverse();
++    }
++    for (id, state) in bodies {
++        system.register(id, state);
++        assert!(system.set_sphere(id, RADIUS));
++    }
++    for (id, collider) in statics {
++        system.register_static_collider(id, collider);
++    }
++    system
++}
++
++struct Run {
++    samples: Vec<u128>,
++    prepare: u128,
++    contacts: u64,
++    narrow_tests: u64,
++    limited_bodies: u64,
++    invalid_bodies: u64,
++    digest: String,
++}
++
++fn run(reversed: bool, ticks: usize) -> Run {
++    let mut system = world(reversed);
++    let t0 = Instant::now();
++    system.prepare_static_world();
++    let prepare = t0.elapsed().as_nanos();
++    let mut samples = Vec::with_capacity(ticks);
++    let (mut contacts, mut narrow_tests, mut limited_bodies, mut invalid_bodies) = (0, 0, 0, 0);
++    let mut digest = Sha256::new();
++    for _ in 0..ticks {
++        let t0 = Instant::now();
++        let report = system.step(DT);
++        samples.push(t0.elapsed().as_nanos());
++        assert!(report.accepted);
++        for metric in [
++            report.contacts,
++            report.narrow_tests,
++            report.limited_bodies,
++            report.invalid_bodies,
++        ] {
++            digest.update((metric as u64).to_le_bytes());
++        }
++        contacts += report.contacts as u64;
++        narrow_tests += report.narrow_tests as u64;
++        limited_bodies += report.limited_bodies as u64;
++        invalid_bodies += report.invalid_bodies as u64;
++        // Hashing and sanity checks are outside the measured step.
++        for i in 0..ACTORS {
++            let id = CellId(i as u64 + 1);
++            let state = &system.states[&id];
++            for v in [state.position, state.velocity, state.acceleration] {
++                for word in [v.x, v.y, v.z] {
++                    assert!(word.is_finite(), "invalid numeric state for actor {id:?}");
++                    digest.update(word.to_bits().to_le_bytes());
++                }
++            }
++            let x = (i % 16) as f32 * 6.;
++            assert!((x - 1.251..=x + 1.251).contains(&state.position.x));
++            assert!(state.position.y >= RADIUS - 0.00002);
++        }
++    }
++    samples.sort_unstable();
++    Run {
++        samples,
++        prepare,
++        contacts,
++        narrow_tests,
++        limited_bodies,
++        invalid_bodies,
++        digest: format!("{:x}", digest.finalize()),
++    }
++}
++
++fn percentile_ms(samples: &[u128], percentile: usize) -> f64 {
++    samples[(samples.len() * percentile).div_ceil(100) - 1] as f64 / 1e6
++}
++
++fn main() {
++    let args: Vec<_> = std::env::args().skip(1).collect();
++    let ticks = match args.as_slice() {
++        [] => DEFAULT_TICKS,
++        [flag, count] if flag == "--ticks" => count
++            .parse::<usize>()
++            .ok()
++            .filter(|n| (1..=MAX_TICKS).contains(n))
++            .unwrap_or_else(|| usage()),
++        _ => usage(),
++    };
++    let mut warm = world(false);
++    warm.prepare_static_world();
++    for _ in 0..WARM_TICKS {
++        assert!(warm.step(DT).accepted);
++    }
++    drop(warm);
++    let a = run(false, ticks);
++    let b = run(true, ticks);
++    if ticks >= DEFAULT_TICKS {
++        assert_ne!(a.contacts, 0);
++    }
++    assert_ne!(a.narrow_tests, 0);
++    assert_eq!(a.digest, b.digest, "reordered registrations changed replay");
++    assert_eq!(
++        a.limited_bodies + a.invalid_bodies + b.limited_bodies + b.invalid_bodies,
++        0
++    );
++    println!("{{");
++    println!(r#"  "actors": {ACTORS}, "static_boxes": {STATIC_BOXES}, "static_planes": 1,"#);
++    println!(
++        r#"  "warmup_ticks_other_world": {WARM_TICKS}, "measured_ticks_per_run": {ticks}, "hz": 120,"#
++    );
++    println!(
++        r#"  "scenario": "128 isolated 6m-grid lanes, ground plane, two finite walls per lane, 1024 remote boxes; radii 0.25m; no actor-actor contacts","#
++    );
++    println!(r#"  "replay_sha256": "{}", "runs": ["#, a.digest);
++    for (i, result) in [a, b].iter().enumerate() {
++        let ms = |p| percentile_ms(&result.samples, p);
++        println!(
++            r#"    {{"reverse_registration": {}, "bvh_prepare_ms": {:.6}, "steady_step_p50_ms": {:.6}, "steady_step_p95_ms": {:.6}, "steady_step_p99_ms": {:.6}, "steady_step_max_ms": {:.6}, "contacts": {}, "narrow_tests": {}, "limited_bodies": {}, "invalid_bodies": {}}}{}"#,
++            i == 1,
++            result.prepare as f64 / 1e6,
++            ms(50),
++            ms(95),
++            ms(99),
++            ms(100),
++            result.contacts,
++            result.narrow_tests,
++            result.limited_bodies,
++            result.invalid_bodies,
++            if i == 0 { "," } else { "" }
++        );
++    }
++    println!("  ]\n}}");
++}
++
++fn usage() -> ! {
++    eprintln!("usage: gameplay_physics [--ticks 1..={MAX_TICKS}]");
++    std::process::exit(2)
++}
+diff --git a/src/assets/assembly.rs b/src/assets/assembly.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..22881e3cf85edf3efb4b7197444f133d0376a4be
+--- /dev/null
++++ b/src/assets/assembly.rs
+@@ -0,0 +1,438 @@
++//! P0 cooked static-box assemblies. Metres, Y-up, no external resources.
++use super::{
++    AssetHash,
++    vault::{Kind, RgdVault, invalid, parse_id},
++};
++use crate::{
++    cad::BoundingBox,
++    cell::CellId,
++    geometry3d::Point3D,
++    ironbeam::formats::rgd::{RgdDocument, RgdMeshChunk, RgdVertex},
++    physics::{collision::Collider, system::PhysicsSystem},
++    renderer::Renderer,
++    svg::{SvgAttribute, SvgNode},
++};
++use std::{
++    collections::{BTreeSet, HashMap},
++    io,
++};
++
++pub const MAX_SOURCE: u64 = 32 * 1024;
++const MANIFEST: &str = "RUGID-ASSEMBLY-1 linux-headless";
++const RECIPE: &str = "RUGID-BOXES-1 mm y-up";
++
++#[derive(Debug)]
++pub struct Part {
++    pub name: String,
++    pub material: u32,
++    pub removable: bool,
++    pub min: [f32; 3],
++    pub max: [f32; 3],
++    pub pivot: [f32; 3],
++}
++
++fn point([x, y, z]: [f32; 3]) -> Point3D {
++    Point3D::new(x, y, z)
++}
++
++fn rgba(material: u32) -> [u8; 4] {
++    match material {
++        1 => [164, 189, 193, 255],
++        2 => [204, 130, 67, 255],
++        _ => unreachable!("materials checked by recipe"),
++    }
++}
++
++pub fn parse_boxes(bytes: &[u8]) -> io::Result<Vec<Part>> {
++    if bytes.len() as u64 > MAX_SOURCE {
++        return Err(invalid("source box assembly exceeds budget"));
++    }
++    let mut lines = std::str::from_utf8(bytes)
++        .map_err(|_| invalid("invalid UTF-8"))?
++        .lines();
++    if lines.next() != Some(RECIPE) {
++        return Err(invalid("unsupported schema, units or coordinate basis"));
++    }
++    let mut seen = BTreeSet::new();
++    let mut parts = Vec::new();
++    for line in lines {
++        let (words, count) =
++            line.split_ascii_whitespace()
++                .fold(([""; 12], 0usize), |(mut fields, len), x| {
++                    if len < fields.len() {
++                        fields[len] = x;
++                    }
++                    (fields, len + 1)
++                });
++        if count != 12 || parts.len() >= 32 {
++            return Err(invalid("expected at most 32 parts, each with 12 fields"));
++        }
++        let name = words[0];
++        if name.is_empty()
++            || name.len() > 32
++            || !name
++                .bytes()
++                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
++            || !seen.insert(name)
++        {
++            return Err(invalid("invalid or duplicate part ID"));
++        }
++        let material = match words[1] {
++            "1" => 1,
++            "2" => 2,
++            _ => return Err(invalid("unknown material")),
++        };
++        let removable = match words[2] {
++            "fixed" => false,
++            "removable" => true,
++            _ => return Err(invalid("unknown physical policy")),
++        };
++        let mut v = [0.; 9];
++        for (out, field) in v.iter_mut().zip(&words[3..]) {
++            let mm: i32 = field
++                .parse()
++                .map_err(|_| invalid("expected integer millimetres"))?;
++            if !(-1_000_000..=1_000_000).contains(&mm) {
++                return Err(invalid("coordinate exceeds metre-space budget"));
++            }
++            *out = mm as f32 / 1000.;
++        }
++        let min = [v[0], v[1], v[2]];
++        let max = [v[3], v[4], v[5]];
++        let pivot = [v[6], v[7], v[8]];
++        if (0..3).any(|i| min[i] >= max[i] || pivot[i] < min[i] || pivot[i] > max[i]) {
++            return Err(invalid("invalid solid bounds or pivot outside part"));
++        }
++        parts.push(Part {
++            name: name.into(),
++            material,
++            removable,
++            min,
++            max,
++            pivot,
++        });
++    }
++    if parts.is_empty() {
++        return Err(invalid("empty assembly"));
++    }
++    Ok(parts)
++}
++
++fn mesh(p: &Part, grid: u32) -> RgdMeshChunk {
++    let mut vertices = Vec::new();
++    let mut indices = Vec::new();
++    for axis in 0..3 {
++        let u = (axis + 1) % 3;
++        let v = (axis + 2) % 3;
++        for high in [false, true] {
++            let mut normal = [0.; 3];
++            normal[axis] = if high { 1. } else { -1. };
++            for j in 0..grid {
++                for i in 0..grid {
++                    let base = vertices.len() as u32;
++                    for (a, b) in [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)] {
++                        let uv = [a as f32 / grid as f32, b as f32 / grid as f32];
++                        let mut position = p.min;
++                        position[axis] = if high { p.max[axis] } else { p.min[axis] };
++                        let along = |d: usize, k: u32| {
++                            if k == grid {
++                                p.max[d]
++                            } else {
++                                p.min[d] + (p.max[d] - p.min[d]) * k as f32 / grid as f32
++                            }
++                        };
++                        position[u] = along(u, a);
++                        position[v] = along(v, b);
++                        vertices.push(RgdVertex {
++                            position,
++                            normal,
++                            uv,
++                            color: rgba(p.material),
++                        });
++                    }
++                    let winding = if high {
++                        [0, 1, 2, 0, 2, 3]
++                    } else {
++                        [0, 2, 1, 0, 3, 2]
++                    };
++                    indices.extend(winding.into_iter().map(|offset| base + offset));
++                }
++            }
++        }
++    }
++    RgdMeshChunk {
++        name: p.name.clone(),
++        vertices,
++        indices,
++        bounds: BoundingBox {
++            min: point(p.min),
++            max: point(p.max),
++        },
++        material_id: p.material,
++    }
++}
++
++fn geometry(parts: &[Part], grid: u32) -> io::Result<Vec<u8>> {
++    let mut doc = RgdDocument::new();
++    doc.meshes = parts.iter().map(|p| mesh(p, grid)).collect();
++    doc.encode()
++        .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("RGD encode: {e:?}")))
++}
++
++const PART_MAGIC: &[u8; 8] = b"RGBX01\0\0";
++const PART_RECORD: usize = 72;
++
++fn pack_parts(parts: &[Part]) -> Vec<u8> {
++    let mut out = Vec::with_capacity(12 + parts.len() * PART_RECORD);
++    out.extend(PART_MAGIC);
++    out.extend((parts.len() as u32).to_le_bytes());
++    for p in parts {
++        let mut name = [0; 32];
++        name[..p.name.len()].copy_from_slice(p.name.as_bytes());
++        out.extend(name);
++        out.extend([p.material as u8, u8::from(p.removable), 0, 0]);
++        for v in p.min.into_iter().chain(p.max).chain(p.pivot) {
++            out.extend(v.to_le_bytes());
++        }
++    }
++    out
++}
++
++fn read_parts(bytes: &[u8]) -> io::Result<Vec<Part>> {
++    if bytes.len() < 12 || &bytes[..8] != PART_MAGIC {
++        return Err(invalid("unknown cooked component table"));
++    }
++    let count = u32::from_le_bytes(bytes[8..12].try_into().unwrap()) as usize;
++    if !(1..=32).contains(&count) || bytes.len() != 12 + count * PART_RECORD {
++        return Err(invalid("invalid cooked component table size"));
++    }
++    let mut seen = BTreeSet::new();
++    bytes[12..]
++        .chunks_exact(PART_RECORD)
++        .map(|r| {
++            let n = r[..32].iter().position(|&b| b == 0).unwrap_or(32);
++            if n == 0
++                || r[n..32].iter().any(|&b| b != 0)
++                || !r[..n]
++                    .iter()
++                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || *b == b'-')
++                || !seen.insert(&r[..n])
++                || !(1..=2).contains(&r[32])
++                || r[33] > 1
++                || r[34..36] != [0, 0]
++            {
++                return Err(invalid("invalid cooked component data"));
++            }
++            let floats = |offset| {
++                std::array::from_fn(|i| {
++                    let a = offset + 4 * i;
++                    f32::from_le_bytes(r[a..a + 4].try_into().unwrap())
++                })
++            };
++            let (min, max, pivot) = (floats(36), floats(48), floats(60));
++            if (0..3).any(|i| {
++                !(-1000.0..=1000.0).contains(&min[i])
++                    || !(-1000.0..=1000.0).contains(&max[i])
++                    || min[i] >= max[i]
++                    || !(min[i]..=max[i]).contains(&pivot[i])
++            }) {
++                return Err(invalid("invalid cooked component bounds"));
++            }
++            Ok(Part {
++                name: std::str::from_utf8(&r[..n]).unwrap().into(),
++                material: r[32].into(),
++                removable: r[33] == 1,
++                min,
++                max,
++                pivot,
++            })
++        })
++        .collect()
++}
++
++pub fn cook(vault: &RgdVault, source: &[u8]) -> io::Result<AssetHash> {
++    let parts = parse_boxes(source)?;
++    let (fine, coarse) = (geometry(&parts, 2)?, geometry(&parts, 1)?);
++    let ids = [
++        vault.store(Kind::Assembly, &pack_parts(&parts))?,
++        vault.store(Kind::Rgd, &fine)?,
++        vault.store(Kind::Rgd, &coarse)?,
++    ];
++    let manifest = format!(
++        "{MANIFEST}\n{}\n{}\n{}\n{}\n",
++        AssetHash::from_bytes(source),
++        ids[0],
++        ids[1],
++        ids[2]
++    );
++    vault.store(Kind::Manifest, manifest.as_bytes())
++}
++
++pub struct Assembly {
++    parts: Vec<Part>,
++    source: AssetHash,
++    lods: [RgdDocument; 2],
++}
++
++impl Assembly {
++    pub fn load(vault: &RgdVault, id: AssetHash) -> io::Result<Self> {
++        let manifest = vault.read(Kind::Manifest, id)?;
++        if manifest.len() > 320 {
++            return Err(invalid("manifest exceeds P0 budget"));
++        }
++        let mut lines = std::str::from_utf8(&manifest)
++            .map_err(|_| invalid("invalid manifest UTF-8"))?
++            .lines();
++        if lines.next() != Some(MANIFEST) {
++            return Err(invalid("unsupported manifest or target"));
++        }
++        let mut next_id = || parse_id(lines.next().ok_or_else(|| invalid("incomplete manifest"))?);
++        let (source_id, parts_id, fine, coarse) = (next_id()?, next_id()?, next_id()?, next_id()?);
++        if lines.next().is_some() || fine == coarse {
++            return Err(invalid("invalid manifest dependencies"));
++        }
++        let parts = read_parts(&vault.read(Kind::Assembly, parts_id)?)?;
++        let load = |key| -> io::Result<RgdDocument> {
++            let bytes = vault.read(Kind::Rgd, key)?;
++            let doc = RgdDocument::decode(&bytes).map_err(|e| {
++                io::Error::new(io::ErrorKind::InvalidData, format!("RGD decode: {e:?}"))
++            })?;
++            if doc.meshes.len() != parts.len()
++                || doc.meshes.iter().zip(&parts).any(|(m, p)| {
++                    m.name != p.name
++                        || m.material_id != p.material
++                        || m.bounds.min != point(p.min)
++                        || m.bounds.max != point(p.max)
++                        || m.vertices.iter().any(|v| v.color != rgba(p.material))
++                })
++            {
++                return Err(invalid("mesh/material/bounds disagree with assembly"));
++            }
++            Ok(doc)
++        };
++        let lods = [load(fine)?, load(coarse)?];
++        Ok(Self {
++            parts,
++            source: source_id,
++            lods,
++        })
++    }
++
++    pub fn parts(&self) -> &[Part] {
++        &self.parts
++    }
++
++    pub fn source_digest(&self) -> AssetHash {
++        self.source
++    }
++
++    /// Compare-and-swap after a complete native load. Old immutable roots remain
++    /// available for rollback; this operation does not garbage-collect anything.
++    pub fn activate(
++        vault: &RgdVault,
++        expected: Option<AssetHash>,
++        next: AssetHash,
++    ) -> io::Result<()> {
++        vault.activate(expected, next, || Self::load(vault, next).map(drop))
++    }
++
++    fn doc(&self, lod: usize) -> io::Result<&RgdDocument> {
++        self.lods
++            .get(lod)
++            .ok_or_else(|| invalid("unknown render LOD"))
++    }
++
++    pub fn triangles(&self, lod: usize) -> io::Result<usize> {
++        Ok(self
++            .doc(lod)?
++            .meshes
++            .iter()
++            .map(|m| m.indices.len() / 3)
++            .sum())
++    }
++
++    pub fn physics(&self, panel_present: bool) -> PhysicsSystem {
++        let mut world = PhysicsSystem::new();
++        for (id, p) in self
++            .parts
++            .iter()
++            .enumerate()
++            .filter(|(_, p)| panel_present || !p.removable)
++        {
++            world.register_static_collider(
++                CellId(id as u64 + 1),
++                Collider::Aabb {
++                    min: point(p.min),
++                    max: point(p.max),
++                },
++            );
++        }
++        world
++    }
++
++    /// Orthographic headless inspection, not a production GPU material path.
++    pub fn render_svg(&self, lod: usize, panel_present: bool) -> io::Result<String> {
++        use std::fmt::Write as _;
++        let mut faces = Vec::new();
++        for (m, p) in self
++            .doc(lod)?
++            .meshes
++            .iter()
++            .zip(&self.parts)
++            .filter(|(_, p)| panel_present || !p.removable)
++        {
++            let [r, g, b, _] = rgba(p.material);
++            // One path per coplanar face avoids antialias seams along internal
++            // triangle edges, including LODs with different subdivisions.
++            let normals = [[1., 0., 0.], [0., -1., 0.], [0., 0., -1.]];
++            let mut groups: [(String, f32, u32); 3] =
++                std::array::from_fn(|_| (String::new(), 0., 0));
++            let project =
++                |[x, y, z]: [f32; 3]| (400. + (x + 0.45 * z) * 245., 625. - (y - 0.22 * z) * 245.);
++            let depth = |[x, y, z]: [f32; 3]| z - 0.45 * x + 0.22 * y;
++            for t in m.indices.chunks_exact(3) {
++                let [a, bv, c] = [t[0], t[1], t[2]].map(|i| &m.vertices[i as usize]);
++                let Some(face) = normals.iter().position(|n| *n == a.normal) else {
++                    continue;
++                };
++                let (d, z, count) = &mut groups[face];
++                let [(x0, y0), (x1, y1), (x2, y2)] = [a, bv, c].map(|v| project(v.position));
++                write!(d, "M{x0:.3},{y0:.3} L{x1:.3},{y1:.3} L{x2:.3},{y2:.3} Z ").unwrap();
++                *z += depth(a.position) + depth(bv.position) + depth(c.position);
++                *count += 3;
++            }
++            for ((d, z, count), light) in groups.into_iter().zip([0.78, 0.62, 1.0]) {
++                if count == 0 {
++                    continue;
++                }
++                let channel = |n: u8| (n as f32 * light) as u8;
++                let color = format!("#{:02x}{:02x}{:02x}", channel(r), channel(g), channel(b));
++                faces.push((
++                    z / count as f32,
++                    SvgNode::Path {
++                        attributes: vec![SvgAttribute::Fill(color)],
++                        d,
++                    },
++                ));
++            }
++        }
++        faces.sort_by(|a, b| b.0.total_cmp(&a.0));
++        let mut renderer = Renderer::new();
++        renderer.register_cell(
++            CellId(1),
++            None,
++            SvgNode::Group {
++                attributes: vec![],
++                transform: None,
++                children: faces.into_iter().map(|(_, path)| path).collect(),
++            },
++        );
++        let layer = renderer.render_tick(HashMap::new(), None);
++        if !layer.contains("<path") {
++            return Err(invalid("renderer returned an empty asset"));
++        }
++        Ok(format!(
++            r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700"><rect width="800" height="700" fill="#101d2a"/>{layer}</svg>"##
++        ))
++    }
++}
+diff --git a/src/assets/mod.rs b/src/assets/mod.rs
+index 037ee9528a80a275f48a61ab012b3cdee0424a11..3be69a2261bd0f0856d5b960a301fff1354135ca 100644
+--- a/src/assets/mod.rs
++++ b/src/assets/mod.rs
+@@ -6,3 +6,6 @@
+ pub mod registry;
+ 
+ pub use registry::{Asset, AssetError, AssetHash, AssetRegistry};
++
++pub mod assembly;
++pub mod vault;
+diff --git a/src/assets/vault.rs b/src/assets/vault.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..08969a35d26874ce65b84d052880008ab4fa2fa3
+--- /dev/null
++++ b/src/assets/vault.rs
+@@ -0,0 +1,177 @@
++//! Local Linux P0 Vault. Immutable typed objects; caller pins the manifest hash.
++use super::AssetHash;
++use std::{
++    fs::{self, File, OpenOptions},
++    io::{self, Read, Write},
++    path::{Path, PathBuf},
++    sync::atomic::{AtomicU64, Ordering},
++};
++
++const MAX_OBJECT: u64 = 8 * 1024 * 1024;
++static TEMP_ID: AtomicU64 = AtomicU64::new(0);
++
++#[derive(Clone, Copy)]
++pub enum Kind {
++    Assembly,
++    Rgd,
++    Manifest,
++}
++impl Kind {
++    fn path(self) -> &'static str {
++        match self {
++            Self::Assembly => "assembly-v1",
++            Self::Rgd => "rgd-v2",
++            Self::Manifest => "manifest-v1",
++        }
++    }
++}
++
++pub fn invalid(why: &'static str) -> io::Error {
++    io::Error::new(io::ErrorKind::InvalidData, why)
++}
++
++pub fn bounded_read(path: &Path, limit: u64) -> io::Result<Vec<u8>> {
++    if !fs::symlink_metadata(path)?.file_type().is_file() {
++        return Err(invalid("expected a regular file"));
++    }
++    let mut bytes = Vec::new();
++    File::open(path)?.take(limit + 1).read_to_end(&mut bytes)?;
++    if bytes.len() as u64 > limit {
++        return Err(invalid("object exceeds byte budget"));
++    }
++    Ok(bytes)
++}
++
++pub fn parse_id(id: &str) -> io::Result<AssetHash> {
++    if id.len() != 64
++        || !id
++            .bytes()
++            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
++    {
++        return Err(invalid("expected lowercase SHA-256 object ID"));
++    }
++    AssetHash::from_hex(id).map_err(|_| invalid("malformed SHA-256"))
++}
++
++fn make_stage(path: &Path) -> io::Result<(PathBuf, File)> {
++    loop {
++        let tmp = path.join(format!(
++            ".pending-{}-{}",
++            std::process::id(),
++            TEMP_ID.fetch_add(1, Ordering::Relaxed)
++        ));
++        match OpenOptions::new().create_new(true).write(true).open(&tmp) {
++            Ok(file) => return Ok((tmp, file)),
++            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,
++            Err(e) => return Err(e),
++        }
++    }
++}
++
++pub struct RgdVault {
++    root: PathBuf,
++}
++impl RgdVault {
++    /// The directory must be privately controlled by the developer, not an untrusted mount.
++    pub fn new(root: &Path) -> Self {
++        Self { root: root.into() }
++    }
++
++    /// Read one complete release pointer; the caller must still verify the asset graph.
++    pub fn active(&self) -> io::Result<Option<AssetHash>> {
++        let pointer = self.root.join("active-v1");
++        match fs::symlink_metadata(&pointer) {
++            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
++            Err(e) => return Err(e),
++            Ok(_) => {}
++        }
++        let data = bounded_read(&pointer, 65)?;
++        let s = std::str::from_utf8(&data).map_err(|_| invalid("invalid active root"))?;
++        parse_id(
++            s.strip_suffix('\n')
++                .ok_or_else(|| invalid("invalid active root"))?,
++        )
++        .map(Some)
++    }
++
++    pub(crate) fn activate(
++        &self,
++        expected: Option<AssetHash>,
++        next: AssetHash,
++        verify: impl FnOnce() -> io::Result<()>,
++    ) -> io::Result<()> {
++        if !fs::symlink_metadata(&self.root)?.is_dir() {
++            return Err(invalid("invalid Vault root"));
++        }
++        let lock = OpenOptions::new()
++            .create(true)
++            .truncate(false)
++            .read(true)
++            .write(true)
++            .open(self.root.join(".promotion-lock-v1"))?;
++        lock.lock()?;
++        if self.active()? != expected {
++            return Err(io::Error::new(
++                io::ErrorKind::AlreadyExists,
++                "active root changed; inspect and retry explicitly",
++            ));
++        }
++        verify()?;
++        let (tmp, mut stage) = make_stage(&self.root)?;
++        let attempt = (|| {
++            writeln!(stage, "{next}")?;
++            stage.sync_all()?;
++            fs::rename(&tmp, self.root.join("active-v1"))?;
++            File::open(&self.root)?.sync_all()
++        })();
++        if attempt.is_err() {
++            let _ = fs::remove_file(tmp);
++        }
++        attempt
++    }
++
++    pub fn read(&self, kind: Kind, digest: AssetHash) -> io::Result<Vec<u8>> {
++        let path = self.root.join(kind.path());
++        if !fs::symlink_metadata(&path)?.is_dir() {
++            return Err(invalid("invalid Vault namespace"));
++        }
++        let out = bounded_read(&path.join(digest.to_hex()), MAX_OBJECT)?;
++        if AssetHash::from_bytes(&out) != digest {
++            return Err(invalid("Vault digest mismatch"));
++        }
++        Ok(out)
++    }
++
++    pub fn store(&self, kind: Kind, bytes: &[u8]) -> io::Result<AssetHash> {
++        if bytes.is_empty() || bytes.len() as u64 > MAX_OBJECT {
++            return Err(invalid("invalid Vault object size"));
++        }
++        let path = self.root.join(kind.path());
++        fs::create_dir_all(&path)?;
++        if !fs::symlink_metadata(&path)?.is_dir() {
++            return Err(invalid("invalid Vault namespace"));
++        }
++        let digest = AssetHash::from_bytes(bytes);
++        let destination = path.join(digest.to_hex());
++        // Create privately, sync, then publish without overwriting an existing digest.
++        let (tmp, mut stage) = make_stage(&path)?;
++        let written = (|| {
++            stage.write_all(bytes)?;
++            stage.sync_all()?;
++            match fs::hard_link(&tmp, &destination) {
++                Ok(()) => {}
++                Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
++                Err(e) => return Err(e),
++            };
++            if self.read(kind, digest)? != bytes {
++                return Err(invalid("Vault object bytes differ"));
++            }
++            File::open(&path)?.sync_all()?;
++            File::open(&self.root)?.sync_all()
++        })();
++        let cleanup = fs::remove_file(tmp);
++        written?;
++        cleanup?;
++        Ok(digest)
++    }
++}
+diff --git a/src/bin/rugid_asset.rs b/src/bin/rugid_asset.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1cfbb63f3636b043c415b05d704eb478b0180777
+--- /dev/null
++++ b/src/bin/rugid_asset.rs
+@@ -0,0 +1,92 @@
++//! Native asset cook, inspect and visualise entry point for the AI-001 P0.
++use rugid::assets::{
++    assembly::{Assembly, MAX_SOURCE, cook, parse_boxes},
++    vault::{RgdVault, bounded_read, invalid, parse_id},
++};
++use std::{
++    fs::OpenOptions,
++    io::{self, Write},
++    path::Path,
++};
++
++fn run(args: &[String]) -> io::Result<()> {
++    match args {
++        [command, input] if command == "validate" => {
++            let parts = parse_boxes(&bounded_read(Path::new(input), MAX_SOURCE)?)?;
++            println!("valid: {} metre-space box parts", parts.len());
++        }
++        [command, input, vault] if command == "cook" => {
++            let vault = RgdVault::new(Path::new(vault));
++            let key = cook(&vault, &bounded_read(Path::new(input), MAX_SOURCE)?)?;
++            println!("{key}");
++        }
++        [command, vault, key] if command == "inspect" => {
++            let scene = Assembly::load(&RgdVault::new(Path::new(vault)), parse_id(key)?)?;
++            println!(
++                "manifest={key} target=linux-headless lod-fine={} lod-coarse={}",
++                scene.triangles(0)?,
++                scene.triangles(1)?
++            );
++            println!("source_sha256={}", scene.source_digest());
++            for p in scene.parts() {
++                println!(
++                    "{} material={} policy={} min={:?} max={:?} pivot={:?}",
++                    p.name,
++                    p.material,
++                    if p.removable { "removable" } else { "fixed" },
++                    p.min,
++                    p.max,
++                    p.pivot
++                );
++            }
++        }
++        [command, vault] if command == "active" => {
++            let vault = RgdVault::new(Path::new(vault));
++            if let Some(id) = vault.active()? {
++                Assembly::load(&vault, id)?;
++                println!("{id}");
++            } else {
++                println!("none");
++            }
++        }
++        [command, vault, expected, next] if command == "activate" => {
++            let vault = RgdVault::new(Path::new(vault));
++            let expected = if expected == "none" {
++                None
++            } else {
++                Some(parse_id(expected)?)
++            };
++            let next = parse_id(next)?;
++            Assembly::activate(&vault, expected, next)?;
++            println!("{next}");
++        }
++        [command, vault, key, lod, panel, out] if command == "render" => {
++            let lod = match lod.as_str() {
++                "fine" => 0,
++                "coarse" => 1,
++                _ => return Err(invalid("expected fine or coarse")),
++            };
++            let panel = match panel.as_str() {
++                "open" => false,
++                "present" => true,
++                _ => return Err(invalid("expected open or present")),
++            };
++            let scene = Assembly::load(&RgdVault::new(Path::new(vault)), parse_id(key)?)?;
++            let svg = scene.render_svg(lod, panel)?;
++            let mut file = OpenOptions::new().write(true).create_new(true).open(out)?;
++            file.write_all(svg.as_bytes())?;
++        }
++        _ => {
++            return Err(invalid(
++                "rugid_asset validate SOURCE | cook SOURCE VAULT | inspect VAULT ID | active VAULT | activate VAULT EXPECTED|none ID | render VAULT ID fine|coarse open|present OUT.svg",
++            ));
++        }
++    }
++    Ok(())
++}
++fn main() {
++    if let Err(e) = run(&std::env::args().skip(1).collect::<Vec<_>>()) {
++        eprintln!("rugid_asset: {e}");
++        std::process::exit(1);
++    }
++}
+diff --git a/src/ironbeam/formats/rgd.rs b/src/ironbeam/formats/rgd.rs
+index e260f91f62b136d9a81adb8b0e08dbcd417c19cb..4ca39951d874c1e3f8b5f2c84685f9ecf4fa1e48 100644
+--- a/src/ironbeam/formats/rgd.rs
++++ b/src/ironbeam/formats/rgd.rs
+@@ -3,6 +3,8 @@
+ //! Native binary format for RUGID assets.
+ 
+ use crate::cad::BoundingBox;
++use crate::geometry3d::Point3D;
++use std::collections::HashSet;
+ use std::fs::File;
+ use std::io::{self, Read, Write};
+ use std::path::Path;
+@@ -53,19 +55,44 @@ pub struct RgdVertex {
+     pub color: [u8; 4],
+ }
+ 
++const MAGIC: [u8; 8] = *b"RUGID\0\0\0";
++const LEGACY: [u8; 4] = [1, 0, 0, 0];
++const STATIC_V2: [u8; 4] = [2, 0, 0, 0];
++const HEADER_SIZE: usize = 40;
++const TABLE_ENTRY: usize = 16;
++const MESH_PREFIX: usize = 40;
++const VERTEX_SIZE: usize = 36;
++const MAX_MESHES: usize = 4096;
++const MAX_NAME_BYTES: usize = 255;
++pub const MAX_RGD_BYTES: usize = 64 * 1024 * 1024;
++
+ #[derive(Debug)]
+ pub enum RgdError {
+     Io(io::Error),
+     InvalidMagic,
+     InvalidVersion,
++    Invalid(&'static str),
+ }
+ 
+ impl From<io::Error> for RgdError {
+     fn from(err: io::Error) -> Self {
+-        RgdError::Io(err)
++        Self::Io(err)
++    }
++}
++
++impl std::fmt::Display for RgdError {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::Io(err) => write!(f, "RGD I/O: {err}"),
++            Self::InvalidMagic => f.write_str("invalid RGD magic"),
++            Self::InvalidVersion => f.write_str("unsupported RGD version"),
++            Self::Invalid(detail) => write!(f, "invalid RGD: {detail}"),
++        }
+     }
+ }
+ 
++impl std::error::Error for RgdError {}
++
+ pub struct RgdDocument {
+     pub header: RgdHeader,
+     pub meshes: Vec<RgdMeshChunk>,
+@@ -77,50 +104,423 @@ impl Default for RgdDocument {
+     }
+ }
+ 
++fn header(version: [u8; 4], mesh_count: u32, chunk_table_offset: u64) -> RgdHeader {
++    RgdHeader {
++        magic: MAGIC,
++        version,
++        flags: 0,
++        mesh_count,
++        material_count: 0,
++        animation_count: 0,
++        _padding: [0; 4],
++        chunk_table_offset,
++    }
++}
++
++struct Bytes<'a>(&'a [u8]);
++
++impl<'a> Bytes<'a> {
++    fn take(&mut self, len: usize) -> Result<&'a [u8], RgdError> {
++        let part = self
++            .0
++            .get(..len)
++            .ok_or(RgdError::Invalid("truncated field"))?;
++        self.0 = &self.0[len..];
++        Ok(part)
++    }
++
++    fn array<const N: usize>(&mut self) -> Result<[u8; N], RgdError> {
++        Ok(self.take(N)?.try_into().expect("exact checked length"))
++    }
++
++    fn u32(&mut self) -> Result<u32, RgdError> {
++        Ok(u32::from_le_bytes(self.array()?))
++    }
++
++    fn offset(&mut self) -> Result<usize, RgdError> {
++        usize::try_from(u64::from_le_bytes(self.array()?))
++            .map_err(|_| RgdError::Invalid("offset outside host range"))
++    }
++
++    fn floats<const N: usize>(&mut self) -> Result<[f32; N], RgdError> {
++        let mut values = [0.0; N];
++        for value in &mut values {
++            *value = f32::from_le_bytes(self.array()?);
++        }
++        Ok(values)
++    }
++}
++
++fn mesh_size(name: usize, vertices: usize, indices: usize) -> Result<usize, RgdError> {
++    if !(1..=MAX_NAME_BYTES).contains(&name) || vertices < 3 || indices < 3 || indices % 3 != 0 {
++        return Err(RgdError::Invalid("invalid mesh name or triangle counts"));
++    }
++    vertices
++        .checked_mul(VERTEX_SIZE)
++        .and_then(|bytes| indices.checked_mul(4).and_then(|i| bytes.checked_add(i)))
++        .and_then(|bytes| bytes.checked_add(MESH_PREFIX + name))
++        .filter(|&size| size <= MAX_RGD_BYTES)
++        .ok_or(RgdError::Invalid("mesh exceeds decoded budget"))
++}
++
++fn axis(point: Point3D) -> [f32; 3] {
++    [point.x, point.y, point.z]
++}
++
++fn validate_mesh(mesh: &RgdMeshChunk) -> Result<usize, RgdError> {
++    let size = mesh_size(mesh.name.len(), mesh.vertices.len(), mesh.indices.len())?;
++    let min = axis(mesh.bounds.min);
++    let max = axis(mesh.bounds.max);
++    if mesh.name.chars().any(char::is_control) {
++        return Err(RgdError::Invalid("mesh name contains a control character"));
++    }
++    if !(0..3).all(|i| min[i].is_finite() && max[i].is_finite() && min[i] <= max[i]) {
++        return Err(RgdError::Invalid("invalid mesh bounds"));
++    }
++    if mesh.vertices.iter().any(|v| {
++        v.position
++            .iter()
++            .chain(&v.normal)
++            .chain(&v.uv)
++            .any(|n| !n.is_finite())
++            || !(0..3).all(|i| min[i] <= v.position[i] && v.position[i] <= max[i])
++    }) {
++        return Err(RgdError::Invalid(
++            "non-finite vertex or vertex outside bounds",
++        ));
++    }
++    for t in mesh.indices.chunks_exact(3) {
++        if t.iter().any(|&i| i as usize >= mesh.vertices.len())
++            || t[0] == t[1]
++            || t[1] == t[2]
++            || t[0] == t[2]
++        {
++            return Err(RgdError::Invalid("invalid triangle indices"));
++        }
++    }
++    Ok(size)
++}
++
++fn put_u32(out: &mut Vec<u8>, value: u32) {
++    out.extend(value.to_le_bytes());
++}
++
++fn put_floats(out: &mut Vec<u8>, values: &[f32]) {
++    for value in values {
++        out.extend(value.to_le_bytes());
++    }
++}
++
+ impl RgdDocument {
+     pub fn new() -> Self {
+         Self {
+-            header: RgdHeader {
+-                magic: *b"RUGID\0\0\0",
+-                version: [1, 0, 0, 0],
+-                flags: 0,
+-                mesh_count: 0,
+-                material_count: 0,
+-                animation_count: 0,
+-                _padding: [0; 4],
+-                chunk_table_offset: 0,
+-            },
++            header: header(STATIC_V2, 0, HEADER_SIZE as u64),
+             meshes: Vec::new(),
+         }
+     }
+ 
+-    pub fn save(&self, path: &Path) -> Result<(), RgdError> {
+-        let mut file = File::create(path)?;
++    /// Static v2 uses little endian throughout. The 40-byte header precedes
++    /// a table of absolute offset/length u64 pairs. Each contiguous mesh is
++    /// name length, material binding ID, vertex count, index count (all
++    /// u32), min/max float3, UTF-8 name, vertices and u32 triangle indices.
++    /// Material IDs are external bindings; inline material and animation
++    /// chunks are not supported in this profile.
++    pub fn encode(&self) -> Result<Vec<u8>, RgdError> {
++        if self.header.magic != MAGIC {
++            return Err(RgdError::InvalidMagic);
++        }
++        if self.header.version != STATIC_V2 {
++            return Err(RgdError::InvalidVersion);
++        }
++        if self.header.flags != 0
++            || self.header._padding != [0; 4]
++            || self.header.material_count != 0
++            || self.header.animation_count != 0
++        {
++            return Err(RgdError::Invalid("unsupported header features"));
++        }
++        if !(1..=MAX_MESHES).contains(&self.meshes.len()) {
++            return Err(RgdError::Invalid("static mesh count outside budget"));
++        }
+ 
+-        // Write header
+-        file.write_all(bytemuck::bytes_of(&self.header))?;
++        let mut total = HEADER_SIZE + self.meshes.len() * TABLE_ENTRY;
++        let mut spans = Vec::with_capacity(self.meshes.len());
++        let mut names = HashSet::with_capacity(self.meshes.len());
++        for mesh in &self.meshes {
++            let len = validate_mesh(mesh)?;
++            if !names.insert(&mesh.name) {
++                return Err(RgdError::Invalid("duplicate mesh name"));
++            }
++            spans.push((total, len));
++            total = total
++                .checked_add(len)
++                .filter(|&size| size <= MAX_RGD_BYTES)
++                .ok_or(RgdError::Invalid("asset exceeds decoded budget"))?;
++        }
+ 
+-        // Placeholder for full implementation
+-        // Would write chunk table and chunks here
++        let mut out = Vec::with_capacity(total);
++        out.extend(MAGIC);
++        out.extend(STATIC_V2);
++        put_u32(&mut out, 0);
++        put_u32(&mut out, self.meshes.len() as u32);
++        out.extend([0; 12]);
++        out.extend((HEADER_SIZE as u64).to_le_bytes());
++        for (offset, size) in spans {
++            out.extend((offset as u64).to_le_bytes());
++            out.extend((size as u64).to_le_bytes());
++        }
++        for mesh in &self.meshes {
++            put_u32(&mut out, mesh.name.len() as u32);
++            put_u32(&mut out, mesh.material_id);
++            put_u32(&mut out, mesh.vertices.len() as u32);
++            put_u32(&mut out, mesh.indices.len() as u32);
++            put_floats(&mut out, &axis(mesh.bounds.min));
++            put_floats(&mut out, &axis(mesh.bounds.max));
++            out.extend(mesh.name.as_bytes());
++            for v in &mesh.vertices {
++                put_floats(&mut out, &v.position);
++                put_floats(&mut out, &v.normal);
++                put_floats(&mut out, &v.uv);
++                out.extend(v.color);
++            }
++            for &index in &mesh.indices {
++                put_u32(&mut out, index);
++            }
++        }
++        debug_assert_eq!(out.len(), total);
++        Ok(out)
++    }
++
++    pub fn decode(data: &[u8]) -> Result<Self, RgdError> {
++        if data.len() > MAX_RGD_BYTES {
++            return Err(RgdError::Invalid("asset exceeds decoded budget"));
++        }
++        let mut input = Bytes(data);
++        if input.array::<8>()? != MAGIC {
++            return Err(RgdError::InvalidMagic);
++        }
++        let version = input.array::<4>()?;
++        if version != LEGACY && version != STATIC_V2 {
++            return Err(RgdError::InvalidVersion);
++        }
++        let flags = input.u32()?;
++        let mesh_count = input.u32()? as usize;
++        let material_count = input.u32()?;
++        let animation_count = input.u32()?;
++        let padding = input.array::<4>()?;
++        let table_offset = input.offset()?;
++        if flags != 0 || material_count != 0 || animation_count != 0 || padding != [0; 4] {
++            return Err(RgdError::Invalid("unsupported header features"));
++        }
++
++        if version == LEGACY {
++            if mesh_count != 0 || table_offset != 0 || !input.0.is_empty() {
++                return Err(RgdError::Invalid(
++                    "v1 supports only the legacy empty header",
++                ));
++            }
++            return Ok(Self {
++                header: header(LEGACY, 0, 0),
++                meshes: Vec::new(),
++            });
++        }
++
++        if table_offset != HEADER_SIZE || !(1..=MAX_MESHES).contains(&mesh_count) {
++            return Err(RgdError::Invalid("invalid static mesh table"));
++        }
++        let mut table = Bytes(input.take(mesh_count * TABLE_ENTRY)?);
++        let mut expected = HEADER_SIZE + mesh_count * TABLE_ENTRY;
++        let mut chunks = Vec::with_capacity(mesh_count);
++        for _ in 0..mesh_count {
++            let offset = table.offset()?;
++            let len = table.offset()?;
++            if offset != expected {
++                return Err(RgdError::Invalid(
++                    "chunk gap, overlap or out-of-order offset",
++                ));
++            }
++            let part = input.take(len)?;
++            let mut chunk = Bytes(part);
++            let name_len = chunk.u32()? as usize;
++            let material_id = chunk.u32()?;
++            let vertices = chunk.u32()? as usize;
++            let indices = chunk.u32()? as usize;
++            if mesh_size(name_len, vertices, indices)? != len {
++                return Err(RgdError::Invalid("incorrect mesh chunk length"));
++            }
++            let min = chunk.floats::<3>()?;
++            let max = chunk.floats::<3>()?;
++            let name = std::str::from_utf8(chunk.take(name_len)?)
++                .map_err(|_| RgdError::Invalid("mesh name is not UTF-8"))?;
++            chunks.push((chunk, material_id, vertices, indices, min, max, name));
++            expected += len; // All lengths are bounded by the input.
++        }
++        if !input.0.is_empty() {
++            return Err(RgdError::Invalid(
++                "unexpected bytes after mesh table payload",
++            ));
++        }
++        let mut meshes = Vec::with_capacity(mesh_count);
++        let mut names = HashSet::with_capacity(mesh_count);
++        for (mut chunk, material_id, vertices, indices, min, max, name) in chunks {
++            if !names.insert(name) {
++                return Err(RgdError::Invalid("duplicate mesh name"));
++            }
++            let mut vertex_data = Vec::with_capacity(vertices);
++            for _ in 0..vertices {
++                vertex_data.push(RgdVertex {
++                    position: chunk.floats()?,
++                    normal: chunk.floats()?,
++                    uv: chunk.floats()?,
++                    color: chunk.array()?,
++                });
++            }
++            let mut index_data = Vec::with_capacity(indices);
++            for _ in 0..indices {
++                index_data.push(chunk.u32()?);
++            }
++            let mesh = RgdMeshChunk {
++                name: name.to_owned(),
++                material_id,
++                vertices: vertex_data,
++                indices: index_data,
++                bounds: BoundingBox {
++                    min: Point3D::new(min[0], min[1], min[2]),
++                    max: Point3D::new(max[0], max[1], max[2]),
++                },
++            };
++            validate_mesh(&mesh)?;
++            meshes.push(mesh);
++        }
++        Ok(Self {
++            header: header(STATIC_V2, mesh_count as u32, HEADER_SIZE as u64),
++            meshes,
++        })
++    }
+ 
++    pub fn save(&self, path: &Path) -> Result<(), RgdError> {
++        let bytes = self.encode()?;
++        let mut file = File::create(path)?;
++        file.write_all(&bytes)?;
+         Ok(())
+     }
+ 
+     pub fn load(path: &Path) -> Result<Self, RgdError> {
+-        let mut file = File::open(path)?;
++        let file = File::open(path)?;
++        let mut data =
++            Vec::with_capacity(file.metadata()?.len().min(MAX_RGD_BYTES as u64 + 1) as usize);
++        file.take(MAX_RGD_BYTES as u64 + 1).read_to_end(&mut data)?;
++        Self::decode(&data)
++    }
++}
+ 
+-        // Read and validate header
+-        let mut header_bytes = [0u8; 32];
+-        file.read_exact(&mut header_bytes)?;
+-        let header: RgdHeader = *bytemuck::from_bytes(&header_bytes);
++#[cfg(test)]
++mod tests {
++    use super::*;
+ 
+-        if &header.magic != b"RUGID\0\0\0" {
+-            return Err(RgdError::InvalidMagic);
++    fn asset() -> RgdDocument {
++        let mut doc = RgdDocument::new();
++        for (name, material) in [("jamb", 51), ("panel", 73)] {
++            let vertices = [[-0.5, 0.0, 0.2], [0.7, 0.0, 0.2], [0.0, 2.0, 0.2]]
++                .into_iter()
++                .map(|position| RgdVertex {
++                    position,
++                    normal: [0.0, 0.0, 1.0],
++                    uv: [0.125, 0.875],
++                    color: [7, 71, 172, 255],
++                })
++                .collect();
++            doc.meshes.push(RgdMeshChunk {
++                name: name.to_owned(),
++                vertices,
++                indices: vec![0, 1, 2],
++                bounds: BoundingBox {
++                    min: Point3D::new(-0.5, 0.0, 0.2),
++                    max: Point3D::new(0.7, 2.0, 0.2),
++                },
++                material_id: material,
++            });
+         }
++        doc
++    }
+ 
+-        Ok(Self {
+-            header,
+-            meshes: Vec::new(),
+-        })
++    #[test]
++    fn static_roundtrip_preserves_every_field() {
++        let doc = asset();
++        let bytes = doc.encode().unwrap();
++        assert_eq!(&bytes[0..12], b"RUGID\0\0\0\x02\0\0\0");
++        assert_eq!(&bytes[16..20], &[2, 0, 0, 0]);
++        assert_eq!(&bytes[32..40], &40u64.to_le_bytes());
++        assert_eq!(&bytes[40..48], &72u64.to_le_bytes());
++        let decoded = RgdDocument::decode(&bytes).unwrap();
++        assert_eq!(decoded.header.mesh_count, 2);
++        assert_eq!(decoded.encode().unwrap(), bytes);
++        for (actual, expected) in decoded.meshes.iter().zip(&doc.meshes) {
++            assert_eq!(actual.name, expected.name);
++            assert_eq!(actual.material_id, expected.material_id);
++            assert_eq!(actual.indices, expected.indices);
++            assert_eq!(actual.bounds.min, expected.bounds.min);
++            assert_eq!(actual.bounds.max, expected.bounds.max);
++            for (a, e) in actual.vertices.iter().zip(&expected.vertices) {
++                assert_eq!(a.position, e.position);
++                assert_eq!(a.normal, e.normal);
++                assert_eq!(a.uv, e.uv);
++                assert_eq!(a.color, e.color);
++            }
++        }
++    }
++
++    #[test]
++    fn v1_accepts_only_actual_empty_legacy_header() {
++        assert_eq!(std::mem::size_of::<RgdHeader>(), HEADER_SIZE);
++        let old = header(LEGACY, 0, 0);
++        let golden = bytemuck::bytes_of(&old);
++        let read = RgdDocument::decode(golden).unwrap();
++        assert_eq!(read.header.version, LEGACY);
++        assert!(read.meshes.is_empty());
++        assert!(RgdDocument::decode(&golden[..32]).is_err());
++        let bad = header(LEGACY, 1, 0);
++        assert!(RgdDocument::decode(bytemuck::bytes_of(&bad)).is_err());
++    }
++
++    #[test]
++    fn truncation_table_alias_counts_and_payload_errors_refuse() {
++        let bytes = asset().encode().unwrap();
++        for len in 0..bytes.len() {
++            assert!(RgdDocument::decode(&bytes[..len]).is_err(), "prefix {len}");
++        }
++        let mut trailing = bytes.clone();
++        trailing.push(0);
++        assert!(RgdDocument::decode(&trailing).is_err());
++        for (offset, change) in [
++            (8, 3u32),                 // version
++            (12, 1),                   // unsupported flag
++            (24, 1),                   // animation
++            (56, 72),                  // alias first chunk
++            (80, u32::MAX),            // vertex count
++            (116, f32::NAN.to_bits()), // first vertex
++            (224, 255),                // triangle index
++        ] {
++            let mut mutation = bytes.clone();
++            mutation[offset..offset + 4].copy_from_slice(&change.to_le_bytes());
++            assert!(
++                RgdDocument::decode(&mutation).is_err(),
++                "mutation at {offset}"
++            );
++        }
++    }
++
++    #[test]
++    fn invalid_asset_does_not_truncate_an_existing_file() {
++        let temp = tempfile::tempdir().unwrap();
++        let path = temp.path().join("asset.rgd");
++        asset().save(&path).unwrap();
++        let good = std::fs::read(&path).unwrap();
++        let mut invalid = asset();
++        invalid.meshes[0].indices[0] = 99;
++        assert!(invalid.save(&path).is_err());
++        assert_eq!(std::fs::read(&path).unwrap(), good);
++        assert_eq!(RgdDocument::load(&path).unwrap().encode().unwrap(), good);
++        assert!(RgdDocument::new().encode().is_err());
+     }
+ }
+diff --git a/src/physics/collision.rs b/src/physics/collision.rs
+index 271d72d5375ac85581ad67c58f915dcbde03fcd8..51e86412c744d34ea6cbe6d16243fb191c53a303 100644
+--- a/src/physics/collision.rs
++++ b/src/physics/collision.rs
+@@ -1,7 +1,7 @@
+ /// Continuous Collision Detection (CCD) Module
+ ///
+ /// Implements analytic collision detection using swept volumes to prevent tunneling.
+-/// Focuses on Sphere vs Plane and Sphere vs Sphere interactions.
++/// Moving sphere queries against static planes and axis-aligned boxes.
+ use crate::geometry3d::Point3D;
+ 
+ #[derive(Clone, Debug, PartialEq)]
+@@ -18,6 +18,8 @@ pub struct CollisionEvent {
+ pub enum Collider {
+     /// A static plane defined by a point and a normal
+     Plane { point: Point3D, normal: Point3D },
++    /// A bounded static box in world coordinates.
++    Aabb { min: Point3D, max: Point3D },
+     /// A sphere defined by a center (relative to body) and radius
+     Sphere { radius: f32 },
+ }
+@@ -37,6 +39,7 @@ pub fn check_continuous_collision(
+         Collider::Plane { point, normal } => {
+             check_swept_sphere_plane(start, end, radius, *point, *normal)
+         }
++        Collider::Aabb { min, max } => check_swept_sphere_aabb(start, end, radius, *min, *max),
+         Collider::Sphere { .. } => {
+             // TODO: Implement Sphere-Sphere CCD
+             None
+@@ -44,6 +47,134 @@ pub fn check_continuous_collision(
+     }
+ }
+ 
++/// Partition the centre path where it crosses a box face coordinate. Between
++/// crossings, its squared distance to the closest point on the box is a
++/// quadratic. This sweeps the rounded box, unlike expanding a slab by the
++/// radius on all axes, which falsely blocks paths near corners.
++fn check_swept_sphere_aabb(
++    start: Point3D,
++    end: Point3D,
++    radius: f32,
++    min: Point3D,
++    max: Point3D,
++) -> Option<CollisionEvent> {
++    fn xyz(p: Point3D) -> [f64; 3] {
++        [p.x.into(), p.y.into(), p.z.into()]
++    }
++    fn point(p: [f64; 3]) -> Point3D {
++        Point3D::new(p[0] as f32, p[1] as f32, p[2] as f32)
++    }
++    let (start, end, min, max) = (xyz(start), xyz(end), xyz(min), xyz(max));
++    if !radius.is_finite()
++        || radius < 0.0
++        || start
++            .iter()
++            .chain(&end)
++            .chain(&min)
++            .chain(&max)
++            .any(|v| !v.is_finite())
++        || (0..3).any(|i| min[i] >= max[i])
++    {
++        return None;
++    }
++    let d: [f64; 3] = std::array::from_fn(|i| end[i] - start[i]);
++    let at = |t: f64| -> [f64; 3] { std::array::from_fn(|i| d[i].mul_add(t, start[i])) };
++    let contact = |t: f64| {
++        let center = at(t);
++        let mut closest = std::array::from_fn(|i| center[i].clamp(min[i], max[i]));
++        let diff: [f64; 3] = std::array::from_fn(|i| center[i] - closest[i]);
++        let len = diff.iter().map(|x| x * x).sum::<f64>().sqrt();
++        let normal = if len > 0.0 {
++            diff.map(|x| x / len)
++        } else {
++            // Initial overlap or radius-zero boundary hit. Pick the nearest
++            // outward face with a stable axis/side tie break.
++            let (mut distance, mut axis, mut sign) = (f64::INFINITY, 0, -1.0);
++            for i in 0..3 {
++                for (gap, side) in [(center[i] - min[i], -1.0), (max[i] - center[i], 1.0)] {
++                    if gap < distance {
++                        (distance, axis, sign) = (gap, i, side);
++                    }
++                }
++            }
++            closest[axis] = if sign < 0.0 { min[axis] } else { max[axis] };
++            let mut n = [0.0; 3];
++            n[axis] = sign;
++            n
++        };
++        CollisionEvent {
++            t: t as f32,
++            point: point(closest),
++            normal: point(normal),
++        }
++    };
++    let radius2 = f64::from(radius).powi(2);
++    let mut breaks = [0.0; 8];
++    breaks[1] = 1.0;
++    let mut n = 2;
++    for i in 0..3 {
++        if d[i] != 0.0 {
++            for face in [min[i], max[i]] {
++                let t = (face - start[i]) / d[i];
++                if t > 0.0 && t < 1.0 {
++                    breaks[n] = t;
++                    n += 1;
++                }
++            }
++        }
++    }
++    breaks[..n].sort_unstable_by(f64::total_cmp);
++    for span in breaks[..n].windows(2) {
++        let (lo, hi) = (span[0], span[1]);
++        if lo == hi {
++            continue;
++        }
++        let p = at(lo);
++        let mid = at((lo + hi) * 0.5);
++        let (mut a, mut b, mut c) = (0.0, 0.0, -radius2);
++        let mut residual = [0.0; 3];
++        let mut velocity = [0.0; 3];
++        for i in 0..3 {
++            let face = if mid[i] < min[i] {
++                min[i]
++            } else if mid[i] > max[i] {
++                max[i]
++            } else {
++                continue;
++            };
++            let s = p[i] - face;
++            residual[i] = s;
++            velocity[i] = d[i];
++            a += d[i] * d[i];
++            b += s * d[i];
++            c += s * s;
++        }
++        if c <= 0.0 {
++            return Some(contact(lo));
++        }
++        if a > 0.0 && b < 0.0 {
++            // Evaluate the polynomial vertex geometrically. Subtracting
++            // b² - a*c can erase the miss distance on a long sweep.
++            let vertex = -b / a;
++            let vertex_dist2 = (0..3)
++                .map(|i| velocity[i].mul_add(vertex, residual[i]).powi(2))
++                .sum::<f64>();
++            if vertex_dist2 <= radius2 {
++                // Equivalent to (-b - sqrt(discriminant))/a, but avoids
++                // cancellation when the sphere starts near the surface.
++                let step = c / (-b + (a * (radius2 - vertex_dist2)).sqrt());
++                if step <= hi - lo {
++                    return Some(contact(lo + step));
++                }
++            }
++        }
++    }
++    let end_distance2 = (0..3)
++        .map(|i| (end[i] - end[i].clamp(min[i], max[i])).powi(2))
++        .sum::<f64>();
++    (end_distance2 <= radius2).then(|| contact(1.0))
++}
++
+ /// Swept Sphere vs Plane Intersection
+ /// A swept sphere collides with a plane when the distance from the center to the plane is equal to the radius.
+ /// This is equivalent to intersecting a Ray (path of center) with a Plane shifted by the radius along the normal.
+@@ -112,6 +243,93 @@ fn check_swept_sphere_plane(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn doorway_aperture_and_jamb_have_distinct_contact() {
++        let jamb = Collider::Aabb {
++            min: Point3D::new(0.45, 0.0, -0.1),
++            max: Point3D::new(0.55, 2.0, 0.1),
++        };
++        let sweep = |x| {
++            check_continuous_collision(
++                Point3D::new(x, 1.0, -1.0),
++                Point3D::new(x, 1.0, 1.0),
++                0.1,
++                &jamb,
++            )
++        };
++        assert!(sweep(0.33).is_none());
++        let hit = sweep(0.5).unwrap();
++        assert!((hit.t - 0.4).abs() < 1e-6);
++        assert_eq!(hit.point, Point3D::new(0.5, 1.0, -0.1));
++        assert_eq!(hit.normal, Point3D::new(0.0, 0.0, -1.0));
++    }
++
++    #[test]
++    fn box_corner_rounding_and_edge_impact() {
++        let unit = Collider::Aabb {
++            min: Point3D::zero(),
++            max: Point3D::new(1.0, 1.0, 1.0),
++        };
++        let sweep = |x, y| {
++            check_continuous_collision(
++                Point3D::new(x, y, -1.0),
++                Point3D::new(x, y, 2.0),
++                0.5,
++                &unit,
++            )
++        };
++        assert!(sweep(-0.4, -0.4).is_none()); // slab expansion would hit
++        let hit = sweep(-0.3, 0.5).unwrap();
++        assert!((hit.t - 0.2).abs() < 1e-6);
++        assert_eq!(hit.point, Point3D::new(0.0, 0.5, 0.0));
++        assert!((hit.normal.x + 0.6).abs() < 1e-6);
++        assert!((hit.normal.z + 0.8).abs() < 1e-6);
++        let tangent = sweep(-0.5, 0.5).unwrap();
++        assert!((tangent.t - 1.0 / 3.0).abs() < 1e-6);
++        assert!((tangent.normal.x + 1.0).abs() < 1e-6);
++        assert!(tangent.normal.y.abs() < 1e-6 && tangent.normal.z.abs() < 1e-6);
++        assert!(
++            check_continuous_collision(
++                Point3D::new(-0.4, -0.4, -1e12),
++                Point3D::new(-0.4, -0.4, 1e12),
++                0.5,
++                &unit
++            )
++            .is_none()
++        );
++    }
++
++    #[test]
++    fn box_endpoint_overlap_and_input_validation() {
++        let unit = Collider::Aabb {
++            min: Point3D::zero(),
++            max: Point3D::new(1.0, 1.0, 1.0),
++        };
++        let p = Point3D::new(0.5, 0.5, 0.5);
++        let inside = check_continuous_collision(p, p, 0.1, &unit).unwrap();
++        assert_eq!(inside.t, 0.0);
++        assert_eq!(inside.normal, Point3D::new(-1.0, 0.0, 0.0));
++        let from = Point3D::new(2.0, 0.5, 0.5);
++        assert!(check_continuous_collision(from, from, 0.5, &unit).is_none());
++        assert_eq!(
++            check_continuous_collision(from, Point3D::new(1.5, 0.5, 0.5), 0.5, &unit)
++                .unwrap()
++                .t,
++            1.0
++        );
++        assert_eq!(
++            check_continuous_collision(from, Point3D::new(1.0, 0.5, 0.5), 0.0, &unit)
++                .unwrap()
++                .t,
++            1.0
++        );
++        assert!(check_continuous_collision(p, from, f32::NAN, &unit).is_none());
++        assert!(check_continuous_collision(p, from, -0.1, &unit).is_none());
++        assert!(
++            check_continuous_collision(p, from, 0.1, &Collider::Aabb { min: p, max: p }).is_none()
++        );
++    }
++
+     #[test]
+     fn test_swept_sphere_plane_hit() {
+         let start = Point3D::new(0.0, 10.0, 0.0);
+diff --git a/src/physics/gameplay.rs b/src/physics/gameplay.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..dd03d7580eb3c54eb465cce2ea7e322f96583790
+--- /dev/null
++++ b/src/physics/gameplay.rs
+@@ -0,0 +1,459 @@
++//! Explicit opt-in continuous sphere contacts. Not the default RDF solver.
++//! Positions are metres; velocities m/s; Y-up unless the caller chooses otherwise.
++use crate::{cell::CellId, geometry3d::Point3D};
++use std::collections::BTreeMap;
++
++type Vec3 = [f64; 3];
++const ZERO: Vec3 = [0.; 3];
++const SKIN: f64 = 1e-7;
++const EPS: f64 = 1e-10;
++const MAX_BODIES: usize = 1024;
++const MAX_PLANES: usize = 16;
++const MAX_EVENTS: usize = 512;
++const MAX_SCAN: usize = 100_000;
++
++fn xyz(p: Point3D) -> Vec3 {
++    [p.x.into(), p.y.into(), p.z.into()]
++}
++fn point(p: Vec3) -> Point3D {
++    Point3D::new(p[0] as f32, p[1] as f32, p[2] as f32)
++}
++fn add(a: Vec3, b: Vec3) -> Vec3 {
++    [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
++}
++fn sub(a: Vec3, b: Vec3) -> Vec3 {
++    add(a, scale(b, -1.))
++}
++fn scale(a: Vec3, s: f64) -> Vec3 {
++    [a[0] * s, a[1] * s, a[2] * s]
++}
++fn dot(a: Vec3, b: Vec3) -> f64 {
++    a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
++}
++fn length(a: Vec3) -> f64 {
++    dot(a, a).sqrt()
++}
++fn in_domain(p: Vec3) -> bool {
++    p.into_iter().all(|v| v.abs() <= 100_000.)
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum StepError {
++    InvalidInput,
++    Capacity,
++    ContactBudget,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct SphereDesc {
++    pub position: Point3D,
++    pub velocity: Point3D,
++    pub radius: f32,
++    /// Kilograms. Zero anchors a sphere and requires zero velocity.
++    pub mass: f32,
++    pub restitution: f32,
++    pub friction: f32,
++}
++
++#[derive(Clone, Copy)]
++struct Body {
++    p: Vec3,
++    v: Vec3,
++    r: f64,
++    inv: f64,
++    bounce: f64,
++    mu: f64,
++}
++
++#[derive(Clone, Copy)]
++struct Plane {
++    p: Vec3,
++    n: Vec3,
++    bounce: f64,
++    mu: f64,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum ContactKind {
++    Pair(CellId),
++    Plane(CellId),
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct Contact {
++    pub body: CellId,
++    pub other: ContactKind,
++    pub seconds: f64,
++    /// Points from the other shape towards body.
++    pub normal: Point3D,
++    pub normal_impulse_ns: f64,
++}
++
++#[derive(Clone, Debug, Default, PartialEq)]
++pub struct StepReport {
++    pub contacts: Vec<Contact>,
++    pub scanned_pairs: usize,
++}
++
++#[derive(Default)]
++pub struct GameplayWorld {
++    bodies: BTreeMap<u64, Body>,
++    planes: BTreeMap<u64, Plane>,
++    gravity: Vec3,
++}
++
++fn coefficients(bounce: f32, friction: f32) -> bool {
++    (0. ..=1.).contains(&bounce) && (0. ..=2.).contains(&friction)
++}
++
++impl GameplayWorld {
++    pub fn set_gravity(&mut self, gravity: Point3D) -> Result<(), StepError> {
++        let g = xyz(gravity);
++        if !in_domain(g) {
++            return Err(StepError::InvalidInput);
++        }
++        self.gravity = g;
++        Ok(())
++    }
++
++    pub fn insert(&mut self, id: CellId, d: SphereDesc) -> Result<(), StepError> {
++        let (p, v) = (xyz(d.position), xyz(d.velocity));
++        if !in_domain(p)
++            || !in_domain(v)
++            || !(0.001..=100.).contains(&d.radius)
++            || !(0. ..=1_000_000.).contains(&d.mass)
++            || (0. < d.mass && d.mass < 0.001)
++            || (d.mass == 0. && v != ZERO)
++            || !coefficients(d.restitution, d.friction)
++        {
++            return Err(StepError::InvalidInput);
++        }
++        if self.bodies.len() == MAX_BODIES && !self.bodies.contains_key(&id.0) {
++            return Err(StepError::Capacity);
++        }
++        let inv = if d.mass == 0. {
++            0.
++        } else {
++            1. / f64::from(d.mass)
++        };
++        self.bodies.insert(
++            id.0,
++            Body {
++                p,
++                v,
++                r: d.radius.into(),
++                inv,
++                bounce: d.restitution.into(),
++                mu: d.friction.into(),
++            },
++        );
++        Ok(())
++    }
++
++    pub fn remove(&mut self, id: CellId) -> bool {
++        self.bodies.remove(&id.0).is_some()
++    }
++
++    pub fn add_plane(
++        &mut self,
++        id: CellId,
++        position: Point3D,
++        inward_normal: Point3D,
++        restitution: f32,
++        friction: f32,
++    ) -> Result<(), StepError> {
++        let (p, n) = (xyz(position), xyz(inward_normal));
++        if !in_domain(p)
++            || !in_domain(n)
++            || length(n) < 1e-8
++            || !coefficients(restitution, friction)
++        {
++            return Err(StepError::InvalidInput);
++        }
++        if self.planes.len() == MAX_PLANES && !self.planes.contains_key(&id.0) {
++            return Err(StepError::Capacity);
++        }
++        self.planes.insert(
++            id.0,
++            Plane {
++                p,
++                n: scale(n, 1. / length(n)),
++                bounce: restitution.into(),
++                mu: friction.into(),
++            },
++        );
++        Ok(())
++    }
++
++    pub fn state(&self, id: CellId) -> Option<(Point3D, Point3D)> {
++        self.bodies.get(&id.0).map(|b| (point(b.p), point(b.v)))
++    }
++
++    pub fn set_velocity(&mut self, id: CellId, velocity: Point3D) -> Result<(), StepError> {
++        let v = xyz(velocity);
++        let b = self.bodies.get_mut(&id.0).ok_or(StepError::InvalidInput)?;
++        if b.inv == 0. || !in_domain(v) {
++            return Err(StepError::InvalidInput);
++        }
++        b.v = v;
++        Ok(())
++    }
++
++    /// A deterministic, bounded, event-driven step. On error the full step
++    /// rolls back, including gravity. Never skip unchecked remaining travel.
++    pub fn step(&mut self, dt: f64) -> Result<StepReport, StepError> {
++        if !(0. < dt && dt <= 0.1) {
++            return Err(StepError::InvalidInput);
++        }
++        let ids: Vec<_> = self.bodies.keys().copied().collect();
++        let mut bodies: Vec<_> = self.bodies.values().copied().collect();
++        for b in &mut bodies {
++            if b.inv > 0. {
++                b.v = add(b.v, scale(self.gravity, dt));
++            }
++        }
++        let planes: Vec<_> = self.planes.iter().map(|(&i, &p)| (i, p)).collect();
++        let mut scratch = Vec::with_capacity(bodies.len());
++        let mut report = StepReport::default();
++        let mut remaining = dt;
++        while let Some(hit) = first_hit(
++            &bodies,
++            &planes,
++            remaining,
++            &mut scratch,
++            &mut report.scanned_pairs,
++        )? {
++            if report.contacts.len() >= MAX_EVENTS {
++                return Err(StepError::ContactBudget);
++            }
++            advance(&mut bodies, hit.t);
++            remaining = (remaining - hit.t).max(0.);
++            let a = hit.a;
++            let (id, kind, n, j) = match hit.other {
++                Other::Pair(b) => {
++                    let (mut left, mut right) = (bodies[a], bodies[b]);
++                    let diff = sub(left.p, right.p);
++                    let distance = length(diff);
++                    let speed = sub(left.v, right.v);
++                    let n = if distance > EPS {
++                        scale(diff, 1. / distance)
++                    } else if length(speed) > EPS {
++                        scale(speed, -1. / length(speed))
++                    } else {
++                        [1., 0., 0.]
++                    };
++                    let weight = left.inv + right.inv;
++                    let distance_fix = (left.r + right.r - distance).max(0.) + SKIN;
++                    left.p = add(left.p, scale(n, distance_fix * left.inv / weight));
++                    right.p = sub(right.p, scale(n, distance_fix * right.inv / weight));
++                    let (impulse, j) = impulse(
++                        n,
++                        speed,
++                        weight,
++                        left.bounce.min(right.bounce),
++                        (left.mu * right.mu).sqrt(),
++                    );
++                    left.v = add(left.v, scale(impulse, left.inv));
++                    right.v = sub(right.v, scale(impulse, right.inv));
++                    (bodies[a], bodies[b]) = (left, right);
++                    (ids[a], ContactKind::Pair(CellId(ids[b])), n, j)
++                }
++                Other::Plane(k) => {
++                    let (pid, p) = planes[k];
++                    let b = &mut bodies[a];
++                    let d = dot(sub(b.p, p.p), p.n);
++                    b.p = add(b.p, scale(p.n, (b.r - d).max(0.) + SKIN));
++                    let (impulse, j) = impulse(
++                        p.n,
++                        b.v,
++                        b.inv,
++                        b.bounce.min(p.bounce),
++                        (b.mu * p.mu).sqrt(),
++                    );
++                    b.v = add(b.v, scale(impulse, b.inv));
++                    (ids[a], ContactKind::Plane(CellId(pid)), p.n, j)
++                }
++            };
++            report.contacts.push(Contact {
++                body: CellId(id),
++                other: kind,
++                seconds: dt - remaining,
++                normal: point(n),
++                normal_impulse_ns: j,
++            });
++        }
++        advance(&mut bodies, remaining);
++        if bodies.iter().any(|b| !in_domain(b.p) || !in_domain(b.v)) {
++            return Err(StepError::InvalidInput);
++        }
++        for (&id, b) in ids.iter().zip(bodies) {
++            self.bodies.insert(id, b);
++        }
++        Ok(report)
++    }
++}
++
++fn advance(bodies: &mut [Body], dt: f64) {
++    for b in bodies {
++        b.p = add(b.p, scale(b.v, dt));
++    }
++}
++
++fn impulse(
++    normal: Vec3,
++    rel: Vec3,
++    inverse_mass: f64,
++    restitution: f64,
++    friction: f64,
++) -> (Vec3, f64) {
++    let vn = dot(rel, normal);
++    if vn >= 0. {
++        return (ZERO, 0.);
++    }
++    let e = if vn > -0.5 { 0. } else { restitution };
++    let j = -(1. + e) * vn / inverse_mass;
++    let tangent = sub(rel, scale(normal, vn));
++    let speed = length(tangent);
++    let slip = if speed > EPS {
++        scale(tangent, -(speed / inverse_mass).min(friction * j) / speed)
++    } else {
++        ZERO
++    };
++    (add(scale(normal, j), slip), j)
++}
++
++fn sphere_time(a: Body, b: Body, limit: f64) -> Option<f64> {
++    let p = sub(a.p, b.p);
++    let v = sub(a.v, b.v);
++    let r = a.r + b.r;
++    let c = dot(p, p) - r * r;
++    let approach = dot(p, v);
++    if c <= 0. {
++        return (c < -EPS || approach < -EPS).then_some(0.);
++    }
++    if approach >= 0. {
++        return None;
++    }
++    let vv = dot(v, v);
++    if vv <= EPS {
++        return None;
++    }
++    // Calculate miss distance at the line's closest point rather than
++    // subtracting large squared terms in the discriminant.
++    let near = add(p, scale(v, -approach / vv));
++    let clearance = r * r - dot(near, near);
++    if clearance <= 0. {
++        return None;
++    } // pure tangency transfers no impulse
++    let t = c / (-approach + (vv * clearance).sqrt());
++    (0. <= t && t <= limit).then_some(t)
++}
++
++fn plane_time(a: Body, plane: Plane, limit: f64) -> Option<f64> {
++    let gap = dot(sub(a.p, plane.p), plane.n) - a.r;
++    let vn = dot(a.v, plane.n);
++    if gap <= 0. {
++        return (gap < -EPS || vn < -EPS).then_some(0.);
++    }
++    if vn >= -EPS {
++        return None;
++    }
++    let t = -gap / vn;
++    (t <= limit).then_some(t)
++}
++
++#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
++enum Other {
++    Plane(usize),
++    Pair(usize),
++}
++#[derive(Clone, Copy)]
++struct Hit {
++    t: f64,
++    a: usize,
++    other: Other,
++}
++
++fn spend(scanned: &mut usize) -> Result<(), StepError> {
++    *scanned += 1;
++    if *scanned > MAX_SCAN {
++        Err(StepError::ContactBudget)
++    } else {
++        Ok(())
++    }
++}
++
++fn first_hit(
++    bodies: &[Body],
++    planes: &[(u64, Plane)],
++    dt: f64,
++    bounds: &mut Vec<(f64, f64, usize)>,
++    scanned: &mut usize,
++) -> Result<Option<Hit>, StepError> {
++    let mut result: Option<Hit> = None;
++    let mut record = |a: usize, other: Other, time: Option<f64>| {
++        if let Some(t) = time
++            && result.is_none_or(|h| {
++                t.total_cmp(&h.t)
++                    .then((a, other).cmp(&(h.a, h.other)))
++                    .is_lt()
++            })
++        {
++            result = Some(Hit { t, a, other });
++        }
++    };
++    let (mut low, mut high) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
++    for b in bodies {
++        for k in 0..3 {
++            let end = b.p[k] + dt * b.v[k];
++            low[k] = low[k].min(end.min(b.p[k]) - b.r);
++            high[k] = high[k].max(end.max(b.p[k]) + b.r);
++        }
++    }
++    let axis = (0..3)
++        .max_by(|&a, &b| (high[a] - low[a]).total_cmp(&(high[b] - low[b])))
++        .expect("three sweep axes");
++    bounds.clear();
++    for (i, b) in bodies.iter().copied().enumerate() {
++        let end = b.p[axis] + dt * b.v[axis];
++        bounds.push((
++            end.min(b.p[axis]) - b.r - SKIN,
++            end.max(b.p[axis]) + b.r + SKIN,
++            i,
++        ));
++        if b.inv > 0. {
++            for (k, &(_, p)) in planes.iter().enumerate() {
++                spend(scanned)?;
++                record(i, Other::Plane(k), plane_time(b, p, dt));
++            }
++        }
++    }
++    bounds.sort_unstable_by(|a, b| a.0.total_cmp(&b.0).then(a.2.cmp(&b.2)));
++    for (i, &(_, right, k)) in bounds.iter().enumerate() {
++        for &(left, _, j) in &bounds[i + 1..] {
++            if left > right {
++                break;
++            }
++            spend(scanned)?;
++            let (a, b) = (k.min(j), k.max(j));
++            if bodies[a].inv == 0. && bodies[b].inv == 0. {
++                continue;
++            }
++            let touches = (0..3).filter(|&k| k != axis).all(|axis| {
++                let (aa, bb) = (bodies[a], bodies[b]);
++                let (pa, pb) = (aa.p[axis], bb.p[axis]);
++                let (ea, eb) = (pa + aa.v[axis] * dt, pb + bb.v[axis] * dt);
++                let radius = aa.r + bb.r + SKIN;
++                pa.min(ea) <= pb.max(eb) + radius && pb.min(eb) <= pa.max(ea) + radius
++            });
++            if touches {
++                record(a, Other::Pair(b), sphere_time(bodies[a], bodies[b], dt));
++            }
++        }
++    }
++    Ok(result)
++}
++
++#[cfg(test)]
++#[path = "gameplay_tests.rs"]
++mod tests;
+diff --git a/src/physics/gameplay_tests.rs b/src/physics/gameplay_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..65d26d85d38b17cacb1197fc3a3a872219a1da31
+--- /dev/null
++++ b/src/physics/gameplay_tests.rs
+@@ -0,0 +1,153 @@
++use crate::{cell::CellId, geometry3d::Point3D, physics::gameplay::*};
++
++fn p(x: f32, y: f32, z: f32) -> Point3D {
++    Point3D::new(x, y, z)
++}
++fn sphere(x: f32, y: f32, vx: f32, m: f32) -> SphereDesc {
++    SphereDesc {
++        position: p(x, y, 0.),
++        velocity: p(vx, 0., 0.),
++        radius: 0.25,
++        mass: m,
++        restitution: 1.,
++        friction: 0.0,
++    }
++}
++fn close(want: f32, actual: f32) {
++    assert!((want - actual).abs() < 2e-5, "{want} != {actual}");
++}
++
++#[test]
++fn two_fast_moving_bodies_cannot_cross_between_ticks() {
++    let mut w = GameplayWorld::default();
++    w.insert(CellId(1), sphere(-1., 0., 100., 1.)).unwrap();
++    w.insert(CellId(2), sphere(1., 0., -100., 1.)).unwrap();
++    let r = w.step(0.015).unwrap();
++    assert_eq!(r.contacts.len(), 1);
++    assert!((r.contacts[0].seconds - 0.0075).abs() < 1e-9);
++    assert_eq!(r.contacts[0].other, ContactKind::Pair(CellId(2)));
++    close(-1., w.state(CellId(1)).unwrap().0.x);
++    close(1., w.state(CellId(2)).unwrap().0.x);
++    close(-100., w.state(CellId(1)).unwrap().1.x);
++    close(100., w.state(CellId(2)).unwrap().1.x);
++}
++
++#[test]
++fn off_axis_near_miss_and_tangency_are_not_collisions() {
++    for offset in [0.5, 0.50001, 1.] {
++        let mut w = GameplayWorld::default();
++        w.insert(CellId(1), sphere(-1., 0., 250., 1.)).unwrap();
++        w.insert(CellId(2), sphere(1., offset, -250., 1.)).unwrap();
++        let r = w.step(0.015).unwrap();
++        assert!(r.contacts.is_empty(), "{offset}");
++        close(250., w.state(CellId(1)).unwrap().1.x);
++    }
++}
++
++#[test]
++fn unequal_mass_obeys_linear_momentum_and_impulse() {
++    let mut w = GameplayWorld::default();
++    w.insert(CellId(1), sphere(-0.6, 0., 10., 1.)).unwrap();
++    w.insert(CellId(2), sphere(0., 0., 0., 3.)).unwrap();
++    let r = w.step(0.05).unwrap();
++    assert_eq!(r.contacts.len(), 1);
++    close(15., r.contacts[0].normal_impulse_ns as f32);
++    let (a, b) = (
++        w.state(CellId(1)).unwrap().1.x,
++        w.state(CellId(2)).unwrap().1.x,
++    );
++    close(-5., a);
++    close(5., b);
++    close(10., a + 3. * b);
++    close(50., 0.5 * a * a + 1.5 * b * b);
++}
++
++#[test]
++fn floor_and_anchored_obstacle_share_the_moving_contact_timeline() {
++    let mut w = GameplayWorld::default();
++    w.set_gravity(p(0., -9.81, 0.)).unwrap();
++    w.add_plane(CellId(100), p(0., 0., 0.), p(0., 1., 0.), 0., 0.)
++        .unwrap();
++    w.insert(CellId(1), sphere(0., 0.25, 20., 1.)).unwrap();
++    w.insert(CellId(2), sphere(1., 0.25, 0., 1.)).unwrap();
++    w.insert(CellId(3), sphere(2., 0.25, 0., 0.)).unwrap();
++    let dt = 0.055;
++    let r = w.step(dt).unwrap();
++    let pairs: Vec<_> = r
++        .contacts
++        .iter()
++        .filter(|e| matches!(e.other, ContactKind::Pair(_)))
++        .collect();
++    assert_eq!(pairs.len(), 2);
++    assert_eq!(pairs[0].other, ContactKind::Pair(CellId(2)));
++    assert_eq!(pairs[1].other, ContactKind::Pair(CellId(3)));
++    assert!(
++        r.contacts
++            .iter()
++            .any(|e| e.other == ContactKind::Plane(CellId(100)))
++    );
++    assert!(
++        r.contacts
++            .windows(2)
++            .all(|pair| pair[0].seconds <= pair[1].seconds)
++    );
++    close(-20., w.state(CellId(2)).unwrap().1.x);
++    assert_eq!(w.state(CellId(3)), Some((p(2., 0.25, 0.), p(0., 0., 0.))));
++}
++
++#[test]
++fn stationary_overlap_separates_and_replay_ignores_registration_order() {
++    fn run(order: [u64; 3]) -> (Vec<Contact>, Vec<(Point3D, Point3D)>) {
++        let mut w = GameplayWorld::default();
++        for i in order {
++            w.insert(CellId(i), sphere(if i == 3 { 3. } else { 0. }, 0., 0., 1.))
++                .unwrap();
++        }
++        let r = w.step(1. / 120.).unwrap();
++        let state = (1..=3)
++            .map(|i| w.state(CellId(i)).unwrap())
++            .collect::<Vec<_>>();
++        assert!(state[0].0.x - state[1].0.x >= 0.5);
++        (r.contacts, state)
++    }
++    assert_eq!(run([1, 2, 3]), run([3, 2, 1]));
++}
++
++#[test]
++fn impossible_geometry_and_dense_overload_roll_back_without_consuming_motion() {
++    let mut w = GameplayWorld::default();
++    w.set_gravity(p(0., -9.81, 0.)).unwrap();
++    w.add_plane(CellId(10), p(0., 0., 0.), p(1., 0., 0.), 0., 0.)
++        .unwrap();
++    w.add_plane(CellId(11), p(0.1, 0., 0.), p(-1., 0., 0.), 0., 0.)
++        .unwrap();
++    let id = CellId(1);
++    w.insert(id, sphere(0.05, 0., 5., 1.)).unwrap();
++    let before = w.state(id);
++    assert_eq!(w.step(1. / 120.), Err(StepError::ContactBudget));
++    assert_eq!(w.state(id), before);
++
++    let mut crowded = GameplayWorld::default();
++    for i in 0..450 {
++        crowded.insert(CellId(i), sphere(0., 0., 0., 1.)).unwrap();
++    }
++    assert_eq!(crowded.step(1. / 120.), Err(StepError::ContactBudget));
++    assert_eq!(
++        crowded.state(CellId(449)),
++        Some((p(0., 0., 0.), p(0., 0., 0.)))
++    );
++    assert_eq!(crowded.step(f64::NAN), Err(StepError::InvalidInput));
++}
++
++#[test]
++fn spread_along_z_does_not_exhaust_the_candidate_budget() {
++    let mut w = GameplayWorld::default();
++    for i in 0..450 {
++        let mut b = sphere(0., 0., 0., 1.);
++        b.position.z = 2. * i as f32;
++        w.insert(CellId(i), b).unwrap();
++    }
++    let report = w.step(1. / 120.).unwrap();
++    assert!(report.contacts.is_empty());
++    assert_eq!(report.scanned_pairs, 0);
++}
+diff --git a/src/physics/mod.rs b/src/physics/mod.rs
+index ce243037dd747e97b07dfa005c6a6b410314278a..6dbb7046f4c00a1a2d29123217e0a8f4f1971c14 100644
+--- a/src/physics/mod.rs
++++ b/src/physics/mod.rs
+@@ -11,6 +11,7 @@ pub mod aero;
+ pub mod atmosphere;
+ pub mod collision;
+ pub mod core;
++pub mod gameplay;
+ pub mod fluid;
+ pub mod light;
+ pub mod optics;
+diff --git a/src/physics/system.rs b/src/physics/system.rs
+index 0936b03777e278e6fd354d78b507aec2ee0ee9a9..5f327a0e05f3e0f12e667fae79b7345e65a1ab12 100644
+--- a/src/physics/system.rs
++++ b/src/physics/system.rs
+@@ -1,11 +1,209 @@
+ use crate::cell::CellId;
+ use crate::geometry3d::Point3D;
++use crate::physics::collision::{Collider, CollisionEvent, check_continuous_collision};
+ use crate::physics::core::PhysicsState;
+-use std::collections::HashMap;
++use std::collections::{BTreeMap, HashMap};
++
++const MAX_STEP: f32 = 0.1;
++const MAX_IMPACTS: usize = 8;
++const MIN_BOUNCE_SPEED: f32 = 0.5;
++const WORLD_LIMIT: f32 = 100_000.0;
++
++#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
++pub struct StepReport {
++    pub accepted: bool,
++    pub contacts: usize,
++    pub narrow_tests: usize,
++    pub limited_bodies: usize,
++    pub invalid_bodies: usize,
++}
++
++#[derive(Debug, Clone, PartialEq)]
++pub struct ContactTrace {
++    pub body: CellId,
++    pub collider: CellId,
++    /// Seconds since the beginning of this step.
++    pub time: f32,
++    pub point: Point3D,
++    pub normal: Point3D,
++    pub incoming_normal_speed: f32,
++}
++
++#[derive(Clone, Copy)]
++struct Bounds {
++    min: [f32; 3],
++    max: [f32; 3],
++}
++impl Bounds {
++    fn union(self, other: Self) -> Self {
++        Self {
++            min: std::array::from_fn(|i| self.min[i].min(other.min[i])),
++            max: std::array::from_fn(|i| self.max[i].max(other.max[i])),
++        }
++    }
++
++    fn swept(start: Point3D, end: Point3D, radius: f32) -> Self {
++        let (a, b) = (xyz(start), xyz(end));
++        Self {
++            min: std::array::from_fn(|i| a[i].min(b[i]) - radius),
++            max: std::array::from_fn(|i| a[i].max(b[i]) + radius),
++        }
++    }
++
++    fn intersects(self, other: Self) -> bool {
++        (0..3).all(|i| self.min[i] <= other.max[i] && self.max[i] >= other.min[i])
++    }
++}
++
++enum Bvh {
++    Leaf(Bounds, u64),
++    Branch(Bounds, Box<Bvh>, Box<Bvh>),
++}
++
++impl Bvh {
++    fn build(items: &mut [(u64, Bounds)]) -> Option<Self> {
++        let all = items.iter().map(|(_, b)| *b).reduce(Bounds::union)?;
++        if items.len() == 1 {
++            return Some(Self::Leaf(all, items[0].0));
++        }
++
++        let axis = (0..3)
++            .max_by(|&a, &b| (all.max[a] - all.min[a]).total_cmp(&(all.max[b] - all.min[b])))
++            .unwrap();
++        let middle = items.len() / 2;
++        items.select_nth_unstable_by(middle, |(id_a, a), (id_b, b)| {
++            (a.min[axis] + a.max[axis])
++                .total_cmp(&(b.min[axis] + b.max[axis]))
++                .then_with(|| id_a.cmp(id_b))
++        });
++        let (left, right) = items.split_at_mut(middle);
++        Some(Self::Branch(
++            all,
++            Box::new(Self::build(left).unwrap()),
++            Box::new(Self::build(right).unwrap()),
++        ))
++    }
++
++    fn visit(&self, query: Bounds, visitor: &mut impl FnMut(u64)) {
++        match self {
++            Self::Leaf(bounds, id) if bounds.intersects(query) => visitor(*id),
++            Self::Branch(bounds, left, right) if bounds.intersects(query) => {
++                left.visit(query, visitor);
++                right.visit(query, visitor);
++            }
++            _ => {}
++        }
++    }
++}
++
++#[derive(Default)]
++struct StaticWorld {
++    colliders: BTreeMap<u64, Collider>,
++    planes: Vec<u64>,
++    boxes: Option<Bvh>,
++    dirty: bool,
++}
++
++impl StaticWorld {
++    fn rebuild(&mut self) {
++        if !self.dirty {
++            return;
++        }
++        let mut items = Vec::new();
++        self.planes.clear();
++        for (&id, collider) in &self.colliders {
++            match collider {
++                Collider::Plane { .. } => self.planes.push(id),
++                Collider::Aabb { min, max } => items.push((
++                    id,
++                    Bounds {
++                        min: xyz(*min),
++                        max: xyz(*max),
++                    },
++                )),
++                Collider::Sphere { .. } => unreachable!("only planes and boxes can register"),
++            }
++        }
++        self.boxes = Bvh::build(&mut items);
++        self.dirty = false;
++    }
++
++    fn first(
++        &self,
++        start: Point3D,
++        end: Point3D,
++        radius: f32,
++        solve: bool,
++        narrow_tests: &mut usize,
++    ) -> Option<(CellId, CollisionEvent)> {
++        let mut best: Option<(CellId, CollisionEvent)> = None;
++        let skin = contact_skin(start);
++        let mut examine = |id| {
++            let collider = &self.colliders[&id];
++            *narrow_tests += 1;
++            let maybe_hit = if solve {
++                let approaching = |hit: &CollisionEvent| (end - start).dot(&hit.normal) < 0.0;
++                // Boxes report initial overlap in the moving query. A
++                // separating plane sweep deliberately omits overlap, so
++                // test the initial position independently for planes.
++                let legitimate = |hit: &CollisionEvent| {
++                    hit.t > 0.0
++                        || approaching(hit)
++                        || radius - (start - hit.point).dot(&hit.normal) > skin * 0.25
++                };
++                check_continuous_collision(start, end, radius, collider)
++                    .filter(legitimate)
++                    .or_else(|| match collider {
++                        Collider::Plane { .. } => {
++                            check_continuous_collision(start, start, radius, collider)
++                                .filter(legitimate)
++                        }
++                        _ => None,
++                    })
++            } else {
++                check_continuous_collision(start, end, radius, collider)
++            };
++            if let Some(hit) = maybe_hit
++                && best.as_ref().is_none_or(|(old_id, old)| {
++                    hit.t.total_cmp(&old.t).then(id.cmp(&old_id.0)).is_lt()
++                })
++            {
++                best = Some((CellId(id), hit));
++            }
++        };
++        if self.dirty {
++            self.colliders.keys().copied().for_each(examine);
++        } else {
++            self.planes.iter().copied().for_each(&mut examine);
++            if let Some(boxes) = &self.boxes {
++                boxes.visit(Bounds::swept(start, end, radius + skin), &mut examine);
++            }
++        }
++        best
++    }
++}
+ 
+ pub struct PhysicsSystem {
+     pub gravity: Point3D,
+     pub states: HashMap<CellId, PhysicsState>,
++    world: StaticWorld,
++    spheres: BTreeMap<u64, f32>,
++}
++
++fn xyz(p: Point3D) -> [f32; 3] {
++    [p.x, p.y, p.z]
++}
++
++fn finite(p: Point3D) -> bool {
++    xyz(p).into_iter().all(f32::is_finite)
++}
++
++fn in_world(p: Point3D) -> bool {
++    xyz(p).into_iter().all(|v| v.abs() <= WORLD_LIMIT)
++}
++
++fn contact_skin(p: Point3D) -> f32 {
++    (xyz(p).into_iter().map(f32::abs).fold(0.0, f32::max) * (4.0 * f32::EPSILON)).max(0.0001)
+ }
+ 
+ impl Default for PhysicsSystem {
+@@ -17,54 +215,322 @@ impl Default for PhysicsSystem {
+ impl PhysicsSystem {
+     pub fn new() -> Self {
+         Self {
+-            gravity: Point3D::new(0.0, 9.81, 0.0), // Default gravity (down is +Y in screen coords usually, but let's assume +Y is down)
++            gravity: Point3D::new(0.0, 9.81, 0.0),
+             states: HashMap::new(),
++            world: StaticWorld::default(),
++            spheres: BTreeMap::new(),
+         }
+     }
+ 
++    /// Register or replace a body. Replacing a body clears its collision opt-in.
+     pub fn register(&mut self, id: CellId, state: PhysicsState) {
++        self.spheres.remove(&id.0);
+         self.states.insert(id, state);
+     }
+ 
++    pub fn unregister(&mut self, id: CellId) -> Option<PhysicsState> {
++        self.spheres.remove(&id.0);
++        self.states.remove(&id)
++    }
++
++    /// Explicit opt-in: the sphere's centre is the body's current world position.
++    /// This does not enable dynamic/dynamic contacts.
++    pub fn set_sphere(&mut self, id: CellId, radius: f32) -> bool {
++        if !self.states.get(&id).is_some_and(|s| !s.is_static)
++            || !radius.is_finite()
++            || !(0.001..=100.0).contains(&radius)
++        {
++            return false;
++        }
++        self.spheres.insert(id.0, radius);
++        true
++    }
++
++    /// Static collision accepts bounded world-space AABBs and inward-facing planes.
++    /// Returns false without disturbing previous geometry on invalid replacement.
++    pub fn register_static_collider(&mut self, id: CellId, collider: Collider) -> bool {
++        let valid = match &collider {
++            Collider::Aabb { min, max } => {
++                in_world(*min)
++                    && in_world(*max)
++                    && xyz(*min).into_iter().zip(xyz(*max)).all(|(a, b)| a < b)
++            }
++            Collider::Plane { point, normal } => {
++                let len = normal.length();
++                in_world(*point) && len.is_finite() && len >= 1e-6
++            }
++            Collider::Sphere { .. } => false,
++        };
++        if valid {
++            self.world.colliders.insert(id.0, collider);
++            self.world.dirty = true;
++        }
++        valid
++    }
++
++    pub fn remove_static_collider(&mut self, id: CellId) -> bool {
++        let removed = self.world.colliders.remove(&id.0).is_some();
++        self.world.dirty |= removed;
++        removed
++    }
++
++    /// Call at level load to keep lazy rebuild work out of the first simulation tick.
++    pub fn prepare_static_world(&mut self) {
++        self.world.rebuild();
++    }
++
++    pub fn sweep_sphere(
++        &self,
++        start: Point3D,
++        end: Point3D,
++        radius: f32,
++    ) -> Option<(CellId, CollisionEvent)> {
++        if !in_world(start) || !in_world(end) || !radius.is_finite() || radius < 0.0 {
++            return None;
++        }
++        self.world.first(start, end, radius, false, &mut 0)
++    }
++
+     pub fn tick(&mut self, dt: f32) {
+-        // 1. Apply Forces & Integrate
+-        for state in self.states.values_mut() {
+-            if state.is_static {
++        self.step(dt);
++    }
++
++    pub fn step(&mut self, dt: f32) -> StepReport {
++        self.step_observed(dt, |_| {})
++    }
++
++    /// Bounded semi-implicit step. Stable contact ordering is by body ID and
++    /// collider ID for equal TOIs. The callback is for replay/diagnostics.
++    pub fn step_observed(&mut self, dt: f32, mut observe: impl FnMut(ContactTrace)) -> StepReport {
++        let mut report = StepReport::default();
++        if !dt.is_finite() || dt <= 0.0 || dt > MAX_STEP || !finite(self.gravity) {
++            return report;
++        }
++        report.accepted = true;
++        if !self.spheres.is_empty() {
++            self.prepare_static_world();
++        }
++        for (&id, &radius) in &self.spheres {
++            if let Some(state) = self.states.get_mut(&CellId(id)) {
++                let Some(velocity) = integrated(state, self.gravity, dt) else {
++                    report.invalid_bodies += usize::from(!state.is_static);
++                    continue;
++                };
++                if !in_world(state.position)
++                    || !in_world(velocity)
++                    || !in_world(state.position + velocity * dt)
++                    || !state.material.restitution.is_finite()
++                    || !state.material.friction.is_finite()
++                {
++                    report.invalid_bodies += 1;
++                    continue;
++                }
++                let mut motion = SphereMotion {
++                    center: state.position,
++                    velocity,
++                    radius,
++                    bounce: state.material.restitution.clamp(0.0, 1.0),
++                    friction: state.material.friction.clamp(0.0, 1.0),
++                };
++                motion.advance(CellId(id), &self.world, dt, &mut report, &mut observe);
++                state.velocity = motion.velocity;
++                state.position = motion.center;
++                state.acceleration = Point3D::zero();
++            }
++        }
++        for (id, state) in &mut self.states {
++            if self.spheres.contains_key(&id.0) || state.is_static {
+                 continue;
+             }
++            if let Some(v) = integrated(state, self.gravity, dt) {
++                state.position += v * dt;
++                state.velocity = v;
++                state.acceleration = Point3D::zero();
++            } else {
++                report.invalid_bodies += 1;
++            }
++        }
++        report
++    }
+ 
+-            // Apply Gravity (F = mg)
+-            // a += g
+-            state.acceleration.x += self.gravity.x;
+-            state.acceleration.y += self.gravity.y;
+-            state.acceleration.z += self.gravity.z;
++    pub fn get_deltas(&self) -> HashMap<CellId, Point3D> {
++        self.states
++            .iter()
++            .filter(|(_, s)| !s.is_static)
++            .map(|(id, s)| (*id, s.position))
++            .collect()
++    }
++}
+ 
+-            // Integrate Velocity: v += a * dt
+-            state.velocity.x += state.acceleration.x * dt;
+-            state.velocity.y += state.acceleration.y * dt;
+-            state.velocity.z += state.acceleration.z * dt;
++fn integrated(s: &PhysicsState, gravity: Point3D, dt: f32) -> Option<Point3D> {
++    let v = s.velocity + (s.acceleration + gravity) * dt;
++    if !s.is_static && finite(v) && finite(s.position + v * dt) {
++        Some(v)
++    } else {
++        None
++    }
++}
+ 
+-            // Integrate Position: p += v * dt
+-            state.position.x += state.velocity.x * dt;
+-            state.position.y += state.velocity.y * dt;
+-            state.position.z += state.velocity.z * dt;
++struct SphereMotion {
++    center: Point3D,
++    velocity: Point3D,
++    radius: f32,
++    bounce: f32,
++    friction: f32,
++}
+ 
+-            // Reset acceleration (forces are applied per frame)
+-            state.acceleration = Point3D::new(0.0, 0.0, 0.0);
++impl SphereMotion {
++    fn advance(
++        &mut self,
++        body: CellId,
++        world: &StaticWorld,
++        dt: f32,
++        report: &mut StepReport,
++        observe: &mut impl FnMut(ContactTrace),
++    ) {
++        let mut remaining = dt;
++        for impact in 0..=MAX_IMPACTS {
++            let end = self.center + self.velocity * remaining;
++            if !in_world(end) {
++                break;
++            }
++            let Some((collider, hit)) = world.first(
++                self.center,
++                end,
++                self.radius,
++                true,
++                &mut report.narrow_tests,
++            ) else {
++                self.center = end;
++                return;
++            };
++            if impact == MAX_IMPACTS {
++                break;
++            }
++            let normal_velocity = self.velocity.dot(&hit.normal);
++            let incoming = (-normal_velocity).max(0.0);
++            let corrected = hit.point + hit.normal * (self.radius + contact_skin(hit.point));
++            if !in_world(corrected) {
++                break;
++            }
++            self.center = corrected;
++            remaining *= 1.0 - hit.t;
++            report.contacts += 1;
++            observe(ContactTrace {
++                body,
++                collider,
++                time: dt - remaining,
++                point: hit.point,
++                normal: hit.normal,
++                incoming_normal_speed: incoming,
++            });
++            if incoming > 0.0 {
++                let restitution = if incoming < MIN_BOUNCE_SPEED {
++                    0.0
++                } else {
++                    self.bounce
++                };
++                let tangent = self.velocity - hit.normal * normal_velocity;
++                let tangent_speed = tangent.length();
++                let drop = self.friction * (1.0 + restitution) * incoming;
++                let kept = if tangent_speed > drop {
++                    1.0 - drop / tangent_speed
++                } else {
++                    0.0
++                };
++                self.velocity = tangent * kept + hit.normal * (incoming * restitution);
++            }
+         }
++        // A trapped sphere must not spend its untested remainder or retain
++        // energy at an unresolved contact. Telemetry makes this visible.
++        self.velocity = Point3D::zero();
++        report.limited_bodies += 1;
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
+ 
+-        // 2. Resolve Collisions (Placeholder)
+-        // self.resolve_collisions();
++    fn point(x: f32, y: f32, z: f32) -> Point3D {
++        Point3D::new(x, y, z)
+     }
+ 
+-    /// Get the calculated translation offset for a body (displacement from origin)
+-    pub fn get_deltas(&self) -> HashMap<CellId, Point3D> {
+-        let mut deltas = HashMap::new();
+-        for (id, state) in &self.states {
+-            if !state.is_static {
+-                deltas.insert(*id, state.position);
+-            }
++    #[test]
++    fn broad_phase_matches_unindexed_queries_after_static_edits() {
++        let mut world = PhysicsSystem::new();
++        for i in 0..256 {
++            let (x, z) = ((i % 16) as f32 * 1.5, (i / 16) as f32 * 1.4);
++            assert!(world.register_static_collider(
++                CellId(i),
++                Collider::Aabb {
++                    min: point(x, 0., z),
++                    max: point(x + 0.35, 1., z + 0.35)
++                }
++            ));
+         }
+-        deltas
++        let cases: Vec<_> = (0..310)
++            .map(|i| {
++                let x = (i * 37 % 239) as f32 / 10.;
++                let z = (i * 43 % 217) as f32 / 10.;
++                (
++                    point(x, 0.8, z),
++                    point(23.9 - x, 0.35, 21.7 - z),
++                    (i % 16) as f32 / 70.,
++                )
++            })
++            .collect();
++        let query = |world: &PhysicsSystem| {
++            cases
++                .iter()
++                .map(|&(start, end, r)| world.sweep_sphere(start, end, r))
++                .collect::<Vec<_>>()
++        };
++        let before = query(&world);
++        world.prepare_static_world();
++        assert_eq!(before, query(&world));
++        assert!(world.remove_static_collider(CellId(12)));
++        assert!(!world.remove_static_collider(CellId(12)));
++        assert!(world.register_static_collider(
++            CellId(12),
++            Collider::Aabb {
++                min: point(-2., -2., -2.),
++                max: point(-1., -1., -1.)
++            }
++        ));
++        assert!(!world.register_static_collider(CellId(12), Collider::Sphere { radius: 10. }));
++        let updated = query(&world);
++        world.prepare_static_world();
++        assert_eq!(updated, query(&world));
++    }
++
++    #[test]
++    fn impossible_plane_trap_reports_budget_exhaustion() {
++        let mut world = PhysicsSystem::new();
++        world.gravity = Point3D::zero();
++        assert!(world.register_static_collider(
++            CellId(1),
++            Collider::Plane {
++                point: Point3D::zero(),
++                normal: point(1., 0., 0.)
++            }
++        ));
++        assert!(world.register_static_collider(
++            CellId(2),
++            Collider::Plane {
++                point: point(0.1, 0., 0.),
++                normal: point(-1., 0., 0.)
++            }
++        ));
++        let id = CellId(99);
++        let mut state = PhysicsState::new(1.);
++        state.velocity = point(0., 0., 5.);
++        world.register(id, state);
++        assert!(world.set_sphere(id, 0.25));
++        let report = world.step(1. / 60.);
++        assert_eq!(report.contacts, MAX_IMPACTS);
++        assert_eq!(report.limited_bodies, 1);
++        assert_eq!(world.states[&id].position.z, 0.);
++        assert_eq!(world.states[&id].velocity, Point3D::zero());
+     }
+ }
+diff --git a/tests/asset_ingestion.rs b/tests/asset_ingestion.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..14bba635f678a6e926ab6262ff39b9b135f13b97
+--- /dev/null
++++ b/tests/asset_ingestion.rs
+@@ -0,0 +1,250 @@
++use rugid::{
++    assets::{
++        assembly::{Assembly, cook, parse_boxes},
++        vault::{Kind, RgdVault},
++    },
++    cell::CellId,
++    geometry3d::Point3D,
++};
++use std::{fs, process::Command};
++
++const SOURCE: &[u8] = include_bytes!("../demos/assets/doorway.rugid-boxes");
++fn point(x: f32, y: f32, z: f32) -> Point3D {
++    Point3D::new(x, y, z)
++}
++
++#[test]
++fn doorway_native_runtime_uses_same_physical_geometry_at_both_lods() {
++    let d = tempfile::tempdir().unwrap();
++    let vault = RgdVault::new(d.path());
++    let id = cook(&vault, SOURCE).unwrap();
++    // Model a fresh process with no original authoring recipe path.
++    let a = Assembly::load(&RgdVault::new(d.path()), id).unwrap();
++    assert_eq!(a.parts().len(), 4);
++    assert_eq!(a.parts()[0].max[1], 2.);
++    assert_eq!(a.parts()[3].pivot, [-0.47, 0.035, 0.]);
++    assert_eq!(a.parts()[3].min[0], -0.49);
++    let open = a.physics(false);
++    let closed = a.physics(true);
++    for lod in [0, 1] {
++        let svg = a.render_svg(lod, false).unwrap();
++        let count = if lod == 0 { 192 } else { 48 };
++        assert_eq!(a.triangles(lod).unwrap(), count);
++        assert_eq!(svg.matches("<path").count(), 9);
++        // A sphere of radius 0.48 m leaves 20 mm on each side of a 1 m opening.
++        assert!(
++            open.sweep_sphere(point(0., 1., -1.), point(0., 1., 1.), 0.48)
++                .is_none()
++        );
++        let (jamb, event) = open
++            .sweep_sphere(point(0.56, 1., -1.), point(0.56, 1., 1.), 0.04)
++            .unwrap();
++        assert_eq!(jamb, CellId(2));
++        assert!((event.t - 0.435).abs() < 0.001);
++        assert!((event.point.z + 0.09).abs() < 0.002);
++        assert_eq!(
++            closed
++                .sweep_sphere(point(0., 1., -1.), point(0., 1., 1.), 0.04)
++                .unwrap()
++                .0,
++            CellId(4)
++        );
++        assert!(a.render_svg(lod, true).unwrap().contains("#cc8243"));
++    }
++}
++
++#[test]
++fn cold_cli_cooks_are_byte_identical_and_load_without_source() {
++    let a = tempfile::tempdir().unwrap();
++    let b = tempfile::tempdir().unwrap();
++    let binary = env!("CARGO_BIN_EXE_rugid_asset");
++    let invoke = |d: &std::path::Path| {
++        let input = d.join("fixture");
++        fs::write(&input, SOURCE).unwrap();
++        let vault = d.join("vault");
++        let out = Command::new(binary)
++            .args(["cook", input.to_str().unwrap(), vault.to_str().unwrap()])
++            .output()
++            .unwrap();
++        assert!(
++            out.status.success(),
++            "{}",
++            String::from_utf8_lossy(&out.stderr)
++        );
++        fs::remove_file(input).unwrap();
++        (
++            vault,
++            String::from_utf8(out.stdout).unwrap().trim().to_owned(),
++        )
++    };
++    let (va, id) = invoke(a.path());
++    let (vb, id_b) = invoke(b.path());
++    assert_eq!(id, id_b);
++    for kind in ["manifest-v1", "assembly-v1", "rgd-v2"] {
++        for entry in fs::read_dir(va.join(kind)).unwrap() {
++            let entry = entry.unwrap();
++            assert_eq!(
++                fs::read(entry.path()).unwrap(),
++                fs::read(vb.join(kind).join(entry.file_name())).unwrap()
++            );
++        }
++    }
++    let i = Command::new(binary)
++        .args(["inspect", va.to_str().unwrap(), &id])
++        .output()
++        .unwrap();
++    assert!(i.status.success());
++    assert!(
++        String::from_utf8(i.stdout)
++            .unwrap()
++            .contains("lod-fine=192 lod-coarse=48")
++    );
++    let render = a.path().join("door.svg");
++    let out = Command::new(binary)
++        .args([
++            "render",
++            va.to_str().unwrap(),
++            &id,
++            "coarse",
++            "open",
++            render.to_str().unwrap(),
++        ])
++        .output()
++        .unwrap();
++    assert!(out.status.success(), "{:?}", out.stderr);
++    assert!(fs::read_to_string(render).unwrap().contains("<path"));
++}
++
++#[test]
++fn refuses_unknown_nonphysical_input_and_damaged_vault_objects() {
++    let d = tempfile::tempdir().unwrap();
++    let vault = RgdVault::new(d.path());
++    for raw in [
++        b"RUGID-BOXES-1 cm y-up\n".as_slice(),
++        b"RUGID-BOXES-1 mm y-up\n",
++        b"RUGID-BOXES-1 mm y-up\na 1 fixed 0 0 0 1 1 1 3 0 0\n",
++    ] {
++        assert!(parse_boxes(raw).is_err());
++        assert!(cook(&vault, raw).is_err());
++    }
++    assert!(!d.path().join("manifest-v1").exists());
++    let id = cook(&vault, SOURCE).unwrap();
++    let manifest = vault.read(Kind::Manifest, id).unwrap();
++    let text = String::from_utf8(manifest).unwrap();
++    let geometry = text.lines().nth(3).unwrap();
++    let path = d.path().join("rgd-v2").join(geometry);
++    let mut bytes = fs::read(&path).unwrap();
++    bytes[41] ^= 1;
++    fs::write(path, bytes).unwrap();
++    assert!(
++        Assembly::load(&vault, id)
++            .err()
++            .unwrap()
++            .to_string()
++            .contains("digest mismatch")
++    );
++}
++
++#[test]
++fn concurrent_identical_cooks_publish_one_root_and_no_temporary_blobs() {
++    use std::sync::{Arc, Barrier};
++    let dir = tempfile::tempdir().unwrap();
++    let start = Arc::new(Barrier::new(4));
++    let keys: Vec<_> = (0..4)
++        .map(|_| {
++            let barrier = Arc::clone(&start);
++            let path = dir.path().to_owned();
++            std::thread::spawn(move || {
++                barrier.wait();
++                cook(&RgdVault::new(&path), SOURCE).unwrap()
++            })
++        })
++        .collect::<Vec<_>>()
++        .into_iter()
++        .map(|worker| worker.join().unwrap())
++        .collect();
++    assert!(keys.iter().all(|key| *key == keys[0]));
++    for (kind, expected) in [("assembly-v1", 1), ("rgd-v2", 2), ("manifest-v1", 1)] {
++        let files = fs::read_dir(dir.path().join(kind))
++            .unwrap()
++            .collect::<Result<Vec<_>, _>>()
++            .unwrap();
++        assert_eq!(files.len(), expected);
++        assert!(files.iter().all(|x| x.file_name().len() == 64));
++    }
++    assert!(cook(&RgdVault::new(dir.path()), b"bad recipe").is_err());
++    assert!(Assembly::load(&RgdVault::new(dir.path()), keys[0]).is_ok());
++}
++
++#[test]
++fn active_root_requires_cas_and_complete_dependencies_and_supports_rollback() {
++    let d = tempfile::tempdir().unwrap();
++    let vault = RgdVault::new(d.path());
++    let a = cook(&vault, SOURCE).unwrap();
++    let second = String::from_utf8(SOURCE.to_vec())
++        .unwrap()
++        .replace("-470 35 0", "-471 35 0");
++    let b = cook(&vault, second.as_bytes()).unwrap();
++    assert_ne!(a, b);
++    assert!(vault.active().unwrap().is_none());
++    Assembly::activate(&vault, None, a).unwrap();
++    assert!(Assembly::activate(&vault, None, b).is_err());
++    let mut corrupt = b"RUGID-ASSEMBLY-1 linux-headless\n".to_vec();
++    for hex in [b'a', b'b', b'c', b'd'] {
++        corrupt.extend([hex; 64]);
++        corrupt.push(b'\n');
++    }
++    let invalid = vault.store(Kind::Manifest, &corrupt).unwrap();
++    assert!(Assembly::activate(&vault, Some(a), invalid).is_err());
++    assert_eq!(vault.active().unwrap(), Some(a));
++    let third = second.replace("-471 35 0", "-472 35 0");
++    let c = cook(&vault, third.as_bytes()).unwrap();
++    // Two real contenders use the same expected ID; only one can switch it.
++    let threads = [b, c].map(|next| {
++        let path = d.path().to_owned();
++        std::thread::spawn(move || Assembly::activate(&RgdVault::new(&path), Some(a), next))
++    });
++    let [r_b, r_c] = threads.map(|t| t.join().unwrap());
++    assert_ne!(r_b.is_ok(), r_c.is_ok());
++    let winner = if r_b.is_ok() { b } else { c };
++    assert_eq!(vault.active().unwrap(), Some(winner));
++    Assembly::activate(&vault, Some(winner), a).unwrap();
++    assert_eq!(vault.active().unwrap(), Some(a));
++    assert!(
++        Assembly::load(&vault, winner).is_ok(),
++        "rollback must retain the newer candidate"
++    );
++}
++
++#[test]
++fn cooked_doorway_blocks_live_body_only_when_panel_is_loaded() {
++    use rugid::physics::core::{Material, PhysicsState};
++    let dir = tempfile::tempdir().unwrap();
++    let vault = RgdVault::new(dir.path());
++    let asset = Assembly::load(&vault, cook(&vault, SOURCE).unwrap()).unwrap();
++    for closed in [false, true] {
++        let mut solver = asset.physics(closed);
++        solver.gravity = Point3D::zero();
++        let id = CellId(99);
++        let mut body = PhysicsState::new(75.).with_material(Material {
++            restitution: 0.,
++            ..Material::default()
++        });
++        body.position = point(0., 1., -1.);
++        body.velocity = point(0., 0., 120.);
++        solver.register(id, body);
++        assert!(solver.set_sphere(id, 0.48));
++        let mut trace = Vec::new();
++        let report = solver.step_observed(1. / 60., |event| trace.push(event));
++        assert!(report.accepted);
++        assert_eq!((report.invalid_bodies, report.limited_bodies), (0, 0));
++        assert_eq!(trace.len(), usize::from(closed));
++        if closed {
++            assert_eq!(trace[0].collider, CellId(4));
++            assert!((solver.states[&id].position.z + 0.5051).abs() < 0.001);
++            assert_eq!(solver.states[&id].velocity, Point3D::zero());
++        } else {
++            assert!((solver.states[&id].position.z - 1.).abs() < 1e-6);
++        }
++    }
++}
+diff --git a/tests/gameplay_physics.rs b/tests/gameplay_physics.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..2b6c99587c092b111abd88fecf8576be8f875f03
+--- /dev/null
++++ b/tests/gameplay_physics.rs
+@@ -0,0 +1,226 @@
++use rugid::cell::CellId;
++use rugid::geometry3d::Point3D;
++use rugid::physics::{collision::Collider, core::PhysicsState, system::PhysicsSystem};
++
++fn p(x: f32, y: f32, z: f32) -> Point3D {
++    Point3D::new(x, y, z)
++}
++
++fn empty() -> PhysicsSystem {
++    let mut world = PhysicsSystem::new();
++    world.gravity = p(0., 0., 0.);
++    world
++}
++
++fn actor(
++    world: &mut PhysicsSystem,
++    n: u64,
++    position: Point3D,
++    velocity: Point3D,
++    radius: f32,
++    restitution: f32,
++    friction: f32,
++) -> CellId {
++    let id = CellId(n);
++    let mut state = PhysicsState::new(1.);
++    state.position = position;
++    state.velocity = velocity;
++    state.material.restitution = restitution;
++    state.material.friction = friction;
++    world.register(id, state);
++    assert!(world.set_sphere(id, radius));
++    id
++}
++
++fn wall(world: &mut PhysicsSystem, n: u64, min: Point3D, max: Point3D) {
++    world.register_static_collider(CellId(n), Collider::Aabb { min, max });
++}
++
++fn floor(world: &mut PhysicsSystem, id: u64) {
++    world.register_static_collider(
++        CellId(id),
++        Collider::Plane {
++            point: p(0., 0., 0.),
++            normal: p(0., 1., 0.),
++        },
++    );
++}
++
++#[test]
++fn fast_sphere_stops_at_thin_wall_without_tunnelling() {
++    let mut world = empty();
++    wall(&mut world, 90, p(0., -2., -2.), p(0.005, 2., 2.));
++    let id = actor(&mut world, 1, p(-3., 0., 0.), p(400., 0., 0.), 0.2, 0., 0.);
++    let report = world.step(1. / 60.);
++    assert!(report.accepted && report.contacts >= 1);
++    assert_eq!(report.invalid_bodies + report.limited_bodies, 0);
++    let state = &world.states[&id];
++    assert!((-0.201..=-0.19999).contains(&state.position.x), "{state:?}");
++    assert!(state.velocity.x.abs() <= 1e-3, "{state:?}");
++}
++
++#[test]
++fn restitution_changes_response_and_preserves_remaining_step_time() {
++    let mut world = empty();
++    wall(&mut world, 90, p(0., -2., -2.), p(0.005, 2., 2.));
++    let id = actor(&mut world, 1, p(-0.5, 0., 0.), p(60., 0., 0.), 0.1, 0.5, 0.);
++    let result = world.step(1. / 60.);
++    assert!(result.accepted && result.contacts >= 1);
++    let state = &world.states[&id];
++    assert!((state.velocity.x + 30.).abs() < 1e-3, "{state:?}");
++    assert!((state.position.x + 0.4).abs() < 1e-3, "{state:?}");
++}
++
++#[test]
++fn repeated_floor_contacts_settle_and_friction_slows_lateral_motion() {
++    let mut world = empty();
++    world.gravity = p(0., -9.81, 0.);
++    floor(&mut world, 90);
++    let rough = actor(&mut world, 1, p(0., 1.5, 2.), p(4., 0., 0.), 0.3, 0., 1.);
++    let smooth = actor(&mut world, 2, p(0., 1.5, -2.), p(4., 0., 0.), 0.3, 0., 0.);
++    let mut contacts = 0;
++    for _ in 0..240 {
++        let report = world.step(1. / 120.);
++        assert!(report.accepted);
++        assert_eq!(report.invalid_bodies + report.limited_bodies, 0);
++        contacts += report.contacts;
++        for id in [rough, smooth] {
++            assert!(world.states[&id].position.y >= 0.29998);
++        }
++    }
++    assert!(contacts > 10);
++    let (rough, smooth) = (&world.states[&rough], &world.states[&smooth]);
++    for state in [rough, smooth] {
++        assert!((state.position.y - 0.3).abs() < 0.001, "{state:?}");
++        assert!(state.velocity.y.abs() < 0.01, "{state:?}");
++    }
++    assert!(rough.velocity.x < 1.0, "{rough:?}");
++    assert!((smooth.velocity.x - 4.).abs() < 0.01, "{smooth:?}");
++}
++
++fn corner(reversed: bool) -> (PhysicsSystem, [CellId; 2]) {
++    let mut world = empty();
++    let obstacles = [
++        (90, p(0., -2., -4.), p(0.02, 2., 4.)),
++        (100, p(-4., -2., 0.), p(4., 2., 0.02)),
++    ];
++    let ordered = if reversed { [1, 0] } else { [0, 1] };
++    for i in ordered {
++        let (n, lo, hi) = obstacles[i];
++        wall(&mut world, n, lo, hi);
++    }
++    let ids = [CellId(1), CellId(2)];
++    for i in ordered {
++        actor(
++            &mut world,
++            ids[i].0,
++            p(-0.5, 0.5 * i as f32, -0.5),
++            p(60., 0., 60.),
++            0.15,
++            0.,
++            0.,
++        );
++    }
++    (world, ids)
++}
++
++#[test]
++fn simultaneous_corner_contacts_constrain_both_axes_and_replay_identically() {
++    let (mut original, ids) = corner(false);
++    let (mut reordered, _) = corner(true);
++    for i in 0..20 {
++        let a = original.step(1. / 60.);
++        let b = reordered.step(1. / 60.);
++        assert!(a.accepted && b.accepted);
++        assert_eq!(
++            (
++                a.contacts,
++                a.narrow_tests,
++                a.limited_bodies,
++                a.invalid_bodies
++            ),
++            (
++                b.contacts,
++                b.narrow_tests,
++                b.limited_bodies,
++                b.invalid_bodies
++            )
++        );
++        assert_eq!(a.invalid_bodies + a.limited_bodies, 0);
++        if i == 0 {
++            assert!(a.contacts >= 4);
++        }
++        for id in ids {
++            let s = &original.states[&id];
++            let t = &reordered.states[&id];
++            for (u, v) in [(s.position, t.position), (s.velocity, t.velocity)] {
++                assert_eq!(
++                    [u.x.to_bits(), u.y.to_bits(), u.z.to_bits()],
++                    [v.x.to_bits(), v.y.to_bits(), v.z.to_bits()]
++                );
++            }
++            assert!(
++                (-0.151..=-0.14999).contains(&s.position.x)
++                    && (-0.151..=-0.14999).contains(&s.position.z),
++                "{s:?}"
++            );
++            assert!(
++                s.velocity.x.abs() < 1e-3 && s.velocity.z.abs() < 1e-3,
++                "{s:?}"
++            );
++        }
++    }
++}
++
++#[test]
++fn distant_boxes_do_not_multiply_nearby_narrow_phase_calls() {
++    let mut near = empty();
++    let mut crowded = empty();
++    for world in [&mut near, &mut crowded] {
++        wall(world, 90, p(0., -2., -2.), p(0.005, 2., 2.));
++        actor(world, 1, p(-0.5, 0., 0.), p(60., 0., 0.), 0.1, 0., 0.);
++    }
++    for i in 0..2048 {
++        let x = i as f32 * 2. + 20.;
++        wall(&mut crowded, 1000 + i, p(x, -2., -2.), p(x + 1., 2., 2.));
++    }
++    let small = near.step(1. / 60.);
++    let large = crowded.step(1. / 60.);
++    assert!(small.accepted && large.accepted);
++    assert!(small.narrow_tests > 0 && small.narrow_tests < 16);
++    assert_eq!(small.narrow_tests, large.narrow_tests);
++    assert_eq!(near.states, crowded.states);
++}
++
++#[test]
++fn impact_budget_freezes_unresolved_remainder_inside_corridor() {
++    let mut world = empty();
++    wall(&mut world, 90, p(-0.02, -2., -2.), p(0., 2., 2.));
++    wall(&mut world, 91, p(1., -2., -2.), p(1.02, 2., 2.));
++    let id = actor(&mut world, 1, p(0.5, 0., 0.), p(1000., 0., 0.), 0.1, 1., 0.);
++    let report = world.step(1. / 60.);
++    assert!(report.accepted && report.contacts > 1);
++    assert_eq!(report.limited_bodies, 1);
++    assert_eq!(report.invalid_bodies, 0);
++    let state = &world.states[&id];
++    assert!((0.09999..=0.90001).contains(&state.position.x), "{state:?}");
++    assert_eq!(state.velocity, Point3D::zero());
++}
++
++#[test]
++fn invalid_timestep_does_not_consume_accumulated_force() {
++    let mut world = empty();
++    let id = actor(&mut world, 1, p(-1., 0., 0.), p(1., 0., 0.), 0.1, 0., 0.);
++    world
++        .states
++        .get_mut(&id)
++        .unwrap()
++        .apply_force(p(1., 0., 0.));
++    let before = world.states.clone();
++    for dt in [f32::NAN, -0.01, f32::INFINITY] {
++        assert!(!world.step(dt).accepted);
++        assert_eq!(before, world.states);
++    }
++    assert!(world.step(1. / 60.).accepted);
++    assert_eq!(world.states[&id].acceleration, p(0., 0., 0.));
++}
+diff --git a/tools/rugid-ai-001-qualify.sh b/tools/rugid-ai-001-qualify.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..85f1e541b298625b2c408d13aa6b10863ebede5a
+--- /dev/null
++++ b/tools/rugid-ai-001-qualify.sh
+@@ -0,0 +1,8 @@
++#!/bin/sh
++set -eu
++cd "$(dirname "$0")/.."
++# Use a single locked Rust dependency graph; outside this repo the caller can
++# set CARGO_NET_OFFLINE=1 or select a warmed CARGO_TARGET_DIR.
++cargo test --locked --no-default-features --lib --test asset_ingestion
++cargo build --locked --no-default-features --bin rugid_asset
++python3 tools/rugid-ai-001-visual.py "${CARGO_TARGET_DIR:-target}/debug/rugid_asset"
+diff --git a/tools/rugid-ai-001-release.py b/tools/rugid-ai-001-release.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1cf83e0aa743e53a13ded528dc11f9687aac5d19
+--- /dev/null
++++ b/tools/rugid-ai-001-release.py
+@@ -0,0 +1,12 @@
++"""Fail closed until all immutable directive rows have qualified evidence."""
++import json
++from pathlib import Path
++import sys
++
++ledger = json.loads((Path(__file__).resolve().parents[1]/"docs/rugid-ai-001-gates.json").read_text())
++assert [x["id"] for x in ledger] == [f"P{i}" for i in range(11)], "missing, duplicate or reordered gate"
++remaining = [row["id"] for row in ledger if row["state"] != "verified" or
++             not all(row.get(k) for k in ("evidence", "profile"))]
++if remaining:
++    print("Release not qualified:", ", ".join(remaining), file=sys.stderr)
++sys.exit(bool(remaining))
+diff --git a/tools/rugid-ai-001-visual.py b/tools/rugid-ai-001-visual.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e840f156deca52d2fa80bf6d7c6423e5ef6ce442
+--- /dev/null
++++ b/tools/rugid-ai-001-visual.py
+@@ -0,0 +1,40 @@
++#!/usr/bin/env python3
++"""Rasterize the three native SVG captures and check held-out sample positions."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++
++from PIL import Image, ImageChops
++
++engine = Path(sys.argv[1]).resolve()
++fixture = Path(__file__).resolve().parents[1] / "demos/assets/doorway.rugid-boxes"
++with tempfile.TemporaryDirectory(prefix="rugid-visual-") as work:
++    root = Path(work)
++    vault = root / "vault"
++    manifest = subprocess.check_output([engine, "cook", fixture, vault], text=True).strip()
++    env = dict(os.environ, XDG_CACHE_HOME=str(root/"cache"), XDG_CONFIG_HOME=str(root/"config"))
++    images = []
++    for lod, panel in [("fine", "open"), ("coarse", "open"), ("coarse", "present")]:
++        out = root / f"{lod}-{panel}.svg"
++        png = out.with_suffix(".png")
++        subprocess.run([engine, "render", vault, manifest, lod, panel, out], check=True)
++        subprocess.run(["inkscape", out, "-w", "800", "-h", "700", "--export-type=png",
++                        f"--export-filename={png}"], env=env, check=True, capture_output=True)
++        with Image.open(png) as image:
++            images.append(image.convert("RGB"))
++    fine, coarse, present = images
++    points = [(400,410), (540,410), (400,142), (670,410)]
++    expected = [(16,29,42), (164,189,193), (164,189,193), (16,29,42)]
++    for peer in (fine, coarse):
++        assert [peer.getpixel(p) for p in points] == expected
++    assert present.getpixel(points[0]) == (204,130,67)
++    diff = ImageChops.difference(fine, coarse)
++    pixels = diff.get_flattened_data() if hasattr(diff,"get_flattened_data") else diff.getdata()
++    changed = sum(px != (0,0,0) for px in pixels)
++    # Allow tiny rasterizer edge-rounding differences but detect silhouette regression.
++    assert changed <= 100
++    print(json.dumps({"manifest":manifest,"pixels":800*700,"lod_changed_pixels":changed,
++                      "open_positions":points,"open_rgb":expected,"panel_rgb":present.getpixel(points[0])}))
+diff --git a/tools/rugid-moving-bench.sh b/tools/rugid-moving-bench.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..971c1d80da787a276da60fc3602672e4d09c0c65
+--- /dev/null
++++ b/tools/rugid-moving-bench.sh
+@@ -0,0 +1,21 @@
++#!/bin/sh
++# Build the exact same contact kernel at opt-level 3 without the GUI.
++set -eu
++root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
++dir=$(mktemp -d)
++trap 'rm -rf "$dir"' EXIT
++# The independent prefix defines the real CellId at the pinned revision.
++head -24 "$root/src/cell.rs" > "$dir/cell.rs"
++cp "$root/src/geometry3d.rs" "$dir/geometry3d.rs"
++cp "$root/src/physics/gameplay.rs" "$dir/gameplay.rs"
++sed '1d' "$root/examples/gameplay_moving_contacts.rs" > "$dir/example.rs"
++cat > "$dir/main.rs" <<'RUST'
++extern crate self as rugid;
++pub mod cell;
++pub mod geometry3d;
++pub mod gameplay;
++pub mod physics { pub use crate::gameplay; }
++include!("example.rs");
++RUST
++rustc --edition 2024 -C opt-level=3 --crate-name rugid_moving_bench "$dir/main.rs" -o "$dir/bench"
++"$dir/bench"

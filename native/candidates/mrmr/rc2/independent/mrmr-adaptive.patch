@@ -1,0 +1,115 @@
+--- a/mrmr.hpp
++++ b/mrmr.hpp
+@@ -26,9 +26,22 @@
+ struct Observer { int id, zone; double x; int budget; };
+ struct Update { int observer, entity; Tick tick; Body state; bool urgent; };
+ struct Event { Tick tick; int entity; string kind; Body state; };
++struct AdaptiveBudget {
++    // Bound total tick records; near/threat invariants are not weakened.
++    // All urgent records remain explicit even if they alone exceed the cap.
++    int global=0, extraPerObserver=0;
++};
++struct ObserverBudgetReport {
++    int observer=0, hard=0, normal=0, base=0, extra=0;
++    size_t deferred=0, overdue=0;
++    Tick oldestDebt=0;
++};
+ struct Batch {
+     vector<Update> updates;
+     size_t inspected=0, deferred=0, overdue=0, criticalExcess=0;
++    size_t adaptiveGranted=0, globalHardExcess=0;
++    Tick oldestDebt=0;
++    vector<ObserverBudgetReport> observerBudget;
+ };
+ struct Replica {
+     size_t cursor=0;
+@@ -54,6 +67,7 @@
+     map<int,int> previousZone;
+     vector<Observer> users;
+     map<int,vector<int>> adjacency;
++    size_t adaptiveCursor=0;
+     void commit(int id,string kind,set<int> zones,int actor=-1) {
+         auto &b=bodies.at(id);
+         ++b.revision;
+@@ -149,12 +163,17 @@
+             b.x+=b.v;
+         }
+     }
+-    Batch schedule() {
++    Batch schedule(const AdaptiveBudget* policy=nullptr) {
++        if(policy&&(policy->global<0||policy->extraPerObserver<0||policy->extraPerObserver>10000||policy->global>1000000))
++            throw invalid_argument("adaptive budget");
+         Batch result;
+         map<int,vector<pair<int,const Body*>>> local;
+         map<int,vector<int>> alerts;
+         for(auto &[id,b]:bodies) local[b.zone].emplace_back(id,&b);
+         for(auto &[id,targets]:warned) for(int u:targets) alerts[u].push_back(id);
++        struct Work { Observer o; vector<tuple<Tick,int>> queue; int hard=0,normal=0; size_t cursor=0; };
++        vector<Work> work;
++        size_t allHard=0;
+         for(auto &o:users) {
+             auto &cache=sent[o.id];
+             vector<tuple<Tick,int>> queue;
+@@ -199,6 +218,12 @@
+             for(int id:urgent) if(!(reach[bodies.at(id).zone]&bodies.at(id).channel))
+                 visit(id,bodies.at(id),true);
+             result.criticalExcess+=max(0,hard-o.budget);
++            if(policy) {
++                sort(queue.begin(),queue.end());
++                allHard+=hard;
++                work.push_back({o,move(queue),hard,0,0});
++                continue;
++            }
+             int left=max(0,o.budget-hard);
+             if(left<(int)queue.size()) nth_element(queue.begin(),queue.begin()+left,queue.end());
+             sort(queue.begin(),queue.begin()+min(left,(int)queue.size()));
+@@ -207,6 +232,49 @@
+                 else { ++result.deferred; result.overdue+=deadline<now; }
+             }
+         }
++        if(policy) {
++            // Deterministic global allocation. Base service is soft, not a
++            // guarantee when hard commitments alone consume global capacity.
++            // Across observers use earliest outstanding deadline and rotate
++            // ties after every normal grant. Hard commitments are never dropped.
++            sort(work.begin(),work.end(),[](const Work&a,const Work&b){return a.o.id<b.o.id;});
++            int slots=allHard>=size_t(policy->global)?0:int(size_t(policy->global)-allHard);
++            result.globalHardExcess=allHard>size_t(policy->global)?allHard-size_t(policy->global):0;
++            const size_t n=work.size();
++            size_t start=n?adaptiveCursor%n:0;
++            auto allocate=[&](bool extra){
++                while(slots>0) {
++                    size_t pick=n;
++                    Tick earliest=INT64_MAX;
++                    for(size_t off=0;off<n;off++){
++                        size_t i=(start+off)%n;auto&w=work[i];
++                        int cap=extra?int(min<int64_t>(1000000,int64_t(w.o.budget)+policy->extraPerObserver)):w.o.budget;
++                        if(w.cursor>=w.queue.size()||w.hard+w.normal>=cap)continue;
++                        Tick due=get<0>(w.queue[w.cursor]);
++                        if(pick==n||due<earliest){pick=i;earliest=due;}
++                    }
++                    if(pick==n)break;
++                    auto&w=work[pick];auto [deadline,id]=w.queue[w.cursor++];
++                    auto&b=bodies.at(id);
++                    result.updates.push_back({w.o.id,id,now,b,false});
++                    sent[w.o.id][id]={now,b.revision,INT64_MAX};
++                    ++w.normal;--slots;start=(pick+1)%n;adaptiveCursor=start;
++                }
++            };
++            allocate(false);allocate(true);
++            for(auto&w:work){
++                ObserverBudgetReport r{w.o.id,w.hard,w.normal,w.o.budget,
++                    max(0,w.hard+w.normal-max(w.hard,w.o.budget))};
++                result.adaptiveGranted+=r.extra;
++                for(size_t i=w.cursor;i<w.queue.size();i++){
++                    Tick due=get<0>(w.queue[i]);++r.deferred;r.overdue+=due<now;
++                    r.oldestDebt=max(r.oldestDebt,now-due);
++                }
++                result.deferred+=r.deferred;result.overdue+=r.overdue;
++                result.oldestDebt=max(result.oldestDebt,r.oldestDebt);
++                result.observerBudget.push_back(r);
++            }
++        }
+         return result;
+     }
+ };

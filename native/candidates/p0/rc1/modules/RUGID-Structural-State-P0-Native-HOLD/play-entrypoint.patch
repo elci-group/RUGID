@@ -1,0 +1,14 @@
+--- a/play.cpp
++++ b/play.cpp
+@@ -67,7 +67,11 @@
+     return c;
+   }
+ };
++#include "structure-test.hpp"
++#include "structure-gallery.hpp"
+ int main(int argc,char**argv){
++  if(argc==2&&std::string(argv[1])=="--structure-gallery")return teef_structure_test::gallery();
++  if(int structure=teef_structure_test::dispatch(argc,argv);structure>=0)return structure;
+   int frames=argc>1?atoi(argv[1]):9000;bool test=argc>2&&std::string(argv[2])=="test";
+   FILE* video=nullptr,*audio=nullptr;
+   if(!test){video=fdopen(dup(1),"wb");if(!video)return 3;dup2(2,1);}

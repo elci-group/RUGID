@@ -1,0 +1,486 @@
+--- a/pose.hpp
++++ b/pose.hpp
+@@ -1,7 +1,63 @@
+ #pragma once
+-// A single pose function for rendering and physics. Rolling the collision
+-// samples is unnecessary because both wheel rings are rotationally symmetric.
++// Exact centre convention of the admitted bike-only.dat groups 1/2. Their
++// material-0 tyre vertices reach .353m from this axle (not the old .345m
++// axle height). Render only: preserve the original collider/anchor pose.
++constexpr float bikeWheelRadius=.353f;
++struct BikeWheelFrame{
++ V centre,axle,up,forward;
++};
++inline BikeWheelFrame bikeWheelFrame(const Bike&b,int part){
++ const V axis=b.facing(),side=axis.side();
++ const float roll=b.roll*.82f,cs=cosf(roll),sn=sinf(roll);
++ const V r=side*cs-Y*sn,u=Y*cs+side*sn;
++ const float slope=b.grounded?b.tilt:clamp(b.v.y*.036f,-.28f,.28f);
++ const float norm=1.f/sqrtf(1.f+slope*slope);
++ const V fwd=(axis+u*slope)*norm,up=(u-axis*slope)*norm;
++ const float wturn=part==1?b.steer*.45f*clamp(1-b.v.span()*.042f,.17f,1):0.f;
++ const float c=cosf(wturn),s=sinf(wturn);
++ const float z=(part==1?.5f:-.5f)*b.tune.wheel();
++ // Keep the axle attachment point exactly at the existing unspun pose. Use
++ // an orthonormal rotation for its offsets rather than its linearized slope.
++ const float cz=part==1?.447f+(z-.447f)*c:z;
++ const float cx=part==1?(z-.447f)*s:0.f;
++ const V centre=b.p+r*cx+u*(.345f+cz*slope)+axis*(cz-.345f*slope);
++ return {centre,r*c-fwd*s,up,r*s+fwd*c};
++}
++// Orient the previously measured up axis into the new axle plane by a
++// minimal rotation. A change in chassis pitch is not a free wheel revolution.
++inline V transportWheelUp(const BikeWheelFrame&a,const BikeWheelFrame&b){
++ const V k=cross(a.axle,b.axle);
++ const float d=clamp(a.axle.dot(b.axle),-1.f,1.f);
++ if(d<-.999f)return b.up; // only possible across a discontinuous reset
++ return (a.up+cross(k,a.up)+cross(k,cross(k,a.up))/(1.f+d)).normal();
++}
++inline void Bike::updateWheelRoll(const Bike&prior){
++ for(int part=1;part<=2;part++){
++   const int i=part-1;
++   const BikeWheelFrame a=bikeWheelFrame(prior,part),b=bikeWheelFrame(*this,part);
++   const V tangent=(a.forward+b.forward).normal();
++   // Actual resolved wheel-centre path, projected onto its own rolling plane.
++   // Lateral sliding is not forward roll. This is a no-slip rolling visual
++   // approximation; the existing solver does not expose longitudinal spin.
++   const float d=(b.centre-a.centre).dot(tangent);
++   const V oldUp=transportWheelUp(a,b);
++   const float basis=atan2f(oldUp.dot(b.forward),oldUp.dot(b.up));
++   const float increment=grounded?d/bikeWheelRadius:prior.wheelOmega[i]*dt;
++   wheelOmega[i]=grounded?increment/dt:prior.wheelOmega[i];
++   wheelPhase[i]=wrap(prior.wheelPhase[i]+increment+basis);
++ }
++}
++inline V bikeWheelVertex(const Bike&b,V q,int part){
++ const BikeWheelFrame f=bikeWheelFrame(b,part);
++ const float y=q.y-.345f,z=q.z-(part==1?.676f:-.676f);
++ const float c=cosf(b.wheelPhase[part-1]),s=sinf(b.wheelPhase[part-1]);
++ const float width=part==1?b.tune.v[WIDTH_F]/100.f:b.tune.v[WIDTH_R]/110.f;
++ return f.centre+f.axle*(q.x*width)+f.up*(y*c-z*s)+f.forward*(y*s+z*c);
++}
++// Static collision rings and non-wheel anchors deliberately keep old pose.
++
+ inline V posed(const Bike&b,V q,int part,float t,bool /*cop*/,bool spin){
++  if(spin&&(part==1||part==2))return bikeWheelVertex(b,q,part);
+   V axis=b.facing(),side=axis.side();float a=b.roll*.82f,slip=b.slip;
+   V r=side*cosf(a)-Y*sinf(a),u=Y*cosf(a)+side*sinf(a);
+   float grab=clamp((.62f-b.reach)*6.f)*clamp(b.reach*3.9f);
+--- a/park.hpp
++++ b/park.hpp
+@@ -184,6 +184,12 @@
+  float clock=0;
+  int struck=-1,part=-1;
+  float hand=1,reach=0,yaw=0,look=0,crouch=0,brace=0,air=0,land=0,shift=0,spin=0,tilt=0,balance=0,throttle=0,recovery=0;
++ // Visual rolling channels are outside the Rust Body ABI and all gameplay state.
++ // Angles are relative to each wheel's local plane. Airborne coast inherits the
++ // last measured ground angular velocity, not inferred from air displacement.
++ float wheelPhase[2]{},wheelOmega[2]{};
++ void resetWheelRoll(){wheelPhase[0]=wheelPhase[1]=wheelOmega[0]=wheelOmega[1]=0.f;}
++ void updateWheelRoll(const Bike& prior);
+  bool grounded=true;
+  V facing()const{return dir(yaw);}
+  void place(Park&w,V where,float angle){Setup old=tune;auto chosen=vehicle;*this=Bike();tune=old;vehicle=chosen;p=w.safe(where);p.y=w.floor(p);yaw=angle;}
+@@ -252,6 +258,7 @@
+    balance+=dt*10*(clamp(1-speed*.55f+in.slide*.66f*slip)*int(grounded)-balance);
+    if(!bench)collide(w,prior,cop);
+    spin=travel/.345f;tilt+=dt*9*(clamp((a-b)/dyn.wheelbase,-.38f,.38f)-tilt);
++   updateWheelRoll(prior);
+  }
+  bool wasGround=true;
+ };
+--- a/chase.hpp
++++ b/chase.hpp
+@@ -224,7 +224,7 @@
+    if(blocksBikeInputs(in))return;
+    if(in.right&&!prev.right&&mode==FREE&&!trial){
+      if(r.v.span()>.18f||!r.grounded)say("STOP TO CHANGE VEHICLE");
+-     else {r.vehicle=teef_riding::next(r.vehicle);r.driveIn=0;r.heat=0;r.charge=1;r.travel=0;r.spin=0;say(std::string("VEHICLE  /  ")+teef_riding::profile(r.vehicle).name);}
++     else {r.vehicle=teef_riding::next(r.vehicle);r.driveIn=0;r.heat=0;r.charge=1;r.travel=0;r.spin=0;r.resetWheelRoll();say(std::string("VEHICLE  /  ")+teef_riding::profile(r.vehicle).name);}
+      return;
+    }
+    if(in.garage&&!prev.garage){
+@@ -323,7 +323,7 @@
+    bool hold=r.v.span()<.10f&&in.gas<.02f&&in.brake<.02f;
+    Bike previous=r;V p=r.p;
+    r.step(*w,in,false,hopped);hopped=false;
+-   if(hold&&r.grounded){r.p.x=p.x;r.p.z=p.z;r.v.x=0;r.v.z=0;}
++   if(hold&&r.grounded){r.p.x=p.x;r.p.z=p.z;r.v.x=0;r.v.z=0;r.updateWheelRoll(previous);}
+    if(waterContact(previous))return;
+    if(r.grounded&&(r.p-dryAnchor).span()>3.f&&w->dryRecovery(r.p)){
+       dryAnchor=r.p;dryYaw=r.yaw;
+@@ -350,6 +350,8 @@
+    pairContact(*w,r,police[0],previous,past[0],false);
+    pairContact(*w,r,police[1],previous,past[1],false);
+    pairContact(*w,police[0],police[1],past[0],past[1],true);
++   // Re-evaluate from the same prior tick after all pair resolutions; no double accumulation.
++   r.updateWheelRoll(previous);for(int i=0;i<2;i++)police[i].updateWheelRoll(past[i]);
+    if(waterContact(prePair))return;
+    street.step(*w,previous,r);
+    for(const auto &b:police){
+--- a/game.cpp
++++ b/game.cpp
+@@ -272,7 +272,7 @@
+    }
+    if(east.ready&&eastRide.active){
+      if((i.map&&!prev.map)||(i.slide>.5f&&prev.slide<=.5f)){
+-       if(g.r.vehicle!=eastRide.vehicle&&g.r.v.span()<.18f){g.r.vehicle=eastRide.vehicle;g.r.heat=0;g.r.charge=1;g.r.travel=0;g.r.spin=0;}
++       if(g.r.vehicle!=eastRide.vehicle&&g.r.v.span()<.18f){g.r.vehicle=eastRide.vehicle;g.r.heat=0;g.r.charge=1;g.r.travel=0;g.r.spin=0;g.r.resetWheelRoll();}
+        eastRide.active=false;prev=i;then=now();acc=0;continue;
+      }
+      const double instant=now();eastRide.step(east,i,float(instant-then));then=instant;acc=0;
+--- a/actors.hpp
++++ b/actors.hpp
+@@ -46,8 +46,21 @@
+   if(city){
+      // Distinct light city frame, thin wheels and actual spinning crank.
+      const V rear=transform({0,.345f,-.676f},2),front=transform({0,.345f,.676f},1);
+-     teef_traffic::wheel(*this,rear,axis,.345f,b.spin,{115,172,204});
+-     teef_traffic::wheel(*this,front,axis,.345f,b.spin,{115,172,204});
++     // The player city-bike ring formerly spun backwards in an unsteered,
++     // untilted plane. Same rigid axle frame and signed phase as stock.
++     for(int part:{1,2}){
++       const BikeWheelFrame wf=bikeWheelFrame(b,part);
++       const float rim=bikeWheelRadius/1.09f,thickness=rim*.09f;
++       constexpr int sides=12;
++       auto rimPoint=[&](float angle){return wf.centre+(wf.forward*cosf(angle)+wf.up*sinf(angle))*rim;};
++       for(int j=0;j<sides;j++)pole(rimPoint(j*2*pi/sides),rimPoint((j+1)*2*pi/sides),thickness,{23,25,28});
++       for(int j=0;j<3;j++){
++         const float ph=-b.wheelPhase[part-1]+j*pi/3;
++         const V d=(wf.forward*cosf(ph)+wf.up*sinf(ph))*rim*.86f;
++         pole(wf.centre-d,wf.centre+d,.008f,{115,172,204});
++       }
++       pole(wf.centre-wf.axle*.059f,wf.centre+wf.axle*.059f,.024f,{91,103,111});
++     }
+      V seat=transform({0,.865f,-.176f},4),head=transform({0,.94f,.369f},3),centre=transform({0,.345f,-.032f},0);
+      V bar=transform({0,1.073f,.369f},3);
+      for(auto ends:{std::pair<V,V>{rear,seat},{rear,centre},{centre,head},{seat,head},{centre,seat},{front,head},{head,bar}})pole(ends.first,ends.second,.023f,{54,134,179});
+@@ -62,7 +75,8 @@
+   }
+   if(!standAlone){
+      const auto q=teef_bike_transition::ridingPose(w,b,cop);
+-     teef_char::BodyPose p{};p.root=q.root;p.pelvis=q.pelvis;p.chest=q.chest;p.neck=q.neck;p.right=q.right;p.up=q.up;p.forward=q.forward;p.exposure=.9f;p.handClose=.70f;
++     teef_char::BodyPose p{};p.root=q.root;p.pelvis=q.pelvis;p.chest=q.chest;p.neck=q.neck;p.right=q.right;p.up=q.up;p.forward=q.forward;p.exposure=.9f;p.handClose=.70f;p.ridingHands=true;p.gripAxis=q.gripAxis;p.gripForward=q.gripForward;p.gripUp=q.gripUp;p.gripRadius=q.gripRadius;p.gripHalfSpan=q.gripHalfSpan;
++     for(int i=0;i<2;i++){p.grip[i]=q.grip[i];p.gripWeight[i]=q.contact[i];p.planted[i]=q.planted[i];}
+      for(int i=0;i<2;i++)for(int j=0;j<3;j++){p.arms[i][j]=q.arms[i][j];p.legs[i][j]=q.legs[i][j];}
+      teef_human::draw(*this,p,unsigned(skin)%10,true);
+   }
+--- a/human-pose.hpp
++++ b/human-pose.hpp
+@@ -6,6 +6,11 @@
+  V fabric,trousers,skin;
+  float exposure=1,detail=1,handClose=0,handGuard=0;
+  float forearmRoll[2]{},breadth=1,legBuild=1,handScale=1;
++ // Riding-only contact contract; index 0 anatomical left, 1 right.
++ bool ridingHands=false;
++ V grip[2]{},gripAxis{},gripForward{},gripUp{};
++ float gripWeight[2]{},planted[2]{},gripRadius=.019f,gripHalfSpan=.428f;
++ float gripDepth=.048f,gripFraction=.80f,gripCurl=1.20f;
+  int style=0;
+ };
+ }
+--- a/human-render.hpp
++++ b/human-render.hpp
+@@ -13,26 +13,102 @@
+ inline V ik(V a,V &e,V hint,float u,float l){V axis=e-a;float dist=clamp(axis.length(),fabsf(u-l)+.002f,u+l-.001f);axis=axis.normal();if(axis.length()<.1f)axis={0,-1,0};V bend=hint-a-axis*((hint-a).dot(axis));if(bend.length()<.001f)bend=cross(axis,{1,0,0});bend=bend.normal();float h=(u*u+dist*dist-l*l)/(2.f*dist);e=a+axis*dist;return a+axis*h+bend*sqrtf(max(0.f,u*u-h*h));}
+ inline std::array<uint64_t,10> submissions{},drawnTris{};
+ inline int roster=0;
+-inline void draw(Frame&f,const teef_char::BodyPose&pose,unsigned who,bool flatFeet=false){
+- if(!load())return;
+- who%=10;Person&p=population[who];auto&S=p.seg;float dist=(f.eye-pose.root).length();
+- int lod=dist<10.5f?0:dist<31?1:2;Lod&m=p.lod[lod];std::array<Link,43> links{};
+- V r=pose.right.normal(),up=pose.up.normal(),fw=pose.forward.normal();r=(r-up*up.dot(r)).normal();fw=(fw-r*r.dot(fw)-up*up.dot(fw)).normal();
+- auto axis=[&](V v){return r*v.x+up*v.y+fw*v.z;};
++struct RigResult {
++ std::array<Link,43> links{}; V origin{},r{},up{},fw{};
++ V gripCentre[2]{},wrist[2]{},requestedWrist[2]{},shoulder[2]{},elbow[2]{};
++ V at(V p)const{return origin+r*p.x+up*p.y+fw*p.z;}
++ V axis(V p)const{return r*p.x+up*p.y+fw*p.z;}
++};
++inline RigResult rig(const Person&p,const teef_char::BodyPose&pose,bool flatFeet=false){
++ auto&S=p.seg; RigResult result;auto&links=result.links;
++ V r=pose.right.normal(),up=(pose.ridingHands?(pose.chest-pose.pelvis).normal():pose.up.normal()),fw=pose.forward.normal();r=(r-up*up.dot(r)).normal();fw=(fw-r*r.dot(fw)-up*up.dot(fw)).normal();
++ // THUM +Z is forward; bank -X is anatomical right. The old -det basis
++ // mirrors anatomy. In riding mode use proper right-handed basis and select
++ // target index by anatomical side rather than bank-coordinate sign.
++ if(pose.ridingHands)r=r*-1.f;
+  float hipY=.5f*(S[4].a.y+S[25].a.y);
++ V pelvis=pose.pelvis;
++ auto preservePlantedFeet=[&]{
++   if(!pose.ridingHands)return;
++   float lower=0;
++   for(int k=0;k<2;k++){
++     float planted=clamp(pose.planted[k]);if(planted<=.001f)continue;
++     int j=k?4:25;
++     V hip=S[j].a,relative=r*hip.x+up*(hip.y-hipY)+fw*hip.z;
++     V d=pelvis+relative-pose.legs[k][2];
++     float reach=(S[j+1].a-hip).length()+(S[j+2].a-S[j+1].a).length()-.003f;
++     float span=d.span();if(span>=reach)continue;
++     float required=max(0.f,d.y-sqrtf(max(0.f,reach*reach-span*span)));
++     lower=max(lower,required*planted);
++   }
++   // Mount-only anatomical compression; never move the actual bike or seated pelvis.
++   pelvis=pelvis-Y*min(lower,max(0.f,.18f-(pose.pelvis.y-pelvis.y)));
++ };
++ preservePlantedFeet();
++ if(pose.ridingHands){
++   // Solve reachable contact around the pelvis, not by stretching arm
++   // segments or translating the saddle. At most 25 degrees additional
++   // torso orientation; applied in one coherent frame to all skin links.
++   float totalRotation=0;
++   for(int sweep=0;sweep<24;sweep++){
++     bool moved=false;
++     for(int k=0;k<2;k++){
++       float weight=clamp(pose.gripWeight[k]);if(weight<.995f)continue;
++       int b=k?1:22;V a=S[b].a;V relative=r*a.x+up*(a.y-hipY)+fw*a.z;
++       V wanted=pose.grip[k]-pose.gripForward*((S[b+2].b-S[b+2].a).length()*pose.gripFraction)+pose.gripUp*pose.gripDepth;
++       V diff=wanted-(pelvis+relative);float d=diff.length();
++       float reach=(S[b+1].a-a).length()+(S[b+2].a-S[b+1].a).length()-.003f;
++       if(d<=reach)continue;
++       V rot=cross(relative,diff/d);float lever=rot.length();if(lever<.01f)continue;
++       float amount=min(.055f,min(.43f-totalRotation,(d-reach)/lever*.85f));
++       if(amount<=.00001f)continue;
++       auto correction=Quat::spin(rot/lever,amount);
++       r=correction.apply(r);up=correction.apply(up);fw=correction.apply(fw);
++       totalRotation+=amount;moved=true;preservePlantedFeet();
++     }
++     if(!moved)break;
++   }
++ }
++ result.r=r;result.up=up;result.fw=fw;
++ auto axis=[&](V v){return r*v.x+up*v.y+fw*v.z;};
+  // Anchor real segment lengths; never scale anatomy to a fixed animation skeleton.
+  V pitch=pose.pelvis-pose.root;float py=pitch.dot(up);
+- V origin=pose.pelvis-up*hipY;
++ V origin=pelvis-up*hipY;
+  if(!flatFeet&&py>.60f&&py<1.15f){float delta=(hipY-.89f);origin=origin+up*delta;}
+- auto inv=[&](V v){v=v-origin;return V{v.dot(r),v.dot(up),v.dot(fw)};};
+- for(int si=0;si<2;si++){int j=1+si*21;float sign=S[j].a.x<0?-1:1;int k=sign<0?0:1;
++ result.origin=origin;
++ auto iv=[&](V v){return V{v.dot(r),v.dot(up),v.dot(fw)};};
++ auto inv=[&](V v){return iv(v-origin);};
++ for(int si=0;si<2;si++){int j=1+si*21;float sign=S[j].a.x<0?-1:1;int k=pose.ridingHands?(sign<0?1:0):(sign<0?0:1);
+   for(int leg=0;leg<2;leg++){
+    int b=j+leg*3;const V*target=leg?pose.legs[k]:pose.arms[k];
+    V a=S[b].a,restElbow=S[b+1].a,wrist=S[b+2].a;
+    // Transfer offsets, not idealised absolute skeleton lengths, around each master shoulder/hip.
+    V end=leg?inv(target[2]):a+V{(target[2]-target[0]).dot(r),(target[2]-target[0]).dot(up),(target[2]-target[0]).dot(fw)};
+    V hint=a+V{(target[1]-target[0]).dot(r),(target[1]-target[0]).dot(up),(target[1]-target[0]).dot(fw)};
++   int finger0=j+6;
++   float gripW=leg||!pose.ridingHands?0.f:clamp(pose.gripWeight[k]);
++   V restLong=(S[b+2].b-wrist).normal();
++   V restAcross=S[finger0+3].a-S[finger0+12].a;
++   restAcross=(restAcross-restLong*restAcross.dot(restLong)).normal();
++   V restPalm=cross(restLong,restAcross).normal()*sign;
++   V gripAim=iv(pose.gripForward).normal();
++   V gripAcross=iv(pose.gripAxis*(k==0?1.f:-1.f));gripAcross=(gripAcross-gripAim*gripAcross.dot(gripAim)).normal();
++   // Knuckles align the bar, fingers reach forward; thumb points inward.
++   auto gripQ=Quat::arc(restLong,gripAim);
++   if(gripW>.00001f){
++     const V from=gripQ.apply(restAcross);
++     float angle=atan2f(gripAim.dot(cross(from,gripAcross)),clamp(from.dot(gripAcross),-1.f,1.f));
++     gripQ=gripQ.then(Quat::spin(gripAim,angle));
++   }
++   V restGrip=wrist+restLong*((S[b+2].b-wrist).length()*pose.gripFraction)+restPalm*pose.gripDepth;
++   if(gripW>0){
++     V contactWrist=inv(pose.grip[k])-gripQ.apply(restGrip-wrist);
++     // Blend into authoritative absolute grip as mount contact locks.
++     end=end+(contactWrist-end)*gripW;
++   }
++   if(!leg){result.requestedWrist[k]=result.at(end);result.shoulder[k]=result.at(a);}
+    V mid=ik(a,end,hint,(restElbow-a).length(),(wrist-restElbow).length());
++   if(!leg){result.wrist[k]=result.at(end);result.elbow[k]=result.at(mid);}
+    links[b]=attach(a,restElbow,a,mid); links[b+1]=attach(restElbow,wrist,mid,end);
+    V restDir=S[b+2].b-wrist;
+    if(leg){Quat q{};links[b+2]={q,end-wrist};}
+@@ -41,24 +117,61 @@
+     V handAim=(fore*(1.f-.28f*guard)+V{-.12f*sign,.16f,.34f}*guard).normal();
+     auto q=Quat::arc(restDir,handAim);
+     // Define palm roll explicitly: back of wrist faces out in guard, no inside-out palms.
+-    int finger0=j+6;V axisAcross=S[finger0+3].a-S[finger0+12].a;
++    V axisAcross=S[finger0+3].a-S[finger0+12].a;
+     V orient=q.apply(axisAcross);orient=(orient-handAim*orient.dot(handAim)).normal();
+     V desired={-.25f*sign,.84f,.22f};desired=(desired-handAim*desired.dot(handAim)).normal();
+     if(guard>.01f&&desired.length()>.1f){float ang=atan2f(handAim.dot(cross(orient,desired)),clamp(orient.dot(desired),-1.f,1.f));q=q.then(Quat::spin(handAim,guard*ang));}
++    if(gripW>0){
++     // normalized shortest-path quaternion blend; grip orientation is exact at lock.
++     if(q.w*gripQ.w+q.v.dot(gripQ.v)<0){gripQ.w=-gripQ.w;gripQ.v=gripQ.v*-1.f;}
++     q={q.w+(gripQ.w-q.w)*gripW,q.v+(gripQ.v-q.v)*gripW};
++     float qn=sqrtf(q.w*q.w+q.v.dot(q.v));q.w/=qn;q.v=q.v/qn;
++    }
+     links[b+2]={q,end-q.apply(wrist)};
++    result.gripCentre[k]=result.at(links[b+2].at(restGrip));
+     V digitAxis=axisAcross.normal();V initial=(S[finger0+3].b-S[finger0+3].a).normal();
+     V flex=cross(digitAxis,initial).normal();
+     V palm=(S[finger0].a-S[finger0+6].a).normal(); // bend towards palm side; MH palms face torso in A pose
+-    V inward={-sign,.03f,0};if(flex.dot(inward)<0)digitAxis=digitAxis*-1.f;
++    V inward=gripW>0?restPalm:V{-sign,.03f,0};if(flex.dot(inward)<0)digitAxis=digitAxis*-1.f;
+     for(int d=0;d<5;d++){Link parent=links[b+2];for(int k2=0;k2<3;k2++){int n=finger0+3*d+k2;V ax=d==0?(digitAxis+initial*(.62f*sign)).normal():digitAxis;
+-      float ang=clamp(pose.handClose)*(d==0?.40f:k2==2?.77f:1.03f); auto nq=Quat::spin(ax,ang).then(parent.q);
++      float ang=mix(clamp(pose.handClose)*(d==0?.40f:k2==2?.77f:1.03f),(d==0?.50f:k2==0?1.05f:k2==1?1.38f:.95f)*pose.gripCurl,gripW); auto nq=Quat::spin(ax,ang).then(parent.q);
+       V np=parent.at(S[n].a);links[n]={nq,np-nq.apply(S[n].a)};parent=links[n];}}
+    }
+   }
+  }
++ return result;
++}
++inline V gripSurface(const teef_char::BodyPose&pose,const Vertex&v,V point){
++ if(!pose.ridingHands)return point;
++ unsigned w[2]={};for(int k=0;k<4;k++){
++   int j=v.joint[k];if(j==3||(j>=7&&j<=21))w[1]+=v.weight[k];
++   else if(j==24||(j>=28&&j<=42))w[0]+=v.weight[k];
++ }
++ int i=w[1]>w[0]?1:0;if(w[i]<128||pose.gripWeight[i]<=.8f)return point;
++ V centre=(pose.grip[0]+pose.grip[1])*.5f,axis=pose.gripAxis;
++ V d=point-centre;float along=d.dot(axis);
++ if(fabsf(along)>pose.gripHalfSpan)return point;
++ V radial=d-axis*along;float radius=radial.length(),target=pose.gripRadius+.0006f;
++ if(radius>=target)return point;
++ // Preserve all bones/weights, relieve only skinned soft tissue penetrating the
++ // cylindrical handlebar. Correction capped at 2mm per vertex, with continuous joint-weight and mount ramps.
++ V direction=radius>.00005f?radial/radius:pose.gripUp;
++ return point+direction*(min(.002f,target-radius)*clamp((pose.gripWeight[i]-.8f)*5.f)*clamp((float(w[i])-128.f)/72.f));
++}
++inline V skinnedPoint(const RigResult&a,const Vertex&v){
++ V p{};for(int k=0;k<4&&v.weight[k];k++)p=p+a.links[v.joint[k]].at(v.p)*(v.weight[k]/255.f);
++ return a.at(p);
++}
++inline V contactPoint(const RigResult&a,const teef_char::BodyPose&pose,const Vertex&v){return gripSurface(pose,v,skinnedPoint(a,v));}
++inline void draw(Frame&f,const teef_char::BodyPose&pose,unsigned who,bool flatFeet=false){
++ if(!load())return;
++ who%=10;Person&p=population[who];float dist=(f.eye-pose.root).length();
++ int lod=dist<10.5f?0:dist<31?1:2;Lod&m=p.lod[lod];
++ auto a=rig(p,pose,flatFeet);const auto&links=a.links;
++ auto axis=[&](V v){return a.axis(v);};V origin=a.origin;
+  struct P {V p,n;};std::vector<P> pts;pts.reserve(m.v.size());
+  V worldKey=V{-.45f,.76f,-.45f}.normal();
+- for(auto &v:m.v){V point{},norm{};for(int k=0;k<4&&v.weight[k];k++){float wt=v.weight[k]/255.f;const auto&l=links[v.joint[k]];point=point+l.at(v.p)*wt;norm=norm+l.q.apply(v.n)*wt;}pts.push_back({origin+axis(point),axis(norm).normal()});}
++ for(auto &v:m.v){V point{},norm{};for(int k=0;k<4&&v.weight[k];k++){float wt=v.weight[k]/255.f;const auto&l=links[v.joint[k]];point=point+l.at(v.p)*wt;norm=norm+l.q.apply(v.n)*wt;}pts.push_back({gripSurface(pose,v,origin+axis(point)),axis(norm).normal()});}
+  auto light=[&](uint32_t idx,const Material&mat){
+  const auto&v=m.v[idx];const auto&pt=pts[idx];V n=pt.n;const V eye=(f.eye-pt.p).normal();float day=clamp(n.dot(worldKey)*.49f+.53f),sky=clamp(n.y*.43f+.53f),rim=sq(1.f-clamp(n.dot(eye)));
+  float em=clamp(pose.exposure,.68f,1.25f);
+--- a/bike_transition.hpp
++++ b/bike_transition.hpp
+@@ -28,6 +28,8 @@
+  V root{},pelvis{},chest{},neck{},forward{},right{},up{};
+  V arms[2][3]{},legs[2][3]{};
+  float contact[2]{},planted[2]{};
++ V grip[2]{},gripAxis{},gripForward{},gripUp{};
++ float gripRadius=.019f,gripHalfSpan=.428f;
+ };
+ struct Profile{
+  float pelvisOut,rearArc,arcLift,bias,turn,approach;
+@@ -43,7 +45,21 @@
+ inline float phase(float x,float a,float b){return ease((x-a)/max(.0001f,b-a));}
+ inline V mixV(V a,V b,float u){return a+(b-a)*u;}
+ inline V anchor(const Bike&bike,V local,int group){return posed(bike,local,group,bike.clock,false,false);}
+-inline V mountSpace(const Bike&bike,const State&s,V p){
++// Authored bike-only.dat group 3, material 1, bar centre (y=1.060,z=.419), radius .019.
++ // City has its independent rendered pole (y=1.073,z=.369), radius .018.
++ inline V gripLocal(const Bike& b,int i,bool cop=false){
++    const bool city=!cop&&b.vehicle==teef_riding::Vehicle::City;
++    return {(i?1.f:-1.f)*.348f,city?1.073f:1.060f,city?.369f:.419f};
++ }
++ inline void gripFrame(const Bike&b,KeyPose&q,bool cop=false){
++   bool city=!cop&&b.vehicle==teef_riding::Vehicle::City;q.gripRadius=city?.018f:.019f;q.gripHalfSpan=city?.348f:.428f;
++   for(int i=0;i<2;i++)q.grip[i]=anchor(b,gripLocal(b,i,cop),3);
++   q.gripAxis=(q.grip[1]-q.grip[0]).normal();
++   auto c=gripLocal(b,0,cop);
++   V u=anchor(b,c+Y*.1f,3)-q.grip[0];q.gripUp=(u-q.gripAxis*u.dot(q.gripAxis)).normal();
++   V ff=anchor(b,c+V{0,0,.1f},3)-q.grip[0];q.gripForward=(ff-q.gripAxis*ff.dot(q.gripAxis)-q.gripUp*ff.dot(q.gripUp)).normal();
++ }
++ inline V mountSpace(const Bike&bike,const State&s,V p){
+  return bike.p+dir(s.yaw).side()*p.x+Y*p.y+dir(s.yaw)*p.z;
+ }
+ inline float lengthXY(V p){return sqrtf(p.x*p.x+p.z*p.z);}
+@@ -93,7 +109,7 @@
+  const float chestDip=sin(pi*phase(timing,.06f+slow,.55f+slow));
+  const float axisYaw=(1-phase(timing,.17f,.78f))*side*d.turn+side*.11f*hipF;
+  const V axis=dir(s.yaw+axisYaw),R=axis.side();
+- KeyPose out{};
++ KeyPose out{};gripFrame(bike,out);
+  const V stable=mountSpace(bike,s,{side*width,.916f,-.20f-d.approach*.24f});
+  const V seated=anchor(bike,{0,.921f,-.176f},4);
+  const float lift=d.arcLift*(s.mount?1.0f:.82f);
+@@ -134,7 +150,7 @@
+     const bool close=j==near;
+     const float sign=j==0?-1.f:1.f;
+     const float hold=close?phase(timing,.07f+slow,.42f+slow):phase(timing,.46f+slow,.85f+slow);
+-    const V grip=anchor(bike,{sign*.348f,1.073f,.369f},3);
++    const V grip=out.grip[j];
+     const V d=grip-(out.chest+R*(sign*.178f));
+     const float borrowed=min(.155f,max(0.f,d.length()-.539f))*phase(hold,.61f,1.f);
+     const V move=d.normal()*borrowed;
+@@ -147,7 +163,7 @@
+  for(int j=0;j<2;j++){
+     const float sign=j==0?-1.f:1.f;
+     const bool close=j==near;
+-    const V grip=anchor(bike,{sign*.348f,1.073f,.369f},3);
++    const V grip=out.grip[j];
+     const V shoulder=out.chest+out.right*(sign*.178f)+out.up*.004f;
+     const float hold=close?phase(timing,.07f+slow,.42f+slow):phase(timing,.46f+slow,.85f+slow);
+     const V loose=out.chest+out.right*(sign*.191f)-out.up*.423f+out.forward*(.072f+d.bias*.22f);
+@@ -194,7 +210,7 @@
+ // torso and IK hints respond to velocity, turn, braking and acceleration.
+ inline KeyPose ridingPose(const Park&w,const Bike&bike,bool cop=false){
+  State seated;seated.start(true,0,bike.yaw);
+- auto q=poseAt(w,bike,seated,1.f);
++ auto q=poseAt(w,bike,seated,1.f);gripFrame(bike,q,cop);
+  const auto f=bike.facing(),r=f.side();
+  const float speed=bike.v.span(),s=teef_riding::postureSpeed(speed);
+  const float lean=clamp(bike.steer*.65f+bike.yawSpeed*.25f+bike.corner.lean*.2f,-1.f,1.f)*clamp(speed/5.f);
+@@ -212,7 +228,7 @@
+  axes();
+  for(int i=0;i<2;i++){
+    const float side=i?1.f:-1.f;
+-   V grip=anchor(bike,{side*.348f,1.073f,.369f},3);
++   V grip=q.grip[i];
+    V shoulder=q.chest+q.right*(side*.178f);
+    // Upper-body borrowing keeps both hands reachable before final knee/elbow IK.
+    V d=grip-shoulder;
+@@ -222,7 +238,7 @@
+  axes();
+  for(int i=0;i<2;i++){
+    const float side=i?1.f:-1.f;
+-   V grip=anchor(bike,{side*.348f,1.073f,.369f},3);
++   V grip=q.grip[i];
+    V shoulder=q.chest+q.right*(side*.178f);
+    q.arms[i][0]=shoulder;q.arms[i][2]=grip;
+    q.arms[i][1]=softJoint(shoulder,q.arms[i][2],shoulder+q.right*(side*.10f)-Y*.255f+f*.09f,.277f,.291f,true);
+--- a/mount_render.hpp
++++ b/mount_render.hpp
+@@ -13,7 +13,8 @@
+  teef_char::BodyPose body{};
+  body.root=q.root;body.centre=q.root;body.pelvis=q.pelvis;body.chest=q.chest;body.neck=q.neck;
+  body.forward=q.forward;body.right=q.right;body.up=q.up;
+- body.handClose=.65f;body.style=g.skin%3;body.skin={164,113,85};
++ body.handClose=.65f;body.ridingHands=true;body.gripAxis=q.gripAxis;body.gripForward=q.gripForward;body.gripUp=q.gripUp;body.gripRadius=q.gripRadius;body.gripHalfSpan=q.gripHalfSpan;
++ for(int i=0;i<2;i++){body.grip[i]=q.grip[i];body.gripWeight[i]=q.contact[i];body.planted[i]=q.planted[i];}body.style=g.skin%3;body.skin={164,113,85};
+  body.exposure=.76f+.24f*f.w.light[2*cell(q.root)+1]/255.f;
+  body.detail=.64f;
+  for(int a=0;a<2;a++)for(int j=0;j<3;j++){body.arms[a][j]=q.arms[a][j];body.legs[a][j]=q.legs[a][j];}
+--- a/east_ride.hpp
++++ b/east_ride.hpp
+@@ -223,9 +223,9 @@
+     teef_char::BodyPose body{};body.root=q;body.pelvis=seat+Y*.055f;
+     body.chest=body.pelvis+Y*(.415f-.10f*tuck)+facing*(.155f+(city?.10f:.20f)*tuck+drivePose)+facing.side()*(turnPose*.10f);
+     body.neck=body.chest+Y*(.16f-.015f*tuck)+facing*(tuck*.035f)+facing.side()*(turnPose*.04f);
+-    body.right=facing.side();body.forward=facing;body.up=(body.chest-body.pelvis).normal();body.handClose=.67f;body.exposure=.9f;
++    body.right=facing.side();body.forward=facing;body.up=(body.chest-body.pelvis).normal();body.handClose=.67f;body.exposure=.9f;body.ridingHands=true;body.gripAxis=facing.side();body.gripForward=facing;body.gripUp=Y;body.gripRadius=.016f;body.gripHalfSpan=.25f;
+     for(int k:{-1,1}){int h=k<0?0:1;V side=body.right*float(k);
+-     body.arms[h][0]=body.chest+side*.16f;body.arms[h][2]=bar+side*.25f;body.arms[h][1]=lerp(body.arms[h][0],body.arms[h][2],.5f)+side*.06f-Y*.1f;
++     body.arms[h][0]=body.chest+side*.16f;body.arms[h][2]=bar+side*.25f;body.grip[h]=body.arms[h][2];body.gripWeight[h]=1.f;body.arms[h][1]=lerp(body.arms[h][0],body.arms[h][2],.5f)+side*.06f-Y*.1f;
+      body.legs[h][0]=body.pelvis+side*.10f;body.legs[h][2]=q+side*.15f+Y*(.32f+(city?.105f:0.f)*sinf(travelled*1.67f+h*pi))+facing*((city?.105f:0.f)*cosf(travelled*1.67f+h*pi));body.legs[h][1]=lerp(body.legs[h][0],body.legs[h][2],.5f)+facing*.19f;
+     }teef_human::draw(f,body,unsigned(g.skin)%10,true);
+     const double before=now();f.raster();const double after=now();
+--- a/riding-test.hpp
++++ b/riding-test.hpp
+@@ -33,7 +33,7 @@
+      b.yawSpeed=stance==0?0:stance==1?.8f:-.8f;
+      const auto pose=stance==0?fast:stance==1?left:right;
+      for(int i=0;i<2;i++){
+-      const V target=teef_bike_transition::anchor(b,{(i?1.f:-1.f)*.348f,1.073f,.369f},3);
++      const V target=teef_bike_transition::anchor(b,teef_bike_transition::gripLocal(b,i),3);
+       if(!check((pose.arms[i][2]-target).length() < .001f,"hand grip locked at turn"))return 212;
+       float upper=(pose.arms[i][0]-pose.arms[i][1]).length(),lower=(pose.arms[i][1]-pose.arms[i][2]).length();
+       if(!check(upper<.32f&&lower<.33f,"arm extent"))return 213;

@@ -1,0 +1,25 @@
+#include "astral-native.hpp"
+#include "astral_ephemeris.hpp"
+#include <cassert>
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace astral_native;
+struct F{int width=640,height=360;double cx=320,cy=180,focus=430;Vec eye{},forward{1,0,0},right{0,0,1},up{0,1,0};std::vector<uint32_t> image;std::vector<float> depth;bool gpu=false;F():image(width*height,0x00442211),depth(width*height,0){}uint32_t scenePixel(uint32_t c){return gpu?c&0xffffffu:c;}};
+SkyState st(const astral::Ephemeris&e,double utc){auto o=astral::observe(e,utc,51.5476,-.0754,22);assert(o.valid);SkyState s;s.enabled=true;s.unixUtcSeconds=utc;s.latitudeDeg=51.5476;s.longitudeDeg=-.0754;s.observerAltitudeM=22;s.sun={{o.sun.enu.x,o.sun.enu.y,o.sun.enu.z},o.sun.angularRadiusRad};s.moon={{o.moon.enu.x,o.moon.enu.y,o.moon.enu.z},o.moon.angularRadiusRad};s.lunarIlluminatedFraction=o.lunarIlluminatedFraction;return s;}
+int main(int argc,char**argv){assert(argc==3);Catalogue cat;assert(cat.load(argv[1]));assert(cat.stars.size()==15537&&cat.missingBV==11);std::cout<<std::setprecision(12);astral::Ephemeris e;assert(e.load(argv[2]));auto s=st(e,1798416000.);auto dark=s;auto urban=s;urban.emitters={{{30,0,4},15000,.85},{{45,10,5},5000,.55}};
+ Observer a(s.unixUtcSeconds,s.latitudeDeg,s.longitudeDeg),b(s.unixUtcSeconds+21600,s.latitudeDeg,s.longitudeDeg),glow(s.unixUtcSeconds,s.latitudeDeg,s.longitudeDeg);double minMag=180,maxMag=0,maxNorm=0;size_t moved=0;
+ for(auto x:cat.stars){Vec p=a.transform(x),q=b.transform(x),r=glow.transform(x);assert(p.x==r.x&&p.y==r.y&&p.z==r.z);double deg=acos(bound(dot(p,q),-1,1))/Rad;minMag=std::min(minMag,deg);maxMag=std::max(maxMag,deg);maxNorm=std::max(maxNorm,std::abs(norm(p)-1));if(deg>.01)moved++;}
+ assert(moved>15000&&maxNorm<1e-14&&maxMag>89&&maxMag<91);std::cout<<"temporal rotation six hours min/max deg "<<minMag<<' '<<maxMag<<" moved "<<moved<<" exact unchanged glow directions "<<cat.stars.size()<<" max unit residual "<<maxNorm<<'\n';
+#ifdef ASTRAL_USE_ERFA
+ astral_erfa::Observer ea(s.unixUtcSeconds,s.latitudeDeg,s.longitudeDeg,s.observerAltitudeM),eb(s.unixUtcSeconds+21600,s.latitudeDeg,s.longitudeDeg,s.observerAltitudeM),eg(s.unixUtcSeconds,s.latitudeDeg,s.longitudeDeg,s.observerAltitudeM);assert(ea.valid()&&eb.valid()&&eg.valid());double err=0;size_t exact=0,rotated=0;
+ for(auto x:cat.stars){astral_erfa::Position p{x.ra,x.dec,x.pmra,x.pmdec,x.epoch};astral_erfa::ENU A{},B{},G{};assert(ea.transform(p,A)&&eb.transform(p,B)&&eg.transform(p,G));assert(A.e==G.e&&A.n==G.n&&A.u==G.u);++exact;Vec aa{A.e,A.n,A.u},bb{B.e,B.n,B.u};double deg=acos(bound(dot(aa,bb),-1,1))/Rad;err=std::max(err,deg);if(deg>.01)++rotated;}
+ assert(exact==cat.stars.size()&&rotated>15000&&err>89&&err<91);std::cout<<"ERFA actual apparent six-hour motion "<<rotated<<" direction exact in pollution control "<<exact<<" max degrees "<<err<<'\n';
+#endif
+ // Julian J2000, equatorial meridian zenith and east horizon. Proper motion convention verified at RA=0, DEC=60.
+ double utc=946728000.;double jd=julian(utc);double lon=-gmst(jd)/Rad;while(lon<-180)lon+=360;Observer j(utc,0,lon);Star z;z.epoch=2000;Vec zen=j.transform(z);assert(std::abs(zen.z-1)<1e-14);z.ra=Pi/2;Vec east=j.transform(z);assert(east.x>.99999999999);z.ra=0;z.dec=60*Rad;z.pmra=1000;z.epoch=1999;Vec with=j.transform(z);z.pmra=0;Vec no=j.transform(z);double pm=acos(bound(dot(with,no),-1,1))/Asec;assert(std::abs(pm-1)<1e-5);std::cout<<"J2000 zenith/east exact, proper-motion tangent arcsec "<<pm<<'\n';
+ F f;auto before=f.image;auto depthBefore=f.depth;auto off=s;off.enabled=false;assert(!render(f,cat,off).applied&&f.image==before&&f.depth==depthBefore);auto invalid=urban;invalid.emitters[0].upwardLumens=-1;assert(!render(f,cat,invalid).applied&&f.image==before&&f.depth==depthBefore);
+ for(size_t i=0;i<f.depth.size();i+=13)f.depth[i]=1;auto original=f.image;auto masked=f.depth;f.gpu=true;auto q=render(f,cat,urban);assert(q.applied&&f.depth==masked&&q.depthBlocked>0);size_t blocked=0;for(size_t i=0;i<f.image.size();i++){if(f.depth[i]>0){assert(f.image[i]==original[i]);blocked++;}else assert((f.image[i]&0xff000000u)==0);}std::cout<<"depth sentinel exact "<<blocked<<" native alpha zero GPU-lens all sky pixels "<<f.image.size()-blocked<<'\n';
+ F d;auto p=render(d,cat,dark);assert(p.applied&&p.drawnStars>0);auto same=render(d,cat,urban);assert(same.drawnStars<p.drawnStars&&same.projected==p.projected&&same.aboveHorizon==p.aboveHorizon&&same.localSkyglowEast>same.localSkyglowWest);d.eye.x=70;auto movedLight=render(d,cat,urban);assert(movedLight.localSkyglowWest>movedLight.localSkyglowEast&&movedLight.projected==p.projected);std::cout<<"directional east/west before "<<same.localSkyglowEast<<' '<<same.localSkyglowWest<<" after 70m "<<movedLight.localSkyglowEast<<' '<<movedLight.localSkyglowWest<<" stars "<<p.drawnStars<<" -> "<<same.drawnStars<<'\n';
+ std::ofstream bad("bad.csv");bad<<"id,ra_deg,dec_deg,mag,bv,pmra_masyr,pmdec_masyr,epoch\n1,1,2,3,,0,0,1991.25\n1,1,2,3,,0,0,1991.25\n";bad.close();assert(!cat.load("bad.csv")&&cat.stars.size()==15537);std::cout<<"malformed duplicate fail-closed and old catalogue intact\n";
+}

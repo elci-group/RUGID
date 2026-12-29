@@ -1,0 +1,305 @@
+--- a/scene.hpp
++++ b/scene.hpp
+@@ -2,16 +2,42 @@
+ #include "render.hpp"
+ #include "luminar_moving.hpp"
+ #include "building_detail.hpp"
++#include "ambient_render.hpp"
+ void Frame::terrain(const Game&g){
+  traces=0;traceSum=0;
+  const bool movingActive=useLuminar&&useLuminarMoving;
+  teef_luminar::MovingField moving;
++ teef_luminar::LiveOccluders live;
++ if(movingActive&&useLuminarLiveOcclusion){
++   // Same posed skeletons and draw selection as the actual rendered people.
++   auto bike=[&](const Bike&b,uint32_t id,bool cop){
++      if((b.p-rider).span()>32.f)return;
++      auto p=teef_bike_transition::ridingPose(w,b,cop);live.person(id,p);
++   };
++   if(!g.fight.active&&!g.inBikeTransition())bike(g.r,1,false);
++   // Fight/mount full-body direct shadows remain a distinct held integration.
++   if(g.mode==HOT)for(unsigned i=0;i<2;++i)if(visible(g.police[i].p,2,100))bike(g.police[i],2+i,true);
++   std::array<teef_ambient::Pick,teef_ambient::drawBudget> picks{};int candidates=0;
++   int count=teef_ambient::pickActors(*this,g,picks,candidates);
++   using teef_character::Civilian;
++   for(int i=0;i<count;++i){const auto& n=picks[i];const auto& a=*n.a;if(!a.person()||(n.p-rider).span()>32.f)continue;
++     const float phase=a.clock(t);
++     auto p=teef_character::civilianPose(w,n.p,a.direction(t),a.id,a.type==teef_ambient::Fan?Civilian::Supporter:a.type==teef_ambient::Tourist?Civilian::Tourist:Civilian::Local,clamp(fabsf(cosf(phase))*1.24f),t*10.2f+a.phase,a.type==teef_ambient::Tourist?clamp((sinf(phase*.7f)-.56f)*3.4f):0.f);
++     live.person(1000+a.id,p,p.breadth,p.legBuild);
++   }
++   unsigned idx=0;for(auto&m:g.marks){V p=m.position(w,t);unsigned id=idx+++200;if((p-rider).span()>32.f||!visible(p+Y,2,109))continue;
++     float panic=clamp((m.taken-t-51.f)*.5f);V facing=dir(m.phase+(cosf(m.clockAt(t))>0?0:pi)+panic*.75f);
++     auto pose=teef_character::civilianPose(w,p,facing,id,Civilian::Mark,clamp(fabsf(cosf(m.clockAt(t)))*1.32f),5*t+m.phase,m.taken<=t?1.f:.08f);
++     live.person(2000+id,pose,pose.breadth,pose.legBuild);
++   }
++   moving.live=&live;moving.stats.liveActors=live.actors;moving.stats.liveOverflow=live.overflow;
++ }
+  if(movingActive){
+    // Identical posed coordinates to Frame::avatar, including suspension, pitch
+    // and lean. The player's legacy headlight did not have an emissive sprite.
+    auto beam=teef_luminar::MovingEmitter::headlamp(g.r.p,g.r.facing());
+    beam.source=posed(g.r,{0,.95f,.66f},0,t,false,false);
+-   moving.add(beam);
++   beam.owner=1;moving.add(beam);
+    if(g.mode==HOT)for(const auto& o:g.police){
+      const float roll=o.roll*.82f,pulse=sinf(17*t);
+      const V lateral=o.facing().side()*cosf(roll)-Y*sinf(roll);
+@@ -20,7 +46,7 @@
+        auto blue=teef_luminar::MovingEmitter::siren(o.p,t);
+        blue.source=lightbar+lateral*(side*.29f);
+        blue.strength=.12f+.80f*clamp(side*pulse*3.f);
+-       moving.add(blue);
++       blue.owner=(&o==&g.police[0])?2:3;moving.add(blue);
+      }
+    }
+  }
+--- a/render.hpp
++++ b/render.hpp
+@@ -37,7 +37,7 @@
+  bool eastAtlas=false;int eastSelection=0;
+  Park&w;Model model{"bike-only.dat"};
+  teef_luminar::StaticCache luminar; bool useLuminar=false;
+- bool useLuminarMoving=true,useCharacterShadows=true,useLuminarTransport=false;
++ bool useLuminarMoving=true,useCharacterShadows=true,useLuminarTransport=false,useLuminarLiveOcclusion=false;
+  teef_transport_scene::PatchField transport;
+  teef_luminar::MovingStats luminarMovingStats{};
+  teef_luminar::CharacterShadows characterShadows;
+--- a/luminar_moving.hpp
++++ b/luminar_moving.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "luminar.hpp"
++#include "luminar_live_occlusion.hpp"
+ 
+ namespace teef_luminar {
+ // Physical-source prototype. Moving emitters are never written to StaticCache.
+@@ -7,6 +8,7 @@
+  V source{}, facing{}, colour{};
+  float radius=0,strength=0;
+  bool directional=false;
++ uint32_t owner=0;
+  static MovingEmitter headlamp(V bikeGround,V facing){
+     const V axis=V{facing.x,0,facing.z}.normal();
+     return {bikeGround+axis*.81f+Y*.97f,axis,{.87f,1.11f,1.23f},30.f,1.52f,true};
+@@ -29,13 +31,14 @@
+     return strength*fall*fall;
+  }
+ };
+-struct MovingStats {unsigned tested=0,blocked=0,visible=0,budgetExhausted=0;};
++struct MovingStats {unsigned tested=0,blocked=0,visible=0,budgetExhausted=0,liveBlocked=0,liveTests=0,liveActors=0,liveOverflow=0;};
+ struct MovingField {
+  static constexpr size_t maximumEmitters=5;
+  static constexpr unsigned rayLimit=4096;
+  std::array<MovingEmitter,maximumEmitters> emitters{};
+  unsigned count=0;
+  MovingStats stats;
++ const LiveOccluders* live=nullptr;
+  void add(MovingEmitter e){if(count<emitters.size())emitters[count++]=e;}
+  V evaluate(const Park& w,V at,V eye,int material){
+     V result{};
+@@ -46,6 +49,7 @@
+        if(stats.tested==rayLimit){++stats.budgetExhausted;continue;}
+        ++stats.tested;
+        if(shadow(w,p,e.source)){++stats.blocked;continue;}
++       if(live&&live->blocks(e.source,p,e.owner,stats.liveTests)){++stats.blocked;++stats.liveBlocked;continue;}
+        ++stats.visible;
+        float highlight=0;
+        if(material==0||material==4||material==5||material==6){
+--- a/character_civilian.hpp
++++ b/character_civilian.hpp
+@@ -4,7 +4,7 @@
+ #include "human-render.hpp"
+ namespace teef_character {
+ enum class Civilian { Local, Tourist, Supporter, Mark };
+-inline void civilian(Frame& f,V pos,V direction,unsigned id,Civilian kind,
++inline teef_char::BodyPose civilianPose(const Park& world,V pos,V direction,unsigned id,Civilian kind,
+                      float walk,float phase,float reach){
+  V side=direction.side();
+  const float tall=.91f+.18f*rng(id*13+7),build=.86f+.25f*rng(id*37+17);
+@@ -18,7 +18,7 @@
+  const V coat=fan?V{110,46,66}:coats[id%6];
+  const V skin=complexions[(id*5+2)%6];
+  const V trousers=(id%2)?V{48,58,68}:V{64,66,76};
+- const float expo=.78f+f.w.light[cell(pos)*2+1]*(.32f/255.f);
++ const float expo=.78f+world.light[cell(pos)*2+1]*(.32f/255.f);
+  auto at=[&](float x,float y,float z){
+     return pos+side*(x*build)+Y*(y*tall+lift)+direction*z;
+  };
+@@ -36,12 +36,17 @@
+     b.legs[k][0]=at(s*.103f,.872f,-.008f);
+     b.legs[k][1]=at(s*.095f,.484f,ankleZ*.64f+.065f+.079f*swing);
+     b.legs[k][2]=at(ankleX,.106f,ankleZ);
+-    b.legs[k][2].y=f.w.floor(b.legs[k][2])+.104f+.115f*swing;
++    b.legs[k][2].y=world.floor(b.legs[k][2])+.104f+.115f*swing;
+     const float action=(kind==Civilian::Mark&&k==1)?reach:tourist?reach*.86f:0;
+     b.arms[k][0]=at(s*.179f,1.314f,0);
+     b.arms[k][1]=at(s*.225f,1.067f+.101f*action,-.026f-.083f*stride+.132f*action);
+     b.arms[k][2]=at(s*(.230f-.133f*action),.850f+.442f*action,.004f-.14f*stride+.29f*action);
+  }
++ return b;
++}
++inline void civilian(Frame& f,V pos,V direction,unsigned id,Civilian kind,float walk,float phase,float reach){
++ const auto b=civilianPose(f.w,pos,direction,id,kind,walk,phase,reach);
++ const V side=direction.side();
+  teef_human::draw(f,b,id%10);
+  if(kind==Civilian::Mark&&reach>.3f){
+     V hand=b.arms[1][2]+direction*.034f+Y*.032f;
+--- a/ambient_render.hpp
++++ b/ambient_render.hpp
+@@ -84,9 +84,9 @@
+  }
+ }
+ struct DrawCount {int shown=0,candidates=0;size_t submitted=0;};
+-inline DrawCount drawActors(Frame&v,const Game&g){
+- struct Pick{const Actor* a=nullptr;V p{};float d=0;};
+- std::array<Pick,drawBudget> picks{}; int count=0,candidates=0;
++struct Pick{const Actor* a=nullptr;V p{};float d=0;};
++inline int pickActors(Frame&v,const Game&g,std::array<Pick,drawBudget>& picks,int& candidates){
++ int count=0;candidates=0;
+  for(size_t i=0;i<g.ambient.size;i++){
+    const Actor&a=g.ambient.data[i];const float cap=a.person()?48.f:a.type==Pigeon?19.f:43.f;
+    if(!v.visible(a.home+Y*(a.person()?.85f:.45f),a.span+1.5f,cap))continue;
+@@ -98,6 +98,10 @@
+    for(int j=count-1;j>slot;j--)picks[j]=picks[j-1];
+    picks[slot]={&a,p,d};
+  }
++ return count;
++}
++inline DrawCount drawActors(Frame&v,const Game&g){
++ std::array<Pick,drawBudget> picks{};int candidates=0;int count=pickActors(v,g,picks,candidates);
+  size_t before=v.tris.size();
+  for(int i=0;i<count;i++){
+    auto&n=picks[i];auto&a=*n.a;V f=a.direction(v.t);float light=.57f+v.w.light[2*cell(n.p)+1]*(.53f/255.f);
+--- a/play.cpp
++++ b/play.cpp
+@@ -67,7 +67,9 @@
+     return c;
+   }
+ };
++#include "live-proof.hpp"
+ int main(int argc,char**argv){
++  if(argc==3&&std::string(argv[1])=="test-live-occlusion")return live_proof::check(argv[2]);
+   int frames=argc>1?atoi(argv[1]):9000;bool test=argc>2&&std::string(argv[2])=="test";
+   FILE* video=nullptr,*audio=nullptr;
+   if(!test){video=fdopen(dup(1),"wb");if(!video)return 3;dup2(2,1);}
+@@ -79,7 +81,7 @@
+   std::unique_ptr<Frame> f;
+   FILE* csv=fopen("telemetry.csv","w");if(!csv)return 3;
+   fprintf(csv,"controller_sample,sim_time,mode,score,x,y,z,speed_mps,run_m,zone,shop,route_index,turn,gas,brake,drawn\n");
+-  if(!test){f=std::make_unique<Frame>(w,true);f->resolution(4);f->useLuminar=true;f->useLuminarTransport=false;
++  if(!test){f=std::make_unique<Frame>(w,true);f->resolution(4);f->useLuminar=true;f->useLuminarTransport=false;f->useLuminarLiveOcclusion=getenv("TEEF_LUMINAR_LIVE_OCCLUSION")!=nullptr&&std::string(getenv("TEEF_LUMINAR_LIVE_OCCLUSION"))=="1";
+     audio=popen("ffmpeg -v error -y -f s16le -ar 48000 -ac 2 -i - -c:a aac -b:a 192k engine.m4a","w");if(!audio)return 3;
+     fprintf(stderr,"CAPTURE %dx%d Luminar=%d moving=%d native 120Hz physics, 24Hz raster, engine audio only\n",f->width,f->height,f->useLuminar,f->useLuminarMoving);}
+   int submitted=0;
+--- a/game.cpp
++++ b/game.cpp
+@@ -112,6 +112,7 @@
+  if(const char* flag=getenv("TEEF_LUMINAR"))frame.useLuminar=std::string(flag)=="1";
+  if(const char* flag=getenv("TEEF_LUMINAR_TRANSPORT"))frame.useLuminarTransport=std::string(flag)=="1";
+  if(const char* flag=getenv("TEEF_LUMINAR_MOVING"))frame.useLuminarMoving=std::string(flag)!="0";
++ if(const char* flag=getenv("TEEF_LUMINAR_LIVE_OCCLUSION"))frame.useLuminarLiveOcclusion=std::string(flag)=="1";
+  if(const char* flag=getenv("TEEF_LUMINAR_CHARACTERS"))frame.useCharacterShadows=std::string(flag)!="0";
+ #endif
+ #if defined(POLLO_PS4) && defined(TEEF_PS4_LUMINAR_TRANSPORT_TEST)
+--- /dev/null
++++ b/luminar_live_occlusion.hpp
+@@ -0,0 +1,44 @@
++#pragma once
++// Bounded pose-derived direct shadow test. No cached static/light modification.
++#include "luminar.hpp"
++namespace teef_luminar {
++struct LiveCapsule {V a{},b{};float radius=0;uint32_t owner=0;};
++inline float segmentDistance2(V a,V b,V c,V d){
++ // Closest two finite segments, including parallel/point degeneracies.
++ const V u=b-a,v=d-c,w=a-c;const float A=u.dot(u),B=u.dot(v),C=v.dot(v),D=u.dot(w),E=v.dot(w);
++ float s=0,t=0;const float det=A*C-B*B;
++ if(A<=1e-12f&&C<=1e-12f)return w.dot(w);
++ if(A<=1e-12f)t=clamp(E/C);
++ else if(C<=1e-12f)s=clamp(-D/A);
++ else{
++  if(det>1e-8f*A*C)s=clamp((B*E-C*D)/det);
++  t=(B*s+E)/C;
++  if(t<0){t=0;s=clamp(-D/A);}else if(t>1){t=1;s=clamp((B-D)/A);}
++ }
++ const V x=w+u*s-v*t;return x.dot(x);
++}
++struct LiveOccluders {
++ static constexpr size_t maxActors=32, maxCapsules=maxActors*15;
++ std::array<LiveCapsule,maxCapsules> capsules{};
++ size_t count=0,actors=0,overflow=0;
++ bool add(uint32_t owner,V a,V b,float r){if(count>=maxCapsules){++overflow;return false;}capsules[count++]={a,b,r,owner};return true;}
++ template<class Pose>void person(uint32_t owner,const Pose&p,float bulk=1.f,float leg=1.f){
++   if(actors==maxActors){++overflow;return;}++actors;
++   add(owner,p.pelvis,p.chest,.185f*bulk);add(owner,p.chest,p.neck,.118f*bulk);add(owner,p.neck+p.up*.045f,p.neck+p.up*.18f,.102f);
++   for(int k=0;k<2;++k){auto h=p.arms[k],f=p.legs[k];
++    add(owner,h[0],h[1],.071f*bulk);add(owner,h[1],h[2],.055f);add(owner,h[2],h[2]+(h[2]-h[1]).normal()*.080f,.041f);
++    add(owner,f[0],f[1],.093f*leg);add(owner,f[1],f[2],.068f*leg);add(owner,f[2]-p.up*.045f,f[2]+p.forward*.12f-p.up*.045f,.059f);
++   }
++ }
++ bool blocks(V source,V receiver,uint32_t owner,unsigned&tested)const{
++   const V ray=receiver-source;float len=ray.length();if(len<.025f)return false;
++   V a=source+ray*(.01f/len),b=receiver-ray*(.01f/len);
++   for(size_t i=0;i<count;++i){const auto&c=capsules[i];if(owner&&c.owner==owner)continue;float r=c.radius;
++    // Conservative broadphase; ray segment finite, actor pose evaluated every frame.
++    if(max(a.x,b.x)<min(c.a.x,c.b.x)-r||min(a.x,b.x)>max(c.a.x,c.b.x)+r||max(a.y,b.y)<min(c.a.y,c.b.y)-r||min(a.y,b.y)>max(c.a.y,c.b.y)+r||max(a.z,b.z)<min(c.a.z,c.b.z)-r||min(a.z,b.z)>max(c.a.z,c.b.z)+r)continue;
++    ++tested;if(segmentDistance2(a,b,c.a,c.b)<=r*r)return true;
++   }return false;
++ }
++};
++static_assert(sizeof(LiveOccluders)<16*1024,"live direct shadow budget");
++}
+--- /dev/null
++++ b/live-proof.hpp
+@@ -0,0 +1,52 @@
++#pragma once
++#include <fstream>
++#include <iostream>
++namespace live_proof {
++inline uint64_t hash(const Frame&f){uint64_t h=1469598103934665603ull;for(U v:f.image)h=(h^v)*1099511628211ull;return h;}
++inline void save(Frame&f,const char* path){
++ std::string cmd=std::string("convert ppm:- -quality 91 '")+path+"'";
++ FILE*out=popen(cmd.c_str(),"w");assert(out);fprintf(out,"P6\n%d %d\n255\n",f.width,f.height);
++ std::vector<unsigned char> line(f.width*3);for(int y=0;y<f.height;++y){for(int x=0;x<f.width;++x){U v=f.image[size_t(y)*f.width+x];line[3*x]=v&255;line[3*x+1]=(v>>8)&255;line[3*x+2]=(v>>16)&255;}assert(fwrite(line.data(),1,line.size(),out)==line.size());}assert(pclose(out)==0);
++}
++inline int check(const char*folder){
++ // Actual analytic contacts including crossing, tangential, parallel and disjoint.
++ using namespace teef_luminar;
++ assert(segmentDistance2({0,0,0},{2,0,0},{1,-1,0},{1,1,0})<1e-8f);
++ assert(fabsf(segmentDistance2({0,0,0},{2,0,0},{0,1,0},{2,1,0})-1)<1e-6f);
++ assert(fabsf(segmentDistance2({0,0,0},{2,0,0},{3,0,0},{4,0,0})-1)<1e-6f);
++ LiveOccluders exact;exact.add(1,{1,-1,0},{1,1,0},.1f);unsigned checks=0;
++ assert(exact.blocks({0,0,0},{2,0,0},0,checks));assert(!exact.blocks({0,0,0},{2,0,0},1,checks));assert(!exact.blocks({0,.1f,1},{2,.1f,1},0,checks));assert(checks==1);
++ if(!teef_human::load())return 42;Park w;w.load();Game g(w);Frame f(w,true);f.resolution(1);f.useLuminar=true;f.useLuminarMoving=true;f.useLuminarTransport=false;f.useCharacterShadows=false;
++ g.reset(0);g.time=2.f;g.ambient.size=0;g.marks.clear();g.mode=FREE;
++ // Pinned staged actor placement on real packed E20 terrain; no asset substitution.
++ // Select an open actual road or path from game spawns only, where static ray and
++ // known projected moving beam hit exist. Explicit fixture, not player gameplay.
++ bool found=false;V centre{},offset{};float yaw=0;
++ for(int k=0;k<8&&!found;++k){g.reset(k);g.time=2.f;g.ambient.size=0;g.marks.clear();g.mode=FREE;
++  for(int j=0;j<16&&!found;++j){float heading=j*pi/8;g.r.place(w,zones[k].p+dir(heading)*22.f,heading);if((g.r.p-zones[k].p).span()<14.f)continue;V d=g.r.facing();V p=w.ground(g.r.p+d*3.2f);V q=w.ground(p+d.side()*2.8f);
++   V receiver=w.ground(g.r.p+d*7.0f)+Y*.15f;
++   V source=posed(g.r,{0,.95f,.66f},0,g.time,false,false);
++   V cam=w.ground(g.r.p+d*1.2f+d.side()*5.7f)+Y*3.4f;
++   bool corridor=true;for(int k=1;k<8;k++)if(!w.clear(g.r.p+d*float(k),.30f))corridor=false;
++   if(corridor&&w.clear(p,.35f)&&w.clear(q,.35f)&&w.clear(receiver,.2f)&&!shadow(w,receiver,source)&&!shadow(w,p+Y*.9f,cam)&&fabsf(p.y-g.r.p.y)<.15f&&fabsf(q.y-p.y)<.12f){
++    centre=p;offset=q;yaw=g.r.yaw;found=true;
++   }
++  }
++ }
++ assert(found);g.r.yaw=yaw;f.surveyCam=true;f.surveyEye=w.ground(g.r.p+g.r.facing()*1.2f+g.r.facing().side()*5.7f)+Y*3.4f;f.surveyTarget=g.r.p+g.r.facing()*5.f+Y*.5f;g.marks={{centre,g.r.yaw+pi*.5f,-10.f,0.f}};
++ std::cout<<"fixture rider="<<g.r.p.x<<","<<g.r.p.y<<","<<g.r.p.z<<" centre="<<centre.x<<","<<centre.y<<","<<centre.z<<" offset="<<offset.x<<","<<offset.y<<","<<offset.z<<" yaw="<<yaw<<"\n";
++ std::vector<U> old;uint64_t baseline=0;
++ for(int position=0;position<2;++position){
++  g.marks[0].home=position?offset:centre;
++  for(int mode=0;mode<3;++mode){
++   f.useLuminarLiveOcclusion=mode!=0;f.draw(g);const auto h=hash(f);auto m=f.luminarMovingStats;size_t changed=0;int maxDiff=0;
++   if(!mode){old=f.image;baseline=h;}else for(size_t k=0;k<f.image.size();++k){if(old[k]!=f.image[k])++changed;for(int c=0;c<24;c+=8)maxDiff=max(maxDiff,std::abs(int((old[k]>>c)&255)-int((f.image[k]>>c)&255)));}
++   std::cout<<"position="<<position<<" mode="<<mode<<" moving_tests="<<m.tested<<" static_or_live_blocked="<<m.blocked<<" live_blocked="<<m.liveBlocked<<" capsule_tests="<<m.liveTests<<" visible="<<m.visible<<" actors="<<m.liveActors<<" overflow="<<m.liveOverflow<<" budgetExhausted="<<m.budgetExhausted<<" changed_pixels="<<changed<<" max_rgb_channel_delta="<<maxDiff<<" tris="<<f.tris.size()<<" frame_fnv="<<std::hex<<h<<std::dec<<"\n";
++   if(mode==0)assert(m.liveBlocked==0);if(position==0&&mode)assert(m.liveBlocked>0&&changed>0&&h!=baseline);
++   static uint64_t repeat=0;if(mode==1)repeat=h;if(mode==2)assert(repeat==h);
++   if(mode<2){std::string path=std::string(folder)+"/native-"+std::to_string(position)+"-"+std::to_string(mode)+".jpg";save(f,path.c_str());}
++  }
++ }
++ return 0;
++}
++}

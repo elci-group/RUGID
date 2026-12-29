@@ -1,0 +1,11 @@
+--- chase.hpp
++++ chase.hpp
+@@ -285,7 +285,7 @@
+    if(shop.active()){shop.update(*w,in);return;}
+    if(exitLatch){exitLatch=in.brake>.09f||in.slide>.5f||in.power>.1f;in.brake=in.power=in.slide=0;}
+    cleared=max(0.f,cleared-dt);
+-   time+=dt;notice=max(0.f,notice-dt);
++   time+=dt;ambient.advanceMotion(*w,time,r.p);notice=max(0.f,notice-dt);
+    if(mode==CAUGHT)return;
+    if(bikeTransition.active){
+        if(bikeTransition.step(dt)){

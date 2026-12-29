@@ -1,0 +1,51 @@
+--- character_civilian.hpp
++++ character_civilian.hpp
+@@ -4,7 +4,7 @@
+ #include "human-render.hpp"
+ namespace teef_character {
+ enum class Civilian { Local, Tourist, Supporter, Mark };
+-inline void civilian(Frame& f,V pos,V direction,unsigned id,Civilian kind,
++inline teef_char::BodyPose civilianPose(Frame& f,V pos,V direction,unsigned id,Civilian kind,
+                      float walk,float phase,float reach){
+  V side=direction.side();
+  const float tall=.91f+.18f*rng(id*13+7),build=.86f+.25f*rng(id*37+17);
+@@ -42,7 +42,38 @@
+     b.arms[k][1]=at(s*.225f,1.067f+.101f*action,-.026f-.083f*stride+.132f*action);
+     b.arms[k][2]=at(s*(.230f-.133f*action),.850f+.442f*action,.004f-.14f*stride+.29f*action);
+  }
+- teef_human::draw(f,b,id%10);
++ return b;
++}
++inline teef_char::BodyPose contactPose(teef_char::BodyPose b,const teef_loco::State&s,unsigned id){
++ const auto&p=teef_human::population[id%10];auto&S=p.seg;
++ b.forward=s.heading;b.right=s.heading.side();b.up=Y;
++ float hipY=.5f*(S[4].a.y+S[25].a.y);
++ // Determine shoe datum from existing weighted geometry, not nominal .104m.
++ static float sole[10][2]{};static bool init[10]{};unsigned who=id%10;
++ if(!init[who]){for(int k=0;k<2;k++){int j=k?27:6;float low=10;for(auto&v:p.lod[0].v){unsigned weight=0;for(int h=0;h<4;h++)if(v.joint[h]==j)weight+=v.weight[h];if(weight>=200)low=min(low,v.p.y);}sole[who][k]=clamp(S[j].a.y-low,.035f,.16f);}init[who]=true;}
++ // Centre pelvis from the actual person. Lower only enough to maintain reach.
++ b.pelvis=b.root+Y*(hipY-.065f+.018f*sinf(s.phase*4*pi)*clamp(s.speed));
++ float lower=0.f;
++ for(int k=0;k<2;k++){int j=k?25:4;V hip=b.pelvis+b.right*S[j].a.x+Y*(S[j].a.y-hipY)+b.forward*S[j].a.z;
++  V ankle=s.foot[k].point+Y*(sole[who][k]+.006f);V delta=hip-ankle;float reach=(S[j+1].a-S[j].a).length()+(S[j+2].a-S[j+1].a).length()-.009f;
++  lower=max(lower,delta.y-sqrtf(max(0.f,reach*reach-delta.span()*delta.span())));
++  b.legs[k][2]=ankle;
++ }
++ b.pelvis=b.pelvis-Y*clamp(lower,0.f,.30f);
++ float lean=.035f*s.blend;b.chest=b.pelvis+Y*.43f+b.forward*lean;b.neck=b.chest+Y*.18f;b.centre=b.pelvis;
++ for(int k=0;k<2;k++){float sg=k?1.f:-1.f;int j=k?25:4;b.legs[k][0]=b.pelvis+b.right*S[j].a.x+Y*(S[j].a.y-hipY)+b.forward*S[j].a.z;
++ b.legs[k][1]=lerp(b.legs[k][0],b.legs[k][2],.5f)+b.forward*.14f;
++ float wave=clamp(s.speed/1.42f)*sinf((s.phase+k*.5f)*2*pi);
++ b.arms[k][0]=b.chest+b.right*(sg*.179f);b.arms[k][1]=b.arms[k][0]+b.right*(sg*.04f)-Y*.24f+b.forward*(-.06f*wave+.05f*s.blend);
++ b.arms[k][2]=b.arms[k][1]+b.right*(sg*.012f)-Y*(.23f-.09f*s.blend)+b.forward*(-.11f*wave+.14f*s.blend+.07f*s.reaction);
++ }
++ return b;
++}
++inline void civilian(Frame& f,V pos,V direction,unsigned id,Civilian kind,float walk,float phase,float reach,const teef_loco::State*motion=nullptr){
++ auto b=civilianPose(f,pos,direction,id,kind,walk,phase,reach);
++ V side=direction.side();
++ if(motion&&motion->ready)b=contactPose(b,*motion,id);
++ teef_human::draw(f,b,id%10,motion&&motion->ready);
+  if(kind==Civilian::Mark&&reach>.3f){
+     V hand=b.arms[1][2]+direction*.034f+Y*.032f;
+     f.box(hand,side*.033f,Y*.062f,direction*.008f,V{125,181,205});

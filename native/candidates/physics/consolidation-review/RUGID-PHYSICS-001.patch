@@ -1,0 +1,1230 @@
+diff --git a/demos/assets/physics-chain.rugid-boxes b/demos/assets/physics-chain.rugid-boxes
+new file mode 100644
+index 0000000..a936254
+--- /dev/null
++++ b/demos/assets/physics-chain.rugid-boxes
+@@ -0,0 +1,2 @@
++RUGID-BOXES-1 mm y-up
++wall 1 removable 1000 -500 -500 1001 500 500 1000 0 0
+diff --git a/docs/PHYSICS-CONSOLIDATION.md b/docs/PHYSICS-CONSOLIDATION.md
+new file mode 100644
+index 0000000..8f05531
+--- /dev/null
++++ b/docs/PHYSICS-CONSOLIDATION.md
+@@ -0,0 +1,62 @@
++# RUGID-PHYSICS-001 first review
++Base: `gameplay/qualified-physics` at
++`5a7faf9177e2d16d4ac939a8a319b9a186e04547`;
++parent handoff base `1660da7d0d5ac620ec0935bebbb79aae9e6db97a`.
++
++Use `sh tools/qualify-physics-consolidation.sh` from the patched tree.
++The runner exercises the original headless targets, the standalone
++experiments, and the opt-in combined path. The example's final line is
++a versioned JSON trace (see the replay schema in this package). To run only
++the trace: `cargo run --locked --no-default-features --example physics_consolidation`.
++
++## Ownership / migration
++
++- Use `WorldBuilder` at scene load. Load a valid cooked `Assembly` and
++  register its static boxes once. Add only supported moving spheres/anchors
++  and explicit planes; preserving rest/velocity units is the adapter's job.
++  No moving mesh is admitted by this interface. Asset box coefficients use
++  the sphere's authored coefficient under a neutral rigid surface law.
++- `runtime::ConsolidatedRuntime` is an opt-in headless path, not a change
++  to the default `Runtime::tick` or an RDF scene converter. It admits a
++  fixed 60 Hz clock from integer elapsed nanoseconds, at most four ticks
++  per call. Unadmitted time is an error; after faults no automatic retry or
++  input consumption occurs. Resume explicitly with debt retained. Read
++  committed snapshots and process only returned contacts, once.
++- Rigid candidate owns all sphere motion. Legacy `physics/gameplay.rs`
++  supplies the sphere pair/plane response and remaining-time loop;
++  `physics/system.rs` supplies read-only cooked BVH candidates. Do not
++  call the legacy static integrator on these bodies. Legacy RDF registration
++  in `runtime.rs` still calls the old presentation-driven static solver for
++  legacy scenes; it must be migrated and verified before switching defaults.
++- Spindle and glass have independent material advance entry points; surface
++  contact and flexible turf have independent reaction/correction paths.
++  Vehicle C/C++ ABI and experiments hold their own assemblies and sparse
++  deltas. None write the opt-in world. Do not couple them until trial work,
++  topology, collision and presentation can commit together.
++- The candidate stages a clone and publishes only after collision succeeds.
++  Body handles are scene-local with generation checks; slot reuse/restore
++  is not supported. Box, plane and sphere IDs are typed namespaces. Stable
++  chronological trace occurrence is the ordinal within a tick, not yet
++  a persistent asset/feature identity. Snapshot holds exact f64 body states
++  for this build; box query boundaries remain in the existing f32 adapter.
++  Allocations are bounded by structural counts, not measured steady-state
++  arenas. `ContactKind` gains `Static`; exhaustive downstream Rust matches
++  need a corresponding arm. Remove the patch or use the existing legacy
++  entry point to roll back; no legacy saves/assets are converted.
++
++| Gate | First-review status |
++| --- | --- |
++| Q01 | Baseline 163 library + 13 integration; candidate preserves names and standalone controls. |
++| Q02 | 36,000 exact steps at 24/30/60/120 presentation schedules and irregular timing with one 250 ms stall; pause, debt and one-shot command tests. Presentation schedules are synthetic, not measured renderer FPS. |
++| Q03 | Two impacts, thin cooked box, wall disabled, mirror and registration permutation; exact-energy analytical check and trace. |
++| Q04 | Partial: thin-wall, glancing miss and one resting plane tested. Simultaneous island grouping/manifold convergence and stacks are not qualified; current loop serialises hits and is not a general solver. |
++| Q05 | Indexed versus exhaustive candidate oracles: 1,000 seeds each for sphere sweep and static box BVH. No proof across arbitrary shapes. |
++| Q06 | Partial: post-contact prepublish injection, stale generation and scan-budget rollback tested. Material and topology failure injection unrun. |
++| Q07–Q09 | Unrun in the combined world. Standalone controls are compatibility only. |
++| Q10 | Partial: canonical ordered state/contact replay and registration permutation verified headlessly; camera, live renderer and parallel worker equivalence unrun. |
++| Q11 | Unrun: save/restore and handle reuse absent. |
++| Q12 | Unrun: no TEEF/LMA27 adapter replay, mounted assets, PS4 execution, memory or FPS result. |
++
++Next release blockers are simultaneous contact groups with an explicit
++convergence budget, complete typed command/asset logs and RDF runtime
++migration before enabling staged TexMat, glass or Spindle responses.
+diff --git a/docs/physics-replay-v1.json b/docs/physics-replay-v1.json
+new file mode 100644
+index 0000000..8ea0f58
+--- /dev/null
++++ b/docs/physics-replay-v1.json
+@@ -0,0 +1,20 @@
++{
++  "schema": "rugid-mixed-replay-v1",
++  "solver_profile": "consolidated-rigid-sphere-v1",
++  "base_commit": "5a7faf9177e2d16d4ac939a8a319b9a186e04547",
++  "rate_hz": 60,
++  "units": {"position":"m","velocity":"m/s","mass":"kg","elapsed_input":"ns"},
++  "axes": "Y-up; positions and velocities in the authored world frame",
++  "fixture": "demos/assets/physics-chain.rugid-boxes",
++  "cooked_manifest": "7e5522349782738f60d7d98a8dc933fbaf9d4c054b749c1e5a5e4ac51457f318",
++  "gravity": [0,0,0],
++  "sphere_radius_m": 0.1,
++  "sphere_mass_kg": 1,
++  "restitution": 1,
++  "friction": 0,
++  "initial_positions": {"100":[0,0,0],"200":[0.5,0,0]},
++  "commands": [{"tick":1,"sequence":1,"body":{"id":100,"generation":1},"set_velocity":[60,0,0]}],
++  "one_tick_elapsed_ns":16666667,
++  "trace_schema": "rugid-mixed-trace-v1",
++  "note": "Replay fixture manifest, not a general persistence or external import format."
++}
+diff --git a/examples/physics_consolidation.rs b/examples/physics_consolidation.rs
+new file mode 100644
+index 0000000..a7e4fa6
+--- /dev/null
++++ b/examples/physics_consolidation.rs
+@@ -0,0 +1,72 @@
++//! Machine-readable trace for the first mixed rigid collision fixture.
++#[path = "../tests/support/consolidation_fixture.rs"]
++mod fixture;
++
++use rugid::physics::{consolidated::Failure, gameplay::ContactKind};
++
++fn main() {
++    let (mut runtime, _, asset) = fixture::fixture(true, false, false);
++    let injected = runtime.inject_precommit_fault(16_666_667).unwrap();
++    assert!(injected.committed.is_empty());
++    assert_eq!(
++        injected.fault,
++        Some((1, Failure::PrePublishRejected { staged_contacts: 2 }))
++    );
++    assert_eq!(runtime.latest().revision, 0);
++    runtime.resume();
++    let committed = runtime.advance(0).unwrap();
++    assert!(committed.fault.is_none());
++    let s = &committed.committed[0];
++    let energy: f64 = s
++        .snapshot
++        .bodies
++        .iter()
++        .map(|b| b.velocity_mps.iter().map(|x| x * x / 2.).sum::<f64>())
++        .sum();
++    let contacts = s.collision.contacts.iter().enumerate().map(|(ordinal,c)| {
++        let (kind, id) = match c.other {
++            ContactKind::Pair(i) => ("pair",i), ContactKind::Plane(i) => ("plane",i),
++            ContactKind::Static(i) => ("cooked-box",i),
++        };
++        format!(r#"{{"occurrence":{},"body":{},"kind":"{}","other":{},"seconds":{:.12},"normal":[{},{},{}],"normal_impulse_ns":{}}}"#,
++            ordinal,c.body.0,kind,id.0,c.seconds,c.normal.x,c.normal.y,c.normal.z,c.normal_impulse_ns)
++    }).collect::<Vec<_>>().join(",");
++    let bodies = s
++        .snapshot
++        .bodies
++        .iter()
++        .map(|p| {
++            format!(
++                r#"{{"id":{},"generation":{},"metres":{:?},"velocity_mps":{:?}}}"#,
++                p.body.id.0, p.body.generation, p.metres, p.velocity_mps
++            )
++        })
++        .collect::<Vec<_>>()
++        .join(",");
++    let external_x: f64 = s
++        .collision
++        .contacts
++        .iter()
++        .filter(|c| matches!(c.other, ContactKind::Static(_)))
++        .map(|c| f64::from(c.normal.x) * c.normal_impulse_ns)
++        .sum();
++    assert_eq!(s.collision.contacts.len(), 2);
++    assert!((s.collision.contacts[0].seconds - 0.005).abs() < 1e-6);
++    assert!((s.collision.contacts[1].seconds - 0.011_666_667).abs() < 1e-6);
++    assert!((s.snapshot.bodies[0].metres[0] - 0.3).abs() < 1e-4);
++    assert!((s.snapshot.bodies[1].metres[0] - 0.6).abs() < 1e-4);
++    assert!((energy - 1800.).abs() < 0.018 && (external_x + 120.).abs() < 1e-5);
++    println!(
++        r#"{{"schema":"rugid-mixed-trace-v1","fixture":"two-sphere-cooked-wall","asset_manifest":"{}","hz":60,"tick":{},"previous_revision":{},"contacts":[{}],"bodies":[{}],"final_kinetic_j":{},"external_impulse_x_ns":{},"support_reaction_x_ns":{},"applied_sequences":{:?},"candidate_scans":{},"injected_precommit_rollback":true,"verdict": "pass"}}"#,
++        asset,
++        s.tick,
++        s.previous_revision,
++        contacts,
++        bodies,
++        energy,
++        external_x,
++        -external_x,
++        s.applied_sequences,
++        s.collision.scanned_pairs
++    );
++}
+diff --git a/src/physics/consolidated.rs b/src/physics/consolidated.rs
+new file mode 100644
+index 0000000..5ff7f3d
+--- /dev/null
++++ b/src/physics/consolidated.rs
+@@ -0,0 +1,343 @@
++//! Opt-in rigid profile: one clock, one commit and one mixed collision timeline.
++//! Metres, seconds, kilograms, Y-up. Legacy RDF remains a separate profile.
++use super::gameplay::{GameplayWorld, SphereDesc, StepError, StepReport};
++use super::system::PhysicsSystem;
++use crate::{assets::assembly::Assembly, cell::CellId, geometry3d::Point3D};
++use std::collections::BTreeMap;
++
++pub const HZ: u128 = 60;
++pub const TICK_UNITS: u128 = 1_000_000_000;
++const MAX_PENDING_TICKS: u64 = 4096;
++const MAX_PER_TICK: usize = 1024;
++const MAX_STATIC_BOXES: usize = 4096;
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct Handle {
++    pub id: CellId,
++    pub generation: u64,
++}
++
++#[derive(Clone, Copy, Debug)]
++pub struct Command {
++    pub sequence: u64,
++    pub body: Handle,
++    /// Edge-triggered velocity set. Otherwise the solver carries velocity.
++    pub velocity_mps: Point3D,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct Pose {
++    pub body: Handle,
++    pub metres: [f64; 3],
++    pub velocity_mps: [f64; 3],
++}
++
++#[derive(Clone, Debug, Default, PartialEq)]
++pub struct Snapshot {
++    pub revision: u64,
++    pub bodies: Vec<Pose>,
++}
++
++#[must_use]
++#[derive(Clone, Debug, PartialEq)]
++pub struct CommittedStep {
++    pub tick: u64,
++    pub previous_revision: u64,
++    pub snapshot: Snapshot,
++    pub collision: StepReport,
++    pub applied_sequences: Vec<u64>,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum Failure {
++    Order,
++    StaleHandle(CellId),
++    Solver(StepError),
++    PrePublishRejected { staged_contacts: usize },
++}
++
++pub struct WorldBuilder {
++    bodies: GameplayWorld,
++    handles: BTreeMap<u64, Handle>,
++    static_world: Option<PhysicsSystem>,
++}
++
++impl WorldBuilder {
++    pub fn new(
++        gravity_mps2: Point3D,
++        cooked: Option<(&Assembly, bool)>,
++    ) -> Result<Self, StepError> {
++        let mut bodies = GameplayWorld::default();
++        bodies.set_gravity(gravity_mps2)?;
++        if cooked.is_some_and(|(a, _)| a.parts().len() > MAX_STATIC_BOXES) {
++            return Err(StepError::Capacity);
++        }
++        let static_world = cooked.map(|(a, panel)| {
++            let mut world = a.physics(panel);
++            world.prepare_static_world();
++            world
++        });
++        Ok(Self {
++            bodies,
++            handles: BTreeMap::new(),
++            static_world,
++        })
++    }
++
++    /// No removal or slot reuse in this first profile. Duplicate IDs cannot
++    /// replace existing state. Collider IDs use a separate static namespace.
++    pub fn sphere(&mut self, id: CellId, desc: SphereDesc) -> Result<Handle, StepError> {
++        if self.handles.contains_key(&id.0) {
++            return Err(StepError::InvalidInput);
++        }
++        self.bodies.insert(id, desc)?;
++        let handle = Handle { id, generation: 1 };
++        self.handles.insert(id.0, handle);
++        Ok(handle)
++    }
++
++    pub fn plane(
++        &mut self,
++        id: CellId,
++        point: Point3D,
++        inward: Point3D,
++        restitution: f32,
++        friction: f32,
++    ) -> Result<(), StepError> {
++        self.bodies
++            .add_plane(id, point, inward, restitution, friction)
++    }
++
++    pub fn build(self) -> PhysicsWorld {
++        let snapshot = snapshot(&self.bodies, &self.handles, 0);
++        PhysicsWorld {
++            bodies: self.bodies,
++            handles: self.handles,
++            static_world: self.static_world,
++            snapshot,
++        }
++    }
++}
++
++fn snapshot(bodies: &GameplayWorld, handles: &BTreeMap<u64, Handle>, revision: u64) -> Snapshot {
++    Snapshot {
++        revision,
++        bodies: handles
++            .values()
++            .map(|&body| {
++                let (metres, velocity_mps) =
++                    bodies.exact_state(body.id).expect("builder owns both maps");
++                Pose {
++                    body,
++                    metres,
++                    velocity_mps,
++                }
++            })
++            .collect(),
++    }
++}
++
++pub struct PhysicsWorld {
++    bodies: GameplayWorld,
++    handles: BTreeMap<u64, Handle>,
++    static_world: Option<PhysicsSystem>,
++    snapshot: Snapshot,
++}
++
++impl PhysicsWorld {
++    pub fn latest(&self) -> &Snapshot {
++        &self.snapshot
++    }
++
++    pub fn step(&mut self, tick: u64, commands: &[Command]) -> Result<CommittedStep, Failure> {
++        self.step_checked(tick, commands, false)
++    }
++
++    // No callback can observe staged contacts.
++    fn step_checked(
++        &mut self,
++        tick: u64,
++        commands: &[Command],
++        inject_fault: bool,
++    ) -> Result<CommittedStep, Failure> {
++        let previous_revision = self.snapshot.revision;
++        if previous_revision.checked_add(1) != Some(tick)
++            || commands.len() > MAX_PER_TICK
++            || commands.windows(2).any(|w| w[0].sequence >= w[1].sequence)
++        {
++            return Err(Failure::Order);
++        }
++        for command in commands {
++            if self.handles.get(&command.body.id.0) != Some(&command.body) {
++                return Err(Failure::StaleHandle(command.body.id));
++            }
++        }
++        let mut candidate = self.bodies.clone();
++        for command in commands {
++            candidate
++                .set_velocity(command.body.id, command.velocity_mps)
++                .map_err(Failure::Solver)?;
++        }
++        let collision = candidate
++            .step_with_static(1. / HZ as f64, self.static_world.as_ref())
++            .map_err(Failure::Solver)?;
++        let next = snapshot(&candidate, &self.handles, tick);
++        let receipt = CommittedStep {
++            tick,
++            previous_revision,
++            snapshot: next,
++            collision,
++            applied_sequences: commands.iter().map(|c| c.sequence).collect(),
++        };
++        if inject_fault {
++            return Err(Failure::PrePublishRejected {
++                staged_contacts: receipt.collision.contacts.len(),
++            });
++        }
++        self.bodies = candidate;
++        self.snapshot = receipt.snapshot.clone();
++        Ok(receipt)
++    }
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum ClockError {
++    Paused,
++    Faulted,
++    DebtLimit,
++    CommandOrder,
++}
++
++#[must_use]
++#[derive(Debug)]
++pub struct Advance {
++    pub committed: Vec<CommittedStep>,
++    pub fault: Option<(u64, Failure)>,
++    pub debt_units: u128,
++}
++
++/// The presentation adapter may read only successful receipts. Unadmitted
++/// elapsed time is returned to the caller as an error; accepted debt never
++/// disappears, including when a physics step fails.
++pub struct FixedRuntime {
++    world: PhysicsWorld,
++    commands: BTreeMap<u64, Vec<Command>>,
++    last_sequence: Option<u64>,
++    debt: u128,
++    max_debt: u128,
++    paused: bool,
++    fault: Option<(u64, Failure)>,
++}
++
++impl FixedRuntime {
++    pub fn new(world: PhysicsWorld, max_debt_ticks: u32) -> Result<Self, ClockError> {
++        if max_debt_ticks < 4 {
++            return Err(ClockError::DebtLimit);
++        }
++        Ok(Self {
++            world,
++            commands: BTreeMap::new(),
++            last_sequence: None,
++            debt: 0,
++            max_debt: u128::from(max_debt_ticks) * TICK_UNITS,
++            paused: false,
++            fault: None,
++        })
++    }
++
++    pub fn latest(&self) -> &Snapshot {
++        self.world.latest()
++    }
++    pub fn debt_units(&self) -> u128 {
++        self.debt
++    }
++    pub fn pause(&mut self) {
++        self.paused = true;
++    }
++    pub fn resume(&mut self) {
++        self.paused = false;
++        self.fault = None;
++    }
++
++    pub fn queue(&mut self, tick: u64, command: Command) -> Result<(), ClockError> {
++        if tick <= self.latest().revision
++            || tick - self.latest().revision > MAX_PENDING_TICKS
++            || self.last_sequence.is_some_and(|s| s >= command.sequence)
++            || self
++                .commands
++                .get(&tick)
++                .is_some_and(|v| v.len() >= MAX_PER_TICK)
++        {
++            return Err(ClockError::CommandOrder);
++        }
++        self.commands.entry(tick).or_default().push(command);
++        self.last_sequence = Some(command.sequence);
++        Ok(())
++    }
++
++    pub fn advance(&mut self, elapsed_ns: u64) -> Result<Advance, ClockError> {
++        self.advance_checked(elapsed_ns, false)
++    }
++
++    /// Headless qualification hook. No staged receipt or effects are exposed.
++    #[doc(hidden)]
++    pub fn inject_precommit_fault(&mut self, elapsed_ns: u64) -> Result<Advance, ClockError> {
++        self.advance_checked(elapsed_ns, true)
++    }
++
++    fn advance_checked(
++        &mut self,
++        elapsed_ns: u64,
++        inject_fault: bool,
++    ) -> Result<Advance, ClockError> {
++        if self.paused {
++            return Err(ClockError::Paused);
++        }
++        if self.fault.is_some() {
++            if elapsed_ns != 0 {
++                return Err(ClockError::Faulted);
++            }
++            return Ok(Advance {
++                committed: Vec::new(),
++                fault: self.fault,
++                debt_units: self.debt,
++            });
++        }
++        let next = self
++            .debt
++            .checked_add(u128::from(elapsed_ns) * HZ)
++            .ok_or(ClockError::DebtLimit)?;
++        if next > self.max_debt {
++            return Err(ClockError::DebtLimit);
++        }
++        self.debt = next;
++        let mut committed = Vec::with_capacity(4);
++        while self.debt >= TICK_UNITS && committed.len() < 4 {
++            let Some(tick) = self.latest().revision.checked_add(1) else {
++                self.fault = Some((u64::MAX, Failure::Order));
++                break;
++            };
++            let commands = self
++                .commands
++                .get(&tick)
++                .map(Vec::as_slice)
++                .unwrap_or_default();
++            match self.world.step_checked(tick, commands, inject_fault) {
++                Ok(receipt) => {
++                    self.debt -= TICK_UNITS;
++                    self.commands.remove(&tick);
++                    committed.push(receipt);
++                }
++                Err(e) => {
++                    self.fault = Some((tick, e));
++                    break;
++                }
++            }
++        }
++        Ok(Advance {
++            committed,
++            fault: self.fault,
++            debt_units: self.debt,
++        })
++    }
++}
+diff --git a/src/physics/gameplay.rs b/src/physics/gameplay.rs
+index dd03d75..fc4d7c0 100644
+--- a/src/physics/gameplay.rs
++++ b/src/physics/gameplay.rs
+@@ -1,5 +1,6 @@
+ //! Explicit opt-in continuous sphere contacts. Not the default RDF solver.
+ //! Positions are metres; velocities m/s; Y-up unless the caller chooses otherwise.
++use super::{collision::CollisionEvent, system::PhysicsSystem};
+ use crate::{cell::CellId, geometry3d::Point3D};
+ use std::collections::BTreeMap;
+ 
+@@ -77,6 +78,7 @@ struct Plane {
+ pub enum ContactKind {
+     Pair(CellId),
+     Plane(CellId),
++    Static(CellId),
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq)]
+@@ -95,7 +97,7 @@ pub struct StepReport {
+     pub scanned_pairs: usize,
+ }
+ 
+-#[derive(Default)]
++#[derive(Clone, Default)]
+ pub struct GameplayWorld {
+     bodies: BTreeMap<u64, Body>,
+     planes: BTreeMap<u64, Plane>,
+@@ -202,6 +204,18 @@ impl GameplayWorld {
+     /// A deterministic, bounded, event-driven step. On error the full step
+     /// rolls back, including gravity. Never skip unchecked remaining travel.
+     pub fn step(&mut self, dt: f64) -> Result<StepReport, StepError> {
++        self.step_with_static(dt, None)
++    }
++
++    pub(crate) fn exact_state(&self, id: CellId) -> Option<(Vec3, Vec3)> {
++        self.bodies.get(&id.0).map(|b| (b.p, b.v))
++    }
++
++    pub(crate) fn step_with_static(
++        &mut self,
++        dt: f64,
++        static_world: Option<&PhysicsSystem>,
++    ) -> Result<StepReport, StepError> {
+         if !(0. < dt && dt <= 0.1) {
+             return Err(StepError::InvalidInput);
+         }
+@@ -220,6 +234,7 @@ impl GameplayWorld {
+             &bodies,
+             &planes,
+             remaining,
++            static_world,
+             &mut scratch,
+             &mut report.scanned_pairs,
+         )? {
+@@ -273,6 +288,21 @@ impl GameplayWorld {
+                     b.v = add(b.v, scale(impulse, b.inv));
+                     (ids[a], ContactKind::Plane(CellId(pid)), p.n, j)
+                 }
++                Other::Static(k) => {
++                    let hit = hit
++                        .static_contact
++                        .expect("static candidate carries geometry");
++                    let b = &mut bodies[a];
++                    let n = xyz(hit.normal);
++                    let n = scale(n, 1. / length(n));
++                    let d = dot(sub(b.p, xyz(hit.point)), n);
++                    b.p = add(b.p, scale(n, (b.r - d).max(0.) + SKIN));
++                    // First profile: cooked boxes are rigid with a neutral
++                    // surface law; sphere restitution and friction are explicit.
++                    let (reaction, j) = impulse(n, b.v, b.inv, b.bounce, b.mu);
++                    b.v = add(b.v, scale(reaction, b.inv));
++                    (ids[a], ContactKind::Static(CellId(k)), n, j)
++                }
+             };
+             report.contacts.push(Contact {
+                 body: CellId(id),
+@@ -366,12 +396,14 @@ fn plane_time(a: Body, plane: Plane, limit: f64) -> Option<f64> {
+ enum Other {
+     Plane(usize),
+     Pair(usize),
++    Static(u64),
+ }
+-#[derive(Clone, Copy)]
++#[derive(Clone)]
+ struct Hit {
+     t: f64,
+     a: usize,
+     other: Other,
++    static_contact: Option<CollisionEvent>,
+ }
+ 
+ fn spend(scanned: &mut usize) -> Result<(), StepError> {
+@@ -387,19 +419,25 @@ fn first_hit(
+     bodies: &[Body],
+     planes: &[(u64, Plane)],
+     dt: f64,
++    static_world: Option<&PhysicsSystem>,
+     bounds: &mut Vec<(f64, f64, usize)>,
+     scanned: &mut usize,
+ ) -> Result<Option<Hit>, StepError> {
+     let mut result: Option<Hit> = None;
+-    let mut record = |a: usize, other: Other, time: Option<f64>| {
++    let mut record = |a: usize, other: Other, time: Option<f64>, static_contact| {
+         if let Some(t) = time
+-            && result.is_none_or(|h| {
++            && result.as_ref().is_none_or(|h| {
+                 t.total_cmp(&h.t)
+                     .then((a, other).cmp(&(h.a, h.other)))
+                     .is_lt()
+             })
+         {
+-            result = Some(Hit { t, a, other });
++            result = Some(Hit {
++                t,
++                a,
++                other,
++                static_contact,
++            });
+         }
+     };
+     let (mut low, mut high) = ([f64::INFINITY; 3], [f64::NEG_INFINITY; 3]);
+@@ -424,7 +462,26 @@ fn first_hit(
+         if b.inv > 0. {
+             for (k, &(_, p)) in planes.iter().enumerate() {
+                 spend(scanned)?;
+-                record(i, Other::Plane(k), plane_time(b, p, dt));
++                record(i, Other::Plane(k), plane_time(b, p, dt), None);
++            }
++            if let Some(world) = static_world {
++                let candidate = world.consolidated_sweep(
++                    point(b.p),
++                    point(add(b.p, scale(b.v, dt))),
++                    b.r as f32,
++                    scanned,
++                );
++                if *scanned > MAX_SCAN {
++                    return Err(StepError::ContactBudget);
++                }
++                if let Some((id, hit)) = candidate {
++                    record(
++                        i,
++                        Other::Static(id.0),
++                        Some(f64::from(hit.t) * dt),
++                        Some(hit),
++                    );
++                }
+             }
+         }
+     }
+@@ -447,7 +504,12 @@ fn first_hit(
+                 pa.min(ea) <= pb.max(eb) + radius && pb.min(eb) <= pa.max(ea) + radius
+             });
+             if touches {
+-                record(a, Other::Pair(b), sphere_time(bodies[a], bodies[b], dt));
++                record(
++                    a,
++                    Other::Pair(b),
++                    sphere_time(bodies[a], bodies[b], dt),
++                    None,
++                );
+             }
+         }
+     }
+diff --git a/src/physics/gameplay_tests.rs b/src/physics/gameplay_tests.rs
+index 65d26d8..be8aa9a 100644
+--- a/src/physics/gameplay_tests.rs
++++ b/src/physics/gameplay_tests.rs
+@@ -151,3 +151,56 @@ fn spread_along_z_does_not_exhaust_the_candidate_budget() {
+     assert!(report.contacts.is_empty());
+     assert_eq!(report.scanned_pairs, 0);
+ }
++
++#[test]
++fn consolidation_pair_broadphase_matches_exhaustive_1000_seeds() {
++    let mut found = 0;
++    for seed in 0..1000u64 {
++        let mut state = seed + 1;
++        let mut rand = || {
++            state = state.wrapping_mul(6364136223846793005).wrapping_add(1);
++            ((state >> 32) as f64 / f64::from(u32::MAX)) * 2. - 1.
++        };
++        let mut bodies = Vec::new();
++        for i in 0..14 {
++            bodies.push(Body {
++                p: [rand() * 2., rand() * 2., rand() * 2.],
++                v: if i % 7 == 0 {
++                    ZERO
++                } else {
++                    [rand() * 80., rand() * 80., rand() * 80.]
++                },
++                r: 0.11,
++                inv: if i % 7 == 0 { 0. } else { 1. },
++                bounce: 1.,
++                mu: 0.,
++            });
++        }
++        let mut oracle = None::<(f64, usize, usize)>;
++        let limit = 1. / 60.;
++        for a in 0..bodies.len() {
++            for b in a + 1..bodies.len() {
++                if bodies[a].inv + bodies[b].inv == 0. {
++                    continue;
++                }
++                if let Some(t) = sphere_time(bodies[a], bodies[b], limit) {
++                    let key = (t, a, b);
++                    if oracle.is_none_or(|old| key < old) {
++                        oracle = Some(key);
++                    }
++                }
++            }
++        }
++        let got = first_hit(&bodies, &[], limit, None, &mut Vec::new(), &mut 0)
++            .unwrap()
++            .map(|hit| {
++                let Other::Pair(b) = hit.other else {
++                    panic!("not a pair");
++                };
++                (hit.t, hit.a, b)
++            });
++        assert_eq!(got, oracle, "seed {seed}");
++        found += usize::from(got.is_some());
++    }
++    assert!(found > 100, "not enough true-hit scenes");
++}
+diff --git a/src/physics/mod.rs b/src/physics/mod.rs
+index 3c51cce..4089c14 100644
+--- a/src/physics/mod.rs
++++ b/src/physics/mod.rs
+@@ -10,6 +10,7 @@
+ pub mod aero;
+ pub mod atmosphere;
+ pub mod collision;
++pub mod consolidated;
+ pub mod core;
+ pub mod gameplay;
+ pub mod fluid;
+diff --git a/src/physics/system.rs b/src/physics/system.rs
+index 5f327a0..6262771 100644
+--- a/src/physics/system.rs
++++ b/src/physics/system.rs
+@@ -134,6 +134,7 @@ impl StaticWorld {
+         end: Point3D,
+         radius: f32,
+         solve: bool,
++        closing_only: bool,
+         narrow_tests: &mut usize,
+     ) -> Option<(CellId, CollisionEvent)> {
+         let mut best: Option<(CellId, CollisionEvent)> = None;
+@@ -147,9 +148,10 @@ impl StaticWorld {
+                 // separating plane sweep deliberately omits overlap, so
+                 // test the initial position independently for planes.
+                 let legitimate = |hit: &CollisionEvent| {
+-                    hit.t > 0.0
++                    (hit.t > 0.0 && !closing_only)
+                         || approaching(hit)
+-                        || radius - (start - hit.point).dot(&hit.normal) > skin * 0.25
++                        || (hit.t == 0.0
++                            && radius - (start - hit.point).dot(&hit.normal) > skin * 0.25)
+                 };
+                 check_continuous_collision(start, end, radius, collider)
+                     .filter(legitimate)
+@@ -288,7 +290,19 @@ impl PhysicsSystem {
+         if !in_world(start) || !in_world(end) || !radius.is_finite() || radius < 0.0 {
+             return None;
+         }
+-        self.world.first(start, end, radius, false, &mut 0)
++        self.world.first(start, end, radius, false, false, &mut 0)
++    }
++
++    /// Read-only candidate query for the mixed solver. Uses the same cooked
++    /// static BVH without running the legacy static-body integrator.
++    pub(crate) fn consolidated_sweep(
++        &self,
++        start: Point3D,
++        end: Point3D,
++        radius: f32,
++        scans: &mut usize,
++    ) -> Option<(CellId, CollisionEvent)> {
++        self.world.first(start, end, radius, true, true, scans)
+     }
+ 
+     pub fn tick(&mut self, dt: f32) {
+@@ -399,6 +413,7 @@ impl SphereMotion {
+                 end,
+                 self.radius,
+                 true,
++                false,
+                 &mut report.narrow_tests,
+             ) else {
+                 self.center = end;
+@@ -504,6 +519,44 @@ mod tests {
+         assert_eq!(updated, query(&world));
+     }
+ 
++    #[test]
++    fn consolidated_box_bvh_matches_exhaustive_oracle_for_1000_seeds() {
++        let mut world = PhysicsSystem::new();
++        for i in 0..32 {
++            let (x, y, z) = ((i % 4) as f32, (i / 4 % 4) as f32, (i / 16) as f32);
++            assert!(world.register_static_collider(
++                CellId(i + 1),
++                Collider::Aabb {
++                    min: point(x, y, z),
++                    max: point(x + 0.27, y + 0.31, z + 0.19),
++                }
++            ));
++        }
++        world.prepare_static_world();
++        let mut found = 0;
++        let mut indexed = 0;
++        let mut exhaustive = 0;
++        for seed in 0..1000u64 {
++            let mut state = seed + 1;
++            let mut rand = || {
++                state = state
++                    .wrapping_mul(2862933555777941757)
++                    .wrapping_add(3037000493);
++                ((state >> 32) as f32 / u32::MAX as f32) * 4. - 0.5
++            };
++            let start = point(rand(), rand(), rand());
++            let end = point(rand(), rand(), rand());
++            let radius = 0.1 + rand().abs() * 0.04;
++            world.world.dirty = false;
++            let actual = world.consolidated_sweep(start, end, radius, &mut indexed);
++            world.world.dirty = true;
++            let expected = world.consolidated_sweep(start, end, radius, &mut exhaustive);
++            assert_eq!(actual, expected, "seed {seed}");
++            found += usize::from(actual.is_some());
++        }
++        assert!(found > 100 && indexed < exhaustive);
++    }
++
+     #[test]
+     fn impossible_plane_trap_reports_budget_exhaustion() {
+         let mut world = PhysicsSystem::new();
+diff --git a/src/runtime.rs b/src/runtime.rs
+index 3f05546..6c569df 100644
+--- a/src/runtime.rs
++++ b/src/runtime.rs
+@@ -11,6 +11,7 @@ use std::path::Path;
+ use crate::imbm::ImbmSystem;
+ use crate::ontology::{ResolvedCell, ResolvedTransform};
+ use crate::physics::system::PhysicsSystem;
++pub use crate::physics::consolidated::FixedRuntime as ConsolidatedRuntime;
+ use crate::platform::{Platform, PlatformEvent};
+ use crate::rdf::{LoadedScene, RdfError, RdfLoader};
+ use crate::spatial::SpatialHasher;
+diff --git a/tests/physics_consolidation.rs b/tests/physics_consolidation.rs
+new file mode 100644
+index 0000000..4cc9507
+--- /dev/null
++++ b/tests/physics_consolidation.rs
+@@ -0,0 +1,250 @@
++mod support {
++    pub mod consolidation_fixture;
++}
++use rugid::{
++    cell::CellId,
++    physics::consolidated::{
++        ClockError, Command, CommittedStep, Failure, Handle, TICK_UNITS, WorldBuilder,
++    },
++    physics::gameplay::ContactKind,
++};
++use support::consolidation_fixture::*;
++
++fn close(a: f64, b: f64, tolerance: f64) {
++    assert!((a - b).abs() <= tolerance, "{a} != {b} ± {tolerance}");
++}
++
++#[test]
++fn analytical_mixed_contact_timeline_matches_positions_impulse_and_energy() {
++    let run = |wall, reversed, mirror| {
++        let (mut runtime, _, _) = fixture(wall, reversed, mirror);
++        let step = runtime.advance(16_666_667).unwrap();
++        assert!(step.fault.is_none());
++        assert_eq!(step.debt_units, 20);
++        assert_eq!(step.committed.len(), 1);
++        step.committed.into_iter().next().unwrap()
++    };
++    let hit = run(true, false, false);
++    assert_eq!(hit, run(true, true, false));
++    assert_eq!(hit.applied_sequences, vec![1]);
++    assert_eq!(hit.collision.contacts.len(), 2);
++    let pair = hit.collision.contacts[0];
++    let wall = hit.collision.contacts[1];
++    assert_eq!(
++        (pair.body, pair.other),
++        (CellId(100), ContactKind::Pair(CellId(200)))
++    );
++    assert_eq!(
++        (wall.body, wall.other),
++        (CellId(200), ContactKind::Static(CellId(1)))
++    );
++    close(pair.seconds, 0.005, 1e-6);
++    close(wall.seconds, 0.011_666_667, 1e-6);
++    close(pair.normal_impulse_ns, 60., 1e-5);
++    close(
++        f64::from(wall.normal.x) * wall.normal_impulse_ns,
++        -120.,
++        1e-5,
++    );
++    let check = |r: &CommittedStep, sign: f64| {
++        let b = &r.snapshot.bodies;
++        close(b[0].metres[0], 0.3 * sign, 1e-4);
++        close(b[1].metres[0], 0.6 * sign, 1e-4);
++        close(b[0].velocity_mps[0], 0., 1e-3);
++        close(b[1].velocity_mps[0], -60. * sign, 1e-3);
++        close(
++            b.iter()
++                .map(|p| p.velocity_mps.iter().map(|v| v * v * 0.5).sum::<f64>())
++                .sum(),
++            1800.,
++            0.018,
++        );
++    };
++    check(&hit, 1.);
++    check(&run(true, false, true), -1.);
++    let open = run(false, false, false);
++    assert_eq!(open.collision.contacts.len(), 1);
++    close(open.snapshot.bodies[1].metres[0], 1.2, 1e-4);
++}
++
++#[test]
++fn exact_600_second_replay_at_four_rates_and_irregular_with_stall() {
++    fn run(frame_rate: Option<u64>, mut record: impl FnMut(CommittedStep)) {
++        let (mut runtime, a, _) = fixture(true, false, false);
++        runtime
++            .queue(
++                120,
++                Command {
++                    sequence: 2,
++                    body: a,
++                    velocity_mps: vec(0., 0., 0.),
++                },
++            )
++            .unwrap();
++        let mut admit = |ns| {
++            let out = runtime.advance(ns).unwrap();
++            assert!(out.fault.is_none());
++            assert!(out.committed.len() <= 4);
++            for receipt in out.committed {
++                record(receipt);
++            }
++        };
++        let total = 600_000_000_000;
++        if let Some(fps) = frame_rate {
++            for frame in 1..=fps * 600 {
++                admit(frame * 1_000_000_000 / fps - (frame - 1) * 1_000_000_000 / fps);
++            }
++        } else {
++            let mut elapsed = 250_000_000;
++            admit(elapsed);
++            for ns in [7_000_001, 20_000_000, 11_234_567, 55_555_555]
++                .into_iter()
++                .cycle()
++            {
++                if elapsed == total {
++                    break;
++                }
++                let span = ns.min(total - elapsed);
++                admit(span);
++                elapsed += span;
++            }
++        }
++        drop(admit);
++        while runtime.debt_units() >= TICK_UNITS {
++            let out = runtime.advance(0).unwrap();
++            assert!(out.fault.is_none() && !out.committed.is_empty());
++            for receipt in out.committed {
++                record(receipt);
++            }
++        }
++        assert_eq!(runtime.latest().revision, 36_000);
++        assert_eq!(runtime.debt_units(), 0);
++    }
++    let mut oracle = Vec::new();
++    run(Some(60), |s| oracle.push(s));
++    for fps in [Some(24), Some(30), Some(120), None] {
++        let mut index = 0;
++        run(fps, |actual| {
++            assert_eq!(
++                actual,
++                oracle[index],
++                "first mismatch at tick {}",
++                index + 1
++            );
++            index += 1;
++        });
++        assert_eq!(index, 36_000);
++    }
++}
++
++#[test]
++fn fault_after_contacts_does_not_debit_debt_consume_input_or_publish() {
++    let (mut runtime, _, _) = fixture(true, false, false);
++    let before = runtime.latest().clone();
++    let rejected = runtime.inject_precommit_fault(16_666_667).unwrap();
++    assert_eq!(
++        rejected.fault,
++        Some((1, Failure::PrePublishRejected { staged_contacts: 2 }))
++    );
++    assert!(rejected.committed.is_empty());
++    assert_eq!(runtime.latest(), &before);
++    assert_eq!(runtime.debt_units(), TICK_UNITS + 20);
++    let repeat = runtime.advance(0).unwrap();
++    assert!(repeat.committed.is_empty());
++    assert_eq!(repeat.fault, rejected.fault);
++    runtime.pause();
++    assert!(matches!(runtime.advance(1), Err(ClockError::Paused)));
++    runtime.resume();
++    let step = runtime.advance(0).unwrap();
++    assert!(step.fault.is_none());
++    assert_eq!(step.committed[0].applied_sequences, vec![1]);
++    assert_eq!(step.debt_units, 20);
++    let (mut clean, _, _) = fixture(true, false, false);
++    assert_eq!(step.committed, clean.advance(16_666_667).unwrap().committed);
++}
++
++#[test]
++fn stale_handle_and_excess_elapsed_leave_committed_state_intact() {
++    let mut builder = WorldBuilder::new(vec(0., 0., 0.), None).unwrap();
++    let h = builder.sphere(CellId(80), sphere(0., 0., 0.)).unwrap();
++    let mut world = builder.build();
++    let start = world.latest().clone();
++    assert_eq!(
++        world.step(
++            1,
++            &[Command {
++                sequence: 1,
++                body: Handle {
++                    generation: h.generation + 1,
++                    ..h
++                },
++                velocity_mps: vec(1., 0., 0.),
++            }]
++        ),
++        Err(Failure::StaleHandle(h.id))
++    );
++    assert_eq!(world.latest(), &start);
++    let mut runtime = rugid::runtime::ConsolidatedRuntime::new(world, 4).unwrap();
++    assert!(matches!(
++        runtime.advance(250_000_000),
++        Err(ClockError::DebtLimit)
++    ));
++    assert_eq!(runtime.debt_units(), 0);
++    assert_eq!(runtime.latest(), &start);
++}
++
++#[test]
++fn mixed_solver_rejects_scan_exhaustion_without_tunnelling_or_publication() {
++    use rugid::physics::gameplay::StepError;
++    let mut setup = WorldBuilder::new(vec(0., -9.81, 0.), None).unwrap();
++    let mut anchor = sphere(0., 0., 0.);
++    anchor.mass = 0.;
++    for id in 1..=500 {
++        setup.sphere(CellId(id), anchor).unwrap();
++    }
++    setup.sphere(CellId(501), sphere(2., 1., -1.)).unwrap();
++    let mut world = setup.build();
++    let committed = world.latest().clone();
++    assert_eq!(
++        world.step(1, &[]),
++        Err(Failure::Solver(StepError::ContactBudget))
++    );
++    assert_eq!(world.latest(), &committed);
++}
++
++#[test]
++fn glancing_box_clearance_and_resting_plane_do_not_gain_velocity() {
++    use rugid::assets::{
++        assembly::{Assembly, cook},
++        vault::RgdVault,
++    };
++    let d = tempfile::tempdir().unwrap();
++    let vault = RgdVault::new(d.path());
++    let key = cook(
++        &vault,
++        include_bytes!("../demos/assets/physics-chain.rugid-boxes"),
++    )
++    .unwrap();
++    let assembly = Assembly::load(&vault, key).unwrap();
++    let mut setup = WorldBuilder::new(vec(0., -9.81, 0.), Some((&assembly, true))).unwrap();
++    setup
++        .plane(CellId(20), vec(0., 0., 0.), vec(0., 1., 0.), 1., 0.)
++        .unwrap();
++    setup.sphere(CellId(100), sphere(0., 0.61, 100.)).unwrap();
++    setup.sphere(CellId(200), sphere(-5., 0.1, 0.)).unwrap();
++    let mut world = setup.build();
++    let step = world.step(1, &[]).unwrap();
++    assert!(
++        step.collision
++            .contacts
++            .iter()
++            .all(|c| c.other == ContactKind::Plane(CellId(20)))
++    );
++    assert_eq!(step.snapshot.bodies[0].velocity_mps[0], 100.);
++    let mut rested = step;
++    for t in 2..=60 {
++        rested = world.step(t, &[]).unwrap();
++    }
++    close(rested.snapshot.bodies[1].metres[1], 0.1, 1e-4);
++    close(rested.snapshot.bodies[1].velocity_mps[1], 0., 1e-8);
++}
+diff --git a/tests/support/consolidation_fixture.rs b/tests/support/consolidation_fixture.rs
+new file mode 100644
+index 0000000..3432b2d
+--- /dev/null
++++ b/tests/support/consolidation_fixture.rs
+@@ -0,0 +1,75 @@
++use rugid::{
++    assets::{
++        assembly::{Assembly, cook},
++        vault::RgdVault,
++    },
++    cell::CellId,
++    geometry3d::Point3D,
++    physics::{
++        consolidated::{Command, Handle, WorldBuilder},
++        gameplay::SphereDesc,
++    },
++    runtime::ConsolidatedRuntime,
++};
++
++pub fn vec(x: f32, y: f32, z: f32) -> Point3D {
++    Point3D::new(x, y, z)
++}
++
++pub fn sphere(x: f32, y: f32, speed: f32) -> SphereDesc {
++    SphereDesc {
++        position: vec(x, y, 0.),
++        velocity: vec(speed, 0., 0.),
++        radius: 0.1,
++        mass: 1.,
++        restitution: 1.,
++        friction: 0.,
++    }
++}
++
++pub fn fixture(wall: bool, reversed: bool, mirror: bool) -> (ConsolidatedRuntime, Handle, String) {
++    let dir = tempfile::tempdir().unwrap();
++    let vault = RgdVault::new(dir.path());
++    let normal = include_bytes!("../../demos/assets/physics-chain.rugid-boxes");
++    let reflected =
++        b"RUGID-BOXES-1 mm y-up\nwall 1 removable -1001 -500 -500 -1000 500 500 -1000 0 0\n";
++    let key = cook(&vault, if mirror { reflected } else { normal }).unwrap();
++    let assembly = Assembly::load(&RgdVault::new(dir.path()), key).unwrap();
++    let mut world = WorldBuilder::new(vec(0., 0., 0.), Some((&assembly, wall))).unwrap();
++    let direction = if mirror { -1. } else { 1. };
++    let definitions = [
++        (CellId(100), sphere(0., 0., 0.)),
++        (CellId(200), sphere(direction * 0.5, 0., 0.)),
++    ];
++    let mut a = Handle {
++        id: CellId(100),
++        generation: 0,
++    };
++    let add = |world: &mut WorldBuilder, a: &mut Handle, (id, d)| {
++        let handle = world.sphere(id, d).unwrap();
++        if id == a.id {
++            *a = handle;
++        }
++    };
++    if reversed {
++        for item in definitions.into_iter().rev() {
++            add(&mut world, &mut a, item);
++        }
++    } else {
++        for item in definitions {
++            add(&mut world, &mut a, item);
++        }
++    }
++    let mut runtime = ConsolidatedRuntime::new(world.build(), 120).unwrap();
++    runtime
++        .queue(
++            1,
++            Command {
++                sequence: 1,
++                body: a,
++                velocity_mps: vec(direction * 60., 0., 0.),
++            },
++        )
++        .unwrap();
++    (runtime, a, format!("{key}"))
++}
+diff --git a/tools/qualify-physics-consolidation.sh b/tools/qualify-physics-consolidation.sh
+new file mode 100755
+index 0000000..4fc0bea
+--- /dev/null
++++ b/tools/qualify-physics-consolidation.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env sh
++# Runs the first review scope, not the complete game/material/device matrix.
++set -eu
++cd "$(dirname "$0")/.."
++cargo test --locked --no-default-features --lib
++cargo test --locked --no-default-features --test gameplay_physics
++cargo test --locked --no-default-features --test asset_ingestion
++cargo test --locked --no-default-features --test physics_consolidation
++bash tools/qualify-dec20-experiments.sh
++cargo run --quiet --locked --no-default-features --example physics_consolidation

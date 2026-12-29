@@ -1,0 +1,53 @@
+--- a/luminar-view.hpp
++++ b/luminar-view.hpp
+@@ -2,6 +2,7 @@
+ // Bounded camera-side evaluation of the same DLT0.3 energy partition.
+ // Incident field is immutable while workers sample. This is not a general BSDF.
+ #include "luminar-unified.hpp"
++#include "sky-incident.hpp"
+ namespace luminar_view {
+ using namespace luminar_unified;
+ struct Stats {
+@@ -12,7 +13,7 @@
+  RGB primaryDiffuse{},primaryReflection{},primaryTransmission{},unresolved{};
+ };
+ struct Config {unsigned depth=5;unsigned roughSamples=3;double cutoff=1e-5;
+- // Zero aperture half angle retains exact 0.4 behavior. Sky is view-only.
++ // Sky remains view-only unless an explicit, matched SkyIncident is supplied.
+  double apertureHalfAngle=0; RGB skyHorizon{},skyZenith{},skyGround{};
+ };
+ class Snapshot {
+@@ -59,8 +60,7 @@
+   return o.dot(n)*d.dot(n)>0?o:d;
+  }
+  RGB environment(Dir d,Stats&s)const{
+-  RGB a=cfg_.skyHorizon,b=d.y>=0?cfg_.skyZenith:cfg_.skyGround;
+-  double q=std::clamp(std::abs(d.y),0.,1.);RGB out=a*(1-q)+b*q;
++  RGB out=skyBoundary(d,cfg_.skyHorizon,cfg_.skyZenith,cfg_.skyGround);
+   if(out.peak()>0)++s.skyHits;
+   return out;
+  }
+@@ -107,7 +107,7 @@
+   return sum;
+  }
+ public:
+- explicit Snapshot(const Field&f,uint64_t g,Config cfg={}):panels_(f.viewPanels(g)),cfg_(cfg){
++ explicit Snapshot(const Field&f,uint64_t g,Config cfg={},const SkyIncident* sky=nullptr):panels_(f.viewPanels(g)),cfg_(cfg){
+   if(cfg.depth>7||cfg.roughSamples<1||cfg.roughSamples>4||cfg.cutoff<0||cfg.cutoff>1||!dltFinite(cfg.cutoff))throw std::invalid_argument("camera cfg");
+   if(!dltFinite(cfg.apertureHalfAngle)||cfg.apertureHalfAngle<0||cfg.apertureHalfAngle>=PI/2||
+     !valid(cfg.skyHorizon,1e12)||!valid(cfg.skyZenith,1e12)||!valid(cfg.skyGround,1e12))throw std::invalid_argument("camera boundary");
+@@ -124,12 +124,14 @@
+     apertures_.push_back({b,axis,std::cos(cfg.apertureHalfAngle),L});cap_=std::max(cap_,L.peak());
+   }
+   sided_=f.sidedIncident(g);
++  if(sky&&(cfg.apertureHalfAngle!=f.sourceCone(g)||!sky->matches(f,g)))throw std::invalid_argument("stale or mismatched sky field");
+   // Keep old scalar field and exact sum order when disabled. For enabled sided fields,
+   // represent entirely unlit panel sides as empty vectors (zero-radiance terminals).
+   auto readSide=[&](unsigned i,unsigned N,unsigned side,Nodes& data){
+    bool any=false;for(unsigned y=0;y<=N;y++)for(unsigned x=0;x<=N;x++){
+     RGB E{};for(unsigned b=0;b<8;b++)E=E+(sided_?f.irradianceSide(i,x,y,b,side,g):f.irradiance(i,x,y,b,g));
+     for(unsigned c=0;c<3;c++){if(E[c]<-1e-8)throw std::logic_error("negative incident");E[c]=std::max(0.,E[c])/PI;}
++    if(sky)E=E+sky->at(i,x,y,side).eval(cfg_.skyHorizon,cfg_.skyZenith,cfg_.skyGround);
+     if(!valid(E,1e12))throw std::logic_error("incident field");data.dense.push_back(E);cap_=std::max(cap_,E.peak());any|=E.peak()>0;
+    }
+    if(sided_&&!any)std::vector<RGB>().swap(data.dense);else if(f.sparseIncident(g))data.pack();

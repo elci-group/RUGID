@@ -1,0 +1,12 @@
+--- a/actors.hpp
++++ b/actors.hpp
+@@ -62,7 +62,8 @@
+   }
+   if(!standAlone){
+      const auto q=teef_bike_transition::ridingPose(w,b,cop);
+-     teef_char::BodyPose p{};p.root=q.root;p.pelvis=q.pelvis;p.chest=q.chest;p.neck=q.neck;p.right=q.right;p.up=q.up;p.forward=q.forward;p.exposure=.9f;p.handClose=.70f;
++     teef_char::BodyPose p{};p.root=q.root;p.pelvis=q.pelvis;p.chest=q.chest;p.neck=q.neck;p.right=q.right;p.up=q.up;p.forward=q.forward;p.exposure=.9f;p.handClose=.70f;p.ridingHands=true;p.gripAxis=q.gripAxis;p.gripForward=q.gripForward;p.gripUp=q.gripUp;p.gripRadius=q.gripRadius;p.gripHalfSpan=q.gripHalfSpan;
++     for(int i=0;i<2;i++){p.grip[i]=q.grip[i];p.gripWeight[i]=q.contact[i];p.planted[i]=q.planted[i];}
+      for(int i=0;i<2;i++)for(int j=0;j<3;j++){p.arms[i][j]=q.arms[i][j];p.legs[i][j]=q.legs[i][j];}
+      teef_human::draw(*this,p,unsigned(skin)%10,true);
+   }

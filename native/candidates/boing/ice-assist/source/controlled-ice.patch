@@ -1,0 +1,205 @@
+--- a/race.hpp
++++ b/race.hpp
+@@ -25,9 +25,10 @@
+  template<class T>struct GroundGrip<T,std::void_t<decltype(std::declval<T>().gripScale)>>{static double get(const T& t){return double(t.gripScale);}};
+ #include "bus-torque.hpp"
+ #include "ice-native.hpp"
++#include "ice-control.hpp"
+ struct Vehicle {
+  Setup cfg{};State state{};Input last{};Output bo{};
+- bool candidateBus=false,candidateIce=false;BusTorque bus{}; Ice ice{}; double iceWheelResidual=0; double singleForceResidual=0,maxEllipseExcess=0;
++ bool candidateBus=false,candidateIce=false,controlledIce=false;BusTorque bus{}; Ice ice{}; IceAssist assist{}; double iceWheelResidual=0; double singleForceResidual=0,maxEllipseExcess=0;
+  double X=0,Z=0,Y0=0,U=0,W=0,yaw=0,yawRate=0,steer=0,omega[4]{},spin[4]{},loads[4]{},slip[4]{},fxs[4]{},fys[4]{},steerW[4]{};
+  double mass=0,Iz=0,clock=0,lastS=0,progress=0,lapStart=0,best=0,energy=0,maxV=0,maxA=0,maxRoll=0,maxPitch=0,maxDist=0,minLoad=1e9,maxLoad=0;
+  double lastAx=0,lastAy=0,baseOffset=0;int ticks=0,laps=0,gate=0,off=0,barrier=0,rejected=0,invalid=0;bool lapClean=true;
+@@ -43,7 +44,7 @@
+   // rotor reflected inertia is in wheel integration, not added to chassis mass.
+   mass=13500.;double unsprung=0;for(int i=0;i<4;i++)unsprung+=cfg.wheel[i].mass;double scale=(mass-unsprung)/cfg.mass;cfg.mass=mass-unsprung;cfg.pitch_inertia*=scale;cfg.roll_inertia*=scale;
+   Iz=mass*(10.5*10.5+2.5*2.5)/12.*.83;bus.stored=bus.initialStored=soc*bus.capacity;bus.controlled=controlled;return true;}
+- bool configureGenericIce(){if(ticks||candidateBus)return false;candidateIce=true;return true;}
++ bool configureGenericIce(bool assistEnabled=false){if(ticks||candidateBus)return false;candidateIce=true;controlledIce=assistEnabled;return true;}
+  double wheelbase()const{return candidateBus?cfg.front+cfg.rear:wb;}
+  double axleTrack(int i)const{return candidateBus?cfg.track[i/2]:track;}
+  template<class Ground>bool initialise(Ground ground){
+@@ -102,7 +103,21 @@
+      }
+      bus.requestControlled(cmd.throttle,cmd.brake,omega,longitudinal,limitTorque,gripScale,U,step);
+    } else if(candidateBus)bus.request(cmd.throttle,cmd.brake,omega,step);
+-   if(candidateIce&&!ice.request(cmd.throttle,cmd.brake,omega,step))return false;
++   if(candidateIce){
++     if(controlledIce){
++       for(int i=0;i<4;i++){
++         const double ax=i<2?cfg.front:-cfg.rear,side=(i%2?-.5:.5)*axleTrack(i);
++         double d=0.;if(i<2&&fabs(steer)>1e-7){const double R=wheelbase()/tan(steer);d=atan(wheelbase()/(R-side));}
++         const double u=U-yawRate*side,v=W+yawRate*ax,cs=cos(d),sn=sin(d),a=cs*u+sn*v,b=-sn*u+cs*v;
++         const double cap=std::max(0.,bo.normal[i])*(roles[i]==31?.92:roles[i]==26?.74:.45)*gripScale[i];
++         assist.contacts[i]={a,b,cap,7800./(1.+fabs(a)*.12),9000./(1.+fabs(a)*.20),omega[i]};
++       }
++       assist.predict(cmd.throttle,cmd.brake,step);
++       if(!ice.request(cmd.throttle,cmd.brake,omega,step,true,assist.driveCap,assist.dragCap))return false;
++       assist.requestBrake(cmd.brake,ice.drive,step);
++       if(ice.rpm()<760.)assist.stallTicks++;
++     }else if(!ice.request(cmd.throttle,cmd.brake,omega,step))return false;
++   }
+    double initialU=U,initialW=W,initialYawRate=yawRate;
+    double totalX=0,totalY=0,mom=0;double nf=0;
+    // Wheel rotation and signed per-contact velocities. Implicit longitudinal tyre compliance, then shared friction ellipse.
+@@ -119,7 +134,7 @@
+      if(candidateBus){Cx*=mass/1156.;Cy*=mass/1156.;}
+      double torque=candidateIce?ice.drive[i]:candidateBus?bus.drive[i]:(i<2?std::clamp(cmd.throttle,0.,1.)*370:0.);
+      // brake applied through actual wheel torque, preserving momentum and static hold
+-     double brake=candidateBus?bus.regen[i]+bus.fric[i]:std::clamp(cmd.brake,0.,1.)*(i<2?700:420);
++     double brake=candidateBus?bus.regen[i]+bus.fric[i]:controlledIce?assist.brake[i]:std::clamp(cmd.brake,0.,1.)*(i<2?700:420);
+      double I=candidateBus?bus.inertia(i):1.05, r=candidateBus?bus.rad:wheelR;
+      double oldOmega=omega[i],drive=omega[i]+step*torque/I;
+      double coupled=candidateBus&&bus.controlled?drive+step*bus.diff[i]/I:drive;
+@@ -131,6 +146,14 @@
+      if(candidateIce){ const double work=(drive-oldOmega)*I*(drive+oldOmega)*.5+(free-drive)*I*(free+drive)*.5+(omega[i]-free)*I*(omega[i]+free)*.5; iceWheelResidual=std::max(iceWheelResidual,std::abs(.5*I*(omega[i]*omega[i]-oldOmega*oldOmega)-work));maxEllipseExcess=std::max(maxEllipseExcess,hypot(tx,ty)-cap);}
+      if(!candidateBus&&!candidateIce&&cmd.brake>.8&&fabs(a)<.04&&fabs(omega[i])<.2)omega[i]=0;
+      slip[i]=(r*omega[i]-a)/std::max(.5,fabs(a));fxs[i]=tx;fys[i]=ty;
++     if(controlledIce){
++       const double error=std::abs(omega[i]-assist.contacts[i].finalOmega(torque,brake,step));
++       assist.maxPredictionError=std::max(assist.maxPredictionError,error);
++       assist.brakeHeat+=(drive-free)*I*(drive+free)*.5;
++       assist.maxPredictedSlip=std::max(assist.maxPredictedSlip,std::abs(slip[i]));
++       if(std::abs(a)>=.65)assist.maxHighSpeedSlip=std::max(assist.maxHighSpeedSlip,std::abs(slip[i]));
++       if(error>1e-9||assist.brakeHeat<0.||!(std::isfinite(assist.brakeHeat)))return false;
++     }
+      double rolling=normal*(candidateBus?.009:.013)*tanh(a/.35);
+      double fx=cs*(tx-rolling)-sn*ty,fy=sn*(tx-rolling)+cs*ty;
+      totalX+=fx;totalY+=fy;mom+=ax*fy-side*fx;energy+=std::max(0.,torque*omega[i])*step;
+--- a/ice-native.hpp
++++ b/ice-native.hpp
+@@ -12,7 +12,7 @@
+    double q=std::fmod(phase,pi);if(q<0)q+=pi;
+    return speed>=200.*pi/30.?155.*curve*throttle*2.*std::pow(std::sin(q),2):0.;
+  }
+- bool request(double throttle,double brake,const double* wheels,double dt){
++ bool request(double throttle,double brake,const double* wheels,double dt,bool controlled=false,double driveCap=700.,double dragCap=700.){
+    double startOmega=omega,startTheta=theta,totalGas=0,totalFriction=0,totalHeat=0,sumJ=0;
+    double w[2]={wheels[0],wheels[1]},initial[2]={w[0],w[1]};
+    double h=dt/4.;
+@@ -21,7 +21,8 @@
+    for(int j=0;j<4;j++){
+      const double transmission=ratio*(w[0]+w[1])*.5;
+      const double idle=std::clamp((900.*pi/30.-omega)*.027,0.,.45);
+-     const double effective=std::max(load,idle);
++     const double requested=controlled?std::min(load,2.*driveCap/(ratio*155.)):load;
++     const double effective=std::max(requested,idle);
+      double gas=combustion(theta,omega,effective);
+      // Fuel cut, not an angular-speed overwrite.
+      if(omega>=redline*.98)gas*=std::clamp((redline-omega)/(redline*.02),0.,1.);
+@@ -40,7 +41,15 @@
+      const double rel=driven-transmission;
+      const double inverse=1./I+ratio*ratio/(2.*wheelI);
+      const double lockImpulse=rel/inverse;
+-     const double J=std::clamp(lockImpulse,-cap,cap);
++     double J=std::clamp(lockImpulse,-cap,cap);
++     if(controlled){
++       // Preserve a 750rpm nominal idle reserve through clutch release,
++       // not an imposed crank speed. Brake/TC limit only transmitted torque.
++       const double reserve=std::max(0.,I*(driven-750.*pi/30.));
++       const double positive=std::min({cap,reserve,2.*driveCap*h/ratio});
++       const double negative=std::min(cap,2.*dragCap*h/ratio);
++       J=std::clamp(lockImpulse,-negative,positive);
++     }
+      omega=driven-J/I;
+      for(double& s:w)s+=J*ratio*.5/wheelI;
+      double heat=J*(rel-.5*J*inverse);
+--- a/browser.cpp
++++ b/browser.cpp
+@@ -39,7 +39,7 @@
+    return true;
+  }
+  GroundSample ground(V p)const {auto q=terrain.sample(p);int role=surfaces.roleAt(p);return {q.valid?(role>=0?surfaces.level(p,role,terrain):q.h):0.,role,q.valid};}
+- bool reset(race::Vehicle&v,bool ice=false){v=race::Vehicle{};v.setup(course,ground(course.p[0]).h);if(ice&&!v.configureGenericIce())return false;return v.initialise([&](V p){return ground(p);});}
++ bool reset(race::Vehicle&v,bool ice=false,bool assist=false){v=race::Vehicle{};v.setup(course,ground(course.p[0]).h);if(ice&&!v.configureGenericIce(assist))return false;return v.initialise([&](V p){return ground(p);});}
+  void render(race::Vehicle&v,bool luminar,bool hud,int cam=0,bool gpu=false,bool retained=false){
+    Frame& F=*f;F.useLuminar=luminar;F.t=v.clock;F.gpuExportOnly=gpu;
+    V p=v.pos();p.y=float(v.Y0+v.state.q[0]);V front=v.heading(),side=front.side();
+@@ -103,13 +103,16 @@
+ static double metrics[22];
+ static std::array<int16_t,48000> iceAudio{};static unsigned iceSamples=0;
+ extern "C" int hh_select_generic_ice(int enabled){if(!world||(enabled!=0&&enabled!=1))return 0;race::Vehicle next;if(!world->reset(next,enabled!=0))return 0;vehicle=next;iceSamples=0;return 1;}
++// A new explicit selector; legacy generic ICE API still only accepts 0/1.
++extern "C" int hh_select_ice_assist(int enabled){if(!world||(enabled!=0&&enabled!=1))return 0;race::Vehicle next;if(!world->reset(next,true,enabled==1))return 0;vehicle=next;iceSamples=0;return 1;}
++extern "C" const double* hh_ice_assist_metrics(){static double m[10];if(!vehicle.controlledIce)return nullptr;m[0]=vehicle.ice.rpm();m[1]=vehicle.assist.driveCap;m[2]=vehicle.assist.dragCap;m[3]=vehicle.assist.tcTicks;m[4]=vehicle.assist.absTicks;m[5]=vehicle.assist.stallTicks;m[6]=vehicle.assist.maxHighSpeedSlip;m[7]=vehicle.assist.maxPredictionError;m[8]=vehicle.assist.brakeHeat;m[9]=vehicle.assist.maxPredictedSlip;return m;}
+ extern "C" unsigned hh_ice_pcm_count(){return iceSamples;}
+ extern "C" const int16_t* hh_ice_pcm(){return iceAudio.data();}
+ extern "C" unsigned hh_ice_pcm_rate(){return 24000;}
+ extern "C" int hh_init(){world=std::make_unique<World>();if(!world->load("course.txt","rally-detail.triz")||!world->reset(vehicle))return 0;for(auto& ij:hullIndices)if(ij[0]>=world->car.f.size()||ij[1]>=3||world->car.f[ij[0]].flag==1)return 0;return 1;}
+ extern "C" int hh_step(double steer,double throttle,double brake,int n,int automatic){iceSamples=0;if(!world||n<0||n>480)return 0;for(int i=0;i<n;i++){race::InputCmd u=automatic?vehicle.autopilot(world->course):race::InputCmd{steer,throttle,brake};if(!vehicle.advance(u,world->course,[&](V p){return world->ground(p);}))return 0;
+  if(vehicle.candidateIce)for(int j=0;j<100;j++)iceAudio[iceSamples++]=static_cast<int16_t>(std::lround(vehicle.ice.sample((j+.5)/100.)*32767));}return 1;}
+-extern "C" int hh_reset(){iceSamples=0;return world&&world->reset(vehicle,vehicle.candidateIce);}
++extern "C" int hh_reset(){iceSamples=0;return world&&world->reset(vehicle,vehicle.candidateIce,vehicle.controlledIce);}
+ extern "C" int hh_resolution(int mode){if(!world||mode<0||mode>1)return 0;world->f->resolution(mode);return 1;}
+ extern "C" int hh_draw(int luminar,int cam){if(!world)return 0;world->render(vehicle,luminar,false,cam);return 1;}
+ 
+--- /dev/null
++++ b/ice-control.hpp
+@@ -0,0 +1,65 @@
++#pragma once
++// Generic native driving assist, not OEM ABS/TC calibration. All SI.
++// This is an actuator request limiter only. It cannot modify wheel or
++// chassis state. Prediction is the same one-tick native tyre update used
++// after requests, including the signed contact velocity and friction ellipse.
++struct IceContact {
++ double a=0,b=0,cap=0,Cx=0,Cy=0,w=0;
++ double finalOmega(double torque,double brake,double dt)const{
++  const double I=Ice::wheelI,r=wheelR;
++  const double driven=w+dt*torque/I;
++  const double free=driven-std::clamp(driven,-brake*dt/I,brake*dt/I);
++  double tx=Cx*(r*free-a)/(1+Cx*r*r*dt/I),ty=-Cy*b;
++  const double mag=std::hypot(tx,ty);
++  if(mag>cap&&mag>0)tx*=cap/mag;
++  return free-dt*r*tx/I;
++ }
++ double allowance(double tau,double request,double dt,bool braking)const{
++  if(request<=0.)return 0.;
++  // At parking speed the defined slip ratio is not a reliable ABS signal.
++  // Permit the ordinary bounded wheel-brake impulse to hold the car.
++  if(braking&&std::abs(a)<.65)return request;
++  if(!braking&&a<-.25)return 0.;
++  const double sign=braking&&a<0.?-1.:1.;
++  const double speed=std::max(.5,std::abs(a));
++  const double maxSlip=.16*speed;
++  auto okay=[&](double q){
++   const double s=sign*(wheelR*finalOmega(braking?tau:q,braking?q:0.,dt)-a);
++   return braking?s>=-maxSlip:s<=maxSlip;
++  };
++  if(okay(request))return request;
++  if(!okay(0.))return 0.;
++  double lo=0.,hi=request;
++  for(int k=0;k<24;k++){double m=(lo+hi)*.5;if(okay(m))lo=m;else hi=m;}
++  return lo;
++ }
++ double dragAllowance(double request,double dt)const{
++  if(a<.65)return 0.;
++  const double bound=-.16*std::max(.5,std::abs(a));
++  auto okay=[&](double q){return wheelR*finalOmega(-q,0.,dt)-a>=bound;};
++  if(okay(request))return request;if(!okay(0.))return 0.;
++  double lo=0.,hi=request;
++  for(int k=0;k<24;k++){double m=(lo+hi)*.5;if(okay(m))lo=m;else hi=m;}
++  return lo;
++ }
++};
++struct IceAssist {
++ IceContact contacts[4]{};
++ double driveCap=700.,dragCap=700.,brake[4]{};
++ unsigned long long tcTicks=0,absTicks=0,stallTicks=0;
++ double maxPredictionError=0.,brakeHeat=0.,maxPredictedSlip=0.,maxHighSpeedSlip=0.;
++ void predict(double throttle,double pedal,double dt){
++  driveCap=std::min(contacts[0].allowance(0.,700.,dt,false),contacts[1].allowance(0.,700.,dt,false));
++  dragCap=std::min(contacts[0].dragAllowance(700.,dt),contacts[1].dragAllowance(700.,dt));
++  if(throttle>0.&&driveCap<699.999)tcTicks++;
++ }
++ void requestBrake(double pedal,const double* drive,double dt){
++  bool active=false;
++  for(int i=0;i<4;i++){
++   const double demand=std::clamp(pedal,0.,1.)*(i<2?700.:420.);
++   brake[i]=contacts[i].allowance(drive[i],demand,dt,true);
++   active|=brake[i]+1e-6<demand;
++  }
++  absTicks+=active;
++ }
++};

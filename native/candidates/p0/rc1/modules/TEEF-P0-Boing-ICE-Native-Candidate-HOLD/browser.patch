@@ -1,0 +1,37 @@
+--- original/browser.cpp
++++ candidate/browser.cpp
+@@ -39,7 +39,7 @@
+    return true;
+  }
+  GroundSample ground(V p)const {auto q=terrain.sample(p);int role=surfaces.roleAt(p);return {q.valid?(role>=0?surfaces.level(p,role,terrain):q.h):0.,role,q.valid};}
+- bool reset(race::Vehicle&v){v=race::Vehicle{};v.setup(course,ground(course.p[0]).h);return v.initialise([&](V p){return ground(p);});}
++ bool reset(race::Vehicle&v,bool ice=false){v=race::Vehicle{};v.setup(course,ground(course.p[0]).h);if(ice&&!v.configureGenericIce())return false;return v.initialise([&](V p){return ground(p);});}
+  void render(race::Vehicle&v,bool luminar,bool hud,int cam=0,bool gpu=false,bool retained=false){
+    Frame& F=*f;F.useLuminar=luminar;F.t=v.clock;F.gpuExportOnly=gpu;
+    V p=v.pos();p.y=float(v.Y0+v.state.q[0]);V front=v.heading(),side=front.side();
+@@ -101,9 +101,15 @@
+ };
+ static std::unique_ptr<World> world; static race::Vehicle vehicle;
+ static double metrics[22];
++static std::array<int16_t,48000> iceAudio{};static unsigned iceSamples=0;
++extern "C" int hh_select_generic_ice(int enabled){if(!world||(enabled!=0&&enabled!=1))return 0;race::Vehicle next;if(!world->reset(next,enabled!=0))return 0;vehicle=next;iceSamples=0;return 1;}
++extern "C" unsigned hh_ice_pcm_count(){return iceSamples;}
++extern "C" const int16_t* hh_ice_pcm(){return iceAudio.data();}
++extern "C" unsigned hh_ice_pcm_rate(){return 24000;}
+ extern "C" int hh_init(){world=std::make_unique<World>();if(!world->load("course.txt","rally-detail.triz")||!world->reset(vehicle))return 0;for(auto& ij:hullIndices)if(ij[0]>=world->car.f.size()||ij[1]>=3||world->car.f[ij[0]].flag==1)return 0;return 1;}
+-extern "C" int hh_step(double steer,double throttle,double brake,int n,int automatic){if(!world||n<0||n>480)return 0;for(int i=0;i<n;i++){race::InputCmd u=automatic?vehicle.autopilot(world->course):race::InputCmd{steer,throttle,brake};if(!vehicle.advance(u,world->course,[&](V p){return world->ground(p);}))return 0;}return 1;}
+-extern "C" int hh_reset(){return world&&world->reset(vehicle);}
++extern "C" int hh_step(double steer,double throttle,double brake,int n,int automatic){iceSamples=0;if(!world||n<0||n>480)return 0;for(int i=0;i<n;i++){race::InputCmd u=automatic?vehicle.autopilot(world->course):race::InputCmd{steer,throttle,brake};if(!vehicle.advance(u,world->course,[&](V p){return world->ground(p);}))return 0;
++ if(vehicle.candidateIce)for(int j=0;j<100;j++)iceAudio[iceSamples++]=static_cast<int16_t>(std::lround(vehicle.ice.sample((j+.5)/100.)*32767));}return 1;}
++extern "C" int hh_reset(){iceSamples=0;return world&&world->reset(vehicle,vehicle.candidateIce);}
+ extern "C" int hh_resolution(int mode){if(!world||mode<0||mode>1)return 0;world->f->resolution(mode);return 1;}
+ extern "C" int hh_draw(int luminar,int cam){if(!world)return 0;world->render(vehicle,luminar,false,cam);return 1;}
+ 
+@@ -203,6 +209,6 @@
+ extern "C" int hh_width(){return world?world->f->width:0;}
+ extern "C" int hh_height(){return world?world->f->height:0;}
+ extern "C" double* hh_metrics(){if(!world)return nullptr;double m[]={vehicle.clock,vehicle.X,vehicle.Z,vehicle.U,vehicle.W,vehicle.yaw,vehicle.state.q[1],vehicle.state.q[2],vehicle.loads[0],vehicle.loads[1],vehicle.loads[2],vehicle.loads[3],double(vehicle.laps),double(vehicle.off),double(vehicle.barrier),double(vehicle.rejected),double(vehicle.invalid),vehicle.best,world->course.length,double(world->f->texmatPixels()),double(world->f->hatchGlassPixels()),double(world->f->tris.size())};std::copy(m,m+22,metrics);return metrics;}
+-#ifndef __wasi__
++#if !defined(__wasi__) && !defined(TEEF_P0_ABI_TEST)
+ int main(){if(!hh_init())return 2;for(int n=0;n<1200;n+=120)if(!hh_step(0,0,0,120,1))return 3;for(int i=0;i<3;i++){if(!hh_draw(i!=0,1))return 4;char path[64];sprintf(path,"native-%d.ppm",i);world->ppm(path);}auto*q=hh_metrics();for(int i=0;i<22;i++)printf("%.12g%s",q[i],i==21?"\n":","); return 0;}
+ #endif

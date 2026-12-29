@@ -1,0 +1,7 @@
+[package]
+name = "rugid-boing"
+version = "0.1.0"
+edition = "2024"
+links = "boing"
+[lib]
+path = "lib.rs"

@@ -1,0 +1,30 @@
+--- mrmr.original.hpp	2026-12-28 02:00:33.190403894 +0000
++++ mrmr.hpp	2026-12-28 02:03:27.247644115 +0000
+@@ -8,6 +8,7 @@
+ #include <stdexcept>
+ #include <tuple>
+ #include <cmath>
++#include <string>
+ 
+ namespace rugid::mrmr {
+ using namespace std;
+@@ -80,6 +81,19 @@
+         static const vector<Event> empty;
+         return streams.count(user)?streams.at(user):empty;
+     }
++    // Transfer event ownership to bounded session journal; prevents duplicate unbounded core log.
++    vector<Event> drainEvents(int user) { vector<Event> out; out.swap(streams[user]); return out; }
++    // An ordered transport must acknowledge the full snapshot before seeding
++    // deadlines. Reject any future tick and never overwrite newer emissions.
++    bool acknowledgeBaseline(int user, Tick tick, const vector<pair<int,int>>& revisions) {
++        if(tick<0||tick>now) return false;
++        auto &cache=sent[user];
++        for(auto [id,revision]:revisions) {
++            auto b=bodies.find(id); if(b==bodies.end()||b->second.revision!=revision) continue;
++            auto it=cache.find(id); if(it==cache.end()||it->second.last<tick) cache[id]={tick,revision,INT64_MAX};
++        }
++        return true;
++    }
+     // Trusted, gameplay-validated requests from one simulation tick.
+     void claim(int id,vector<pair<int,int>> requests) {
+         auto &b=bodies.at(id);

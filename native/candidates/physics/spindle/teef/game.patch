@@ -1,0 +1,18 @@
+--- a/game.cpp
++++ b/game.cpp
+@@ -69,6 +69,7 @@
+ #include "thames_material_test.hpp"
+ #include <set>
+ #include "district-check.hpp"
++#include "spindle_render.hpp"
+ #endif
+ int main(int argc,char**argv){
+  teef::GraphicsBudget graphics;
+@@ -149,6 +150,7 @@
+  if(argc==3&&std::string(argv[1])=="east-capture")return teef_east::captures(g,frame,argv[2]);
+  if(!display.init(getenv("TEEF_SOFT")!=nullptr)){fprintf(stderr,"%s\n",SDL_GetError());return 2;}
+  frame.toughDistrictArt=display.toughWorld.locDistrictABI>=0;
++ if(argc==4&&std::string(argv[1])=="spindle-weather-proof")return teef_spindle_view::benchmark(display,frame,g,argv[2],argv[3]);
+  if(argc==3&&std::string(argv[1])=="district-texture-proof")return districtTextureProof(display,frame,g,argv[2]);
+  if(argc==3&&std::string(argv[1])=="test-tough-e20")return rugid_tough::qualifyE20(display,frame,g,argv[2]);
+  if(argc==3&&std::string(argv[1])=="test-tough-world")return rugid_tough::verifyLiveWorld(display,frame,g,argv[2]);

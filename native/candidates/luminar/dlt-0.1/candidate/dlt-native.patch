@@ -1,0 +1,122 @@
+--- a/render-piccadilly.hpp
++++ b/render-piccadilly.hpp
+@@ -9,6 +9,7 @@
+ #include <pthread.h>
+ #include <unordered_map>
+ #include "brixton-pic.hpp"
++#include "texmat-dlt.hpp"
+ using U=uint32_t;
+ // Implemented by the platform loop; monotonic time in seconds.
+ double now();
+@@ -25,7 +26,7 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
+-struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
++struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};int dltPatch=-1;V dltAlbedo{};};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+ #include "east_london.hpp"
+@@ -82,6 +83,34 @@
+    V street=V{.79f,.65f,.43f}*e;
+    return mul(rgb,ambient+direct*1.95f+street)+direct*18.f+street*7.f;
+  }
++ // Differential transport host adapter: immutable patch response for raster workers.
++ int dltMode=0;struct DLTReceiver{V direct{},indirect{};float wet=0;};
++ std::vector<DLTReceiver> dltReceivers;
++ std::array<uint64_t,1440> dltPixels{};
++ static float dltLinear(float u){
++   static const std::array<float,256> tab=[](){std::array<float,256> x{};for(unsigned i=0;i<256;i++)x[i]=float(texmat_dlt::srgb(i/255.));return x;}();
++   return tab[unsigned(clamp(u,0.f,255.f)+.5f)];
++ }
++ static float dltOutput(float x){
++   // Exposure is in the caller's linear irradiance units; bounded linear tone compression.
++   const float l=max(0.f,x)/(1.f+max(0.f,x));
++   static const std::array<float,4097> tab=[](){std::array<float,4097> x{};for(unsigned i=0;i<x.size();i++)x[i]=float(255*texmat_dlt::linearDisplay(i/4096.));return x;}();
++   return tab[unsigned(clamp(l,0.f,1.f)*4096.f+.5f)];
++ }
++ V dltShade(V base,V interpolated,const Tri&t,float u,float v,float footprint,int band){
++   const auto& rec=dltReceivers[size_t(t.dltPatch)];
++   const auto* px=texmatBank.sample(66+t.tex-DIESEL_FIRST,u,v,unsigned(clamp(log2f(max(1.f,footprint))+.65f,0.f,6.f)));
++   if(!px)return base;
++   ++texmatShaded[band];++dltPixels[band];
++   const float rough=px[2]/255.f,ao=px[3]/255.f;
++   // Same diffuse partition as fromCooked; local albedo is evaluated in linear RGB,
++   // and neither the emitted source nor its colour is overwritten by the receiver.
++   const float spec=(.035f+.085f*rec.wet)*(.55f+.45f*(1-rough));
++   const float diffuse=(1-spec)*(1-.22f*rec.wet);
++   const V incoming=interpolated+V{.17f,.20f,.24f}*ao;
++   V L=mul(V{dltLinear(base.x),dltLinear(base.y),dltLinear(base.z)},incoming)*diffuse;
++   return {dltOutput(L.x),dltOutput(L.y),dltOutput(L.z)};
++ }
+  const texmat::Bank& texmatBank=texmat::Bank::shared();
+  std::array<uint64_t,1440> texmatShaded{};
+  std::array<std::array<uint64_t,1440>,12> wheelSamples{};
+@@ -405,25 +434,25 @@
+  Point project(Point a)const{
+     float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+  }
+- void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal){
++ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,int dltPatch=-1,V dltAlbedo={}){
+    if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+    if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+    int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+-   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal});
++   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,dltPatch,dltAlbedo});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+- void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0){
++ void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int dltPatch=-1,V dltAlbedo={}){
+    const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+-   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal);return;}
++   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,dltPatch,dltAlbedo);return;}
+    if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+    Point v[3]={a,b,c},clip[5];int n=0;
+    for(int k=0;k<3;k++){
+     Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+     if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+    }
+-   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal);
++   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,dltPatch,dltAlbedo);
+  }
+  void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+@@ -579,6 +608,9 @@
+          image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;continue;
+        }
+        if(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST){
++         const bool dltActive=dltMode&&useLuminar&&t.dltPatch>=0&&size_t(t.dltPatch)<dltReceivers.size()&&texmatBank.enabled();
++         const V incidentRGB=rgb0;
++         if(dltActive)rgb0=t.dltAlbedo;
+          const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+          const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
+          const float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));
+@@ -591,6 +623,9 @@
+            float px=max(.0005f,max(hypotf(ux,vx),hypotf(uy,vy)));float joint=clamp((.004f-d)/px+.5f)*clamp((.12f-px)/.095f);
+            rgb0=lerp(rgb0*(.83f+.30f*rn*clamp(1.f-px/.24f)),rgb0*.61f+V{63,61,55},joint*.79f);
+          }
++         if(dltActive){
++           image[i]=scenePixel(pack(dltShade(rgb0,incidentRGB,t,u,v,footprint,lo/lines)));depth[i]=z;continue;
++         }
+          if(texmatActive())rgb0=finishDieselTexmat(rgb0,t.material,66+t.tex-DIESEL_FIRST,u,v,footprint,lo/lines);
+          { V radiance=brixtonShade(rgb0,world,t.normal,lo/lines);auto shoulder=[](float x){return x<=211?x:211+42*(1-expf(-(x-211)/42));};image[i]=scenePixel(pack(V{shoulder(radiance.x),shoulder(radiance.y),shoulder(radiance.z)}));}depth[i]=z;continue;
+        }
+--- a/brixton-pic.hpp
++++ b/brixton-pic.hpp
+@@ -25,6 +25,14 @@
+  bool hitBox(const Node&n,V a,V d){float lo=.025f,hi=.965f;for(int k=0;k<3;k++){float p=comp(a,k),v=comp(d,k),mn=comp(n.lo,k)-.001f,mx=comp(n.hi,k)+.001f;if(fabsf(v)<1e-7){if(p<mn||p>mx)return false;}else{float t=(mn-p)/v,u=(mx-p)/v;if(t>u)std::swap(t,u);lo=max(lo,t);hi=min(hi,u);if(hi<lo)return false;}}return true;}
+  bool hit(int id,V a,V d){auto&n=nodes[id];if(!hitBox(n,a,d))return false;if(n.l>=0)return hit(n.l,a,d)||hit(n.r,a,d);
+  for(int i=n.start;i<n.end;i++){auto&f=faces[i];V u=f.b-f.a,v=f.c-f.a,p=cross(d,v);float den=u.dot(p);if(fabsf(den)<1e-8f)continue;float inv=1/den;V s=a-f.a;float x=s.dot(p)*inv;if(x<0||x>1)continue;V q=cross(s,u);float y=d.dot(q)*inv;if(y<0||x+y>1)continue;float t=v.dot(q)*inv;if(t>.025f&&t<.965f)return true;}return false;}
++ // DLT metric endpoint exclusion, independent of legacy field.
++ bool dltHit(int id,V a,V d,float lo,float hi)const{
++   const auto& n=nodes[id];float t0=lo,t1=hi;
++   for(int k=0;k<3;k++){float p=comp(a,k),v=comp(d,k),mn=comp(n.lo,k)-.0001f,mx=comp(n.hi,k)+.0001f;
++    if(fabsf(v)<1e-8f){if(p<mn||p>mx)return false;}else{float x=(mn-p)/v,y=(mx-p)/v;if(x>y)std::swap(x,y);t0=max(t0,x);t1=min(t1,y);if(t1<t0)return false;}}
++   if(n.l>=0)return dltHit(n.l,a,d,lo,hi)||dltHit(n.r,a,d,lo,hi);
++   for(int i=n.start;i<n.end;i++){const auto&f=faces[i];V u=f.b-f.a,v=f.c-f.a,p=cross(d,v);float den=u.dot(p);if(fabsf(den)<1e-10f)continue;V s=a-f.a;float x=s.dot(p)/den;if(x<0||x>1)continue;V q=cross(s,u);float y=d.dot(q)/den;if(y<0||x+y>1)continue;float t=v.dot(q)/den;if(t>lo&&t<hi)return true;}return false;
++ }
+  void add(V a,V b,V c){if(cross(b-a,c-a).span()<.0001f)return;faces.push_back({a,b,c,vmin(a,vmin(b,c)),vmax(a,vmax(b,c))});}
+  void bake(){configure();if(!NX||!NY||!NZ)return;if(!faces.empty())build(0,faces.size());cells.resize(NX*NY*NZ);
+  for(int z=0;z<NZ;z++)for(int y=0;y<NY;y++)for(int x=0;x<NX;x++){V p{X+x*step,Y0+y*step,Z+z*step};auto& cell=cells[(z*NY+y)*NX+x];

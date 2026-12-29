@@ -1,0 +1,101 @@
+import bpy,sys,struct,zlib,math,hashlib,json,os,re,numpy as np
+from pathlib import Path
+from mathutils import Vector
+D=Path('/tmp/picc-cycle')
+models=[('Truck','/tmp/picc-cycle/input/Hackney-26t-split-RCV.blend'),('Van','/tmp/picc-cycle/input/VEH-081.blend')]
+def icolor(v):
+ v=max(0.,min(float(v),1.));return int(round(255*(12.92*v if v<=.0031308 else 1.055*v**(1/2.4)-.055)))
+def lookup(m):
+ nm=(m.name+' '+str(m.get('texmat_role',''))+' '+str(m.get('texmat_id',''))).lower()
+ # bank ids 78..90 use appended native pages. Candidate role mapping, not authenticated optical fit.
+ role=78
+ if any(x in nm for x in ['glasslight','glass_light','lamp','headlight','taillight','head_light','tail_light','optic','faros']):role=86
+ elif any(x in nm for x in ['glass','windows','glaz']):role=79
+ elif any(x in nm for x in ['rubber','tyre','tire']):role=80
+ elif any(x in nm for x in ['wheel','rim','alloy','metal','chrome','steel']):role=82
+ elif any(x in nm for x in ['light','lamp','optic','faros']):role=86
+ elif any(x in nm for x in ['plastic','black','grill','trim']):role=81
+ elif any(x in nm for x in ['seat','cloth','fabric','interior']):role=85
+ base=tuple(m.diffuse_color[:3]);tex=None
+ if m.use_nodes:
+  pp=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+  if pp:
+   base=tuple(pp.inputs['Base Color'].default_value[:3])
+   if pp.inputs['Base Color'].is_linked:
+    n=pp.inputs['Base Color'].links[0].from_node
+    if n.type=='TEX_IMAGE' and n.image and n.image.size[0]>0:
+     img=n.image
+     p=np.empty(len(img.pixels),dtype=np.float32);img.pixels.foreach_get(p);tex=p.reshape(img.size[1],img.size[0],4)
+   # Named lamp material is not always an emissive lamp: infer only known source cluster roles.
+ return nm,role,base,tex
+def run(name,src):
+ bpy.ops.wm.open_mainfile(filepath=src);s=bpy.context.scene;s.frame_set(s.frame_start);deps=bpy.context.evaluated_depsgraph_get()
+ candidates=[]
+ for o in s.objects:
+  if o.type!='MESH' or o.hide_render or re.search(r'Backdrop|Studio|Ground|Floor|Cyclorama|Plane',o.name,re.I):continue
+  e=o.evaluated_get(deps);m=e.to_mesh();m.calc_loop_triangles();verts=[o.matrix_world@v.co for v in m.vertices]
+  if not verts:continue
+  if max(abs(q.x)for q in verts)>25 or max(abs(q.y)for q in verts)>25 or max(abs(q.z)for q in verts)>25:e.to_mesh_clear();continue
+  candidates.append((o,e,m,verts))
+ pts=[p for _,_,_,v in candidates for p in v];mins=np.min(pts,axis=0);maxs=np.max(pts,axis=0);dims=maxs-mins
+ # Most recent CARLA models +X forward, +Z up. Authored cab and Lime geometry inspection below.
+ axis=0 if dims[0]>=dims[1] else 1
+ print(name,'bounds',mins,maxs,'axis',axis,flush=True)
+ # Front source orientation set from documented asset axes for cars; cabs and Lime use source Y sign checked separately.
+ sign=1
+ # coordinate convention source+X nose or source-Y nose for Y longitudinal; actual inspection of wheel/head anchors below
+ if axis==1:sign=-1
+ cx=(mins[axis]+maxs[axis])*.5;cy=(mins[1-axis]+maxs[1-axis])*.5;floor=mins[2]
+ def conv(p):return ((p[axis]-cx)*sign,p.z-floor,(p[1-axis]-cy)*sign*(1 if axis==0 else -1))
+ rec=[];roles={};cache={}
+ for o,e,m,verts in candidates:
+  uv=m.uv_layers.active
+  # No simplification, except exclusion of nonvehicle studio/guide meshes. wheel group tagging only from authored names/weights.
+  groups=[g.name.lower() for g in o.vertex_groups];wn=[i for i,n in enumerate(groups) if 'wheel' in n and ('front' in n or 'rear' in n or 'fl' in n or 'rr' in n or 'fr' in n or 'rl' in n)]
+  objectwheel=bool(re.search(r'(wheel|tyre|tire|rim)',o.name,re.I))
+  for tri in m.loop_triangles:
+   ids=tri.vertices;vs=[conv(verts[i]) for i in ids]
+   p0,p1,p2=map(Vector,vs)
+   if (p1-p0).cross(p2-p0).length<1e-10:continue
+   mat=m.materials[tri.material_index] if len(m.materials)>tri.material_index else None
+   if not mat:continue
+   if mat.name not in cache:cache[mat.name]=lookup(mat)
+   nm,role,base,tex=cache[mat.name]
+   uvv=[tuple(uv.data[i].uv) for i in tri.loops] if uv else [(0,0),(1,0),(0,1)]
+   col=base
+   if tex is not None:
+    u=sum(p[0]for p in uvv)/3;v=sum(p[1]for p in uvv)/3;col=tex[int((v%1)*tex.shape[0])%tex.shape[0],int((u%1)*tex.shape[1])%tex.shape[1],:3]
+   # Opaque traffic LOD for glazing (transparent cabin not established in this renderer).
+   if role==79:col=(.08,.12,.16)
+   rgb=[icolor(c) for c in col]
+   if role==78 and max(rgb)<25:rgb=[32,35,38]
+   mean=(p0+p1+p2)/3;wheel=0
+   # Assign only explicit wheel objects or vertices dominantly weighted to a wheel.
+   if objectwheel or (wn and all(any(g.group in wn and g.weight>.6 for g in m.vertices[i].groups) for i in ids)):
+    wheel=1 if mean.x>=0 else 2
+    wheel+=0 if mean.z>=0 else 2
+   lamp=0
+   if role==86 and abs(mean.x)>dims[axis]*.30:
+    if mean.x>0:lamp=2+(mean.z>0)
+    elif rgb[0]>rgb[1]*1.5 and rgb[0]>rgb[2]*1.5:lamp=4+(mean.z>0)
+   # Actual triangles and UVs; per-face sampled source albedo is an explicit traffic LOD approximation.
+   rec.append((role,*rgb,wheel,lamp,0,0,*[f for k in range(3) for f in (*vs[k],*uvv[k])]))
+   roles[role]=roles.get(role,0)+1
+  e.to_mesh_clear()
+ # Wheel pivot estimated from actual tagged component bounds; proper rotation only if enough tagged tris.
+ wb=[]
+ for k in range(1,5):
+  vs=[r[8+5*j:8+5*j+3] for r in rec if r[4]==k for j in range(3)]
+  if len(vs)>10:
+   v=np.array(vs);c=(v.min(0)+v.max(0))/2;rr=(v[:,1].max()-v[:,1].min())/2
+   wb.append([*map(float,c),float(rr),len(vs)//3])
+  else:wb.append([0.,0.,0.,0.,0])
+ raw=b''.join(struct.pack('<8B15f',*r)for r in rec)
+ (D/(name+'.meshz')).write_bytes(struct.pack('<8sIII',b'VFLEET1\0',len(rec),len(raw),zlib.crc32(raw))+zlib.compress(raw,5))
+ return {'name':name,'source':src,'source_sha256':hashlib.sha256(Path(src).read_bytes()).hexdigest(),'triangles':len(rec),'dims':dims.tolist(),'axis':axis,'forward_sign':sign,'wheel_groups':wb,'roles':roles}
+out=[]
+for n,p in models:
+ try:out.append(run(n,p))
+ except Exception as exc:print('FAIL',n,repr(exc),flush=True)
+ (D/'extra-export.json').write_text(json.dumps(out,indent=2))
+print('EXPORTS',len(out))

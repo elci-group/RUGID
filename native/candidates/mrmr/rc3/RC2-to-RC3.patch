@@ -1,0 +1,212 @@
+--- a/durable.hpp
++++ b/durable.hpp
+@@ -21,14 +21,14 @@
+ struct Error:runtime_error{using runtime_error::runtime_error;};
+ struct Capacity:Error{using Error::Error;};
+ constexpr size_t MaxBytes=262144,MaxEvents=256,MaxBodies=512,MaxGates=32,Header=24;
+-struct Principal{int64_t inputSeq=0;Tick ackTick=0;size_t ackCursor=0;vector<Event> events;};
++struct Principal{int64_t inputSeq=0;Tick ackTick=0;size_t ackCursor=0;vector<Event> events;size_t floor=0;};
+ struct Snapshot{Tick tick=0;bool pressure=false;map<int,Body> bodies;vector<Portal> gates;vector<Observer> users;array<Principal,2> principals;};
+ inline void require(bool x,const char*m){if(!x)throw Error(m);}
+ inline uint64_t fnv(const string&s){uint64_t h=14695981039346656037ULL;for(unsigned char c:s)h=(h^c)*1099511628211ULL;return h;}
+ inline void put64(string&b,uint64_t n){for(int i=0;i<8;i++)b.push_back(char((n>>(8*i))&255));}
+ inline uint64_t get64(const string&b,size_t o){require(o+8<=b.size(),"header truncated");uint64_t n=0;for(int i=0;i<8;i++)n|=uint64_t((unsigned char)b[o+i])<<(8*i);return n;}
+ inline bool validBody(const Body&b){return b.zone>=0&&b.zone<=1&&isfinite(b.x)&&abs(b.x)<1e6&&isfinite(b.v)&&abs(b.v)<=10&&b.channel>=1&&b.channel<=All&&b.owner>=-1&&b.owner<2&&b.revision>=0&&isfinite(b.value);}
+-inline string encode(const Snapshot&s,size_t bytes,size_t events){
++inline string encode(const Snapshot&s,size_t bytes,size_t events,bool compact=false){
+  require(s.tick>=0&&s.users.size()==2&&s.bodies.size()<=MaxBodies&&s.gates.size()<=MaxGates,"invalid snapshot shape");
+  ostringstream w;w<<setprecision(17)<<s.tick<<' '<<s.pressure<<' '<<s.bodies.size()<<' '<<s.gates.size()<<' '<<s.users.size()<<'\n';
+  auto body=[&](const Body&b){require(validBody(b),"invalid body");w<<b.zone<<' '<<b.x<<' '<<b.v<<' '<<b.channel<<' '<<b.owner<<' '<<b.revision<<' '<<b.value;};
+@@ -37,15 +37,18 @@
+  for(auto o:s.users)w<<o.id<<' '<<o.zone<<' '<<o.x<<' '<<o.budget<<'\n';
+  for(auto&p:s.principals){
+   if(p.events.size()>events)throw Capacity("event cap");
+-  require(p.inputSeq>=0&&p.ackTick>=0&&p.ackTick<=s.tick&&p.ackCursor<=p.events.size(),"invalid cursor");
+-  w<<p.inputSeq<<' '<<p.ackTick<<' '<<p.ackCursor<<' '<<p.events.size()<<'\n';
+-  for(size_t i=0;i<p.events.size();++i){const auto&e=p.events[i];w<<i+1<<' '<<e.tick<<' '<<e.entity<<' '<<e.kind<<' ';body(e.state);w<<'\n';}
++  require(p.inputSeq>=0&&p.ackTick>=0&&p.ackTick<=s.tick&&p.floor<=numeric_limits<size_t>::max()-1-p.events.size()&&p.ackCursor>=p.floor&&p.ackCursor<=p.floor+p.events.size()&&(compact||p.floor==0),"invalid cursor");
++  w<<p.inputSeq<<' '<<p.ackTick<<' '<<p.ackCursor<<' ';
++  if(compact)w<<p.floor<<' ';
++  w<<p.events.size()<<'\n';
++  for(size_t i=0;i<p.events.size();++i){const auto&e=p.events[i];w<<p.floor+i+1<<' '<<e.tick<<' '<<e.entity<<' '<<e.kind<<' ';body(e.state);w<<'\n';}
+  }
+  string payload=w.str();if(payload.size()+Header>bytes)throw Capacity("byte cap");
+- string out("MRMRD02\0",8);put64(out,payload.size());put64(out,fnv(payload));out+=payload;return out;
++ string out(compact?"MRMRD03\0":"MRMRD02\0",8);put64(out,payload.size());put64(out,fnv(payload));out+=payload;return out;
+ }
+-inline Snapshot decode(const string&raw,size_t bytes,size_t events){
+- require(raw.size()>=Header&&raw.size()<=bytes&&raw.compare(0,8,string("MRMRD02\0",8))==0,"checkpoint magic/length");
++inline Snapshot decode(const string&raw,size_t bytes,size_t events,bool allowCompact=false){
++ const bool compact=raw.size()>=Header&&raw.compare(0,8,string("MRMRD03\0",8))==0;
++ require(raw.size()>=Header&&raw.size()<=bytes&&(raw.compare(0,8,string("MRMRD02\0",8))==0||(allowCompact&&compact)),"checkpoint magic/length");
+  require(get64(raw,8)==raw.size()-Header,"checkpoint truncated");auto payload=raw.substr(Header);require(fnv(payload)==get64(raw,16),"checkpoint checksum");
+  istringstream r(payload);Snapshot s;size_t nb,ng,nu;int pflag;
+  require(bool(r>>s.tick>>pflag>>nb>>ng>>nu)&&s.tick>=0&&pflag>=0&&pflag<=1&&nb<=MaxBodies&&ng<=MaxGates&&nu==2,"checkpoint counts");s.pressure=bool(pflag);
+@@ -53,16 +56,18 @@
+  for(size_t j=0;j<nb;j++){int id;require(bool(r>>id)&&id>0,"checkpoint id");require(s.bodies.emplace(id,rdBody()).second,"duplicate body");}
+  for(size_t j=0;j<ng;j++){Portal g{};require(bool(r>>g.a>>g.b>>g.mask>>g.x>>g.strength)&&g.a>=0&&g.a<=1&&g.b>=0&&g.b<=1&&g.a!=g.b&&g.mask>=0&&g.mask<=All&&isfinite(g.x)&&isfinite(g.strength)&&g.strength>=0,"checkpoint gate");s.gates.push_back(g);}
+  for(size_t j=0;j<nu;j++){Observer o{};require(bool(r>>o.id>>o.zone>>o.x>>o.budget)&&o.id==(int)j&&o.zone>=0&&o.zone<=1&&isfinite(o.x)&&abs(o.x)<=50&&o.budget>=0&&o.budget<=1024,"checkpoint observer");s.users.push_back(o);}
+- for(auto&p:s.principals){size_t n;require(bool(r>>p.inputSeq>>p.ackTick>>p.ackCursor>>n)&&p.inputSeq>=0&&p.ackTick>=0&&p.ackTick<=s.tick&&n<=events&&p.ackCursor<=n,"checkpoint stream count");Tick last=0;
+-  for(size_t j=0;j<n;j++){size_t seq;Event e{};require(bool(r>>seq>>e.tick>>e.entity>>e.kind)&&seq==j+1&&e.tick>=last&&e.tick<=s.tick&&s.bodies.count(e.entity)&&(e.kind=="claim"||e.kind=="cross"||e.kind=="stop"||e.kind=="breach"),"checkpoint event");last=e.tick;e.state=rdBody();p.events.push_back(e);}
++ for(auto&p:s.principals){size_t n;require(bool(r>>p.inputSeq>>p.ackTick>>p.ackCursor),"checkpoint stream header");
++  if(compact)require(bool(r>>p.floor),"checkpoint stream floor");
++  require(bool(r>>n)&&p.inputSeq>=0&&p.ackTick>=0&&p.ackTick<=s.tick&&n<=events&&p.floor<=numeric_limits<size_t>::max()-1-n&&p.ackCursor>=p.floor&&p.ackCursor<=p.floor+n,"checkpoint stream count");Tick last=0;
++  for(size_t j=0;j<n;j++){size_t seq;Event e{};require(bool(r>>seq>>e.tick>>e.entity>>e.kind)&&seq==p.floor+j+1&&e.tick>=last&&e.tick<=s.tick&&s.bodies.count(e.entity)&&(e.kind=="claim"||e.kind=="cross"||e.kind=="stop"||e.kind=="breach"),"checkpoint event");last=e.tick;e.state=rdBody();p.events.push_back(e);}
+  }
+  string extra;require(!(r>>extra),"checkpoint trailing data");
+  // Canonical round-trip precludes ignored/extra fields and noncanonical encodings.
+- require(encode(s,bytes,events)==raw,"checkpoint noncanonical");return s;
++ require(encode(s,bytes,events,compact)==raw,"checkpoint noncanonical");return s;
+ }
+ class Store {
+  string stage()const{return path+".stage";}
+- string path;size_t byteCap,eventCap;
++ string path;size_t byteCap,eventCap;bool compactMode=false;
+  static void writeAll(int fd,const string&data){
+   size_t pos=0;while(pos<data.size()){ssize_t n=::write(fd,data.data()+pos,data.size()-pos);if(n<0&&errno==EINTR)continue;if(n<=0)throw Error("checkpoint write");pos+=n;}
+  }
+@@ -71,23 +76,24 @@
+  void clearStageAfterRecovery(){struct stat st{};if(lstat(stage().c_str(),&st)==0){require(S_ISREG(st.st_mode),"checkpoint stage not regular");require(unlink(stage().c_str())==0,"checkpoint stage cleanup");syncdir();}else require(errno==ENOENT,"checkpoint stage stat");}
+ 
+ public:
+- uint64_t writes=0;size_t lastBytes=0,maxBytesSeen=0;bool wasRecovered=false;
+- Store(string p,size_t bc=MaxBytes,size_t ec=MaxEvents):path(move(p)),byteCap(bc),eventCap(ec){
++ uint64_t writes=0;size_t lastBytes=0,maxBytesSeen=0;bool wasRecovered=false,loadedLegacy=false;
++ Store(string p,size_t bc=MaxBytes,size_t ec=MaxEvents,bool compact=false):path(move(p)),byteCap(bc),eventCap(ec),compactMode(compact){
+   require(!path.empty()&&byteCap>=4096&&byteCap<=MaxBytes&&eventCap>=1&&eventCap<=MaxEvents,"durable resource configuration");
+  }
+  bool exists()const{struct stat st{};if(lstat(path.c_str(),&st)==0){require(S_ISREG(st.st_mode),"checkpoint not regular");return true;}if(errno==ENOENT){struct stat stageStat{};require(lstat(stage().c_str(),&stageStat)!=0&&errno==ENOENT,"orphan stage without canonical checkpoint");return false;}throw Error("checkpoint stat");}
+  Snapshot load(bool recovery=true){int fd=open(path.c_str(),O_RDONLY|O_NOFOLLOW|O_CLOEXEC);require(fd>=0,"checkpoint open");string raw;
+   try{struct stat st{};require(fstat(fd,&st)==0&&S_ISREG(st.st_mode)&&st.st_size>=0&&(uint64_t)st.st_size<=byteCap,"checkpoint size");raw.resize(size_t(st.st_size));size_t pos=0;while(pos<raw.size()){ssize_t n=read(fd,raw.data()+pos,raw.size()-pos);if(n<0&&errno==EINTR)continue;require(n>0,"checkpoint read");pos+=n;}char c;require(read(fd,&c,1)==0,"checkpoint grew");close(fd);fd=-1;}
+   catch(...){if(fd>=0)close(fd);throw;}
+-  auto r=decode(raw,byteCap,eventCap);lastBytes=raw.size();maxBytesSeen=max(maxBytesSeen,lastBytes);if(recovery){clearStageAfterRecovery();wasRecovered=true;}return r;
++  auto r=decode(raw,byteCap,eventCap,compactMode);loadedLegacy=raw.compare(0,8,string("MRMRD02\0",8))==0;lastBytes=raw.size();maxBytesSeen=max(maxBytesSeen,lastBytes);if(recovery){clearStageAfterRecovery();wasRecovered=true;}return r;
+  }
+  void commit(const Snapshot&s){
+-  auto raw=encode(s,byteCap,eventCap);string tmp=stage();
++  auto raw=encode(s,byteCap,eventCap,compactMode);string tmp=stage();
+   int fd=open(tmp.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);require(fd>=0,"checkpoint temp open");
+   try{writeAll(fd,raw);syncfd(fd,"checkpoint fsync");
+ #ifdef MRMR_FAULT_INJECTION
+    // Qualification binary only: crash after staged data fsync, before publication.
+    if(const char*f=getenv("MRMR_FAULT_EVENT")){size_t target=stoul(f);if(target&&s.principals[0].events.size()==target)kill(getpid(),SIGKILL);}
++   if(const char*f=getenv("MRMR_FAULT_FLOOR")){size_t target=stoul(f);if(compactMode&&target&&s.principals[0].floor==target)kill(getpid(),SIGKILL);}
+ #endif
+    require(close(fd)==0,"checkpoint close");fd=-1;
+    require(rename(tmp.c_str(),path.c_str())==0,"checkpoint rename");
+--- a/server.cpp
++++ b/server.cpp
+@@ -24,17 +24,26 @@
+ using namespace rugid::mrmr;
+ using Clock=std::chrono::steady_clock;
+ constexpr size_t MaxFrame=1024, MaxIn=8192,MaxOut=1<<20,Replay=64;
+-struct Stream {size_t next=1; deque<pair<size_t,Event>> journal; int fd=-1; int64_t lastSeq=0; Tick ackTick=0,baselineTick=-1;vector<pair<int,int>> baselineRevs;size_t ackCursor=0,acks=0,baselineAcknowledged=0; set<int> presented; size_t bytesOut=0,bytesIn=0,events=0,updates=0,removals=0,stale=0,inputs=0,reconnections=0,resetCount=0;};
+-struct Conn {int fd=-1,id=-1;string in,out;int commands=0;};
++struct Stream {size_t next=1; deque<pair<size_t,Event>> journal; int fd=-1; int64_t lastSeq=0; Tick ackTick=0,baselineTick=-1;vector<pair<int,int>> baselineRevs;size_t ackCursor=0,acks=0,baselineAcknowledged=0;bool compactionReady=false; set<int> presented; size_t bytesOut=0,bytesIn=0,events=0,updates=0,removals=0,stale=0,inputs=0,reconnections=0,resetCount=0;};
++struct Conn {int fd=-1,id=-1;string in,out;int commands=0;size_t offeredCursor=0;};
+ struct Cmd {int user;int64_t seq;Tick base;string op;int entity=0,zone=0;double value=0;};
+ Server s; AdaptiveBudget sharedBudget{}; bool sharedEnabled=false; size_t budgetGrants=0,globalHardExcess=0,maxRecords=0,hardRecords=0,normalRecords=0; Tick oldestDebt=0; array<Stream,2> sess;vector<Observer> users{{0,0,0,5},{1,0,0,8}};map<int,Conn> con; vector<Cmd> pending; bool started=false; volatile sig_atomic_t stopFlag=0; unsigned duplicateConn=0, malformed=0,overflows=0,maxQ=0,ticks=0;size_t deferred=0,overdue=0,critical=0;vector<double> tickTimes;
+ namespace durable=rugid::mrmr::durable;
+-unique_ptr<durable::Store> store; array<vector<Event>,2> archive;
++unique_ptr<durable::Store> store; array<vector<Event>,2> archive;array<size_t,2> archiveFloor{};bool compactEnabled=false;
+ vector<pair<int,string>> stagedAcks;size_t durableOlderReplay=0;bool durableBlocked=false,pressureMode=false;Tick committedTick=-1;int lockfd=-1;
+ size_t envCap(const char*name,size_t fallback){const char*x=getenv(name);if(!x)return fallback;size_t pos=0;unsigned long long n=stoull(x,&pos);if(pos!=strlen(x)||n>SIZE_MAX)throw durable::Error("invalid capacity");return size_t(n);}
+-durable::Snapshot snapshot(){durable::Snapshot z;z.tick=s.now;z.pressure=pressureMode;z.bodies=s.bodies;z.gates=s.gates;z.users=users;for(int i=0;i<2;i++){z.principals[i].inputSeq=sess[i].lastSeq;z.principals[i].ackTick=sess[i].ackTick;z.principals[i].ackCursor=sess[i].ackCursor;z.principals[i].events=archive[i];}return z;}
+-void persist(){if(store){store->commit(snapshot());committedTick=s.now;}}
+-void restore(const durable::Snapshot&z){durable::require(z.pressure==pressureMode,"checkpoint scenario mismatch");s.now=z.tick;s.bodies=z.bodies;s.gates=z.gates;users=z.users;for(int i=0;i<2;i++){auto&st=sess[i];auto&p=z.principals[i];archive[i]=p.events;st.journal.clear();st.next=p.events.size()+1;st.lastSeq=p.inputSeq;st.ackTick=p.ackTick;st.ackCursor=p.ackCursor;size_t start=p.events.size()>Replay?p.events.size()-Replay:0;for(size_t k=start;k<p.events.size();k++)st.journal.push_back({k+1,p.events[k]});}s.join(users);committedTick=s.now;}
++durable::Snapshot snapshot(){durable::Snapshot z;z.tick=s.now;z.pressure=pressureMode;z.bodies=s.bodies;z.gates=s.gates;z.users=users;for(int i=0;i<2;i++){z.principals[i].inputSeq=sess[i].lastSeq;z.principals[i].ackTick=sess[i].ackTick;z.principals[i].ackCursor=sess[i].ackCursor;z.principals[i].events=archive[i];z.principals[i].floor=archiveFloor[i];}return z;}
++void compactArchive(){
++ if(!compactEnabled)return;
++ for(int i=0;i<2;i++){auto&st=sess[i];if(!st.compactionReady)continue;
++  durable::require(st.ackCursor>=archiveFloor[i]&&st.ackCursor-archiveFloor[i]<=archive[i].size(),"compaction cursor");
++  size_t drop=st.ackCursor-archiveFloor[i];if(!drop)continue;
++  archive[i].erase(archive[i].begin(),archive[i].begin()+drop);archiveFloor[i]+=drop;
++  while(!st.journal.empty()&&st.journal.front().first<=archiveFloor[i])st.journal.pop_front();
++ }
++}
++void persist(){if(store){compactArchive();store->commit(snapshot());committedTick=s.now;}}
++void restore(const durable::Snapshot&z){durable::require(z.pressure==pressureMode,"checkpoint scenario mismatch");s.now=z.tick;s.bodies=z.bodies;s.gates=z.gates;users=z.users;for(int i=0;i<2;i++){auto&st=sess[i];auto&p=z.principals[i];archive[i]=p.events;archiveFloor[i]=p.floor;st.journal.clear();st.next=p.floor+p.events.size()+1;st.compactionReady=false;st.lastSeq=p.inputSeq;st.ackTick=p.ackTick;st.ackCursor=p.ackCursor;size_t start=p.events.size()>Replay?p.events.size()-Replay:0;for(size_t k=start;k<p.events.size();k++)st.journal.push_back({p.floor+k+1,p.events[k]});}s.join(users);committedTick=s.now;}
+ 
+ string body(const Body &b){ostringstream q;q<<setprecision(17)<<b.zone<<' '<<b.x<<' '<<b.v<<' '<<b.channel<<' '<<b.owner<<' '<<b.revision<<' '<<b.value;return q.str();}
+ void closec(int fd){auto i=con.find(fd);if(i==con.end())return;if(i->second.id>=0&&sess[i->second.id].fd==fd)sess[i->second.id].fd=-1;close(fd);con.erase(i);}
+@@ -43,14 +52,21 @@
+ void deferAck(int i,string msg){stagedAcks.push_back({i,move(msg)});}
+ map<int,int> reach(int zone){map<int,int> r{{zone,All}}; vector<int> todo{zone};while(!todo.empty()){int z=todo.back();todo.pop_back();for(auto p:s.gates){if(p.a!=z&&p.b!=z)continue;int d=p.a==z?p.b:p.a;int newBits=r[z]&p.mask&~r[d];if(newBits){r[d]|=newBits;todo.push_back(d);}}}return r;}
+ set<int> visible(int id){auto r=reach(users[id].zone);set<int> v;for(auto &[i,b]:s.bodies)if(r[b.zone]&b.channel)v.insert(i);return v;}
+-void event(int id,size_t seq,const Event &e){if(sendUser(id,"E "+to_string(seq)+" "+to_string(e.tick)+" "+to_string(e.entity)+" "+e.kind+" "+body(e.state)))++sess[id].events;}
++void event(int id,size_t seq,const Event &e){if(sendUser(id,"E "+to_string(seq)+" "+to_string(e.tick)+" "+to_string(e.entity)+" "+e.kind+" "+body(e.state))){++sess[id].events;if(compactEnabled)con.at(sess[id].fd).offeredCursor=max(con.at(sess[id].fd).offeredCursor,seq);}}
+ void baseline(int id){auto&st=sess[id];sendUser(id,"B "+to_string(s.now));st.presented=visible(id);st.baselineTick=s.now;st.baselineRevs.clear();for(auto i:st.presented){st.baselineRevs.push_back({i,s.bodies.at(i).revision});sendUser(id,"S "+to_string(s.now)+" "+to_string(i)+" "+body(s.bodies.at(i)));}sendUser(id,"T "+to_string(s.now));}
+ void hello(int fd,int id,const string&token,size_t cursor){auto&c=con.at(fd);if(c.id>=0||id<0||id>=2||token!=string("local-fixture-")+to_string(id)){++malformed;queue(fd,"ERR HELLO");return;}
+  auto &st=sess[id];if(st.fd>=0&&st.fd!=fd){++duplicateConn;queue(fd,"ERR ACTIVE");return;}
+- if(cursor>=st.next){queue(fd,"ERR CURSOR");return;} c.id=id;if(st.next>1||st.inputs)st.reconnections++;st.fd=fd;c.commands=0;
++ if(cursor>=st.next){queue(fd,"ERR CURSOR");return;}
++ if(compactEnabled&&cursor<archiveFloor[id]){queue(fd,"ERR CURSOR_COMPACTED "+to_string(archiveFloor[id]));return;}
++ // A local client's cursor may be ahead of the last server ACK after a crash.
++ // Replay from the conservative minimum; the client deduplicates absolute IDs.
++ if(compactEnabled)cursor=min(cursor,st.ackCursor);
++ c.id=id;c.offeredCursor=cursor;if(st.next>1||st.inputs)st.reconnections++;st.fd=fd;c.commands=0;
+  size_t base=st.journal.empty()?st.next:st.journal.front().first;queue(fd,"W "+to_string(id)+" "+to_string(s.now)+" "+to_string(st.lastSeq)+" "+to_string(st.next-1));
++ if(compactEnabled)queue(fd,"C "+to_string(archiveFloor[id])+" "+to_string(st.ackCursor)+" "+to_string(cursor));
+  if(cursor+1<base&&store){
+-  for(size_t k=cursor;k<archive[id].size();++k){event(id,k+1,archive[id][k]);if(k+1<base)++durableOlderReplay;}
++  durable::require(cursor>=archiveFloor[id],"replay cursor under floor");
++  for(size_t k=cursor-archiveFloor[id];k<archive[id].size();++k){size_t seq=archiveFloor[id]+k+1;event(id,seq,archive[id][k]);if(seq<base)++durableOlderReplay;}
+  }else{
+   if(cursor+1<base){++st.resetCount;queue(fd,"RESET "+to_string(base-1));cursor=base-1;}
+   for(auto &[q,e]:st.journal)if(q>cursor)event(id,q,e);
+@@ -61,7 +77,13 @@
+ void handle(int fd,string line){auto it=con.find(fd);if(it==con.end())return;auto&c=it->second;istringstream q(line);string op,extra;q>>op;
+  if(op=="HELLO"){int id;size_t cursor;string token;if(q>>id>>token>>cursor&&!(q>>extra))hello(fd,id,token,cursor);else ++malformed;return;}
+  if(c.id<0){++malformed;queue(fd,"ERR AUTH");return;}int id=c.id;auto&st=sess[id];
+- if(op=="RACK"){Tick tick;size_t cursor;if(q>>tick>>cursor&&!(q>>extra)&&tick>=st.ackTick&&tick<=s.now&&cursor>=st.ackCursor&&cursor<st.next){st.ackTick=tick;st.ackCursor=cursor;++st.acks;if(st.baselineTick>=0&&tick>=st.baselineTick){assert(s.acknowledgeBaseline(id,st.baselineTick,st.baselineRevs));st.baselineTick=-1;st.baselineRevs.clear();++st.baselineAcknowledged;}}else ++malformed;return;}
++ if(op=="RACK"){Tick tick=0;size_t cursor=0;bool valid=bool(q>>tick>>cursor)&&!(q>>extra)&&tick>=st.ackTick&&tick<=s.now&&cursor>=st.ackCursor&&cursor<st.next;
++  if(valid&&compactEnabled){
++   valid=cursor<=c.offeredCursor&&cursor>=archiveFloor[id];
++   if(valid&&cursor>archiveFloor[id]){size_t k=cursor-archiveFloor[id]-1;valid=k<archive[id].size()&&archive[id][k].tick<=tick;}
++  }
++  if(valid){st.ackTick=tick;st.ackCursor=cursor;if(compactEnabled)st.compactionReady=true;++st.acks;if(st.baselineTick>=0&&tick>=st.baselineTick){assert(s.acknowledgeBaseline(id,st.baselineTick,st.baselineRevs));st.baselineTick=-1;st.baselineRevs.clear();++st.baselineAcknowledged;}}
++  else{++malformed;if(compactEnabled)queue(fd,"ERR ACK_CURSOR");}return;}
+  if(op=="PING"){uint64_t v;if(q>>v&&!(q>>extra))queue(fd,"PONG "+to_string(v)+" "+to_string(s.now));else ++malformed;return;}
+  if(op!="CMD"){++malformed;queue(fd,"ERR OPCODE");return;}
+  Cmd v{};v.user=id;if(!(q>>v.seq>>v.base>>v.op>>v.entity>>v.zone>>v.value)||q>>extra||!validInput(v)){++st.stale;queue(fd,"A "+to_string(v.seq)+" INVALID "+to_string(s.now));return;}
+@@ -91,7 +113,7 @@
+ }
+ void tick(){auto t=Clock::now();process();s.advance();auto b=s.schedule(sharedEnabled?&sharedBudget:nullptr);budgetGrants+=b.adaptiveGranted;globalHardExcess+=b.globalHardExcess;oldestDebt=max(oldestDebt,b.oldestDebt);maxRecords=max(maxRecords,b.updates.size());size_t hardThis=0;for(auto&u:b.updates)hardThis+=u.urgent;hardRecords+=hardThis;normalRecords+=b.updates.size()-hardThis;if(sharedEnabled)assert(b.updates.size()<=size_t(sharedBudget.global)||(hardThis==b.updates.size()&&hardThis>size_t(sharedBudget.global)));deferred+=b.deferred;overdue+=b.overdue;critical+=b.criticalExcess;
+  array<vector<pair<size_t,Event>>,2> effects;
+- for(int id=0;id<2;++id){auto&st=sess[id];for(auto&e:s.drainEvents(id)){size_t i=st.next++;if(store)archive[id].push_back(e);st.journal.push_back({i,e});if(st.journal.size()>Replay)st.journal.pop_front();effects[id].push_back({i,e});}}
++ for(int id=0;id<2;++id){auto&st=sess[id];for(auto&e:s.drainEvents(id)){if(st.next==SIZE_MAX)throw durable::Capacity("absolute event sequence exhausted");size_t i=st.next++;if(store)archive[id].push_back(e);st.journal.push_back({i,e});if(st.journal.size()>Replay)st.journal.pop_front();effects[id].push_back({i,e});}}
+  persist(); // Commit canonical world, sequence, applied cursors and all effects BEFORE publish.
+  for(auto&[id,msg]:stagedAcks)sendUser(id,msg);
+  stagedAcks.clear();
+@@ -107,12 +129,21 @@
+  auto parseBudget=[](const char* key,int cap,int fallback){const char* v=getenv(key);if(!v)return fallback;char* end=nullptr;errno=0;long n=strtol(v,&end,10);if(errno||end==v||*end||n<0||n>cap)throw invalid_argument(key);return int(n);};
+  try{int n=parseBudget("MRMR_ADAPTIVE_GLOBAL",1000000,-1);if(n>=0){sharedEnabled=true;sharedBudget={n,parseBudget("MRMR_ADAPTIVE_EXTRA",10000,8)};}}catch(const exception&e){cerr<<"invalid adaptive policy: "<<e.what()<<endl;return 2;}bool pressure=argc==3&&string(argv[2])=="overflow";pressureMode=pressure;signal(SIGTERM,sig);signal(SIGINT,sig);signal(SIGPIPE,SIG_IGN);int listener=-1;
+  s.gates.push_back({0,1,Matter,4,1e12});s.bodies[10]={0,0,0};s.bodies[11]={0,.5,0};s.bodies[30]={0,0,0};s.bodies[20]={0,12,0,Light,-1,0,.2};s.bodies[21]={1,12,0,Light,-1,0,.8};s.bodies[22]={0,10,0,Sound,-1,0,.4};s.bodies[23]={1,10,0,Sound,-1,0,.7};for(int i=100;i<132;i++)s.bodies[i]={0,double(10+i-100),0};
+- if(pressure)for(int i=200;i<270;i++)s.bodies[i]={0,0,0};
++ if(pressure){
++#ifdef MRMR_COMPACTION_FIXTURE
++  // Test-only fixture extends the existing synthetic claimable population.
++  for(int i=200;i<520;i++)s.bodies[i]={0,0,0};
++#else
++  for(int i=200;i<270;i++)s.bodies[i]={0,0,0};
++#endif
++ }
+  try{
++  if(const char*flag=getenv("MRMR_DURABLE_COMPACT")){durable::require(string(flag)=="0"||string(flag)=="1","invalid compaction policy");compactEnabled=string(flag)=="1";}
++  durable::require(!compactEnabled||getenv("MRMR_STORE"),"compaction requires a durable store");
+   if(const char*path=getenv("MRMR_STORE")){
+    string lock=string(path)+".lock";lockfd=open(lock.c_str(),O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC,0600);struct stat lockstat{};durable::require(lockfd>=0&&fstat(lockfd,&lockstat)==0&&S_ISREG(lockstat.st_mode)&&flock(lockfd,LOCK_EX|LOCK_NB)==0,"store lock");
+-   store=make_unique<durable::Store>(path,envCap("MRMR_DURABLE_MAX_BYTES",durable::MaxBytes),envCap("MRMR_DURABLE_EVENT_CAP",durable::MaxEvents));
+-   if(store->exists())restore(store->load());else{s.join(users);s.advance();persist();}
++   store=make_unique<durable::Store>(path,envCap("MRMR_DURABLE_MAX_BYTES",durable::MaxBytes),envCap("MRMR_DURABLE_EVENT_CAP",durable::MaxEvents),compactEnabled);
++   if(store->exists()){restore(store->load());if(compactEnabled&&store->loadedLegacy)persist();}else{s.join(users);s.advance();persist();}
+   }else{s.join(users);s.advance();}
+  }catch(const std::exception&e){cerr<<"DURABLE_START_REJECT "<<e.what()<<'\n';return 4;}
+  listener=socket(AF_INET,SOCK_STREAM,0);assert(listener>=0);fcntl(listener,F_SETFL,O_NONBLOCK);
+@@ -146,5 +177,5 @@
+  }
+  for(auto &[fd,c]:con){close(fd);}close(listener);ofstream out(argv[1]);sort(tickTimes.begin(),tickTimes.end());auto pct=[&](double p){return tickTimes.empty()?0.:tickTimes[min(tickTimes.size()-1,size_t(p*tickTimes.size()))];};auto maxus=tickTimes.empty()?0:tickTimes.back();
+  out<<"{\"ticks\":"<<ticks<<",\"tick_p50_us\":"<<pct(.50)<<",\"tick_p95_us\":"<<pct(.95)<<",\"tick_max_us\":"<<maxus<<",\"max_out_queue_bytes\":"<<maxQ<<",\"auth_or_malformed\":"<<malformed<<",\"duplicate_session_rejected\":"<<duplicateConn<<",\"overflow_disconnects\":"<<overflows<<",\"deferred_records\":"<<deferred<<",\"overdue_records\":"<<overdue<<",\"critical_excess\":"<<critical<<",\"durable_enabled\":"<<(store?"true":"false")<<",\"durable_recovered\":"<<(store&&store->wasRecovered?"true":"false")<<",\"durable_writes\":"<<(store?store->writes:0)<<",\"durable_last_bytes\":"<<(store?store->lastBytes:0)<<",\"durable_max_bytes\":"<<(store?store->maxBytesSeen:0)<<",\"durable_older_than_hot_replays\":"<<durableOlderReplay<<",\"durable_blocked\":"<<(durableBlocked?"true":"false")<<",\"durable_committed_tick\":"<<committedTick<<",\"adaptive_global\":"<<(sharedEnabled?sharedBudget.global:-1)<<",\"adaptive_extra_per_observer\":"<<(sharedEnabled?sharedBudget.extraPerObserver:0)<<",\"adaptive_grants\":"<<budgetGrants<<",\"global_hard_excess\":"<<globalHardExcess<<",\"oldest_debt_ticks\":"<<oldestDebt<<",\"max_scheduled_records\":"<<maxRecords<<",\"hard_records\":"<<hardRecords<<",\"normal_records\":"<<normalRecords<<",\"sessions\":[";
+- for(int i=0;i<2;i++){auto&st=sess[i];if(i)out<<",";out<<"{\"id\":"<<i<<",\"application_bytes_out\":"<<st.bytesOut<<",\"application_bytes_in\":"<<st.bytesIn<<",\"event_pushes\":"<<st.events<<",\"updates\":"<<st.updates<<",\"removals\":"<<st.removals<<",\"stale_rejected\":"<<st.stale<<",\"inputs\":"<<st.inputs<<",\"reconnects\":"<<st.reconnections<<",\"reset_baselines\":"<<st.resetCount<<",\"ack_tick\":"<<st.ackTick<<",\"ack_cursor\":"<<st.ackCursor<<",\"acks\":"<<st.acks<<",\"baseline_acknowledged\":"<<st.baselineAcknowledged<<",\"journal_size\":"<<st.journal.size()<<",\"latest_event\":"<<st.next-1<<"}";}out<<"]}\n";return durableBlocked?3:0;
++ for(int i=0;i<2;i++){auto&st=sess[i];if(i)out<<",";out<<"{\"id\":"<<i<<",\"application_bytes_out\":"<<st.bytesOut<<",\"application_bytes_in\":"<<st.bytesIn<<",\"event_pushes\":"<<st.events<<",\"updates\":"<<st.updates<<",\"removals\":"<<st.removals<<",\"stale_rejected\":"<<st.stale<<",\"inputs\":"<<st.inputs<<",\"reconnects\":"<<st.reconnections<<",\"reset_baselines\":"<<st.resetCount<<",\"ack_tick\":"<<st.ackTick<<",\"ack_cursor\":"<<st.ackCursor<<",\"acks\":"<<st.acks<<",\"baseline_acknowledged\":"<<st.baselineAcknowledged<<",\"journal_size\":"<<st.journal.size()<<",\"latest_event\":"<<st.next-1;if(compactEnabled)out<<",\"durable_floor\":"<<archiveFloor[i]<<",\"durable_retained\":"<<archive[i].size();out<<"}";}out<<"]}\n";return durableBlocked?3:0;
+ }

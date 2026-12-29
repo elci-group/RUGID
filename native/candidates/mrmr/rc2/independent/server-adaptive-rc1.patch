@@ -1,0 +1,39 @@
+--- a/server.cpp
++++ b/server.cpp
+@@ -23,7 +23,7 @@
+ struct Stream {size_t next=1; deque<pair<size_t,Event>> journal; int fd=-1; int64_t lastSeq=0; Tick ackTick=0,baselineTick=-1;vector<pair<int,int>> baselineRevs;size_t ackCursor=0,acks=0,baselineAcknowledged=0; set<int> presented; size_t bytesOut=0,bytesIn=0,events=0,updates=0,removals=0,stale=0,inputs=0,reconnections=0,resetCount=0;};
+ struct Conn {int fd=-1,id=-1;string in,out;int commands=0;};
+ struct Cmd {int user;int64_t seq;Tick base;string op;int entity=0,zone=0;double value=0;};
+-Server s; array<Stream,2> sess;vector<Observer> users{{0,0,0,5},{1,0,0,8}};map<int,Conn> con; vector<Cmd> pending; bool started=false; bool stopFlag=false; unsigned duplicateConn=0, malformed=0,overflows=0,maxQ=0,ticks=0;size_t deferred=0,overdue=0,critical=0;vector<double> tickTimes;
++Server s; AdaptiveBudget sharedBudget{}; bool sharedEnabled=false; size_t budgetGrants=0,globalHardExcess=0,maxRecords=0,hardRecords=0,normalRecords=0; Tick oldestDebt=0; array<Stream,2> sess;vector<Observer> users{{0,0,0,5},{1,0,0,8}};map<int,Conn> con; vector<Cmd> pending; bool started=false; bool stopFlag=false; unsigned duplicateConn=0, malformed=0,overflows=0,maxQ=0,ticks=0;size_t deferred=0,overdue=0,critical=0;vector<double> tickTimes;
+ string body(const Body &b){ostringstream q;q<<setprecision(17)<<b.zone<<' '<<b.x<<' '<<b.v<<' '<<b.channel<<' '<<b.owner<<' '<<b.revision<<' '<<b.value;return q.str();}
+ void closec(int fd){auto i=con.find(fd);if(i==con.end())return;if(i->second.id>=0&&sess[i->second.id].fd==fd)sess[i->second.id].fd=-1;close(fd);con.erase(i);}
+ bool queue(int fd,string msg){auto i=con.find(fd);if(i==con.end())return false;msg+='\n';if(i->second.out.size()+msg.size()>MaxOut){++overflows;closec(fd);return false;}i->second.out+=msg;maxQ=max<unsigned>(maxQ,i->second.out.size());return true;}
+@@ -72,7 +72,7 @@
+  pending.clear();
+  for(auto &[fd,c]:con)c.commands=0;
+ }
+-void tick(){auto t=Clock::now();process();s.advance();auto b=s.schedule();deferred+=b.deferred;overdue+=b.overdue;critical+=b.criticalExcess;
++void tick(){auto t=Clock::now();process();s.advance();auto b=s.schedule(sharedEnabled?&sharedBudget:nullptr);budgetGrants+=b.adaptiveGranted;globalHardExcess+=b.globalHardExcess;oldestDebt=max(oldestDebt,b.oldestDebt);maxRecords=max(maxRecords,b.updates.size());size_t hardThis=0;for(auto&u:b.updates)hardThis+=u.urgent;hardRecords+=hardThis;normalRecords+=b.updates.size()-hardThis;if(sharedEnabled)assert(b.updates.size()<=size_t(sharedBudget.global)||(hardThis==b.updates.size()&&hardThis>size_t(sharedBudget.global)));deferred+=b.deferred;overdue+=b.overdue;critical+=b.criticalExcess;
+  for(int id=0;id<2;++id){auto&st=sess[id];for(auto&e:s.drainEvents(id)){size_t i=st.next++;st.journal.push_back({i,e});if(st.journal.size()>Replay)st.journal.pop_front();event(id,i,e);} }
+  array<set<int>,2> reached{visible(0),visible(1)};
+  for(auto &u:b.updates)if(u.urgent)reached[u.observer].insert(u.entity);
+@@ -81,7 +81,9 @@
+  for(int i=0;i<2;i++){sendUser(i,"T "+to_string(s.now));}tickTimes.push_back(std::chrono::duration<double,std::micro>(Clock::now()-t).count());++ticks;
+ }
+ void sig(int){stopFlag=true;}
+-int main(int argc,char**argv){if(argc<2||argc>3)return 2;bool pressure=argc==3&&string(argv[2])=="overflow";signal(SIGTERM,sig);signal(SIGINT,sig);signal(SIGPIPE,SIG_IGN);int listener=socket(AF_INET,SOCK_STREAM,0);assert(listener>=0);fcntl(listener,F_SETFL,O_NONBLOCK);
++int main(int argc,char**argv){if(argc<2||argc>3)return 2;
++ auto parseBudget=[](const char* key,int cap,int fallback){const char* v=getenv(key);if(!v)return fallback;char* end=nullptr;errno=0;long n=strtol(v,&end,10);if(errno||end==v||*end||n<0||n>cap)throw invalid_argument(key);return int(n);};
++ try{int n=parseBudget("MRMR_ADAPTIVE_GLOBAL",1000000,-1);if(n>=0){sharedEnabled=true;sharedBudget={n,parseBudget("MRMR_ADAPTIVE_EXTRA",10000,8)};}}catch(const exception&e){cerr<<"invalid adaptive policy: "<<e.what()<<endl;return 2;}bool pressure=argc==3&&string(argv[2])=="overflow";signal(SIGTERM,sig);signal(SIGINT,sig);signal(SIGPIPE,SIG_IGN);int listener=socket(AF_INET,SOCK_STREAM,0);assert(listener>=0);fcntl(listener,F_SETFL,O_NONBLOCK);
+  sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);addr.sin_port=0;assert(bind(listener,(sockaddr*)&addr,sizeof(addr))==0&&listen(listener,8)==0);socklen_t len=sizeof(addr);assert(getsockname(listener,(sockaddr*)&addr,&len)==0);
+  s.gates.push_back({0,1,Matter,4,1e12});s.bodies[10]={0,0,0};s.bodies[11]={0,.5,0};s.bodies[30]={0,0,0};s.bodies[20]={0,12,0,Light,-1,0,.2};s.bodies[21]={1,12,0,Light,-1,0,.8};s.bodies[22]={0,10,0,Sound,-1,0,.4};s.bodies[23]={1,10,0,Sound,-1,0,.7};for(int i=100;i<132;i++)s.bodies[i]={0,double(10+i-100),0};
+  if(pressure)for(int i=200;i<270;i++)s.bodies[i]={0,0,0};
+@@ -100,6 +102,6 @@
+   auto now=Clock::now();if(started&&now>=next){tick();next+=std::chrono::microseconds(16667);if(next<now)next=now+std::chrono::microseconds(16667);}else if(!started)next=now;
+  }
+  for(auto &[fd,c]:con){close(fd);}close(listener);ofstream out(argv[1]);sort(tickTimes.begin(),tickTimes.end());auto pct=[&](double p){return tickTimes.empty()?0.:tickTimes[min(tickTimes.size()-1,size_t(p*tickTimes.size()))];};auto maxus=tickTimes.empty()?0:tickTimes.back();
+- out<<"{\"ticks\":"<<ticks<<",\"tick_p50_us\":"<<pct(.50)<<",\"tick_p95_us\":"<<pct(.95)<<",\"tick_max_us\":"<<maxus<<",\"max_out_queue_bytes\":"<<maxQ<<",\"auth_or_malformed\":"<<malformed<<",\"duplicate_session_rejected\":"<<duplicateConn<<",\"overflow_disconnects\":"<<overflows<<",\"deferred_records\":"<<deferred<<",\"overdue_records\":"<<overdue<<",\"critical_excess\":"<<critical<<",\"sessions\":[";
++ out<<"{\"ticks\":"<<ticks<<",\"tick_p50_us\":"<<pct(.50)<<",\"tick_p95_us\":"<<pct(.95)<<",\"tick_max_us\":"<<maxus<<",\"max_out_queue_bytes\":"<<maxQ<<",\"auth_or_malformed\":"<<malformed<<",\"duplicate_session_rejected\":"<<duplicateConn<<",\"overflow_disconnects\":"<<overflows<<",\"deferred_records\":"<<deferred<<",\"overdue_records\":"<<overdue<<",\"critical_excess\":"<<critical<<",\"adaptive_global\":"<<(sharedEnabled?sharedBudget.global:-1)<<",\"adaptive_extra_per_observer\":"<<(sharedEnabled?sharedBudget.extraPerObserver:0)<<",\"adaptive_grants\":"<<budgetGrants<<",\"global_hard_excess\":"<<globalHardExcess<<",\"oldest_debt_ticks\":"<<oldestDebt<<",\"max_scheduled_records\":"<<maxRecords<<",\"hard_records\":"<<hardRecords<<",\"normal_records\":"<<normalRecords<<",\"sessions\":[";
+  for(int i=0;i<2;i++){auto&st=sess[i];if(i)out<<",";out<<"{\"id\":"<<i<<",\"application_bytes_out\":"<<st.bytesOut<<",\"application_bytes_in\":"<<st.bytesIn<<",\"event_pushes\":"<<st.events<<",\"updates\":"<<st.updates<<",\"removals\":"<<st.removals<<",\"stale_rejected\":"<<st.stale<<",\"inputs\":"<<st.inputs<<",\"reconnects\":"<<st.reconnections<<",\"reset_baselines\":"<<st.resetCount<<",\"ack_tick\":"<<st.ackTick<<",\"ack_cursor\":"<<st.ackCursor<<",\"acks\":"<<st.acks<<",\"baseline_acknowledged\":"<<st.baselineAcknowledged<<",\"journal_size\":"<<st.journal.size()<<",\"latest_event\":"<<st.next-1<<"}";}out<<"]}\n";
+ }

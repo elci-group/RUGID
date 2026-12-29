@@ -1,0 +1,27 @@
+#include "wakefield.hpp"
+#include <cassert>
+#include <iostream>
+#include <iomanip>
+#include <cstring>
+using namespace rugid::wakefield;
+double rel(double a,double b){return std::abs(a-b)/std::max(1.,std::abs(b));}
+void massNear(const Grid&g,double w,double gas){assert(rel(g.waterVolume(),w)<1e-12&&rel(g.gasMass(),gas)<1e-12);}
+uint64_t hash(const Grid&g){uint64_t h=1469598103934665603ull;for(unsigned z=0;z<g.nz;z++)for(unsigned x=0;x<g.nx;x++){auto&a=g.at(x,z);const unsigned char*p=reinterpret_cast<const unsigned char*>(&a);for(size_t k=0;k<sizeof(a);k++)h=(h^p[k])*1099511628211ull;}return h;}
+int main(){std::cout<<std::setprecision(15);
+ Grid lake(32,32,.25);for(unsigned z=0;z<lake.nz;z++)for(unsigned x=0;x<lake.nx;x++){auto &a=lake.at(x,z);a.b=.15*std::sin(x*.15)*std::cos(z*.11);a.h=.3-a.b;}
+ double a0=lake.waterVolume();for(int i=0;i<600;i++)assert(lake.step(1./120));double err=0,vel=0;for(unsigned z=0;z<lake.nz;z++)for(unsigned x=0;x<lake.nx;x++){auto&a=lake.at(x,z);err=std::max(err,std::abs(a.h+a.b-.3));vel=std::max(vel,std::hypot(a.mx,a.mz)/a.h);}
+ massNear(lake,a0,0);assert(err<1e-13&&vel<1e-12);std::cout<<"lake_at_rest height_err_m "<<err<<" peak_speed "<<vel<<" mass_error "<<lake.waterVolume()-a0<<"\n";
+ Grid d(64,64,.25);for(unsigned z=0;z<d.nz;z++)for(unsigned x=0;x<d.nx;x++)d.at(x,z).h=x<24?.25:0;
+ double m=d.waterVolume();for(int i=0;i<900;i++)assert(d.step(1./120));massNear(d,m,0);float min=1e9,max=0;for(unsigned z=0;z<d.nz;z++)for(unsigned x=0;x<d.nx;x++){auto h=d.at(x,z).h;min=std::min(min,float(h));max=std::max(max,float(h));}assert(d.at(30,30).h>0&&min>=0);std::cout<<"dam_break h_range "<<min<<" "<<max<<" water_mass_error_m3 "<<d.waterVolume()-m<<"\n";
+ Grid q(48,48,.5);for(unsigned z=0;z<q.nz;z++)for(unsigned x=0;x<q.nx;x++)q.at(x,z).h=.10;double w=q.waterVolume();assert(q.addRain(12,12,.8,1.2));assert(q.addGas(12,12,2.,1.5));massNear(q,w+.8,2);double dxBefore=0,gxBefore=0;for(unsigned z=0;z<q.nz;z++)for(unsigned x=0;x<q.nx;x++){auto a=q.at(x,z);dxBefore+=a.mx*.25*waterDensity;gxBefore+=a.gu*.25;}
+ assert(q.addObject({5,12,12,3,0,1.2,0,8,4}));assert(q.step(1./120));double dxAfter=0,gxAfter=0;for(unsigned z=0;z<q.nz;z++)for(unsigned x=0;x<q.nx;x++){auto a=q.at(x,z);dxAfter+=a.mx*.25*waterDensity;gxAfter+=a.gu*.25;}
+ assert(q.reactions.size()==1);auto r=q.reactions[0];assert(std::abs(dxAfter-dxBefore+r.waterImpulseX)<1e-9&&std::abs(gxAfter-gxBefore+r.gasImpulseX)<1e-10);std::cout<<"drag exchange water_J "<<r.waterImpulseX<<" water_residual "<<dxAfter-dxBefore+r.waterImpulseX<<" gas_J "<<r.gasImpulseX<<" gas_residual "<<gxAfter-gxBefore+r.gasImpulseX<<"\n";
+ Grid f(64,64,.4),g(64,64,.4);for(unsigned z=0;z<f.nz;z++)for(unsigned x=0;x<f.nx;x++){f.at(x,z).h=g.at(x,z).h=.12;}double v0=f.waterVolume();assert(f.addGas(8,12,3,1.2)&&g.addGas(8,12,3,1.2));double hmax=0,speed=0;for(int i=0;i<720;i++){double x=7.+i/120.*2.;Object A{10,x,12,2,0,.9,.07,5,4},B{20,x+.2,12.4,1.3,-.1,.6,.035,4,2};f.clearObjects();g.clearObjects();if(i<420){assert(f.addObject(A)&&f.addObject(B)&&g.addObject(B)&&g.addObject(A));}assert(f.step(1./120)&&g.step(1./120));assert(hash(f)==hash(g));for(unsigned z=0;z<f.nz;z++)for(unsigned x=0;x<f.nx;x++){auto a=f.at(x,z);hmax=std::max(hmax,std::abs(a.h-.12));if(a.h>dry)speed=std::max(speed,std::hypot(a.mx,a.mz)/a.h);}}
+ massNear(f,v0,3);double trail=0,gasCentre=0;for(unsigned z=0;z<f.nz;z++)for(unsigned x=0;x<f.nx;x++){auto a=f.at(x,z);trail=std::max(trail,std::abs(a.h-.12));gasCentre+=a.g*(x+.5)*f.dx*f.dx*f.dx;}gasCentre/=f.gasMass();assert(hmax>.01&&speed>.05&&trail>.001&&gasCentre>8.05);assert(f.sample(10,12).valid&&!f.sample(-1,12).valid);auto s=f.sample(8,12);assert(std::isfinite(s.slopeX));std::cout<<"moving object wave_height_max "<<hmax<<" peak_fluid_speed "<<speed<<" persistent_residual_height "<<trail<<" gas_centroid_x "<<gasCentre<<" water_err "<<f.waterVolume()-v0<<" gas_err "<<f.gasMass()-3<<" hash "<<std::hex<<hash(f)<<std::dec<<"\n";
+ // Checkpoint exact bytes, hot active Bed/displacement + object command list, then replay deterministically.
+ auto snap=q.checkpoint();Grid copy(48,48,.5);assert(copy.restore(snap));assert(copy.checkpoint()==snap);assert(q.step(1./120)&&copy.step(1./120));assert(q.checkpoint()==copy.checkpoint());auto saved=copy.checkpoint();auto bad=saved;bad[bad.size()/2]^=1;assert(!copy.restore(bad)&&copy.checkpoint()==saved);Grid wrong(48,48,.6);assert(!wrong.restore(saved));bad=saved;bad.resize(99);assert(!copy.restore(bad)&&copy.checkpoint()==saved);
+ std::cout<<"checkpoint bytes "<<saved.size()<<" deterministic replay exact corruption atomic "<<hash(q)<<"\n";
+ // Dry zero state + bad-input transaction guard, memory bounded.
+ Grid badCfl(8,8,.05);badCfl.at(3,3).h=1.1e-9;badCfl.at(3,3).mx=1e6;auto tooFast=badCfl.checkpoint();assert(!badCfl.step(.1)&&badCfl.checkpoint()==tooFast);std::cout<<"invalid extreme CFL step transactional PASS\n";
+ Grid dryGrid(16,16,.5);auto h=hash(dryGrid);assert(dryGrid.step(1./120));assert(hash(dryGrid)==h);assert(!dryGrid.step(-1)&&!dryGrid.addRain(0,0,-1,1)&&!dryGrid.addGas(1e20,1e20,1,1));assert(!dryGrid.addObject({1,0,0,NAN,0,.5,.1,1,1}));assert(hash(dryGrid)==h);assert(dryGrid.addObject({7,4,4,1,0,1,.2,1,1}));assert(!dryGrid.addObject({7,4,4,1,0,1,.2,1,1}));assert(dryGrid.step(1./120));assert(dryGrid.waterVolume()==0);Grid maxGrid(256,256,.25),typical(96,96,.5);std::cout<<"owned_heap_bytes typical "<<typical.ownedBytes()<<" max "<<maxGrid.ownedBytes()<<"\n";assert(typical.ownedBytes()<16*1024*1024&&maxGrid.ownedBytes()<32*1024*1024);
+}

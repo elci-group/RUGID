@@ -1,0 +1,34 @@
+--- a/tunnel-chase.cpp
++++ b/tunnel-chase.cpp
+@@ -5,6 +5,7 @@
+ #include <unistd.h>
+ #include <memory>
+ #include <numeric>
++#include "rolling-phase.hpp"
+ struct InTri{uint8_t rgb[3],page;float p[3][5];};
+ static_assert(sizeof(InTri)==64);
+ double now(){return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();}
+@@ -53,12 +54,12 @@
+    int a=police?1:0,tex=90+a;
+    // Original texture UVs, geometry and triangle ordering retained.
+    for(int group=0;group<5;group++){
+-    auto &m=carMesh[a][group];float phase=group? -state.dist/max(.1f,m.radius):0;
++    auto &m=carMesh[a][group];float phase=group?film_wheel_phase(state.dist,m.radius):0;
+     std::vector<Point> pts;pts.reserve(m.verts.size());
+     for(auto&q:m.verts){
+       V pos;
+       if(!group)pos=body(q.x,q.y,q.z);
+-      else{float dy=q.y-m.pivot.y,dz=q.z-m.pivot.z;pos=point(q.x,m.pivot.y+cosf(phase)*dy-sinf(phase)*dz,m.pivot.z+sinf(phase)*dy+cosf(phase)*dz);}
++      else{float y,z;film_wheel_rotate_yz(q.y,q.z,m.pivot.y,m.pivot.z,phase,y,z);pos=point(q.x,y,z);}
+       pts.push_back({f.camera(pos),q.u,q.v,{255,255,255}});
+     }
+     for(auto&t:m.faces)f.tri(pts[t[0]],pts[t[1]],pts[t[2]],tex,.02f);
+@@ -177,7 +178,7 @@
+   f->raster();auto ms=(now()-start)*1000;
+   uint64_t glaze=0,cars=0,blue=0;for(auto j:f->bwGlazeSamples)glaze+=j;for(auto j:f->bwCarSamples)cars+=j;for(auto j:f->bwBlueSamples)blue+=j;
+   assert(f->texmatPixels()>10000&&cars>1000&&f->tris.size()>10000);
+-  fprintf(tele,"%d,%d,%.3f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.5f,%zu,%zu,%zu,%llu,%llu,%llu,%llu\n",i,shot,ms,m[0].speed,m[1].speed,m[0].dist,m[1].dist,-m[0].dist/.344f,-m[1].dist/carMesh[1][1].radius,margin,mesh.size(),carFaces[0]+carFaces[1],f->tris.size(),(unsigned long long)f->texmatPixels(),(unsigned long long)glaze,(unsigned long long)cars,(unsigned long long)blue);fflush(tele);
++  fprintf(tele,"%d,%d,%.3f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.5f,%zu,%zu,%zu,%llu,%llu,%llu,%llu\n",i,shot,ms,m[0].speed,m[1].speed,m[0].dist,m[1].dist,film_wheel_phase(m[0].dist,.344f),film_wheel_phase(m[1].dist,carMesh[1][1].radius),margin,mesh.size(),carFaces[0]+carFaces[1],f->tris.size(),(unsigned long long)f->texmatPixels(),(unsigned long long)glaze,(unsigned long long)cars,(unsigned long long)blue);fflush(tele);
+   if(i%12==0||i==offset+count-1)fprintf(stderr,"FRAME %03d shot=%d ms=%.1f texmat=%llu glaze=%llu car=%llu blue=%llu margin=%.3f\n",i,shot,ms,(unsigned long long)f->texmatPixels(),(unsigned long long)glaze,(unsigned long long)cars,(unsigned long long)blue,margin);
+   for(size_t j=0;j<f->image.size();j++){auto q=f->image[j];rgb[j*3]=q;rgb[j*3+1]=q>>8;rgb[j*3+2]=q>>16;}
+   if(fwrite(rgb.data(),1,rgb.size(),vid)!=rgb.size())return 7;

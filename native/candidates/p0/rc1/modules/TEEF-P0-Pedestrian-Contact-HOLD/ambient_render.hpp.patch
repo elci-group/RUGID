@@ -1,0 +1,12 @@
+--- ambient_render.hpp
++++ ambient_render.hpp
+@@ -109,7 +109,8 @@
+          teef_character::civilian(v,n.p,f,a.id,
+              a.type==Fan?Civilian::Supporter:a.type==Tourist?Civilian::Tourist:Civilian::Local,
+              clamp(fabsf(cosf(phase))*1.24f),v.t*10.2f+a.phase,
+-             a.type==Tourist?clamp((sinf(phase*.7f)-.56f)*3.4f):0.f);
++             a.type==Tourist?clamp((sinf(phase*.7f)-.56f)*3.4f):0.f,
++             teef_loco::enabled()?&g.ambient.motion[size_t(n.a-g.ambient.data.data())]:nullptr);
+       }
+    }
+    else bird(v,a,n.p,f,n.d<13.f?1.f:0.f,light);

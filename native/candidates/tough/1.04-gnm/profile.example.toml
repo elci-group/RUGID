@@ -1,0 +1,7 @@
+schema = "paella-toolchain/1"
+pins = "openorbis-v0.5.4"
+openorbis_root = "/path/to/sdk/OpenOrbis/PS4Toolchain"
+clang = "/path/to/wrappers/clang"
+clangxx = "/path/to/wrappers/clang++"
+ld_lld = "/path/to/wrappers/ld.lld"
+openssl11_lib_dir = "/path/to/ssl/usr/lib/x86_64-linux-gnu"

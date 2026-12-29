@@ -1,0 +1,778 @@
+diff --git a/crates/goya-graphics-container/Cargo.toml b/crates/goya-graphics-container/Cargo.toml
+index 89be107..0ef80ee 100644
+--- a/crates/goya-graphics-container/Cargo.toml
++++ b/crates/goya-graphics-container/Cargo.toml
+@@ -8,3 +8,6 @@ description = "Shared binary envelope (GY-GFXC/0, draft) for Goya's .gru, .gva,
+ 
+ [dependencies]
+ sha2 = "0.10"
++
++[features]
++experimental-txm = []
+diff --git a/crates/goya-graphics-container/examples/txm_doorway.rs b/crates/goya-graphics-container/examples/txm_doorway.rs
+new file mode 100644
+index 0000000..b285b0c
+--- /dev/null
++++ b/crates/goya-graphics-container/examples/txm_doorway.rs
+@@ -0,0 +1,48 @@
++//! Emit an owned non-power-of-two doorway material fixture for the TXM prototype.
++#[cfg(feature = "experimental-txm")]
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    use goya_graphics_container::{
++        mipgen::{next_mip, OwnedMip},
++        texture::{encode, Texture},
++    };
++    use std::{fs::OpenOptions, io::Write};
++    let path = std::env::args_os()
++        .nth(1)
++        .ok_or("Expected output TXM path")?;
++    let (w, h) = (33, 65);
++    let mut albedo = Vec::new();
++    let mut normal = Vec::new();
++    let mut orm = Vec::new();
++    for y in 0..h {
++        for x in 0..w {
++            let fleck = ((x * 19 + y * 23 + (x * y * 3) % 29) % 17) as u8;
++            albedo.extend([139 + fleck, 168 + fleck, 171 + fleck, 255]);
++            normal.extend([128, 128, 255]);
++            orm.extend([255, 102 + fleck, 38]);
++        }
++    }
++    let mut levels = vec![OwnedMip {
++        width: w,
++        height: h,
++        albedo,
++        normal,
++        orm,
++    }];
++    while levels.last().is_some_and(|p| p.width != 1 || p.height != 1) {
++        let prev = levels.last().unwrap();
++        levels.push(next_mip(prev.width, prev.height, prev.input())?);
++    }
++    let input = levels.iter().map(OwnedMip::input).collect::<Vec<_>>();
++    let bytes = encode(w, h, &input)?;
++    let _verified = Texture::open(&bytes)?;
++    let mut file = OpenOptions::new().create_new(true).write(true).open(path)?;
++    file.write_all(&bytes)?;
++    println!("levels={} bytes={}", levels.len(), bytes.len());
++    Ok(())
++}
++
++#[cfg(not(feature = "experimental-txm"))]
++fn main() {
++    eprintln!("Enable the experimental-txm feature to generate the fixture.");
++    std::process::exit(2);
++}
+diff --git a/crates/goya-graphics-container/src/lib.rs b/crates/goya-graphics-container/src/lib.rs
+index 670dc79..f446bb6 100644
+--- a/crates/goya-graphics-container/src/lib.rs
++++ b/crates/goya-graphics-container/src/lib.rs
+@@ -93,7 +93,7 @@ impl fmt::Display for Version {
+     }
+ }
+ 
+-/// The four graphics formats sharing this envelope.
++/// Graphics formats sharing this envelope.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+ pub enum Format {
+     /// Graphical Rendering Unit.
+@@ -104,10 +104,22 @@ pub enum Format {
+     Gvi,
+     /// Spatial Probabilistic Compression.
+     Spc,
++    /// Experimental raster material companion.
++    #[cfg(feature = "experimental-txm")]
++    Txm,
+ }
+ 
+ impl Format {
++    #[cfg(not(feature = "experimental-txm"))]
+     pub const ALL: [Format; 4] = [Format::Gru, Format::Gva, Format::Gvi, Format::Spc];
++    #[cfg(feature = "experimental-txm")]
++    pub const ALL: [Format; 5] = [
++        Format::Gru,
++        Format::Gva,
++        Format::Gvi,
++        Format::Spc,
++        Format::Txm,
++    ];
+ 
+     /// The four magic bytes at offset 0.
+     pub const fn magic(self) -> [u8; 4] {
+@@ -116,6 +128,8 @@ impl Format {
+             Format::Gva => *b"GVA\0",
+             Format::Gvi => *b"GVI\0",
+             Format::Spc => *b"SPC\0",
++            #[cfg(feature = "experimental-txm")]
++            Format::Txm => *b"TXM\0",
+         }
+     }
+ 
+@@ -130,6 +144,8 @@ impl Format {
+             Format::Gva => "gva",
+             Format::Gvi => "gvi",
+             Format::Spc => "spc",
++            #[cfg(feature = "experimental-txm")]
++            Format::Txm => "txm",
+         }
+     }
+ }
+@@ -980,6 +996,11 @@ pub fn encode(
+     Ok(out)
+ }
+ 
++#[cfg(feature = "experimental-txm")]
++pub mod mipgen;
++#[cfg(feature = "experimental-txm")]
++pub mod texture;
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+diff --git a/crates/goya-graphics-container/src/mipgen.rs b/crates/goya-graphics-container/src/mipgen.rs
+new file mode 100644
+index 0000000..1850787
+--- /dev/null
++++ b/crates/goya-graphics-container/src/mipgen.rs
+@@ -0,0 +1,186 @@
++//! Host-only reference mip builder for experimental TXM.
++//! Linear-light, coverage-weighted albedo; tangent averages renormalised.
++use crate::texture::{MipInput, TextureError, MAX_DIMENSION};
++
++pub struct OwnedMip {
++    pub width: u32,
++    pub height: u32,
++    pub albedo: Vec<u8>,
++    pub normal: Vec<u8>,
++    pub orm: Vec<u8>,
++}
++
++impl OwnedMip {
++    pub fn input(&self) -> MipInput<'_> {
++        MipInput {
++            albedo_srgb_rgba8: &self.albedo,
++            normal_xyz_rgb8: &self.normal,
++            orm_linear_rgb8: &self.orm,
++        }
++    }
++}
++
++fn srgb_decode(byte: u8) -> f64 {
++    let c = f64::from(byte) / 255.;
++    if c <= 0.04045 {
++        c / 12.92
++    } else {
++        ((c + 0.055) / 1.055).powf(2.4)
++    }
++}
++
++fn byte(value: f64) -> u8 {
++    (value * 255.).round().clamp(0., 255.) as u8
++}
++
++fn srgb_encode(value: f64) -> u8 {
++    byte(if value <= 0.0031308 {
++        value * 12.92
++    } else {
++        1.055 * value.powf(1. / 2.4) - 0.055
++    })
++}
++
++fn overlap(a: usize, b: usize, sample: usize, scale: usize) -> usize {
++    b.min((sample + 1) * scale)
++        .saturating_sub(a.max(sample * scale))
++}
++
++/// Area filter to the next floor-halved mip. Source tightly packed and bounded.
++/// For odd dimensions, fractional coverage includes every row and column.
++/// Normal vectors are assumed to be near-unit in the input; a cancelled mean
++/// falls back to the +Z tangent normal. Results are reproducible on a pinned
++/// math/toolchain build; floating-point cross-host identity is not asserted.
++pub fn next_mip(width: u32, height: u32, input: MipInput<'_>) -> Result<OwnedMip, TextureError> {
++    if !(1..=MAX_DIMENSION).contains(&width)
++        || !(1..=MAX_DIMENSION).contains(&height)
++        || (width == 1 && height == 1)
++    {
++        return Err(TextureError::Contract("invalid next mip dimensions"));
++    }
++    let (w, h) = (width as usize, height as usize);
++    let len = w * h;
++    if input.albedo_srgb_rgba8.len() != len * 4
++        || input.normal_xyz_rgb8.len() != len * 3
++        || input.orm_linear_rgb8.len() != len * 3
++    {
++        return Err(TextureError::Contract("invalid next mip plane size"));
++    }
++    let (ow, oh) = ((w / 2).max(1), (h / 2).max(1));
++    let mut out = OwnedMip {
++        width: ow as u32,
++        height: oh as u32,
++        albedo: Vec::with_capacity(ow * oh * 4),
++        normal: Vec::with_capacity(ow * oh * 3),
++        orm: Vec::with_capacity(ow * oh * 3),
++    };
++    let lut: [f64; 256] = std::array::from_fn(|i| srgb_decode(i as u8));
++    for y in 0..oh {
++        let (top, bottom) = (y * h, (y + 1) * h);
++        for x in 0..ow {
++            let (left, right) = (x * w, (x + 1) * w);
++            let mut coverage = 0.;
++            let (mut rgb, mut nrm, mut orm) = ([0.; 3], [0.; 3], [0.; 3]);
++            for sy in top / oh..bottom.div_ceil(oh) {
++                for sx in left / ow..right.div_ceil(ow) {
++                    let weight =
++                        (overlap(top, bottom, sy, oh) * overlap(left, right, sx, ow)) as f64;
++                    let pix = sy * w + sx;
++                    let covered = weight * f64::from(input.albedo_srgb_rgba8[pix * 4 + 3]) / 255.;
++                    coverage += covered;
++                    for c in 0..3 {
++                        rgb[c] += covered * lut[usize::from(input.albedo_srgb_rgba8[pix * 4 + c])];
++                        nrm[c] += weight
++                            * (f64::from(input.normal_xyz_rgb8[pix * 3 + c]) * 2. / 255. - 1.);
++                        orm[c] += weight * f64::from(input.orm_linear_rgb8[pix * 3 + c]);
++                    }
++                }
++            }
++            let area = (w * h) as f64; // area in fractional-weight numerator units
++            out.albedo.extend(rgb.map(|sum| {
++                if coverage > 0. {
++                    srgb_encode(sum / coverage)
++                } else {
++                    0
++                }
++            }));
++            out.albedo.push(byte(coverage / area));
++            let norm = (nrm.iter().map(|x| (x / area).powi(2)).sum::<f64>()).sqrt();
++            out.normal.extend(if norm < 1e-10 {
++                [128, 128, 255]
++            } else {
++                nrm.map(|sum| byte(sum / (area * norm) * 0.5 + 0.5))
++            });
++            out.orm
++                .extend(orm.map(|sum| (sum / area).round().clamp(0., 255.) as u8));
++        }
++    }
++    Ok(out)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::texture::{encode, Texture};
++
++    fn input<'a>(a: &'a [u8], n: &'a [u8], o: &'a [u8]) -> MipInput<'a> {
++        MipInput {
++            albedo_srgb_rgba8: a,
++            normal_xyz_rgb8: n,
++            orm_linear_rgb8: o,
++        }
++    }
++
++    #[test]
++    fn odd_edges_and_linear_light_do_not_drop_the_last_pixel() {
++        let source = input(
++            &[0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255, 255],
++            &[128, 128, 255, 128, 128, 255, 128, 128, 255],
++            &[0, 30, 255, 0, 30, 255, 255, 90, 0],
++        );
++        let m = next_mip(3, 1, source).unwrap();
++        assert_eq!((m.width, m.height), (1, 1));
++        assert_eq!(m.albedo, [156, 156, 156, 255]); // encode(linear 1/3), not 85
++        assert_eq!(m.normal, [128, 128, 255]);
++        assert_eq!(m.orm, [85, 50, 170]);
++        let a = encode(3, 1, &[source, m.input()]).unwrap();
++        let b = encode(3, 1, &[source, next_mip(3, 1, source).unwrap().input()]).unwrap();
++        assert_eq!(a, b);
++        assert!(Texture::open(&a).is_ok());
++    }
++
++    #[test]
++    fn transparent_colour_does_not_bleed_and_cancelled_normals_fall_back() {
++        let m = next_mip(
++            2,
++            1,
++            input(
++                &[0, 0, 255, 0, 255, 0, 0, 255],
++                &[255, 128, 128, 0, 127, 127],
++                &[15, 240, 90, 45, 0, 10],
++            ),
++        )
++        .unwrap();
++        assert_eq!(m.albedo, [255, 0, 0, 128]);
++        assert_eq!(m.normal, [128, 128, 255]);
++        assert_eq!(m.orm, [30, 120, 50]);
++        assert!(next_mip(2, 1, input(&[], &[], &[])).is_err());
++        assert!(next_mip(1, 1, input(&[], &[], &[])).is_err());
++    }
++
++    #[test]
++    fn fractional_bins_weight_shared_column() {
++        let m = next_mip(
++            5,
++            1,
++            input(
++                &[8; 20],
++                &[128; 15],
++                &[0, 0, 0, 0, 0, 0, 250, 250, 250, 0, 0, 0, 100, 100, 100],
++            ),
++        )
++        .unwrap();
++        assert_eq!((m.width, m.height), (2, 1));
++        assert_eq!(m.orm, [50, 50, 50, 90, 90, 90]);
++    }
++}
+diff --git a/crates/goya-graphics-container/src/texture.rs b/crates/goya-graphics-container/src/texture.rs
+new file mode 100644
+index 0000000..87f8cef
+--- /dev/null
++++ b/crates/goya-graphics-container/src/texture.rs
+@@ -0,0 +1,372 @@
++//! Experimental GY-TXM/0 raster material companion. This is not GVA.
++use crate::{Container, Expect, Format, GfxError, Limits, Profile, SectionInput, Tag};
++use std::{error::Error, fmt};
++
++const META: Tag = Tag::new(b"TXHD");
++const ALBEDO: Tag = Tag::new(b"ALBD");
++const NORMAL: Tag = Tag::new(b"NRML");
++const ORM: Tag = Tag::new(b"ORMP");
++const TAGS: [Tag; 4] = [META, ALBEDO, NORMAL, ORM];
++const VERSION: u16 = 0;
++const ROW_ALIGNMENT: usize = 16;
++pub const MAX_DIMENSION: u32 = 2048;
++pub const MAX_LEVELS: usize = 12;
++const LIMITS: Limits = Limits {
++    max_file_len: 64 << 20,
++    max_sections: 4,
++    max_section_len: 24 << 20,
++};
++
++#[derive(Debug)]
++pub enum TextureError {
++    Envelope(GfxError),
++    Contract(&'static str),
++}
++impl From<GfxError> for TextureError {
++    fn from(error: GfxError) -> Self {
++        Self::Envelope(error)
++    }
++}
++impl fmt::Display for TextureError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::Envelope(error) => error.fmt(f),
++            Self::Contract(message) => write!(f, "GY-TXM/0: {message}"),
++        }
++    }
++}
++impl Error for TextureError {}
++
++/// Tight, uncompressed top-to-bottom rows, supplied by the caller.
++/// RGB albedo is sRGB, alpha is linear straight coverage; normal XYZ stores
++/// signed tangents as UNORM8 (0 -> -1, 255 -> 1); ORM is linear occlusion,
++/// roughness and metallic, in that order. This codec does not generate mips.
++#[derive(Clone, Copy)]
++pub struct MipInput<'a> {
++    pub albedo_srgb_rgba8: &'a [u8],
++    pub normal_xyz_rgb8: &'a [u8],
++    pub orm_linear_rgb8: &'a [u8],
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct Plane<'a> {
++    pub bytes: &'a [u8],
++    pub row_stride: usize,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct MipView<'a> {
++    pub width: u32,
++    pub height: u32,
++    pub albedo_srgb_rgba8: Plane<'a>,
++    pub normal_xyz_rgb8: Plane<'a>,
++    pub orm_linear_rgb8: Plane<'a>,
++}
++
++#[derive(Debug)]
++pub struct Texture<'a> {
++    levels: Vec<MipView<'a>>,
++}
++
++#[derive(Clone, Copy)]
++struct Level {
++    w: u32,
++    h: u32,
++}
++
++impl Level {
++    fn rows(self, channels: usize) -> (usize, usize, usize) {
++        let row = self.w as usize * channels;
++        let stride = (row + ROW_ALIGNMENT - 1) & !(ROW_ALIGNMENT - 1);
++        (row, stride, stride * self.h as usize)
++    }
++}
++
++fn levels(width: u32, height: u32, count: usize) -> Result<Vec<Level>, TextureError> {
++    if !(1..=MAX_DIMENSION).contains(&width)
++        || !(1..=MAX_DIMENSION).contains(&height)
++        || !(1..=MAX_LEVELS).contains(&count)
++    {
++        return Err(TextureError::Contract(
++            "dimensions or mip count outside bounds",
++        ));
++    }
++    let (mut w, mut h) = (width, height);
++    let mut out = Vec::with_capacity(count);
++    for idx in 0..count {
++        out.push(Level { w, h });
++        if w == 1 && h == 1 && idx + 1 < count {
++            return Err(TextureError::Contract("levels after 1 x 1"));
++        }
++        (w, h) = ((w / 2).max(1), (h / 2).max(1));
++    }
++    Ok(out)
++}
++
++/// Encode mandatory planes; mip chains may stop before 1 x 1. Each footprint
++/// is fixed by base dimensions and level index, so offsets are not trusted.
++pub fn encode(width: u32, height: u32, input: &[MipInput<'_>]) -> Result<Vec<u8>, TextureError> {
++    let layout = levels(width, height, input.len())?;
++    for (mip, level) in input.iter().zip(&layout) {
++        for (bytes, chans) in planes(*mip) {
++            if bytes.len() != level.rows(chans).0 * level.h as usize {
++                return Err(TextureError::Contract("incorrect input mip plane size"));
++            }
++        }
++    }
++
++    let mut meta = [0u8; 12];
++    meta[..4].copy_from_slice(&width.to_le_bytes());
++    meta[4..8].copy_from_slice(&height.to_le_bytes());
++    meta[8..10].copy_from_slice(&(input.len() as u16).to_le_bytes());
++    let mut payload: [Vec<u8>; 3] = std::array::from_fn(|_| Vec::new());
++    for (mip, level) in input.iter().zip(&layout) {
++        for ((bytes, chans), out) in planes(*mip).into_iter().zip(&mut payload) {
++            let (row, stride, _) = level.rows(chans);
++            for tight in bytes.chunks_exact(row) {
++                out.extend_from_slice(tight);
++                out.resize(out.len() + (stride - row), 0);
++            }
++        }
++    }
++
++    let tags = [
++        SectionInput::new(META, &meta).version(VERSION),
++        SectionInput::new(ALBEDO, &payload[0]).align_log2(4),
++        SectionInput::new(NORMAL, &payload[1]).align_log2(4),
++        SectionInput::new(ORM, &payload[2]).align_log2(4),
++    ];
++    Ok(crate::encode(
++        Format::Txm,
++        Profile::Baseline,
++        0,
++        &tags,
++        &LIMITS,
++    )?)
++}
++
++fn planes(input: MipInput<'_>) -> [(&[u8], usize); 3] {
++    [
++        (input.albedo_srgb_rgba8, 4),
++        (input.normal_xyz_rgb8, 3),
++        (input.orm_linear_rgb8, 3),
++    ]
++}
++
++impl<'a> Texture<'a> {
++    /// Open a verified, borrowed view. Readers do not allocate raster payload.
++    pub fn open(bytes: &'a [u8]) -> Result<Self, TextureError> {
++        let c = Container::open(
++            bytes,
++            &Expect {
++                format: Format::Txm,
++                known_sections: &TAGS,
++            },
++            &LIMITS,
++        )?;
++        if c.header().features != 0
++            || c.header().profile != Profile::Baseline
++            || c.entries().len() != TAGS.len()
++        {
++            return Err(TextureError::Contract("incompatible envelope"));
++        }
++        let read = |tag| -> Result<&'a [u8], TextureError> {
++            let e = c
++                .entry(tag)
++                .ok_or(TextureError::Contract("missing required section"))?;
++            let alignment = if tag == META { 3 } else { 4 };
++            if !e.mandatory || e.version != VERSION || e.align_log2 != alignment {
++                return Err(TextureError::Contract("invalid section contract"));
++            }
++            Ok(c.section(tag)?
++                .ok_or(TextureError::Contract("missing section bytes"))?)
++        };
++        let meta = read(META)?;
++        if meta.len() != 12 || meta[10..] != [0; 2] {
++            return Err(TextureError::Contract("invalid metadata fields"));
++        }
++        let layout = levels(
++            u32::from_le_bytes(meta[0..4].try_into().unwrap()),
++            u32::from_le_bytes(meta[4..8].try_into().unwrap()),
++            usize::from(u16::from_le_bytes(meta[8..10].try_into().unwrap())),
++        )?;
++        let mut payload = [read(ALBEDO)?, read(NORMAL)?, read(ORM)?];
++        let mut take =
++            |index: usize, level: Level, channels: usize| -> Result<Plane<'a>, TextureError> {
++                let (row, stride, footprint) = level.rows(channels);
++                let tail = payload[index];
++                let bytes = tail
++                    .get(..footprint)
++                    .ok_or(TextureError::Contract("truncated mip plane"))?;
++                if bytes
++                    .chunks_exact(stride)
++                    .any(|r| r[row..].iter().any(|&v| v != 0))
++                {
++                    return Err(TextureError::Contract("nonzero row padding"));
++                }
++                payload[index] = &tail[footprint..];
++                Ok(Plane {
++                    bytes,
++                    row_stride: stride,
++                })
++            };
++        let mut chain = Vec::with_capacity(layout.len());
++        for level in layout {
++            chain.push(MipView {
++                width: level.w,
++                height: level.h,
++                albedo_srgb_rgba8: take(0, level, 4)?,
++                normal_xyz_rgb8: take(1, level, 3)?,
++                orm_linear_rgb8: take(2, level, 3)?,
++            });
++        }
++        if payload.iter().any(|p| !p.is_empty()) {
++            return Err(TextureError::Contract("trailing bytes in mip plane"));
++        }
++        Ok(Self { levels: chain })
++    }
++
++    pub fn levels(&self) -> &[MipView<'a>] {
++        &self.levels
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn test_mip(w: usize, h: usize, start: u8) -> [Vec<u8>; 3] {
++        [4, 3, 3].map(|c| {
++            (0..w * h * c)
++                .map(|i| start.wrapping_add(i as u8))
++                .collect()
++        })
++    }
++
++    fn input(p: &[Vec<u8>; 3]) -> MipInput<'_> {
++        MipInput {
++            albedo_srgb_rgba8: &p[0],
++            normal_xyz_rgb8: &p[1],
++            orm_linear_rgb8: &p[2],
++        }
++    }
++
++    #[test]
++    fn deterministic_preserves_non_power_of_two_planes_and_levels() {
++        let base = test_mip(5, 3, 23);
++        let half = test_mip(2, 1, 94);
++        let last = test_mip(1, 1, 200);
++        let sources = [input(&base), input(&half), input(&last)];
++        let bytes = encode(5, 3, &sources).unwrap();
++        assert_eq!(&bytes[..4], b"TXM\0");
++        assert_eq!(bytes, encode(5, 3, &sources).unwrap());
++        let t = Texture::open(&bytes).unwrap();
++        assert_eq!(t.levels().len(), 3);
++        for ((m, size), orig) in t.levels().iter().zip([(5, 3), (2, 1), (1, 1)]).zip(sources) {
++            assert_eq!((m.width, m.height), size);
++            let views = [m.albedo_srgb_rgba8, m.normal_xyz_rgb8, m.orm_linear_rgb8];
++            for (v, (raw, channels)) in views.iter().zip(planes(orig)) {
++                let row = m.width as usize * channels;
++                assert_eq!(v.row_stride, ((row + 15) / 16) * 16);
++                assert_eq!(v.bytes.len(), v.row_stride * m.height as usize);
++                for (a, b) in v
++                    .bytes
++                    .chunks_exact(v.row_stride)
++                    .zip(raw.chunks_exact(row))
++                {
++                    assert_eq!(&a[..row], b);
++                    assert!(a[row..].iter().all(|&px| px == 0));
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn refuses_oversized_or_inconsistent_caller_inputs() {
++        let data = test_mip(1, 1, 15);
++        let p = input(&data);
++        assert!(encode(0, 1, &[p]).is_err());
++        assert!(encode(MAX_DIMENSION + 1, 1, &[p]).is_err());
++        assert!(encode(1, 1, &[]).is_err());
++        assert!(encode(1, 1, &[p; MAX_LEVELS + 1]).is_err());
++        assert!(encode(1, 1, &[p, p]).is_err());
++        assert!(encode(2, 1, &[p]).is_err());
++        let mismatch = MipInput {
++            orm_linear_rgb8: &[1, 2],
++            ..p
++        };
++        assert!(encode(1, 1, &[mismatch]).is_err());
++    }
++
++    #[test]
++    fn rejects_cross_format_all_truncations_and_digest_changes() {
++        let data = test_mip(2, 3, 54);
++        let bytes = encode(2, 3, &[input(&data)]).unwrap();
++        let vector = Expect {
++            format: Format::Gva,
++            known_sections: &[],
++        };
++        assert!(Container::open(&bytes, &vector, &Limits::default()).is_err());
++        for pos in 0..bytes.len() {
++            assert!(Texture::open(&bytes[..pos]).is_err(), "truncation at {pos}");
++        }
++        let mut corrupted = bytes;
++        let index = corrupted.len() - 1;
++        corrupted[index] ^= 1;
++        assert!(Texture::open(&corrupted).is_err());
++    }
++
++    #[test]
++    fn refuses_digest_valid_semantically_invalid_payloads() {
++        let data = test_mip(1, 1, 43);
++        let reference = encode(1, 1, &[input(&data)]).unwrap();
++        let c = Container::open(
++            &reference,
++            &Expect {
++                format: Format::Txm,
++                known_sections: &TAGS,
++            },
++            &LIMITS,
++        )
++        .unwrap();
++        let [meta, albedo, normal, orm] = TAGS.map(|tag| c.section(tag).unwrap().unwrap());
++        let alternate = |format: Format, m, a, n, o, normal_version, orm_optional| {
++            let orm = SectionInput::new(ORM, o).align_log2(4);
++            crate::encode(
++                format,
++                Profile::Baseline,
++                0,
++                &[
++                    SectionInput::new(META, m),
++                    SectionInput::new(ALBEDO, a).align_log2(4),
++                    SectionInput::new(NORMAL, n)
++                        .align_log2(4)
++                        .version(normal_version),
++                    if orm_optional { orm.optional() } else { orm },
++                ],
++                &LIMITS,
++            )
++            .unwrap()
++        };
++        let mut bad_padding = normal.to_vec();
++        bad_padding[4] = 255;
++        let mut bad_meta = meta.to_vec();
++        bad_meta[10] = 1;
++        let mut bad_dim = meta.to_vec();
++        bad_dim[..4].copy_from_slice(&u32::MAX.to_le_bytes());
++        let mut trailing = orm.to_vec();
++        trailing.push(0);
++        for b in [
++            alternate(Format::Txm, &bad_meta, albedo, normal, orm, 0, false),
++            alternate(Format::Txm, &bad_dim, albedo, normal, orm, 0, false),
++            alternate(Format::Txm, meta, &albedo[..8], normal, orm, 0, false),
++            alternate(Format::Txm, meta, albedo, &bad_padding, orm, 0, false),
++            alternate(Format::Txm, meta, albedo, normal, &trailing, 0, false),
++            alternate(Format::Txm, meta, albedo, normal, orm, 1, false),
++            alternate(Format::Txm, meta, albedo, normal, orm, 0, true),
++            alternate(Format::Gva, meta, albedo, normal, orm, 0, false),
++        ] {
++            assert!(Texture::open(&b).is_err());
++        }
++    }
++}
+diff --git a/docs/graphics/txm-experimental.md b/docs/graphics/txm-experimental.md
+new file mode 100644
+index 0000000..9f62d04
+--- /dev/null
++++ b/docs/graphics/txm-experimental.md
+@@ -0,0 +1,71 @@
++# GY-TXM/0: experimental raster material companion
++
++This is an opt-in authoring/runtime boundary experiment for RUGID-AI-001 P1. It is
++not GY-GVA/0, does not change vector files, and is not a release or GPU upload
++contract. No changes to the existing container binary layout are required.
++Enable the experimental-txm Cargo feature on goya-graphics-container; the
++default format enum and accepted magic values are unchanged.
++
++| Field | Contract |
++| --- | --- |
++| Magic/extension | TXM followed by NUL, .txm |
++| Envelope | Existing Gavi graphics container, Baseline envelope profile tag, feature bits 0 |
++| Sections | Exactly TXHD, ALBD, NRML, ORMP. All mandatory, stored, version 0; TXHD alignment 8 bytes, planes 16 bytes. |
++| TXHD | 12 bytes: base width u32 LE, base height u32 LE, mip count u16 LE, reserved u16 LE zero |
++| ALBD | RGBA8; RGB uses sRGB transfer, alpha is straight linear coverage |
++| NRML | RGB8 tangent-space XYZ, mapped as signed UNORM (0 represents −1; 255 represents +1) |
++| ORMP | RGB8 linear occlusion, roughness, metallic, in that order |
++| Limits | 1–2048 pixels per side, 1–12 mips, 24 MiB per section, 64 MiB total |
++
++Caller-supplied mips are in largest-to-smallest order; each axis floors division
++by two independently with a minimum of one. A chain may stop early. Data after
++1×1 is not allowed. Row pixels are top-to-bottom, left-to-right, interleaved
++within each plane; each row is padded with zeros to 16 bytes. The caller passes
++tight rows. The writer derives offsets from dimensions rather than storing
++untrusted per-mip offsets. The reader verifies section digests, sizes, padding
++and the complete bounded chain before borrowing slices. It does not copy pixel
++data into an intermediate image.
++
++Example:
++
++    use goya_graphics_container::texture::{encode, MipInput, Texture};
++    let bytes = encode(1, 1, &[MipInput {
++        albedo_srgb_rgba8: &[194, 108, 51, 255],
++        normal_xyz_rgb8: &[128, 128, 255],
++        orm_linear_rgb8: &[255, 104, 0],
++    }])?;
++    let material = Texture::open(&bytes)?;
++    assert_eq!(material.levels()[0].albedo_srgb_rgba8.row_stride, 16);
++
++The envelope profile is not used to infer colour space; each mandatory plane
++has fixed physical semantics above. Changes to those semantics need a new
++contract version. The .txm format does not claim all consumer targets support
++the storage stride or byte layout. It is intentionally an uncompressed
++interchange/authoring candidate.
++
++Still open: independently verified mip filtering in linear light, normal
++renormalisation and interpretation of material channels; texture format
++conversion and alignment for target GPU APIs; renderer integration, streaming,
++compressed hardware payloads, performance and equivalent-quality GVI variant
++qualification. Supplied bytes are treated as authored values, not certified
++unit normals or physically reasonable mip chains.
++
++## Host reference mip builder
++
++The same opt-in feature now exposes a separate host-side next-mip operation.
++It uses area filtering including fractional borders for odd dimensions,
++sRGB-to-linear premultiplied colour filtering with straight coverage on output,
++linear scalar ORM filtering, and post-filter tangent-normal renormalisation.
++A degenerate average normal falls back to +Z. Tests include the expected
++linear-light value 156 for a black/black/white odd row, transparent colour
++bleed, half-pixel bin weighting, and deterministic repeated encoding on the
++pinned build. Cross-platform bit reproducibility and target upload formats
++remain unqualified.
++
++To build the owned doorway material with all mips, without changing GVA:
++
++    cargo run --locked -p goya-graphics-container --features experimental-txm --example txm_doorway -- Doorway.txm
++
++The fixture exercises the codec, not the physical RUGID renderer. It is not
++bound to the doorway RGD or uploaded to GPU. The texture API still accepts
++independently supplied mips; this optional host builder is not a runtime dependency.

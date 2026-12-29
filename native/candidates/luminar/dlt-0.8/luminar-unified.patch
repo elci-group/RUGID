@@ -1,0 +1,121 @@
+--- DLT07/luminar-unified.hpp
++++ DLT08/luminar-unified.hpp
+@@ -29,7 +29,7 @@
+  }return found;
+ }
+ struct Ledger{RGB escaped{},absorbed{},diffuse{},truncated{};uint64_t rays=0,hits=0,reflected=0,transmitted=0,tir=0,diffuseRays=0;std::array<RGB,9> incidents{};std::array<RGB,8> arrivals{};std::array<std::array<RGB,3>,3> transitions{};RGB diffuseLaunched{};};
+-struct Config{unsigned depth=5;uint64_t maxRays=2000000;double cutoff=1e-11;size_t maxRecords=300000;unsigned diffuseSamples=4; double apertureHalfAngle=0; unsigned angularSamples=8;bool sidedIncident=false;};
++struct Config{unsigned depth=5;uint64_t maxRays=2000000;double cutoff=1e-11;size_t maxRecords=300000;unsigned diffuseSamples=4; double apertureHalfAngle=0; unsigned angularSamples=8;bool sidedIncident=false;bool sparseIncident=false;};
+ // Plane-projected uniform-radiance cone quadrature. Adjacent angular samples form
+ // opposite azimuth pairs. Sum of projected cosine weights is analytic for each aperture cell.
+ struct ConeSample{Dir d;double share;};
+@@ -97,9 +97,28 @@
+  RGB value(size_t i)const{uint32_t o=offsets.at(i);size_t j=o/2;double x=values.at(j);return (o&1)?RGB{x,values.at(j+1),values.at(j+2)}:RGB{x,x,x};}
+  void seal(){std::vector<uint32_t>(keys).swap(keys);std::vector<uint32_t>(offsets).swap(offsets);std::vector<double>(values).swap(values);}
+ };
++// Exact rank-coded active incident records. A key is (node, side, branch).
++// The layout is determined by source coefficient support, NOT current source flux.
++// A zero cue can therefore turn on without allocation or visibility retrace.
++inline unsigned pop16(uint32_t x){x=x-((x>>1)&0x5555u);x=(x&0x3333u)+((x>>2)&0x3333u);x=(x+(x>>4))&0x0f0fu;x+=x>>8;return x&31u;}
++struct IncidentGrid{
++ std::vector<uint16_t> mask;
++ std::vector<uint32_t> base;
++ std::vector<RGB> values;
++ bool active()const{return !mask.empty();}
++ size_t bytes()const{return mask.capacity()*sizeof(uint16_t)+base.capacity()*sizeof(uint32_t)+values.capacity()*sizeof(RGB);}
++ bool cheaper(size_t count,size_t denseCount)const{return mask.capacity()*sizeof(uint16_t)+base.capacity()*sizeof(uint32_t)+count*sizeof(RGB)<denseCount*sizeof(RGB);}
++ void clear(){std::vector<uint16_t>().swap(mask);std::vector<uint32_t>().swap(base);std::vector<RGB>().swap(values);}
++ uint32_t index(uint32_t k,unsigned stride)const{
++  auto m=mask[k/stride];unsigned bit=1u<<(k%stride);
++  if(!(m&bit))return UINT32_MAX;
++  return base[k/stride]+pop16(m&(bit-1));
++ }
++ RGB get(uint32_t k,unsigned stride)const{auto i=index(k,stride);return i==UINT32_MAX?RGB{}:values[i];}
++};
+ struct Response{Coefficients coefficients;Ledger ledger;std::array<Bounds,9> segments;std::array<EscapeCone,9> escapes;};
+ class Field{
+- std::vector<Panel> p;std::vector<Beam> src;std::vector<uint32_t> offsets; std::vector<Response> cache;std::vector<RGB> out;bool ready=false;uint64_t gen=0;Config cfg;
++ std::vector<Panel> p;std::vector<Beam> src;std::vector<uint32_t> offsets; std::vector<Response> cache;std::vector<RGB> out;IncidentGrid sparse;mutable std::vector<RGB> exportDense;bool ready=false;uint64_t gen=0;Config cfg;
+  unsigned stride()const{return cfg.sidedIncident?16:8;}
+  uint32_t key(unsigned panel,unsigned x,unsigned y,unsigned branch,unsigned side=0)const{return (offsets[panel]+y*(p[panel].grid+1)+x)*stride()+branch+8*side;}
+  void add(std::map<uint32_t,RGB>& m,const Hit& h,unsigned branch,RGB e,unsigned side){
+@@ -161,7 +180,28 @@
+   for(auto& kv:m){if(kv.second.peak()==0)continue;r.coefficients.add(kv.first,kv.second);auto decoded=r.coefficients.value(r.coefficients.size()-1);if(decoded.r!=kv.second.r||decoded.g!=kv.second.g||decoded.b!=kv.second.b)throw std::runtime_error("coefficient codec");}r.coefficients.seal();
+   return r;
+  }
+- void aggregate(){size_t count=0;for(auto& c:cache){count+=c.coefficients.size();if(count>cfg.maxRecords)throw std::runtime_error("total record budget");}out.assign(size_t(offsets.back())*stride(),{});for(unsigned i=0;i<src.size();i++)for(size_t j=0;j<cache[i].coefficients.size();j++){auto& c=cache[i].coefficients;auto k=c.keys[j];out[k]=out[k]+c.value(j).mul(src[i].flux);}}
++ RGB valueAt(uint32_t k)const{return sparse.active()?sparse.get(k,stride()):out[k];}
++ void addAt(uint32_t k,RGB delta){
++  if(sparse.active()){auto i=sparse.index(k,stride());if(i==UINT32_MAX)throw std::logic_error("sparse support");
++   sparse.values[i]=sparse.values[i]+delta;if(!exportDense.empty())exportDense[k]=sparse.values[i];}
++  else out[k]=out[k]+delta;
++ }
++ void aggregate(){
++  size_t count=0;for(auto& c:cache){count+=c.coefficients.size();if(count>cfg.maxRecords)throw std::runtime_error("total record budget");}
++  const size_t nodes=offsets.back(),dense=nodes*stride();
++  std::vector<RGB>().swap(exportDense);
++  if(cfg.sparseIncident){
++   IncidentGrid next;next.mask.assign(nodes,0);next.base.resize(nodes+1);
++   for(auto& c:cache)for(auto k:c.coefficients.keys){if(k>=dense)throw std::logic_error("key range");next.mask[k/stride()]|=uint16_t(1u<<(k%stride()));}
++   for(size_t i=0;i<nodes;++i)next.base[i+1]=next.base[i]+pop16(next.mask[i]);
++   // Dense fallback when the exact compact representation would cost more.
++   size_t n=next.base.back();if(next.cheaper(n,dense)){
++    next.values.assign(n,{});sparse=std::move(next);std::vector<RGB>().swap(out);
++   }else{sparse.clear();out.assign(dense,{});}
++  }else {sparse.clear();out.assign(dense,{});}
++  for(unsigned i=0;i<src.size();i++)for(size_t j=0;j<cache[i].coefficients.size();j++){
++   auto& c=cache[i].coefficients;auto k=c.keys[j];addAt(k,c.value(j).mul(src[i].flux));}
++ }
+ public:
+  uint64_t sourceUpdates=0,traceRays=0,geometryBuilds=0,lastMoveRays=0,lastMoveSources=0;
+  bool isReady(uint64_t g)const{return ready&&g==gen;}
+@@ -201,13 +241,13 @@
+  }
+  bool cue(unsigned id,RGB flux,uint64_t generation){
+   if(!isReady(generation)||id>=src.size()||!valid(flux,1e8))return false;
+-  RGB delta=flux-src[id].flux;auto& c=cache[id].coefficients;for(size_t j=0;j<c.size();j++){auto k=c.keys[j];out[k]=out[k]+c.value(j).mul(delta);}
++  RGB delta=flux-src[id].flux;auto& c=cache[id].coefficients;for(size_t j=0;j<c.size();j++){auto k=c.keys[j];addAt(k,c.value(j).mul(delta));}
+   src[id].flux=flux;if(++sourceUpdates%64==0)aggregate();return true;
+  }
+  RGB flux(unsigned panel,unsigned x,unsigned y,unsigned branch,uint64_t generation)const{
+   if(!isReady(generation)||panel>=p.size()||x>p[panel].grid||y>p[panel].grid||branch>7)throw std::logic_error("invalid or stale field");
+-  RGB a=out[key(panel,x,y,branch)];
+-  return cfg.sidedIncident?a+out[key(panel,x,y,branch,1)]:a;
++  RGB a=valueAt(key(panel,x,y,branch));
++  return cfg.sidedIncident?a+valueAt(key(panel,x,y,branch,1)):a;
+  }
+  RGB irradiance(unsigned panel,unsigned x,unsigned y,unsigned branch,uint64_t generation)const{
+   RGB a=flux(panel,x,y,branch,generation);const auto& q=p[panel];double N=q.grid;
+@@ -218,7 +258,7 @@
+  bool sidedIncident(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return cfg.sidedIncident;}
+  RGB fluxSide(unsigned panel,unsigned x,unsigned y,unsigned branch,unsigned side,uint64_t g)const{
+   if(!isReady(g)||!cfg.sidedIncident||side>1||panel>=p.size()||x>p[panel].grid||y>p[panel].grid||branch>7)throw std::logic_error("invalid sided incident request");
+-  return out[key(panel,x,y,branch,side)];
++  return valueAt(key(panel,x,y,branch,side));
+  }
+  RGB irradianceSide(unsigned panel,unsigned x,unsigned y,unsigned branch,unsigned side,uint64_t g)const{
+   RGB a=fluxSide(panel,x,y,branch,side,g);const auto&q=p[panel];double N=q.grid;
+@@ -230,6 +270,22 @@
+  double sourceCone(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return cfg.apertureHalfAngle;}
+  const std::vector<Beam>& viewBeams(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return src;}
+  const std::vector<Panel>& viewPanels(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return p;}
+- const std::vector<RGB>& output(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return out;}
++ // Scalar queries never allocate a dense array. Existing dense inspection API
++ // remains available, explicitly materializing a debug export in sparse mode.
++ // Field mutation and output()/releaseDenseExport() must be externally serialized,
++ // as for the prior mutable Field. Immutable camera snapshots need no export.
++ bool sparseIncident(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return cfg.sparseIncident;}
++ bool packedIncident(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return sparse.active();}
++ size_t incidentBytes(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return sparse.bytes()+out.capacity()*sizeof(RGB)+exportDense.capacity()*sizeof(RGB);}
++ size_t debugExportBytes(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return exportDense.capacity()*sizeof(RGB);}
++ size_t activeIncidentRecords(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");return sparse.active()?sparse.values.size():out.size();}
++ void releaseDenseExport(uint64_t g)const{if(!isReady(g))throw std::logic_error("stale");std::vector<RGB>().swap(exportDense);}
++ const std::vector<RGB>& output(uint64_t g)const{
++  if(!isReady(g))throw std::logic_error("stale");if(!sparse.active())return out;
++  if(exportDense.empty()){
++   exportDense.assign(size_t(offsets.back())*stride(),{});
++   for(uint32_t k=0;k<exportDense.size();++k)exportDense[k]=sparse.get(k,stride());
++  }return exportDense;
++ }
+ };
+ }

@@ -1,0 +1,1123 @@
+--- a/ambient.hpp
++++ b/ambient.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ // Purely ambient cast. Never used by interactions, chase AI or vehicle physics.
+ #include <array>
++#include "locomotion.hpp"
+ namespace teef_ambient {
+ enum Kind : uint8_t { Tourist,Fan,Local,Pigeon,Mallard,Swan,Count };
+ constexpr int perKind[Count]={24,30,12,32,14,6};
+@@ -34,6 +35,14 @@
+ struct Cast {
+  std::array<Actor,capacity> data{};
+  size_t size=0;
++ std::array<teef_loco::State,capacity> motion{};
++ float motionTime=-1;
++ void advanceMotion(const Park&w,float time,V rider){
++ if(!teef_loco::enabled())return;
++ bool reset=time<motionTime||motionTime<0;
++ for(size_t i=0;i<size;i++){auto&a=data[i];if(!a.person())continue;V p=a.position(w,time,rider),h=a.direction(time);if(reset)motion[i].reset(w,p,h);else motion[i].tick(w,p,h,time-motionTime);}
++ motionTime=time;
++ }
+  static bool suitable(const Park&w,V p,Kind k){
+    if(p.x<3||p.x>=MW-3||p.z<3||p.z>=MH-3)return false;
+    int m=w.mat(p.x,p.z);
+@@ -75,7 +84,7 @@
+    return false;
+  }
+  void populate(const Park&w){
+-   size=0;unsigned id=0;
++   size=0;motionTime=-1;unsigned id=0;
+    const V tourist[3]={{1394,0,2038},{1354,0,1866},{1249,0,1742}};
+    const V fans[3]={{1098,0,2214},{1162,0,2198},{1043,0,2210}};
+    const V local[3]={{982,0,1547},{844,0,1157},{1171,0,843}};
+--- a/ambient_render.hpp
++++ b/ambient_render.hpp
+@@ -84,9 +84,9 @@
+  }
+ }
+ struct DrawCount {int shown=0,candidates=0;size_t submitted=0;};
+-inline DrawCount drawActors(Frame&v,const Game&g){
+- struct Pick{const Actor* a=nullptr;V p{};float d=0;};
+- std::array<Pick,drawBudget> picks{}; int count=0,candidates=0;
++struct Pick{const Actor* a=nullptr;V p{};float d=0;};
++inline int pickActors(Frame&v,const Game&g,std::array<Pick,drawBudget>& picks,int& candidates){
++ int count=0;candidates=0;
+  for(size_t i=0;i<g.ambient.size;i++){
+    const Actor&a=g.ambient.data[i];const float cap=a.person()?48.f:a.type==Pigeon?19.f:43.f;
+    if(!v.visible(a.home+Y*(a.person()?.85f:.45f),a.span+1.5f,cap))continue;
+@@ -98,6 +98,16 @@
+    for(int j=count-1;j>slot;j--)picks[j]=picks[j-1];
+    picks[slot]={&a,p,d};
+  }
++ return count;
++}
++inline const teef_loco::State* motionOf(const Game&g,const Pick&n){return teef_loco::enabled()?&g.ambient.motion[size_t(n.a-g.ambient.data.data())]:nullptr;}
++inline teef_char::BodyPose ambientPersonPose(Frame&v,const Game&g,const Pick&n){
++ const auto&a=*n.a;const float phase=a.clock(v.t);using teef_character::Civilian;
++ auto b=teef_character::civilianPose(v.w,n.p,a.direction(v.t),a.id,a.type==Fan?Civilian::Supporter:a.type==Tourist?Civilian::Tourist:Civilian::Local,clamp(fabsf(cosf(phase))*1.24f),v.t*10.2f+a.phase,a.type==Tourist?clamp((sinf(phase*.7f)-.56f)*3.4f):0.f);
++ auto motion=motionOf(g,n);if(motion&&motion->ready)b=teef_character::contactPose(b,*motion,a.id);return b;
++}
++inline DrawCount drawActors(Frame&v,const Game&g){
++ std::array<Pick,drawBudget> picks{};int candidates=0;int count=pickActors(v,g,picks,candidates);
+  size_t before=v.tris.size();
+  for(int i=0;i<count;i++){
+    auto&n=picks[i];auto&a=*n.a;V f=a.direction(v.t);float light=.57f+v.w.light[2*cell(n.p)+1]*(.53f/255.f);
+@@ -106,10 +116,9 @@
+ 
+          using teef_character::Civilian;
+          const float phase=a.clock(v.t);
+-         teef_character::civilian(v,n.p,f,a.id,
+-             a.type==Fan?Civilian::Supporter:a.type==Tourist?Civilian::Tourist:Civilian::Local,
+-             clamp(fabsf(cosf(phase))*1.24f),v.t*10.2f+a.phase,
+-             a.type==Tourist?clamp((sinf(phase*.7f)-.56f)*3.4f):0.f);
++         auto b=ambientPersonPose(v,g,n);auto motion=motionOf(g,n);
++         teef_human::draw(v,b,a.id%10,motion&&motion->ready);
++         v.contactShadow(n.p,f,.46f,.31f,.65f);
+       }
+    }
+    else bird(v,a,n.p,f,n.d<13.f?1.f:0.f,light);
+--- a/character_civilian.hpp
++++ b/character_civilian.hpp
+@@ -4,7 +4,7 @@
+ #include "human-render.hpp"
+ namespace teef_character {
+ enum class Civilian { Local, Tourist, Supporter, Mark };
+-inline void civilian(Frame& f,V pos,V direction,unsigned id,Civilian kind,
++inline teef_char::BodyPose civilianPose(const Park& world,V pos,V direction,unsigned id,Civilian kind,
+                      float walk,float phase,float reach){
+  V side=direction.side();
+  const float tall=.91f+.18f*rng(id*13+7),build=.86f+.25f*rng(id*37+17);
+@@ -18,7 +18,7 @@
+  const V coat=fan?V{110,46,66}:coats[id%6];
+  const V skin=complexions[(id*5+2)%6];
+  const V trousers=(id%2)?V{48,58,68}:V{64,66,76};
+- const float expo=.78f+f.w.light[cell(pos)*2+1]*(.32f/255.f);
++ const float expo=.78f+world.light[cell(pos)*2+1]*(.32f/255.f);
+  auto at=[&](float x,float y,float z){
+     return pos+side*(x*build)+Y*(y*tall+lift)+direction*z;
+  };
+@@ -36,13 +36,44 @@
+     b.legs[k][0]=at(s*.103f,.872f,-.008f);
+     b.legs[k][1]=at(s*.095f,.484f,ankleZ*.64f+.065f+.079f*swing);
+     b.legs[k][2]=at(ankleX,.106f,ankleZ);
+-    b.legs[k][2].y=f.w.floor(b.legs[k][2])+.104f+.115f*swing;
++    b.legs[k][2].y=world.floor(b.legs[k][2])+.104f+.115f*swing;
+     const float action=(kind==Civilian::Mark&&k==1)?reach:tourist?reach*.86f:0;
+     b.arms[k][0]=at(s*.179f,1.314f,0);
+     b.arms[k][1]=at(s*.225f,1.067f+.101f*action,-.026f-.083f*stride+.132f*action);
+     b.arms[k][2]=at(s*(.230f-.133f*action),.850f+.442f*action,.004f-.14f*stride+.29f*action);
+  }
+- teef_human::draw(f,b,id%10);
++ return b;
++}
++inline teef_char::BodyPose contactPose(teef_char::BodyPose b,const teef_loco::State&s,unsigned id){
++ const auto&p=teef_human::population[id%10];auto&S=p.seg;
++ b.forward=s.heading;b.right=s.heading.side();b.up=Y;
++ float hipY=.5f*(S[4].a.y+S[25].a.y);
++ // Determine shoe datum from existing weighted geometry, not nominal .104m.
++ static float sole[10][2]{};static bool init[10]{};unsigned who=id%10;
++ if(!init[who]){for(int k=0;k<2;k++){int j=k?27:6;float low=10;for(auto&v:p.lod[0].v){unsigned weight=0;for(int h=0;h<4;h++)if(v.joint[h]==j)weight+=v.weight[h];if(weight>=200)low=min(low,v.p.y);}sole[who][k]=clamp(S[j].a.y-low,.035f,.16f);}init[who]=true;}
++ // Centre pelvis from the actual person. Lower only enough to maintain reach.
++ b.pelvis=b.root+Y*(hipY-.065f+.018f*sinf(s.phase*4*pi)*clamp(s.speed));
++ float lower=0.f;
++ for(int k=0;k<2;k++){int j=k?25:4;V hip=b.pelvis+b.right*S[j].a.x+Y*(S[j].a.y-hipY)+b.forward*S[j].a.z;
++  V ankle=s.foot[k].point+Y*(sole[who][k]+.006f);V delta=hip-ankle;float reach=(S[j+1].a-S[j].a).length()+(S[j+2].a-S[j+1].a).length()-.009f;
++  lower=max(lower,delta.y-sqrtf(max(0.f,reach*reach-delta.span()*delta.span())));
++  b.legs[k][2]=ankle;
++ }
++ b.pelvis=b.pelvis-Y*clamp(lower,0.f,.30f);
++ float lean=.035f*s.blend;b.chest=b.pelvis+Y*.43f+b.forward*lean;b.neck=b.chest+Y*.18f;b.centre=b.pelvis;
++ for(int k=0;k<2;k++){float sg=k?1.f:-1.f;int j=k?25:4;b.legs[k][0]=b.pelvis+b.right*S[j].a.x+Y*(S[j].a.y-hipY)+b.forward*S[j].a.z;
++ b.legs[k][1]=lerp(b.legs[k][0],b.legs[k][2],.5f)+b.forward*.14f;
++ float wave=clamp(s.speed/1.42f)*sinf((s.phase+k*.5f)*2*pi);
++ b.arms[k][0]=b.chest+b.right*(sg*.179f);b.arms[k][1]=b.arms[k][0]+b.right*(sg*.04f)-Y*.24f+b.forward*(-.06f*wave+.05f*s.blend);
++ b.arms[k][2]=b.arms[k][1]+b.right*(sg*.012f)-Y*(.23f-.09f*s.blend)+b.forward*(-.11f*wave+.14f*s.blend+.07f*s.reaction);
++ }
++ return b;
++}
++inline void civilian(Frame& f,V pos,V direction,unsigned id,Civilian kind,float walk,float phase,float reach,const teef_loco::State*motion=nullptr){
++ auto b=civilianPose(f.w,pos,direction,id,kind,walk,phase,reach);
++ V side=direction.side();
++ if(motion&&motion->ready)b=contactPose(b,*motion,id);
++ teef_human::draw(f,b,id%10,motion&&motion->ready);
+  if(kind==Civilian::Mark&&reach>.3f){
+     V hand=b.arms[1][2]+direction*.034f+Y*.032f;
+     f.box(hand,side*.033f,Y*.062f,direction*.008f,V{125,181,205});
+--- a/chase.hpp
++++ b/chase.hpp
+@@ -285,7 +285,7 @@
+    if(shop.active()){shop.update(*w,in);return;}
+    if(exitLatch){exitLatch=in.brake>.09f||in.slide>.5f||in.power>.1f;in.brake=in.power=in.slide=0;}
+    cleared=max(0.f,cleared-dt);
+-   time+=dt;notice=max(0.f,notice-dt);
++   time+=dt;ambient.advanceMotion(*w,time,r.p);notice=max(0.f,notice-dt);
+    if(mode==CAUGHT)return;
+    if(bikeTransition.active){
+        if(bikeTransition.step(dt)){
+@@ -302,7 +302,7 @@
+          bool won=fight.won;
+          fight.leave();fightRearm=true;
+          say(won?"SPARRING COMPLETE":"BACK ON THE BIKE",1.55f);scan();
+-      }else fight.tick(*w,in.fight);
++      }else{fight.tick(*w,in.fight);fight.updateVisual(time);}
+       return;
+    }
+    if(fightRearm){
+@@ -314,7 +314,7 @@
+    if(in.fight.squareUp>.65f){
+       const int i=fightSite();
+       if(i>=0){
+-         fight.start(*w,i,practicePads[i],r.p,r.yaw,in.fight);
++         fight.start(*w,i,practicePads[i],r.p,r.yaw,in.fight);fight.updateVisual(time);
+          r.v={};r.driveIn=0;hopped=false;active=around=-1;
+          return;
+       }
+--- a/combat-continuity.hpp
++++ b/combat-continuity.hpp
+@@ -0,0 +1,33 @@
++#pragma once
++// Opt-in visual-only transition state: local authored render channels, not
++// game collision/contact/HP. Stepped at fixed native Game ticks, not draws.
++#include "combat_motion.hpp"
++namespace teef_visual_transition {
++using teef_combat_motion::Pose;
++using teef_combat_motion::J;
++inline J combine(J a,J b,float s){return {a.x+b.x*s,a.y+b.y*s,a.z+b.z*s};}
++inline Pose combine(Pose a,const Pose&b,float s){
++ for(int j=0;j<2;j++){a.hand[j]=combine(a.hand[j],b.hand[j],s);a.elbow[j]=combine(a.elbow[j],b.elbow[j],s);a.foot[j]=combine(a.foot[j],b.foot[j],s);a.roll[j]+=b.roll[j]*s;}
++ a.hip=combine(a.hip,b.hip,s);a.yaw+=b.yaw*s;a.lean+=b.lean*s;a.pitch+=b.pitch*s;a.breath+=b.breath*s;a.actionShape+=b.actionShape*s;return a;
++}
++struct Channel {
++ Pose current{},offset{};
++ int key=-1,remaining=0,length=0;
++ unsigned transitions=0,downTicks=0;
++ float downBlend()const{float t=std::min(1.f,downTicks/30.f);return t*t*(3.f-2.f*t);}
++ void terminal(bool down){if(down)downTicks=std::min(30u,downTicks+1);else downTicks=0;}
++ bool valid=false;
++ void advance(Pose raw,int signature,int span,bool exact){
++  if(!valid){valid=true;key=signature;current=raw;return;}
++  if(signature!=key){offset=combine(current,raw,-1);key=signature;length=remaining=span;transitions++;}
++  if(exact){remaining=0;current=raw;return;}
++  if(remaining&&length){
++   const float u=1.f-float(remaining)/length;
++   // Quintic decay; zero velocity and acceleration at both boundaries.
++   float w=1.f-u*u*u*(u*(u*6.f-15.f)+10.f);
++   current=combine(raw,offset,w);--remaining;
++  }else current=raw;
++ }
++};
++inline bool enabled(){const char* p=getenv("TEEF_COMBAT_CONTINUITY");return p&&p[0]=='1'&&p[1]=='\0';}
++}
+--- a/combat.hpp
++++ b/combat.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include <array>
+ #include "hair_motion.hpp"
++#include "combat-continuity.hpp"
+ // Fictional, normalized game-system values. Nothing here models real injury.
+ constexpr V combatSites[]={{1420,0,2052},{1135,0,2211},{1055,0,1115}};
+ constexpr int combatCount=sizeof(combatSites)/sizeof(combatSites[0]);
+@@ -30,6 +31,35 @@
+  int action=Idle,target=-1,wins=0,site=-1;
+  int variant=0;
+  unsigned motionSerial=0;
++ teef_visual_transition::Channel visual[3]{};
++ // Mirror the existing renderer's canonical authored inputs, sampled after
++ // tick outcomes resolve. No state here can modify action/timing/physics.
++ void updateVisual(float t){
++   if(!teef_visual_transition::enabled())return;
++   bool cycle=action==Idle||action==Breathe||action==Block;
++   float clock=t*(action==Breathe?.64f:action==Block?.71f:1.19f);
++   float progress=cycle?clock-floorf(clock):actionSpan>0?clamp((actionSpan-actionTime-dt)/actionSpan):0.f;
++   auto def=moves[action];float contact=def.startup>0&&def.total>0?float(def.startup)/def.total:-1.f;
++   bool exact=def.startup>0&&actionTicks<=def.total-def.startup+1&&actionTicks>=def.total-def.startup-1;
++   int span=def.startup>0?max(1,min(6,def.startup-2)):6;
++   visual[0].terminal(lost);
++   visual[0].advance(teef_combat_motion::sample(lost?0:action,lost?0:variant,lost?0:progress,contact),
++     (lost?100000:action*20+variant),span,exact);
++   for(int i=0;i<2;i++){
++     const auto&a=foes[i];float windup=clamp(a.windup),stagger=clamp(a.stagger);
++     const int cue=i==0?JabL:JabR;auto d=moves[cue];float impact=float(d.startup)/d.total;
++     float clock=t*(.77f+.19f*i)+i*.41f;
++     bool firing=windup>0||a.swingVisual>0;
++     int m=firing?cue:stagger>0?Block:Idle;
++     float phase=firing?(windup>0?impact*(1-windup):impact+(1-impact)*clamp(1.f-a.swingVisual/17.f)):clock-floorf(clock);
++     int v=(3+i*11)%teef_combat_motion::variants;
++     auto md=moves[m];float c=md.startup>0&&md.total>0?float(md.startup)/md.total:-1.f;
++     bool contactFrame=firing&&(a.swing<=2&&a.swing>0||a.swingVisual>=16);
++     visual[i+1].terminal(a.hp<=0);
++     visual[i+1].advance(teef_combat_motion::sample(a.hp<=0?0:m,a.hp<=0?0:v,a.hp<=0?0:phase,c),a.hp<=0?100000:m*20+v,6,contactFrame);
++   }
++ }
++
+  unsigned motionCount[Breathe+1]{};
+  std::array<Foe,2> foes{};
+  std::string feedback;
+--- a/combat_view.hpp
++++ b/combat_view.hpp
+@@ -25,26 +25,27 @@
+  return base+v*reach+bend*sqrtf(max(0.f,a*a-reach*reach));
+ }
+ inline teef_char::BodyPose posedBody(Frame&f,V p,float yaw,int move,float pose,float windup,float stagger,bool down,
+-                                    int style,int variant,float normalizedPhase=-1){
++                                    int style,int variant,float normalizedPhase=-1,const teef_combat_motion::Pose* visual=nullptr,float terminal=-1.f){
+  move=max(0,min(teef_combat_motion::actions-1,move));
+  const float t=normalizedPhase>=0?normalizedPhase:clamp(pose);
+  const auto def=Combat::moves[move];
+  const float contact=def.startup>0&&def.total>0?float(def.startup)/def.total:-1.f;
+- const auto art=teef_combat_motion::sample(down?0:move,down?0:variant,down?0:t,contact);
++ const auto art=visual?*visual:teef_combat_motion::sample(down?0:move,down?0:variant,down?0:t,contact);
++ const float fall=terminal>=0?clamp(terminal):down?1.f:0.f;
+  const V aim=dir(yaw), originalSide=aim.side();
+  const V facing=dir(yaw+art.yaw);
+  V side=facing.side();
+  const float exposure=.74f+.29f*f.w.light[2*cell(p)+1]/255.f;
+- const float dip=down?.13f:0;
+- const float tilt=down?1.43f:.14f*stagger-.10f*windup+art.pitch;
+- const float toe=down?0:art.lean;
++ const float dip=terminal<0?(down?.13f:0):.13f*fall;
++ const float tilt=terminal<0?(down?1.43f:.14f*stagger-.10f*windup+art.pitch):mix(.14f*stagger-.10f*windup+art.pitch,1.43f,fall);
++ const float toe=terminal<0?(down?0:art.lean):art.lean*(1.f-fall);
+  const V vertical=(Y*cosf(tilt)-facing*sinf(tilt)+side*toe).normal();
+  const V front=cross(side,vertical).normal()*-1.f;
+  side=cross(front,vertical).normal();
+  const float height=style==1?1.022f:style==2?1.047f:.99f;
+  const float width=style==1?1.11f:style==2?.936f:1.01f;
+  const float depth=style==1?1.037f:style==2?.932f:.965f;
+- const V pelvis=down?p:p+aim*art.hip.z+originalSide*art.hip.x+Y*art.hip.y;
++ const V pelvis=terminal<0?(down?p:p+aim*art.hip.z+originalSide*art.hip.x+Y*art.hip.y):p+(aim*art.hip.z+originalSide*art.hip.x+Y*art.hip.y)*(1.f-fall);
+  auto point=[&](float x,float y,float z){
+      return pelvis+vertical*(y*height-dip)+front*(z*depth)+side*(x*width);
+  };
+@@ -75,8 +76,9 @@
+    body.arms[id][0]=sh;body.arms[id][1]=elbow;body.arms[id][2]=hand;
+    const float footSide=s*.133f+step.x,footFront=(s<0?.208f:-.119f)+step.z;
+    V hip=point(s*.101f,.865f,-.025f), knee=point(footSide,.452f+step.y*.57f,footFront*.49f+.057f);
+-   V ankle=down?point(footSide,.098f+dip,footFront):p+aim*(footFront*depth)+originalSide*(footSide*width);
+-   if(!down)ankle.y=f.w.floor(ankle)+.104f+step.y;
++   V planted=p+aim*(footFront*depth)+originalSide*(footSide*width);
++   planted.y=f.w.floor(planted)+.104f+step.y;
++   V ankle=terminal<0?(down?point(footSide,.098f+dip,footFront):planted):lerp(planted,point(footSide,.098f+dip,footFront),fall);
+    knee=displayJoint(hip,ankle,knee,.397f*height,.424f*height);
+    body.legs[id][0]=hip;body.legs[id][1]=knee;body.legs[id][2]=ankle;
+  }
+@@ -84,12 +86,12 @@
+ }
+ inline void actor(Frame&f,V p,float yaw,int move,float pose,float windup,float stagger,bool down,int style,
+                   const teef_character::HairState* groom=nullptr,int variant=0,float normalizedPhase=-1,
+-                  const Bike* persistentOutfit=nullptr,int outfitSkin=0){
+- const auto body=posedBody(f,p,yaw,move,pose,windup,stagger,down,style,variant,normalizedPhase);
++                  const Bike* persistentOutfit=nullptr,int outfitSkin=0,const teef_combat_motion::Pose*visual=nullptr,float terminal=-1.f){
++ const auto body=posedBody(f,p,yaw,move,pose,windup,stagger,down,style,variant,normalizedPhase,visual,down?terminal:-1.f);
+  const V aim=dir(yaw);const float exposure=body.exposure;
+  const bool casts=!down&&teef_luminar::submitCharacterShadow(f,body);
+  const unsigned selected=(teef_human::roster+(persistentOutfit?outfitSkin:style))%10;
+- teef_human::draw(f,body,selected,down);
++ teef_human::draw(f,body,selected,down&&(terminal<0||terminal>=1.f));
+  if(!down&&!casts)f.contactShadow(p,aim,.55f,.35f,.66f);
+ }
+ inline void draw(Frame&f,const Game&g){
+@@ -99,7 +101,7 @@
+  // Fixed simulation decrements actionTime after resolving this tick's event.
+  // Evaluate the just-resolved tick, avoiding a one-tick early crest.
+  const float progress=cyclic?clock-floorf(clock):s.actionSpan>0?clamp((s.actionSpan-s.actionTime-dt)/s.actionSpan):0.f;
+- actor(f,s.p,s.yaw,s.action,0,0,0,s.lost,0,&s.groom,s.variant,progress,&g.r,g.skin);
++ actor(f,s.p,s.yaw,s.action,0,0,0,s.lost,0,&s.groom,s.variant,progress,&g.r,g.skin,s.visual[0].valid?&s.visual[0].current:nullptr,s.visual[0].valid?s.visual[0].downBlend():-1.f);
+  for(int i=0;i<2;i++){
+     const auto &a=s.foes[i];
+     if(!f.visible(a.p+Y*.8f,1.4f,23.f))continue;
+@@ -114,7 +116,7 @@
+     const float phase=firing?(windup>0?impact*(1-windup):
+          impact+(1-impact)*clamp(1.f-a.swingVisual/17.f)):clock-floorf(clock);
+     actor(f,a.p,a.yaw,firing?cue:stagger>0?Combat::Block:Combat::Idle,0,windup,stagger,a.hp<=0,i+1,
+-          &a.groom,(3+i*11)%teef_combat_motion::variants,phase);
++          &a.groom,(3+i*11)%teef_combat_motion::variants,phase,nullptr,0,s.visual[i+1].valid?&s.visual[i+1].current:nullptr,s.visual[i+1].valid?s.visual[i+1].downBlend():-1.f);
+  }
+ }
+ }
+--- a/game.cpp
++++ b/game.cpp
+@@ -112,6 +112,7 @@
+  if(const char* flag=getenv("TEEF_LUMINAR"))frame.useLuminar=std::string(flag)=="1";
+  if(const char* flag=getenv("TEEF_LUMINAR_TRANSPORT"))frame.useLuminarTransport=std::string(flag)=="1";
+  if(const char* flag=getenv("TEEF_LUMINAR_MOVING"))frame.useLuminarMoving=std::string(flag)!="0";
++ if(const char* flag=getenv("TEEF_LUMINAR_LIVE_OCCLUSION"))frame.useLuminarLiveOcclusion=std::string(flag)=="1";
+  if(const char* flag=getenv("TEEF_LUMINAR_CHARACTERS"))frame.useCharacterShadows=std::string(flag)!="0";
+ #endif
+ #if defined(POLLO_PS4) && defined(TEEF_PS4_LUMINAR_TRANSPORT_TEST)
+@@ -164,6 +165,7 @@
+ #endif
+  double then=now(),acc=0;
+  Controls prev{};
++ teef_pedal::InputLatch pedalLatch;
+  teef_east::RegionalRide eastRide;
+  teef_thames::Gallery thames;
+  switchyard::District crews;
+@@ -172,12 +174,13 @@
+ #endif
+  for(;;){
+    double frameStart=now();
+-   Controls i;bool res=false;
++   Controls i;bool res=false,pedalMenuOverride=false;unsigned observedPedalEdges=0;
+ #ifdef POLLO_PS4
+    OrbisPadData st{};
+    if(pad<0){sceUserServiceGetInitialUser(&user);pad=scePadOpen(user,ORBIS_PAD_PORT_TYPE_STANDARD,0,nullptr);}
+    if(pad>=0&&scePadReadState(pad,&st)==0&&st.connected){
+      i.garage=st.buttons&ORBIS_PAD_BUTTON_L3;i.showRider=st.buttons&ORBIS_PAD_BUTTON_R3;
++     i.pedals.l=i.garage;i.pedals.r=i.showRider;
+      i.turn=(st.leftStick.x-127.5f)/127.5f;
+      i.gas=st.analogButtons.r2/255.f;i.brake=st.analogButtons.l2/255.f;
+      i.power=!!(st.buttons&ORBIS_PAD_BUTTON_R1);i.start=st.buttons&ORBIS_PAD_BUTTON_CROSS;
+@@ -195,10 +198,20 @@
+      if(amp!=last){OrbisPadVibeParam p={uint8_t(amp),uint8_t(amp/2)};scePadSetVibration(pad,&p);last=amp;}
+    }else g.pause=true;
+ #else
+-   SDL_Event e;while(SDL_PollEvent(&e)){if(e.type==SDL_QUIT)return 0;if(e.type==SDL_CONTROLLERDEVICEADDED&&!joy)joy=SDL_GameControllerOpen(e.cdevice.which);if(e.type==SDL_WINDOWEVENT&&e.window.event==SDL_WINDOWEVENT_FOCUS_LOST)g.pause=true;}
++   SDL_Event e;while(SDL_PollEvent(&e)){
++     if(e.type==SDL_CONTROLLERBUTTONDOWN&&joy&&SDL_JoystickInstanceID(SDL_GameControllerGetJoystick(joy))==e.cbutton.which){
++       if(e.cbutton.button==SDL_CONTROLLER_BUTTON_LEFTSTICK)observedPedalEdges|=1;
++       if(e.cbutton.button==SDL_CONTROLLER_BUTTON_RIGHTSTICK)observedPedalEdges|=2;
++     }
++     if(e.type==SDL_KEYDOWN&&!e.key.repeat){
++       if(e.key.keysym.scancode==SDL_SCANCODE_LEFTBRACKET)observedPedalEdges|=1;
++       if(e.key.keysym.scancode==SDL_SCANCODE_RIGHTBRACKET)observedPedalEdges|=2;
++     }
++     if(e.type==SDL_QUIT)return 0;if(e.type==SDL_CONTROLLERDEVICEADDED&&!joy)joy=SDL_GameControllerOpen(e.cdevice.which);if(e.type==SDL_WINDOWEVENT&&e.window.event==SDL_WINDOWEVENT_FOCUS_LOST)g.pause=true;}
+    auto key=SDL_GetKeyboardState(nullptr);
+    if(key[SDL_SCANCODE_ESCAPE]&&!g.shop.active())return 0;
+    i.garage=key[SDL_SCANCODE_G];i.showRider=key[SDL_SCANCODE_V];
++   i.pedals.l=key[SDL_SCANCODE_LEFTBRACKET];i.pedals.r=key[SDL_SCANCODE_RIGHTBRACKET];
+    i.turn=(key[SDL_SCANCODE_D]||key[SDL_SCANCODE_RIGHT])-(key[SDL_SCANCODE_A]||key[SDL_SCANCODE_LEFT]);
+    i.gas=key[SDL_SCANCODE_W]||key[SDL_SCANCODE_UP];i.brake=key[SDL_SCANCODE_S]||key[SDL_SCANCODE_DOWN];i.power=key[SDL_SCANCODE_LSHIFT];
+    i.start=key[SDL_SCANCODE_RETURN];i.back=key[SDL_SCANCODE_SPACE];i.pause=key[SDL_SCANCODE_P];i.bikeUse=key[SDL_SCANCODE_V];i.retry=g.shop.active()&&key[SDL_SCANCODE_R];
+@@ -223,6 +236,7 @@
+      auto ax=[&](SDL_GameControllerAxis a){return SDL_GameControllerGetAxis(joy,a)/32767.f;};
+      if(fabsf(ax(SDL_CONTROLLER_AXIS_LEFTX))>.12f)i.turn=ax(SDL_CONTROLLER_AXIS_LEFTX);
+      i.gas=max(i.gas,ax(SDL_CONTROLLER_AXIS_TRIGGERRIGHT));i.brake=max(i.brake,ax(SDL_CONTROLLER_AXIS_TRIGGERLEFT));i.power=max(i.power,float(bt(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)));
++     i.pedals.l|=bt(SDL_CONTROLLER_BUTTON_LEFTSTICK);i.pedals.r|=bt(SDL_CONTROLLER_BUTTON_RIGHTSTICK);
+      i.garage|=bt(SDL_CONTROLLER_BUTTON_LEFTSTICK);i.showRider|=bt(SDL_CONTROLLER_BUTTON_RIGHTSTICK);i.grab|=bt(SDL_CONTROLLER_BUTTON_X);i.slide=max(i.slide,float(bt(SDL_CONTROLLER_BUTTON_B)));i.skin|=bt(SDL_CONTROLLER_BUTTON_DPAD_LEFT);
+      i.map|=bt(SDL_CONTROLLER_BUTTON_BACK);i.warp|=bt(SDL_CONTROLLER_BUTTON_DPAD_DOWN);i.trial|=bt(SDL_CONTROLLER_BUTTON_DPAD_UP);res|=bt(SDL_CONTROLLER_BUTTON_DPAD_RIGHT);
+      i.back|=bt(SDL_CONTROLLER_BUTTON_LEFTSHOULDER);i.start|=bt(SDL_CONTROLLER_BUTTON_A);i.pause|=bt(SDL_CONTROLLER_BUTTON_START);i.bikeUse|=bt(SDL_CONTROLLER_BUTTON_Y);i.retry|=bt(SDL_CONTROLLER_BUTTON_Y);
+@@ -242,12 +256,18 @@
+ #ifdef POLLO_PS4
+    const bool profileChord=i.pause&&i.showRider;
+    if(profileChord){
+-     i.pause=i.showRider=false;
++     pedalMenuOverride=true;i.pause=i.showRider=false;
+      if(!priorProfiling&&!liveProfile.armed){liveProfile.toggle();g.say("RECORDING 300 FRAME TIMES",2);}
+    }
+    priorProfiling=profileChord;
+ #endif
+    i.turn=copysignf(clamp((fabsf(i.turn)-.105f)/.895f),i.turn);
++   const bool pedalRide=!pedalMenuOverride&&g.r.pedalMode()&&!g.pause&&!g.map&&!g.shop.active()&&!g.wardrobe&&!g.blocksBikeInputs(i)&&g.mode<CAUGHT&&!i.map&&!i.pause&&!eastRide.active&&!crews.active&&!thames.active;
++   const bool garageChord=pedalRide&&i.back;
++   const auto route=teef_pedal::route(pedalRide,garageChord,i.garage,i.showRider,i.pedals);
++   i.garage=route.garage;i.showRider=route.showRider;i.pedals=route.pedals;
++   if(!route.eligible&&g.r.pedalMode())g.r.pedal.releaseGate(0);
++   pedalLatch.sample(unsigned(i.pedals.l)|(unsigned(i.pedals.r)<<1),route.eligible,observedPedalEdges);
+    i.right=res; // D-pad right is retained for menus, not live resolution switching.
+    if(fabsf(i.pan)<.1f)i.pan=0;
+    const auto& east=teef_east::Atlas::shared();
+@@ -297,7 +317,7 @@
+    g.button(i,prev);prev=i;
+    double t=now(),wall=t-then;acc+=std::min(.2,wall);then=t;
+    unsigned ticks=0;
+-   while(acc>=dt){g.tick(i);acc-=dt;++ticks;}
++   while(acc>=dt){Controls tick=i;tick.pedals=pedalLatch.consume(i.pedals);g.tick(tick);acc-=dt;++ticks;}
+    const double physics=(now()-t)*1000;
+    if(!prepareGraphics(frame,display,graphics))return 7;
+    sound.feed(g);frame.draw(g);display.draw(frame,&g);
+--- a/live-proof.hpp
++++ b/live-proof.hpp
+@@ -0,0 +1,54 @@
++#pragma once
++#include <fstream>
++#include <iostream>
++namespace live_proof {
++inline uint64_t hash(const Frame&f){uint64_t h=1469598103934665603ull;for(U v:f.image)h=(h^v)*1099511628211ull;return h;}
++inline void save(Frame&f,const char* path){
++ std::string cmd=std::string("convert ppm:- -quality 91 '")+path+"'";
++ FILE*out=popen(cmd.c_str(),"w");assert(out);fprintf(out,"P6\n%d %d\n255\n",f.width,f.height);
++ std::vector<unsigned char> line(f.width*3);for(int y=0;y<f.height;++y){for(int x=0;x<f.width;++x){U v=f.image[size_t(y)*f.width+x];line[3*x]=v&255;line[3*x+1]=(v>>8)&255;line[3*x+2]=(v>>16)&255;}assert(fwrite(line.data(),1,line.size(),out)==line.size());}assert(pclose(out)==0);
++}
++inline int check(const char*folder,bool ambientMode=false){
++ if(ambientMode)setenv("TEEF_WALK_CONTACT","1",1);
++ // Actual analytic contacts including crossing, tangential, parallel and disjoint.
++ using namespace teef_luminar;
++ assert(segmentDistance2({0,0,0},{2,0,0},{1,-1,0},{1,1,0})<1e-8f);
++ assert(fabsf(segmentDistance2({0,0,0},{2,0,0},{0,1,0},{2,1,0})-1)<1e-6f);
++ assert(fabsf(segmentDistance2({0,0,0},{2,0,0},{3,0,0},{4,0,0})-1)<1e-6f);
++ LiveOccluders exact;exact.add(1,{1,-1,0},{1,1,0},.1f);unsigned checks=0;
++ assert(exact.blocks({0,0,0},{2,0,0},0,checks));assert(!exact.blocks({0,0,0},{2,0,0},1,checks));assert(!exact.blocks({0,.1f,1},{2,.1f,1},0,checks));assert(checks==1);
++ if(!teef_human::load())return 42;Park w;w.load();Game g(w);Frame f(w,true);f.resolution(1);f.useLuminar=true;f.useLuminarMoving=true;f.useLuminarTransport=false;f.useCharacterShadows=false;
++ g.reset(0);g.time=2.f;g.ambient.size=0;g.marks.clear();g.mode=FREE;
++ // Pinned staged actor placement on real packed E20 terrain; no asset substitution.
++ // Select an open actual road or path from game spawns only, where static ray and
++ // known projected moving beam hit exist. Explicit fixture, not player gameplay.
++ bool found=false;V centre{},offset{};float yaw=0;
++ for(int k=0;k<8&&!found;++k){g.reset(k);g.time=2.f;g.ambient.size=0;g.marks.clear();g.mode=FREE;
++  for(int j=0;j<16&&!found;++j){float heading=j*pi/8;g.r.place(w,zones[k].p+dir(heading)*22.f,heading);if((g.r.p-zones[k].p).span()<14.f)continue;V d=g.r.facing();V p=w.ground(g.r.p+d*3.2f);V q=w.ground(p+d.side()*2.8f);
++   V receiver=w.ground(g.r.p+d*7.0f)+Y*.15f;
++   V source=posed(g.r,{0,.95f,.66f},0,g.time,false,false);
++   V cam=w.ground(g.r.p+d*1.2f+d.side()*5.7f)+Y*3.4f;
++   bool corridor=true;for(int k=1;k<8;k++)if(!w.clear(g.r.p+d*float(k),.30f))corridor=false;
++   if(corridor&&w.clear(p,.35f)&&w.clear(q,.35f)&&w.clear(receiver,.2f)&&!shadow(w,receiver,source)&&!shadow(w,p+Y*.9f,cam)&&fabsf(p.y-g.r.p.y)<.15f&&fabsf(q.y-p.y)<.12f){
++    centre=p;offset=q;yaw=g.r.yaw;found=true;
++   }
++  }
++ }
++ assert(found);g.r.yaw=yaw;f.surveyCam=true;f.surveyEye=w.ground(g.r.p+g.r.facing()*1.2f+g.r.facing().side()*5.7f)+Y*3.4f;f.surveyTarget=g.r.p+g.r.facing()*5.f+Y*.5f;g.marks={{centre,g.r.yaw+pi*.5f,-10.f,0.f}};
++ if(ambientMode){g.marks.clear();g.ambient.size=1;auto&a=g.ambient.data[0];a=teef_ambient::Actor{};a.id=902;a.type=teef_ambient::Local;a.axis=g.r.facing().side();a.home=centre;}
++ std::cout<<"fixture rider="<<g.r.p.x<<","<<g.r.p.y<<","<<g.r.p.z<<" centre="<<centre.x<<","<<centre.y<<","<<centre.z<<" offset="<<offset.x<<","<<offset.y<<","<<offset.z<<" yaw="<<yaw<<"\n";
++ std::vector<U> old;uint64_t baseline=0;
++ for(int position=0;position<2;++position){
++  if(ambientMode){g.ambient.data[0].home=position?offset:centre;g.ambient.motionTime=-1;g.ambient.advanceMotion(w,g.time,g.r.p);assert(g.ambient.motion[0].ready);}else g.marks[0].home=position?offset:centre;
++  for(int mode=0;mode<3;++mode){
++   f.useLuminarLiveOcclusion=mode!=0;f.draw(g);const auto h=hash(f);auto m=f.luminarMovingStats;size_t changed=0;int maxDiff=0;
++   if(!mode){old=f.image;baseline=h;}else for(size_t k=0;k<f.image.size();++k){if(old[k]!=f.image[k])++changed;for(int c=0;c<24;c+=8)maxDiff=max(maxDiff,std::abs(int((old[k]>>c)&255)-int((f.image[k]>>c)&255)));}
++   std::cout<<"position="<<position<<" mode="<<mode<<" moving_tests="<<m.tested<<" static_or_live_blocked="<<m.blocked<<" live_blocked="<<m.liveBlocked<<" capsule_tests="<<m.liveTests<<" visible="<<m.visible<<" actors="<<m.liveActors<<" overflow="<<m.liveOverflow<<" budgetExhausted="<<m.budgetExhausted<<" changed_pixels="<<changed<<" max_rgb_channel_delta="<<maxDiff<<" tris="<<f.tris.size()<<" frame_fnv="<<std::hex<<h<<std::dec<<"\n";
++   if(mode==0)assert(m.liveBlocked==0);if(position==0&&mode)assert(m.liveBlocked>0&&changed>0&&h!=baseline);
++   static uint64_t repeat=0;if(mode==1)repeat=h;if(mode==2)assert(repeat==h);
++   if(mode<2){std::string path=std::string(folder)+"/native-"+std::to_string(position)+"-"+std::to_string(mode)+".jpg";save(f,path.c_str());}
++  }
++ }
++ return 0;
++}
++}
+--- a/locomotion.hpp
++++ b/locomotion.hpp
+@@ -0,0 +1,42 @@
++#pragma once
++// Purely visual fixed-tick state. No root movement, force or gameplay authority.
++namespace teef_loco {
++constexpr float walkDuty=.575f,jogDuty=.414f,walkStride=1.2998f,jogStride=1.8578f;
++constexpr float walkClearance=.095f,jogClearance=.166f;
++inline float smooth(float x){x=clamp(x);return x*x*(3-2*x);}
++struct Foot{V anchor{},from{},dest{},point{};float elapsed=0,duration=.35f;bool swing=false;};
++struct State {
++ Foot foot[2];V prev{},heading{0,0,1};float speed=0,blend=0,phase=0,reaction=0;unsigned next=0;bool ready=false;
++ void reset(const Park&w,V root,V dir){*this=State{};ready=true;prev=root;heading=dir.normal();for(int k=0;k<2;k++){auto&f=foot[k];f.anchor=root+heading.side()*(k?.09f:-.09f);f.anchor.y=w.floor(f.anchor);f.point=f.anchor;}}
++ void tick(const Park&w,V root,V dir,float dt,float surprise=0){
++  if(!ready||(root-prev).span()>1.25f){reset(w,root,dir);return;}
++  if(dt<=0||dt>.05f)return;V vel=(root-prev)/dt;vel.y=0;float raw=min(4.0f,vel.span());prev=root;
++  speed+=clamp(raw-speed,-dt*7.f,dt*7.f);blend+=clamp(smooth((speed-1.84f)/.9f)-blend,-dt*2.5f,dt*2.5f);
++  dir.y=0;dir=dir.normal();float angle=atan2f(cross(heading,dir).y,heading.dot(dir));
++  float spin=clamp(angle,-dt*5.f,dt*5.f);heading=(heading*cosf(spin)+cross(Y,heading)*sinf(spin)).normal();
++  reaction+=clamp(clamp(surprise)-reaction,-dt*2.8f,dt*5.f);
++  float stride=mix(walkStride,jogStride,blend),duty=mix(walkDuty,jogDuty,blend);
++  phase+=raw*dt/stride;phase-=floorf(phase);
++  for(int k=0;k<2;k++){auto&f=foot[k];if(!f.swing)continue;
++    f.elapsed+=dt;float u=clamp(f.elapsed/f.duration);float s=smooth(u);f.point=f.from+(f.dest-f.from)*s;f.point.y=w.floor(f.point)+mix(walkClearance,jogClearance,blend)*sq(sinf(pi*u));
++    if(u>=1){f.swing=false;f.anchor=f.dest;f.point=f.anchor;}
++  }
++  // Stance feet stay world-fixed; schedule a bounded swing when current
++  // anchor is lagging the root or turn is bringing the stance width around.
++  // Allow run overlap only if prior swing will finish shortly.
++  for(int j=0;j<2;j++){int k=(next+j)%2;auto&f=foot[k];auto&o=foot[1-k];if(f.swing)continue;
++    V neutral=root+heading.side()*(k?.09f:-.09f);
++    float err=(neutral-f.anchor).span();float lag=(neutral-f.anchor).dot(heading);
++    float trigger=mix(.16f,.18f,blend),duration=clamp(stride*(1-duty)/max(.75f,speed),.17f,mix(.29f,.20f,blend));
++    bool finish=raw<.07f&&speed<.13f&&err>.14f;
++    if(!(err>trigger&&(raw>.07f||fabsf(angle)>.25f)||finish))continue;
++    if(o.swing&&(blend<.80f||o.elapsed<o.duration*.72f))continue;
++    f.from=f.point;f.dest=neutral+vel*(finish?0:duration)+heading*(finish?0:mix(.19f,.25f,blend));
++    V delta=f.dest-root; delta.y=0;float cap=max(.32f,speed*duration+.27f);if(delta.span()>cap)f.dest=root+delta*(cap/delta.span());
++    f.dest.y=w.floor(f.dest);f.elapsed=0;f.duration=finish?.30f:duration;f.swing=true;next=1-k;
++    (void)lag;
++  }
++ }
++};
++inline bool enabled(){static bool v=[](){const char*e=getenv("TEEF_WALK_CONTACT");return e&&e[0]=='1'&&!e[1];}();return v;}
++}
+--- a/luminar_live_occlusion.hpp
++++ b/luminar_live_occlusion.hpp
+@@ -0,0 +1,44 @@
++#pragma once
++// Bounded pose-derived direct shadow test. No cached static/light modification.
++#include "luminar.hpp"
++namespace teef_luminar {
++struct LiveCapsule {V a{},b{};float radius=0;uint32_t owner=0;};
++inline float segmentDistance2(V a,V b,V c,V d){
++ // Closest two finite segments, including parallel/point degeneracies.
++ const V u=b-a,v=d-c,w=a-c;const float A=u.dot(u),B=u.dot(v),C=v.dot(v),D=u.dot(w),E=v.dot(w);
++ float s=0,t=0;const float det=A*C-B*B;
++ if(A<=1e-12f&&C<=1e-12f)return w.dot(w);
++ if(A<=1e-12f)t=clamp(E/C);
++ else if(C<=1e-12f)s=clamp(-D/A);
++ else{
++  if(det>1e-8f*A*C)s=clamp((B*E-C*D)/det);
++  t=(B*s+E)/C;
++  if(t<0){t=0;s=clamp(-D/A);}else if(t>1){t=1;s=clamp((B-D)/A);}
++ }
++ const V x=w+u*s-v*t;return x.dot(x);
++}
++struct LiveOccluders {
++ static constexpr size_t maxActors=32, maxCapsules=maxActors*15;
++ std::array<LiveCapsule,maxCapsules> capsules{};
++ size_t count=0,actors=0,overflow=0;
++ bool add(uint32_t owner,V a,V b,float r){if(count>=maxCapsules){++overflow;return false;}capsules[count++]={a,b,r,owner};return true;}
++ template<class Pose>void person(uint32_t owner,const Pose&p,float bulk=1.f,float leg=1.f){
++   if(actors==maxActors){++overflow;return;}++actors;
++   add(owner,p.pelvis,p.chest,.185f*bulk);add(owner,p.chest,p.neck,.118f*bulk);add(owner,p.neck+p.up*.045f,p.neck+p.up*.18f,.102f);
++   for(int k=0;k<2;++k){auto h=p.arms[k],f=p.legs[k];
++    add(owner,h[0],h[1],.071f*bulk);add(owner,h[1],h[2],.055f);add(owner,h[2],h[2]+(h[2]-h[1]).normal()*.080f,.041f);
++    add(owner,f[0],f[1],.093f*leg);add(owner,f[1],f[2],.068f*leg);add(owner,f[2]-p.up*.045f,f[2]+p.forward*.12f-p.up*.045f,.059f);
++   }
++ }
++ bool blocks(V source,V receiver,uint32_t owner,unsigned&tested)const{
++   const V ray=receiver-source;float len=ray.length();if(len<.025f)return false;
++   V a=source+ray*(.01f/len),b=receiver-ray*(.01f/len);
++   for(size_t i=0;i<count;++i){const auto&c=capsules[i];if(owner&&c.owner==owner)continue;float r=c.radius;
++    // Conservative broadphase; ray segment finite, actor pose evaluated every frame.
++    if(max(a.x,b.x)<min(c.a.x,c.b.x)-r||min(a.x,b.x)>max(c.a.x,c.b.x)+r||max(a.y,b.y)<min(c.a.y,c.b.y)-r||min(a.y,b.y)>max(c.a.y,c.b.y)+r||max(a.z,b.z)<min(c.a.z,c.b.z)-r||min(a.z,b.z)>max(c.a.z,c.b.z)+r)continue;
++    ++tested;if(segmentDistance2(a,b,c.a,c.b)<=r*r)return true;
++   }return false;
++ }
++};
++static_assert(sizeof(LiveOccluders)<16*1024,"live direct shadow budget");
++}
+--- a/luminar_moving.hpp
++++ b/luminar_moving.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ #include "luminar.hpp"
++#include "luminar_live_occlusion.hpp"
+ 
+ namespace teef_luminar {
+ // Physical-source prototype. Moving emitters are never written to StaticCache.
+@@ -7,6 +8,7 @@
+  V source{}, facing{}, colour{};
+  float radius=0,strength=0;
+  bool directional=false;
++ uint32_t owner=0;
+  static MovingEmitter headlamp(V bikeGround,V facing){
+     const V axis=V{facing.x,0,facing.z}.normal();
+     return {bikeGround+axis*.81f+Y*.97f,axis,{.87f,1.11f,1.23f},30.f,1.52f,true};
+@@ -29,13 +31,14 @@
+     return strength*fall*fall;
+  }
+ };
+-struct MovingStats {unsigned tested=0,blocked=0,visible=0,budgetExhausted=0;};
++struct MovingStats {unsigned tested=0,blocked=0,visible=0,budgetExhausted=0,liveBlocked=0,liveTests=0,liveActors=0,liveOverflow=0;};
+ struct MovingField {
+  static constexpr size_t maximumEmitters=5;
+  static constexpr unsigned rayLimit=4096;
+  std::array<MovingEmitter,maximumEmitters> emitters{};
+  unsigned count=0;
+  MovingStats stats;
++ const LiveOccluders* live=nullptr;
+  void add(MovingEmitter e){if(count<emitters.size())emitters[count++]=e;}
+  V evaluate(const Park& w,V at,V eye,int material){
+     V result{};
+@@ -46,6 +49,7 @@
+        if(stats.tested==rayLimit){++stats.budgetExhausted;continue;}
+        ++stats.tested;
+        if(shadow(w,p,e.source)){++stats.blocked;continue;}
++       if(live&&live->blocks(e.source,p,e.owner,stats.liveTests)){++stats.blocked;++stats.liveBlocked;continue;}
+        ++stats.visible;
+        float highlight=0;
+        if(material==0||material==4||material==5||material==6){
+--- a/play.cpp
++++ b/play.cpp
+@@ -67,7 +67,12 @@
+     return c;
+   }
+ };
++#include "live-proof.hpp"
++#include "structure-test.hpp"
+ int main(int argc,char**argv){
++  if(int structure=teef_structure_test::dispatch(argc,argv);structure>=0)return structure;
++  if(argc==3&&std::string(argv[1])=="test-live-occlusion")return live_proof::check(argv[2]);
++  if(argc==3&&std::string(argv[1])=="test-contact-occlusion")return live_proof::check(argv[2],true);
+   int frames=argc>1?atoi(argv[1]):9000;bool test=argc>2&&std::string(argv[2])=="test";
+   FILE* video=nullptr,*audio=nullptr;
+   if(!test){video=fdopen(dup(1),"wb");if(!video)return 3;dup2(2,1);}
+@@ -79,7 +84,7 @@
+   std::unique_ptr<Frame> f;
+   FILE* csv=fopen("telemetry.csv","w");if(!csv)return 3;
+   fprintf(csv,"controller_sample,sim_time,mode,score,x,y,z,speed_mps,run_m,zone,shop,route_index,turn,gas,brake,drawn\n");
+-  if(!test){f=std::make_unique<Frame>(w,true);f->resolution(4);f->useLuminar=true;f->useLuminarTransport=false;
++  if(!test){f=std::make_unique<Frame>(w,true);f->resolution(4);f->useLuminar=true;f->useLuminarTransport=false;f->useLuminarLiveOcclusion=getenv("TEEF_LUMINAR_LIVE_OCCLUSION")!=nullptr&&std::string(getenv("TEEF_LUMINAR_LIVE_OCCLUSION"))=="1";
+     audio=popen("ffmpeg -v error -y -f s16le -ar 48000 -ac 2 -i - -c:a aac -b:a 192k engine.m4a","w");if(!audio)return 3;
+     fprintf(stderr,"CAPTURE %dx%d Luminar=%d moving=%d native 120Hz physics, 24Hz raster, engine audio only\n",f->width,f->height,f->useLuminar,f->useLuminarMoving);}
+   int submitted=0;
+--- a/render.hpp
++++ b/render.hpp
+@@ -37,7 +37,7 @@
+  bool eastAtlas=false;int eastSelection=0;
+  Park&w;Model model{"bike-only.dat"};
+  teef_luminar::StaticCache luminar; bool useLuminar=false;
+- bool useLuminarMoving=true,useCharacterShadows=true,useLuminarTransport=false;
++ bool useLuminarMoving=true,useCharacterShadows=true,useLuminarTransport=false,useLuminarLiveOcclusion=false;
+  teef_transport_scene::PatchField transport;
+  teef_luminar::MovingStats luminarMovingStats{};
+  teef_luminar::CharacterShadows characterShadows;
+--- a/scene.hpp
++++ b/scene.hpp
+@@ -2,16 +2,42 @@
+ #include "render.hpp"
+ #include "luminar_moving.hpp"
+ #include "building_detail.hpp"
++#include "ambient_render.hpp"
+ void Frame::terrain(const Game&g){
+  traces=0;traceSum=0;
+  const bool movingActive=useLuminar&&useLuminarMoving;
+  teef_luminar::MovingField moving;
++ teef_luminar::LiveOccluders live;
++ if(movingActive&&useLuminarLiveOcclusion){
++   // Same posed skeletons and draw selection as the actual rendered people.
++   auto bike=[&](const Bike&b,uint32_t id,bool cop){
++      if((b.p-rider).span()>32.f)return;
++      auto p=teef_bike_transition::ridingPose(w,b,cop);live.person(id,p);
++   };
++   if(!g.fight.active&&!g.inBikeTransition())bike(g.r,1,false);
++   // Fight/mount full-body direct shadows remain a distinct held integration.
++   if(g.mode==HOT)for(unsigned i=0;i<2;++i)if(visible(g.police[i].p,2,100))bike(g.police[i],2+i,true);
++   std::array<teef_ambient::Pick,teef_ambient::drawBudget> picks{};int candidates=0;
++   int count=teef_ambient::pickActors(*this,g,picks,candidates);
++   using teef_character::Civilian;
++   for(int i=0;i<count;++i){const auto& n=picks[i];const auto& a=*n.a;if(!a.person()||(n.p-rider).span()>32.f)continue;
++     const float phase=a.clock(t);
++     auto p=teef_ambient::ambientPersonPose(*this,g,n);
++     live.person(1000+a.id,p,p.breadth,p.legBuild);
++   }
++   unsigned idx=0;for(auto&m:g.marks){V p=m.position(w,t);unsigned id=idx+++200;if((p-rider).span()>32.f||!visible(p+Y,2,109))continue;
++     float panic=clamp((m.taken-t-51.f)*.5f);V facing=dir(m.phase+(cosf(m.clockAt(t))>0?0:pi)+panic*.75f);
++     auto pose=teef_character::civilianPose(w,p,facing,id,Civilian::Mark,clamp(fabsf(cosf(m.clockAt(t)))*1.32f),5*t+m.phase,m.taken<=t?1.f:.08f);
++     live.person(2000+id,pose,pose.breadth,pose.legBuild);
++   }
++   moving.live=&live;moving.stats.liveActors=live.actors;moving.stats.liveOverflow=live.overflow;
++ }
+  if(movingActive){
+    // Identical posed coordinates to Frame::avatar, including suspension, pitch
+    // and lean. The player's legacy headlight did not have an emissive sprite.
+    auto beam=teef_luminar::MovingEmitter::headlamp(g.r.p,g.r.facing());
+    beam.source=posed(g.r,{0,.95f,.66f},0,t,false,false);
+-   moving.add(beam);
++   beam.owner=1;moving.add(beam);
+    if(g.mode==HOT)for(const auto& o:g.police){
+      const float roll=o.roll*.82f,pulse=sinf(17*t);
+      const V lateral=o.facing().side()*cosf(roll)-Y*sinf(roll);
+@@ -20,7 +46,7 @@
+        auto blue=teef_luminar::MovingEmitter::siren(o.p,t);
+        blue.source=lightbar+lateral*(side*.29f);
+        blue.strength=.12f+.80f*clamp(side*pulse*3.f);
+-       moving.add(blue);
++       blue.owner=(&o==&g.police[0])?2:3;moving.add(blue);
+      }
+    }
+  }
+--- a/structure-test.hpp
++++ b/structure-test.hpp
+@@ -0,0 +1,149 @@
++#pragma once
++#include "structure.hpp"
++#include <fstream>
++#include <iostream>
++#include <iomanip>
++#include <chrono>
++#include <string>
++#include <set>
++#include <zlib.h>
++namespace teef_structure_test {
++using namespace rugid::structure;
++inline unsigned long long checks=0;
++inline void req(bool ok,const char*why){++checks;if(!ok)throw std::runtime_error(why);}
++inline Face3 face(V a,V b,V c){return {a,b,c,low3(a,low3(b,c)),high3(a,high3(b,c)),WALL};}
++inline void room(Definition&d){
++ // Non-geographic tabletop collision floor and benign lab boundary.
++ d.staticFaces={face({-10,0,-10},{10,0,-10},{10,0,10}),face({-10,0,-10},{10,0,10},{-10,0,10})};
++}
++inline Definition fixture(){
++ Definition f;room(f);
++ f.nodes={{10,10001,0,{-1.0f,.26f,0},2,.22f,.5f,true},{20,10001,0,{1.0f,.26f,0},2,.22f,.5f,true},
++ {30,10002,1,{0,1.7f,0},1.4f,.22f,1,false},{40,10003,2,{0,2.2f,0},.6f,.21f,1,false}};
++ f.bonds={{110,30,10,1,1.3f,4},{120,30,20,1,6.5f,4},{130,40,30,1,30,1}};
++ return f;
++}
++inline Definition pairFixture(){
++ Definition f;room(f);
++ f.nodes={{10,10001,0,{-1.2f,.3f,0},2,.15f,.5f,true},{20,10001,0,{1.2f,.3f,0},2,.15f,.5f,true},
++ {30,10002,1,{-.9f,3.f,0},1.4f,.22f,1,false},{40,10003,1,{.9f,3.f,0},.6f,.21f,1,false}};
++ f.bonds={{110,30,10,1,2,50},{120,40,20,1,2,50}};
++ return f;
++}
++struct Totals{uint64_t staticHits=0,pairHits=0,sweeps=0,toi=0,contacts=0,responses=0,iterations=0;double maxLoadResidual=0,maxSep=0,maxMomentum=0,maxEnergy=0;};
++inline void collect(Totals&t,Stats x){
++ t.staticHits+=x.staticHits;t.pairHits+=x.pairHits;t.sweeps+=x.sweeps;t.toi+=x.pairTOIs;
++ t.contacts+=x.nativeContacts;t.responses+=x.nativePairImpulses;t.iterations+=x.iterations;
++ t.maxLoadResidual=std::max(t.maxLoadResidual,x.loadResidual);t.maxSep=std::max(t.maxSep,x.maxSeparationError);t.maxMomentum=std::max(t.maxMomentum,x.pairMomentumResidual);t.maxEnergy=std::max(t.maxEnergy,x.pairEnergyIncrease);
++ req(x.loadResidual<1e-8,"load transfer conservation");req(x.maxSeparationError<.001,"contact correction");req(x.pairEnergyIncrease<=.0001,"pair energy not injected");req(x.pairMomentumResidual<.0001,"pair momentum conserved");
++}
++inline unsigned bits(uint64_t n){return __builtin_popcountll(n);}
++inline void stateInvariant(World&w,const Stats&st){
++ auto&s=w.state();double total=0,mass=0;uint64_t used=0;for(auto n:w.definition().nodes)total+=n.massKg;
++ for(auto g:s.islands){req(!(used&g.mask),"duplicate island membership");used|=g.mask;req(g.id>0,"stable island id");req(finite(g.offset)&&finite(g.velocity),"finite fragment state");
++  for(unsigned i=0;i<w.definition().nodes.size();i++)if(g.mask&bit(i))mass+=w.definition().nodes[i].massKg;
++ }
++ req(st.rooted+st.detached==w.definition().nodes.size(),"complete state coverage");req(st.detached==bits(used),"fragment identity coverage");
++ req(std::abs(st.massKg-total)<1e-6&&std::abs(st.detachedMassKg-mass)<1e-6,"mass retention");
++ for(float d:s.damage)req(std::isfinite(d)&&d>=0&&d<=1,"damage finite");
++}
++inline void save(const std::string&p,const std::vector<uint8_t>&b){std::ofstream f(p,std::ios::binary|std::ios::trunc);f.write((const char*)b.data(),b.size());req(bool(f),"file write");}
++inline std::vector<uint8_t>load(const std::string&p){std::ifstream f(p,std::ios::binary);return {std::istreambuf_iterator<char>(f),std::istreambuf_iterator<char>()};}
++inline int qualification(){
++ checks=0;Totals t;World w(fixture());Stats st;std::vector<float> loadScore(4,0);
++ const auto initial=w.snapshot();req(initial.size()==32,"zero delta wire");
++ // Distinct synthetic material layer roles affect interface state; all
++ // geometry and authored bond values held equal in this isolated unit test.
++ auto rigidDef=fixture();rigidDef.nodes[2].role=10001;
++ auto compliantDef=fixture();compliantDef.nodes[2].role=10002;
++ World rigid(rigidDef),compliant(compliantDef);Stats aStats,bStats;std::vector<float> layerLoad(4,0);layerLoad[3]=3;
++ req(rigid.tick(layerLoad,aStats)&&compliant.tick(layerLoad,bStats),"role interface controls");
++ req(rigid.state().damage[0]>compliant.state().damage[0]&&std::abs(compliant.state().damage[0]/rigid.state().damage[0]-.9f)<1e-6,"role-specific interface state");
++ req(std::abs(aStats.transfer[0]-bStats.transfer[0])<1e-10&&std::abs(aStats.massKg-bStats.massKg)<1e-10,"role does not invent mass/load");
++ for(int i=0;i<120;i++){req(w.tick(loadScore,st),"baseline tick");collect(t,st);stateInvariant(w,st);req(st.broken==0&&st.rooted==4,"initial connected");req(std::abs(st.transfer[0]-1)<1e-9&&std::abs(st.transfer[1]-1)<1e-9,"equal transfer");}
++ std::cout<<"initial_score="<<st.rootedOwnLoad<<" anchor_reaction="<<st.anchorReaction<<" symmetric_bonds="<<st.transfer[0]<<","<<st.transfer[1]<<"\n";
++ loadScore[3]=3;uint64_t first=0,second=0;
++ for(int i=0;i<120;i++){
++   auto before=w.state().damage;req(w.tick(loadScore,st),"alternate support tick");collect(t,st);stateInvariant(w,st);
++   for(unsigned j=0;j<before.size();j++)req(w.state().damage[j]>=before[j],"damage monotone");
++   if(st.broken&&!first)first=w.state().tick;if(st.broken){req(st.broken==1&&st.rooted==4,"redundant support retained");req(std::abs(st.transfer[1]-5)<1e-8,"full load transferred");}
++ }req(first>0,"first authored bond yielded");
++ std::cout<<"first_fixture_yield_tick="<<first<<" surviving_score="<<st.transfer[1]<<" rooted="<<st.rooted<<"\n";
++ loadScore[3]=9;
++ std::vector<uint8_t> mid; uint64_t releaseCount=0;
++ for(int i=0;i<480;i++){
++   auto before=w.state().damage;req(w.tick(loadScore,st),"release/settle tick");collect(t,st);stateInvariant(w,st);
++   for(unsigned j=0;j<before.size();j++)req(w.state().damage[j]>=before[j],"monotonic failure");
++   if(st.detached&&!second){second=w.state().tick;mid=w.snapshot();releaseCount++;}
++   if(st.detached){req(st.detached==2&&w.state().islands.size()==1,"connected group preserved");req(w.state().damage[2]<1,"internal bond retained");req(std::abs((w.position(30)-w.position(40)).length()-.5f)<2.e-6,"rigid relative position retained");}
++ }
++ req(second>first&&releaseCount==1,"one release group");req(t.staticHits>0&&t.contacts==t.staticHits,"actual native static response each hit");
++ req(w.position(30).y>=.22f-.001,"no floor tunnelling");req(std::abs(w.state().islands[0].velocity.y)<.05,"settled contact");
++ auto end=w.snapshot();save("fictional-mid.rsg",mid);save("fictional-end.rsg",end);req(load("fictional-end.rsg")==end,"actual file read exact");
++ World resumed(fixture());req(resumed.restore(load("fictional-mid.rsg")),"restore mid");Stats sr;
++ while(resumed.state().tick<w.state().tick)req(resumed.tick(loadScore,sr),"resume tick");
++ req(resumed.snapshot()==end,"resume exact wire");req(resumed.restore(end)&&resumed.snapshot()==end,"end byte exact");
++ std::cout<<"group_release_tick="<<second<<" island_id="<<w.state().islands[0].id<<" members="<<bits(w.state().islands[0].mask)<<" mass="<<st.detachedMassKg<<" y="<<w.position(30).y<<" wire_bytes="<<end.size()<<"\n";
++ auto bad=end;bad[7]^=1;req(!resumed.restore(bad)&&resumed.snapshot()==end,"corruption transactional");bad=end;bad.pop_back();req(!resumed.restore(bad)&&resumed.snapshot()==end,"truncated transactional");
++ auto other=fixture();other.nodes[2].radius+=.01f;World changed(other);req(!changed.restore(end),"fixture binding");
++ auto ext=loadScore;ext[0]=std::numeric_limits<float>::quiet_NaN();req(!w.tick(ext,st)&&w.snapshot()==end,"invalid input transactional");
++ // Authoring-order independence and graph admission rejection.
++ auto reverse=fixture();std::reverse(reverse.nodes.begin(),reverse.nodes.end());std::reverse(reverse.bonds.begin(),reverse.bonds.end());World reordered(reverse);req(reordered.restore(end)&&reordered.snapshot()==end,"canonical author ordering");
++ auto rejected=[&](Definition b){try{World v(std::move(b));return false;}catch(std::invalid_argument&){return true;}};
++ auto x=fixture();x.nodes[2].massKg=0;req(rejected(x),"no mass substitution");x=fixture();x.nodes[2].role=31;req(rejected(x),"no optical role as physical role");x=fixture();x.bonds[0].parent=40;req(rejected(x),"cycle/invalid level");x=fixture();x.bonds.resize(1);req(rejected(x),"unsupported initial node");
++ // Independent fictional pair test: two released pieces experience explicit
++ // bounded test impulses, then native continuous collision and settling.
++ World pair(pairFixture());std::vector<float> scores(4,0);scores[2]=scores[3]=6;
++ Totals pt;Stats ps;for(int i=0;i<8;i++){req(pair.tick(scores,ps),"pair release");collect(pt,ps);}
++ req(pair.state().islands.size()==2,"separate fragments");req(pair.impulse(30,{3.5f,0,0})&&pair.impulse(40,{-1.5f,0,0}),"fictional test movement");
++ auto pairedStart=pair.snapshot();
++ for(int i=0;i<360;i++){req(pair.tick(scores,ps),"pair native motion");collect(pt,ps);stateInvariant(pair,ps);}
++ req(pt.pairHits>0&&pt.pairHits==pt.responses,"actual pair CCD/response");req(pt.staticHits>0&&pt.staticHits==pt.contacts,"actual pair static floor");
++ req(pair.position(30).y>=.219f&&pair.position(40).y>=.209f,"fragment floor bounds");
++ World pairedReplay(pairFixture());req(pairedReplay.restore(pairedStart),"pair restore");for(int i=0;i<360;i++)req(pairedReplay.tick(scores,sr),"pair replay");
++ req(pairedReplay.snapshot()==pair.snapshot(),"paired replay exact");save("fictional-pair-end.rsg",pair.snapshot());
++ std::cout<<std::setprecision(10)<<"static_hits="<<t.staticHits+pt.staticHits<<" native_static_contacts="<<t.contacts+pt.contacts<<" pair_hits="<<pt.pairHits<<" native_pair_impulses="<<pt.responses<<" mesh_sweeps="<<t.sweeps+pt.sweeps<<" pair_TOI_calls="<<pt.toi<<" max_load_residual="<<std::max(t.maxLoadResidual,pt.maxLoadResidual)<<" max_overlap_m="<<std::max(t.maxSep,pt.maxSep)<<" max_pair_momentum_residual="<<pt.maxMomentum<<" max_pair_energy_increase="<<pt.maxEnergy<<"\n";
++ std::cout<<"PASS assertions="<<checks<<" graph_ticks=720 pair_ticks=368 repeat_ticks="<<(720-second)+360<<"\n";
++ return 0;
++}
++// Aggregate-only independent parse of exact historical optical geometry.
++// No support inference, location, mass, load, ranking or per-asset outputs.
++template<class T>inline T consume(const std::vector<uint8_t>&b,size_t&off){if(off>b.size()||sizeof(T)>b.size()-off)throw std::runtime_error("truncated BLM");T out;memcpy(&out,b.data()+off,sizeof(T));off+=sizeof(T);return out;}
++inline int historicalAudit(const char*root){
++ if(!root)return 64;unsigned models=0,tris=0,rejected=0,affected=0,valid=0;std::set<uint32_t> ids;
++ const char*names[]={"district-fly.blm","district-south.blm","district-route-stations.blm"};
++ for(auto name:names){
++   std::string path=std::string(root)+"/"+name;std::ifstream in(path,std::ios::binary);std::vector<uint8_t>b{std::istreambuf_iterator<char>(in),{}};
++   if(b.size()<16||memcmp(b.data(),"TEEFBL1\0",8))return 65;
++   size_t off=8;uint32_t count=consume<uint32_t>(b,off),size=consume<uint32_t>(b,off);if(!count||count>192||size>12*1024*1024)return 66;
++   std::vector<uint8_t>raw(size);uLongf n=size;if(uncompress(raw.data(),&n,b.data()+16,b.size()-16)!=Z_OK||n!=size)return 67;
++   off=0;unsigned localTris=0,localRejected=0,localAffected=0;
++   // Independent use of the exact engine CourseMesh insertion threshold.
++   CourseMesh mesh;
++   for(unsigned k=0;k<count;k++){
++     uint32_t id=consume<uint32_t>(raw,off);if(!ids.insert(id).second)return 68;
++     for(unsigned j=0;j<3;j++)if(!std::isfinite(consume<float>(raw,off)))return 69;
++     uint32_t nv=consume<uint32_t>(raw,off),nf=consume<uint32_t>(raw,off);if(!nv||nv>65535||!nf||nf>20000)return 70;
++     std::vector<V> vertices(nv);for(auto&v:vertices){float x=consume<float>(raw,off),z=consume<float>(raw,off),y=consume<float>(raw,off);v={x,y,-z};if(!finite(v))return 71;}
++     unsigned bad=0;for(unsigned j=0;j<nf;j++){
++       uint16_t a=consume<uint16_t>(raw,off),c=consume<uint16_t>(raw,off),d=consume<uint16_t>(raw,off);for(int p=0;p<4;p++)consume<uint8_t>(raw,off);if(a>=nv||c>=nv||d>=nv)return 72;
++       // Avoid geographically placing triangles; native routine is used only
++       // as a bounded local shape-admission witness on diagnostic geometry.
++       V A=vertices[a],B=vertices[c],C=vertices[d];auto norm=cross(B-A,C-A);
++       bool geometric=norm.dot(norm)>=1.e-11f;
++       if(!geometric){++bad;size_t before=mesh.faces.size();mesh.triangle(A,B,C,WALL);if(mesh.faces.size()!=before)return 73;}
++       else ++valid;
++     }
++     localTris+=nf;localRejected+=bad;localAffected+=bad>0;
++   }
++   if(off!=raw.size())return 74;models+=count;tris+=localTris;rejected+=localRejected;affected+=localAffected;
++   std::cout<<"bank="<<name<<" records="<<count<<" source_triangles="<<localTris<<" native_reject="<<localRejected<<" affected="<<localAffected<<" physical_metadata=ABSENT\n";
++ }
++ std::cout<<"TOTAL records="<<models<<" triangles="<<tris<<" geometry_reject="<<rejected<<" geometry_accepted="<<valid<<" affected="<<affected<<" structural_metadata_qualified=0\n";
++ return models==211&&tris==590913&&rejected==416&&affected==25&&valid+rejected==tris?0:75;
++}
++inline int dispatch(int argc,char**argv){
++ try{std::string c=argc>=2?argv[1]:"";if(c=="--test-structure")return qualification();if(c=="--audit-structure-banks")return historicalAudit(argc==3?argv[2]:nullptr);}catch(const std::exception&e){fprintf(stderr,"STRUCTURE HOLD: %s\n",e.what());return 91;}
++ return -1;
++}
++}
+--- a/structure.hpp
++++ b/structure.hpp
+@@ -0,0 +1,256 @@
++#pragma once
++// Isolated, fictional modular-object support graph. No city assets admitted.
++// Support scores are gameplay units, never measured building forces or strengths.
++#include <array>
++#include <cassert>
++#include <cmath>
++#include <cstdint>
++#include <cstring>
++#include <limits>
++#include <stdexcept>
++#include <vector>
++#include <algorithm>
++#include <numeric>
++#include <tuple>
++#include <utility>
++#include "park.hpp"
++
++namespace rugid::structure {
++constexpr size_t maxNodes=64,maxBonds=256,maxFaces=64;
++constexpr float dtFixed=1.f/120.f;
++constexpr float separationSlop=0.00035f;
++inline bool finite(V p){return std::isfinite(p.x)&&std::isfinite(p.y)&&std::isfinite(p.z)&&std::abs(p.x)<1000&&std::abs(p.y)<1000&&std::abs(p.z)<1000;}
++inline bool positive(float x,float bound){return std::isfinite(x)&&x>0&&x<=bound;}
++inline uint64_t bit(unsigned i){return uint64_t(1)<<i;}
++// IDs identify fictional game material roles. They are not stock optical page IDs.
++struct TexMatRole {uint32_t id;const char* name;float wearFactor; V debugTint;};
++inline constexpr TexMatRole roleTable[]={{10001,"test-module-rigid",1.f,{120,167,190}},{10002,"test-module-compliant",.8f,{230,164,86}},{10003,"test-module-finish",1.2f,{181,207,126}}};
++inline const TexMatRole* role(uint32_t id){for(auto &r:roleTable)if(r.id==id)return &r;return nullptr;}
++inline bool roleKnown(uint32_t id){return role(id)!=nullptr;}
++// Explicit synthetic layer-interface wear response; not real N/mm data.
++// Collision response remains the existing native RUGID law, not an invented
++// second material impulse. Node mass/radius and every joint still required.
++inline float interfaceWear(uint32_t child,uint32_t parent){return .5f*(role(child)->wearFactor+role(parent)->wearFactor);}
++
++struct Node {
++ uint32_t id,role,level;V rest;float massKg,radius,load;bool anchor;
++};
++struct Bond {
++ uint32_t id,child,parent;float share,capacity,wearPerSecond;
++};
++struct Definition {
++ std::vector<Node> nodes;std::vector<Bond> bonds;std::vector<Face3> staticFaces;
++ std::vector<unsigned> ascending,descending;uint64_t hash=0;
++ static void add(std::vector<uint8_t>&b,uint64_t q,unsigned width){for(unsigned i=0;i<width;i++)b.push_back(uint8_t(q>>(i*8)));}
++ static void scalar(std::vector<uint8_t>&b,float q){uint32_t u;memcpy(&u,&q,4);add(b,u,4);}
++ static void vec(std::vector<uint8_t>&b,V p){scalar(b,p.x);scalar(b,p.y);scalar(b,p.z);}
++ static uint64_t digest(const std::vector<uint8_t>&b,size_t end){uint64_t h=14695981039346656037ull;for(size_t i=0;i<end;i++){h^=b[i];h*=1099511628211ull;}return h;}
++ unsigned idx(uint32_t id)const{auto i=std::lower_bound(nodes.begin(),nodes.end(),id,[](auto&n,auto id){return n.id<id;});return i==nodes.end()||i->id!=id?unsigned(nodes.size()):unsigned(i-nodes.begin());}
++ bool validate(){
++   if(nodes.empty()||nodes.size()>maxNodes||bonds.size()>maxBonds||staticFaces.size()>maxFaces)return false;
++   std::sort(nodes.begin(),nodes.end(),[](auto a,auto b){return a.id<b.id;});
++   std::sort(bonds.begin(),bonds.end(),[](auto a,auto b){return a.id<b.id;});
++   std::vector<uint8_t>wire;for(auto r:roleTable){add(wire,r.id,4);scalar(wire,r.wearFactor);}add(wire,nodes.size(),4);add(wire,bonds.size(),4);add(wire,staticFaces.size(),4);
++   uint32_t last=0;
++   for(auto n:nodes){
++     if(!n.id||n.id<=last||!roleKnown(n.role)||!finite(n.rest)||!positive(n.massKg,1000)||n.massKg<.001f||!positive(n.radius,2)||n.radius<.01f||!positive(n.load,100)||n.level>=maxNodes||(n.anchor!=(n.level==0)))return false;
++     last=n.id;add(wire,n.id,4);add(wire,n.role,4);add(wire,n.level,4);vec(wire,n.rest);scalar(wire,n.massKg);scalar(wire,n.radius);scalar(wire,n.load);add(wire,n.anchor,1);
++   }
++   last=0;std::vector<std::pair<uint32_t,uint32_t>> pairs;
++   for(auto e:bonds){
++     auto c=idx(e.child),p=idx(e.parent);
++     if(!e.id||e.id<=last||c==nodes.size()||p==nodes.size()||nodes[c].anchor||nodes[c].level<=nodes[p].level||!positive(e.share,100)||!positive(e.capacity,1000)||!positive(e.wearPerSecond,100))return false;
++     auto pair=std::pair<uint32_t,uint32_t>{e.child,e.parent};if(std::find(pairs.begin(),pairs.end(),pair)!=pairs.end())return false;pairs.push_back(pair);
++     last=e.id;add(wire,e.id,4);add(wire,e.child,4);add(wire,e.parent,4);scalar(wire,e.share);scalar(wire,e.capacity);scalar(wire,e.wearPerSecond);
++   }
++   for(auto &f:staticFaces){
++     if(!finite(f.a)||!finite(f.b)||!finite(f.c)||cross(f.b-f.a,f.c-f.a).dot(cross(f.b-f.a,f.c-f.a))<1.e-11f)return false;
++     f.lo=low3(f.a,low3(f.b,f.c));f.hi=high3(f.a,high3(f.b,f.c));vec(wire,f.a);vec(wire,f.b);vec(wire,f.c);
++   }
++   ascending.resize(nodes.size());std::iota(ascending.begin(),ascending.end(),0);
++   std::sort(ascending.begin(),ascending.end(),[&](auto a,auto b){return std::tie(nodes[a].level,nodes[a].id)<std::tie(nodes[b].level,nodes[b].id);});
++   descending=ascending;std::reverse(descending.begin(),descending.end());
++   uint64_t reachable=0;for(auto i:ascending){if(nodes[i].anchor)reachable|=bit(i);else for(auto e:bonds)if(e.child==nodes[i].id&&(reachable&bit(idx(e.parent))))reachable|=bit(i);}
++   const uint64_t all=nodes.size()==64?~uint64_t(0):bit(nodes.size())-1;
++   if(reachable!=all)return false;hash=digest(wire,wire.size());return true;
++ }
++};
++struct Island {uint64_t mask=0;uint32_t id=0;V offset{},velocity{};};
++struct State {uint64_t tick=0;std::vector<float>damage;std::vector<Island>islands;};
++struct Stats {
++ unsigned rooted=0,detached=0,broken=0,staticHits=0,pairHits=0,nativeContacts=0,nativePairImpulses=0,sweeps=0,pairTOIs=0,iterations=0;
++ double rootedOwnLoad=0,anchorReaction=0,loadResidual=0,massKg=0,detachedMassKg=0,maxSeparationError=0,pairMomentumResidual=0,pairEnergyIncrease=0;
++ std::array<double,maxBonds> transfer{};
++};
++class World {
++ Definition d;State s;
++ uint64_t allMask()const{return d.nodes.size()==64?~uint64_t(0):bit(d.nodes.size())-1;}
++ uint64_t reachable(const State&x)const{
++   uint64_t m=0;for(auto i:d.ascending){
++     if(d.nodes[i].anchor){m|=bit(i);continue;}
++     for(unsigned j=0;j<d.bonds.size();j++){auto &e=d.bonds[j];if(e.child==d.nodes[i].id&&x.damage[j]<1&&(m&bit(d.idx(e.parent)))){m|=bit(i);break;}}
++   }return m;
++ }
++ std::vector<uint64_t> groups(const State&x,uint64_t disconnected)const{
++   std::vector<uint64_t> out;while(disconnected){
++     uint64_t g=disconnected&(~disconnected+1),old;
++     do{old=g;for(unsigned j=0;j<d.bonds.size();j++)if(x.damage[j]<1){auto e=d.bonds[j];uint64_t a=bit(d.idx(e.child)),b=bit(d.idx(e.parent));if((disconnected&a)&&(disconnected&b)&&(g&(a|b)))g|=a|b;}}while(g!=old);
++     out.push_back(g);disconnected&=~g;
++   }return out;
++ }
++ float islandMass(uint64_t mask)const{double m=0;for(unsigned i=0;i<d.nodes.size();i++)if(mask&bit(i))m+=d.nodes[i].massKg;return float(m);}
++ uint32_t firstID(uint64_t mask)const{for(unsigned i=0;i<d.nodes.size();i++)if(mask&bit(i))return d.nodes[i].id;return 0;}
++ V nodeCentre(const Island&is,unsigned k)const{return d.nodes[k].rest+is.offset;}
++ // Topological load flow: fixed roots only; detached island bonds retain
++ // relative cohesion but no longer carry static support reactions.
++ Stats flow(const State&x,const std::vector<float>&external)const{
++   Stats st;auto m=reachable(x);std::array<double,maxNodes> demand{};
++   for(unsigned i=0;i<d.nodes.size();i++){
++     auto n=d.nodes[i];st.massKg+=n.massKg;
++     if(m&bit(i)){st.rooted++;demand[i]=double(n.load)+external[i];st.rootedOwnLoad+=demand[i];}
++     else{st.detached++;st.detachedMassKg+=n.massKg;}
++   }
++   for(unsigned i:d.descending){
++     if(!(m&bit(i)))continue;if(d.nodes[i].anchor){st.anchorReaction+=demand[i];continue;}
++     double denom=0;
++     for(unsigned j=0;j<d.bonds.size();j++){auto e=d.bonds[j];if(e.child==d.nodes[i].id&&x.damage[j]<1&&(m&bit(d.idx(e.parent))))denom+=e.share;}
++     if(denom<=0)throw std::logic_error("rooted node missing support");
++     for(unsigned j=0;j<d.bonds.size();j++){auto e=d.bonds[j];if(e.child==d.nodes[i].id&&x.damage[j]<1&&(m&bit(d.idx(e.parent)))){
++        const double q=demand[i]*e.share/denom;st.transfer[j]=q;demand[d.idx(e.parent)]+=q;
++     }}
++   }
++   st.loadResidual=std::abs(st.anchorReaction-st.rootedOwnLoad);for(float f:x.damage)st.broken+=f>=1;
++   return st;
++ }
++ bool synchronizeIslands(State&x)const{
++   uint64_t m=reachable(x);auto parts=groups(x,allMask()&~m);
++   // Released groups cannot reattach; the graph only progresses monotonically.
++   for(auto old:x.islands)if(std::find(parts.begin(),parts.end(),old.mask)==parts.end())return false;
++   std::vector<Island> next;for(auto g:parts){auto old=std::find_if(x.islands.begin(),x.islands.end(),[&](auto a){return a.mask==g;});
++     if(old!=x.islands.end())next.push_back(*old);else next.push_back({g,firstID(g),{},{}});
++   }x.islands=std::move(next);return true;
++ }
++ struct Hit{float t=2;int kind=0,a=-1,b=-1,na=-1,nb=-1,face=-1;V normal{};};
++ bool collisions(State &x,Stats &st)const{
++   // Translation-only rigid island: per-member true authored spherical support,
++   // generic bench triangle contacts and relative native sphere CCD. No real venue geometry.
++   for(auto &a:x.islands)a.velocity.y-=9.80665f*dtFixed;
++   float remain=dtFixed;
++   for(unsigned pass=0;remain>1.e-7f&&pass<256;pass++){
++     ++st.iterations;
++     Hit hit;
++     for(unsigned a=0;a<x.islands.size();a++){
++       auto &A=x.islands[a];
++       for(unsigned i=0;i<d.nodes.size();i++)if(A.mask&bit(i)){
++         V p=nodeCentre(A,i),q=p+A.velocity*remain;float r=d.nodes[i].radius;
++         for(unsigned f=0;f<d.staticFaces.size();f++){
++           float t,depth;V n{};++st.sweeps;
++           if(d.staticFaces[f].sweep(p,q,r,t,n,depth)&&t<hit.t&&n.dot(A.velocity)<-.0001f)hit={t,1,int(a),-1,int(i),-1,int(f),n};
++         }
++         for(unsigned b=a+1;b<x.islands.size();b++){
++           auto &B=x.islands[b];
++           for(unsigned j=0;j<d.nodes.size();j++)if(B.mask&bit(j)){
++             V p0=p-nodeCentre(B,j),p1=p0+(A.velocity-B.velocity)*remain,n{};++st.pairTOIs;
++             float t=teef_rugid_pair_toi(p0,p1,r,d.nodes[j].radius,&n);
++             if(t<=1&&t<hit.t&&n.dot(A.velocity-B.velocity)<-.0001f)hit={t,2,int(a),int(b),int(i),int(j),-1,n};
++           }
++         }
++       }
++     }
++     if(!hit.kind){for(auto&a:x.islands)a.offset=a.offset+a.velocity*remain;remain=0;break;}
++     float elapsed=std::clamp(hit.t,0.f,1.f)*remain;
++     for(auto&a:x.islands)a.offset=a.offset+a.velocity*elapsed;
++     auto&A=x.islands[hit.a];V n=hit.normal.normal();if(n.dot(n)<.9f)return false;
++     if(hit.kind==1){
++       ++st.staticHits;
++       auto &F=d.staticFaces[hit.face];auto p=nodeCentre(A,hit.na),closest=F.closest(p);auto radius=d.nodes[hit.na].radius;
++       // Let the actual native tangent-plane contact determine response. Feed
++       // a small crossing witness at the actual swept contact plane;
++       // the original Face3 TOI, not the witness, owns position.
++       Body body{};body.massKg=islandMass(A.mask);body.p=closest+n*(radius-.002f);body.v=A.velocity;
++       V start=closest+n*(radius+.002f);
++       float prior=body.v.dot(n);
++       if(!contact(&body,start,closest,n,radius))return false;
++       ++st.nativeContacts;
++       // Stable resting threshold: suppress restitution only for already very
++       // slow contact; never amplify the native response.
++       A.velocity=body.v;if(prior>-.22f)A.velocity=A.velocity-n*A.velocity.dot(n);
++       const float distance=(p-closest).dot(n);A.offset=A.offset+n*(std::max(0.f,radius-distance)+separationSlop);
++     }else{
++       ++st.pairHits;auto&B=x.islands[hit.b];float ma=islandMass(A.mask),mb=islandMass(B.mask);
++       V before=A.velocity*ma+B.velocity*mb;double energy=.5*ma*A.velocity.dot(A.velocity)+.5*mb*B.velocity.dot(B.velocity);
++       V j{};float jn=teef_rugid_pair_response(n,A.velocity-B.velocity,ma,mb,&j);if(jn<=0||!finite(j))return false;
++       ++st.nativePairImpulses;A.velocity=A.velocity+j/ma;B.velocity=B.velocity-j/mb;
++       auto after=A.velocity*ma+B.velocity*mb;double e2=.5*ma*A.velocity.dot(A.velocity)+.5*mb*B.velocity.dot(B.velocity);
++       st.pairMomentumResidual=std::max(st.pairMomentumResidual,double((before-after).length()));st.pairEnergyIncrease=std::max(st.pairEnergyIncrease,e2-energy);
++       V delta=nodeCentre(A,hit.na)-nodeCentre(B,hit.nb);float gap=d.nodes[hit.na].radius+d.nodes[hit.nb].radius-delta.dot(n);
++       float w=(1.f/ma)/(1.f/ma+1.f/mb);const float correction=std::max(0.f,gap)+separationSlop;
++       A.offset=A.offset+n*(correction*w);B.offset=B.offset-n*(correction*(1.f-w));
++     }
++     remain-=elapsed;
++   }
++   if(remain>1.e-7f)return false;
++   // Postcondition: reject unreconciled intersections, rather than teleporting.
++   for(unsigned a=0;a<x.islands.size();a++){
++     auto&A=x.islands[a];if(!finite(A.offset)||!finite(A.velocity))return false;
++     for(unsigned i=0;i<d.nodes.size();i++)if(A.mask&bit(i)){
++       V p=nodeCentre(A,i);float r=d.nodes[i].radius;
++       for(auto&f:d.staticFaces)if(f.near(p,p,r)){float pen=r-(p-f.closest(p)).length();st.maxSeparationError=std::max(st.maxSeparationError,double(std::max(0.f,pen)));}
++       for(unsigned b=a+1;b<x.islands.size();b++)for(unsigned j=0;j<d.nodes.size();j++)if(x.islands[b].mask&bit(j)){
++         float pen=r+d.nodes[j].radius-(p-nodeCentre(x.islands[b],j)).length();st.maxSeparationError=std::max(st.maxSeparationError,double(std::max(0.f,pen)));
++       }
++     }
++   }
++   return st.maxSeparationError<.001;
++ }
++public:
++ explicit World(Definition source):d(std::move(source)){if(!d.validate())throw std::invalid_argument("invalid fictional support metadata");s.damage.assign(d.bonds.size(),0);}
++ const Definition&definition()const{return d;}
++ const State&state()const{return s;}
++ V position(uint32_t id)const{unsigned i=d.idx(id);if(i==d.nodes.size())throw std::out_of_range("node");for(auto is:s.islands)if(is.mask&bit(i))return nodeCentre(is,i);return d.nodes[i].rest;}
++ // Inputs are authored fictional support scores, not real loads or attack events.
++ bool tick(const std::vector<float>&external,Stats &out) {
++   if(external.size()!=d.nodes.size()||s.tick==std::numeric_limits<uint64_t>::max())return false;
++   for(auto v:external)if(!std::isfinite(v)||v<0||v>100)return false;
++   State next=s;auto old=flow(next,external);
++   for(unsigned j=0;j<d.bonds.size();j++)if(next.damage[j]<1){
++     auto e=d.bonds[j];double excess=std::max(0.,old.transfer[j]/e.capacity-1.);
++     next.damage[j]=std::min(1.f,float(next.damage[j]+excess*e.wearPerSecond*interfaceWear(d.nodes[d.idx(e.child)].role,d.nodes[d.idx(e.parent)].role)*dtFixed));
++   }
++   if(!synchronizeIslands(next))return false;
++   Stats stats=flow(next,external);
++   if(stats.loadResidual>1e-8||!collisions(next,stats))return false;
++   next.tick++;s=std::move(next);out=stats;return true;
++ }
++ bool impulse(uint32_t islandID,V j){
++   if(!finite(j))return false;for(auto&g:s.islands)if(g.id==islandID){V v=g.velocity+j/islandMass(g.mask);if(!finite(v)||v.length()>30)return false;g.velocity=v;return true;}return false;
++ }
++ std::vector<uint8_t> snapshot()const{
++   using D=Definition;std::vector<uint8_t>b{'R','S','G','1'};D::add(b,d.hash,8);D::add(b,s.tick,8);
++   unsigned count=0;for(auto x:s.damage)count+=x>0;D::add(b,count,2);D::add(b,s.islands.size(),2);
++   for(unsigned i=0;i<s.damage.size();i++)if(s.damage[i]>0){D::add(b,d.bonds[i].id,4);D::scalar(b,s.damage[i]);}
++   for(auto i:s.islands){D::add(b,i.id,4);D::add(b,i.mask,8);D::vec(b,i.offset);D::vec(b,i.velocity);}
++   D::add(b,D::digest(b,b.size()),8);return b;
++ }
++ bool restore(const std::vector<uint8_t>&b){
++   using D=Definition;if(b.size()<32||b.size()>32+maxBonds*8+maxNodes*36||memcmp(b.data(),"RSG1",4))return false;
++   size_t q=4;auto read=[&](unsigned w,uint64_t&v){if(q>b.size()||w>b.size()-q)return false;v=0;for(unsigned i=0;i<w;i++)v|=uint64_t(b[q++])<<(8*i);return true;};
++   uint64_t tag,tick,nb,ng;if(!read(8,tag)||tag!=d.hash||!read(8,tick)||!read(2,nb)||!read(2,ng)||nb>d.bonds.size()||ng>d.nodes.size()||b.size()!=32+nb*8+ng*36)return false;
++   auto f32=[&](float&x){uint64_t z;if(!read(4,z))return false;uint32_t u=z;memcpy(&x,&u,4);return std::isfinite(x);};
++   auto vec=[&](V&x){return f32(x.x)&&f32(x.y)&&f32(x.z)&&finite(x);};
++   State next;next.tick=tick;next.damage.assign(d.bonds.size(),0);uint32_t last=0;
++   for(unsigned i=0;i<nb;i++){uint64_t id;float x;if(!read(4,id)||id<=last||!f32(x)||x<=0||x>1)return false;auto it=std::lower_bound(d.bonds.begin(),d.bonds.end(),id,[](auto e,auto k){return e.id<k;});if(it==d.bonds.end()||it->id!=id)return false;next.damage[it-d.bonds.begin()]=x;last=id;}
++   last=0;uint64_t used=0;for(unsigned i=0;i<ng;i++){uint64_t id,mask;Island g{};if(!read(4,id)||!read(8,mask)||!mask||id<=last||(mask&~allMask())||(mask&used)||firstID(mask)!=id||!vec(g.offset)||!vec(g.velocity)||g.velocity.length()>100)return false;g.id=uint32_t(id);g.mask=mask;used|=mask;last=id;next.islands.push_back(g);}
++   uint64_t check;if(!read(8,check)||q!=b.size()||check!=D::digest(b,b.size()-8))return false;
++   auto expected=groups(next,allMask()&~reachable(next));std::vector<uint64_t> got;for(auto i:next.islands)got.push_back(i.mask);if(expected!=got)return false;
++   // Serialized states must be in physical domain and geometrically admissible.
++   for(unsigned a=0;a<next.islands.size();a++)for(unsigned i=0;i<d.nodes.size();i++)if(next.islands[a].mask&bit(i)){
++     V p=nodeCentre(next.islands[a],i);float r=d.nodes[i].radius;
++     for(auto&f:d.staticFaces)if(f.near(p,p,r)&&r-(p-f.closest(p)).length()>.001f)return false;
++     for(unsigned j=a+1;j<next.islands.size();j++)for(unsigned k=0;k<d.nodes.size();k++)if(next.islands[j].mask&bit(k))
++       if(r+d.nodes[k].radius-(p-nodeCentre(next.islands[j],k)).length()>.001f)return false;
++   }
++   s=std::move(next);return true;
++ }
++};
++}

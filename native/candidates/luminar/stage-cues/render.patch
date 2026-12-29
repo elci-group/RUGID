@@ -1,0 +1,73 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -25,7 +25,7 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
+-struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
++struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};bool festivalEmitter=false;};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+ #include "east_london.hpp"
+@@ -62,7 +62,7 @@
+    float above=max(0.f,p.y-bil(routeGround));float height=clamp(1.f-above/8.f);
+    return bil(routeLightMap)*(edge/255.f)*height*(.42f+.58f*max(0.f,n.y));
+  }
+- bool routeMode=false;std::vector<unsigned> routeAdmitted; bool southMode=false,hackneyMode=false,highburyDay=false,brixtonMode=false,brixtonTransport=false;std::vector<uint8_t> brixtonEmission;
++ int festivalMode=0;std::vector<uint8_t> festivalMask;bool routeMode=false;std::vector<unsigned> routeAdmitted; bool southMode=false,hackneyMode=false,highburyDay=false,brixtonMode=false,brixtonTransport=false;std::vector<uint8_t> brixtonEmission;
+  void brixtonBloom(){if(!brixtonTransport||brixtonEmission.empty())return;
+  // Optical glare generated only from depth-tested fixture pixels in this engine frame.
+  // Source lighting itself is already evaluated in the material raster, before this lens stage.
+@@ -405,25 +405,25 @@
+  Point project(Point a)const{
+     float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+  }
+- void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal){
++ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,bool festivalEmitter=false){
+    if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+    if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+    int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+-   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal});
++   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,festivalEmitter});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+- void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0){
++ void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,bool festivalEmitter=false){
+    const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+-   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal);return;}
++   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,festivalEmitter);return;}
+    if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+    Point v[3]={a,b,c},clip[5];int n=0;
+    for(int k=0;k<3;k++){
+     Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+     if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+    }
+-   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal);
++   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,festivalEmitter);
+  }
+  void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+@@ -582,7 +582,21 @@
+          const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
+          const float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));
+          int role=t.tex-DIESEL_FIRST;
++         V emission=rgb0;
+          if(texmatActive())rgb0=finishDieselTexmat(rgb0,t.material,66+role,u,v,footprint,lo/lines);
++         if(festivalMode>0){
++           if(!festivalMask.empty())festivalMask[i]=t.festivalEmitter?1:0;
++           if(t.festivalEmitter){ // source colour, never modulated by incident light
++             rgb0=emission*1.15f;
++           }else{
++             V direct{};if(festivalMode>1&&brixtonField.valid(world))direct=brixtonField.sample(world,t.normal,true);
++             if(direct.span()>.015f)++brixtonLit[lo/lines];
++             // Separate receiver reflectance and incident energy in linear proxy units.
++             auto shade=[](float albedo,float incident){float l=powf(clamp(albedo/255.f),2.2f)*max(0.f,incident);return 255.f*powf(l/(1.f+l),1.f/2.2f);};
++             V E=V{.055f,.067f,.095f}+direct*2.8f;
++             rgb0={shade(rgb0.x,E.x),shade(rgb0.y,E.y),shade(rgb0.z,E.z)};
++           }
++         }
+          image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;
+        }
+        if(teef_human::surface(t.tex)){float tu=(l.u+du*f)*depthM,tv=(l.v+dv*f)*depthM;U sample=teef_human::sample(t.tex,tu,tv);if((sample>>24)<102)continue;rgb0=mul(rgb0,pix(sample))*(1.f/255.f);}

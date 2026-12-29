@@ -1,0 +1,70 @@
+--- DLT07/luminar-view.hpp
++++ DLT08/luminar-view.hpp
+@@ -19,17 +19,38 @@
+  const std::vector<Panel> panels_;
+  struct Aperture {Beam beam;Dir axis;double cosAngle;RGB radiance;};
+  std::vector<Aperture> apertures_;
+- std::vector<std::vector<RGB>> incident_,reverse_; bool sided_=false; // exact node irradiance / pi, combined once
++ // Per-panel-side node store; unlit sides remain empty. For partially lit
++ // sides, keep a 64-node rank mask only if its exact packed cost is lower.
++ struct Nodes {
++  std::vector<RGB> dense,values;
++  std::vector<uint64_t> mask;
++  std::vector<uint32_t> base;
++  static unsigned pop64(uint64_t x){return pop16(uint32_t(x)&65535u)+pop16(uint32_t(x>>16)&65535u)+pop16(uint32_t(x>>32)&65535u)+pop16(uint32_t(x>>48)&65535u);}
++  RGB get(size_t k)const{if(!mask.empty()){uint64_t m=mask[k/64],bit=uint64_t(1)<<(k%64);return (m&bit)?values[base[k/64]+pop64(m&(bit-1))]:RGB{};}return dense.empty()?RGB{}:dense[k];}
++  void pack(){
++   if(dense.empty())return;const size_t blocks=(dense.size()+63)/64;
++   std::vector<uint64_t> m(blocks);std::vector<uint32_t> b(blocks+1);
++   for(size_t i=0;i<dense.size();++i)if(dense[i].peak()>0)m[i/64]|=uint64_t(1)<<(i%64);
++   for(size_t i=0;i<blocks;++i)b[i+1]=b[i]+pop64(m[i]);
++   if(m.capacity()*8+b.capacity()*4+size_t(b.back())*sizeof(RGB)>=dense.size()*sizeof(RGB)){std::vector<RGB>(dense).swap(dense);return;}
++   values.reserve(b.back());for(auto&x:dense)if(x.peak()>0)values.push_back(x);
++   mask=std::move(m);base=std::move(b);std::vector<RGB>().swap(dense);
++  }
++  size_t bytes()const{return dense.size()*sizeof(RGB)+values.capacity()*sizeof(RGB)+mask.capacity()*8+base.capacity()*4;}
++  size_t allocatedBytes()const{return dense.capacity()*sizeof(RGB)+values.capacity()*sizeof(RGB)+mask.capacity()*8+base.capacity()*4;}
++  bool packed()const{return !mask.empty();}
++ };
++ std::vector<Nodes> incident_,reverse_; bool sided_=false; // exact node irradiance / pi, combined once
+  Config cfg_;
+  double cap_=0;
+  static constexpr double PI=3.14159265358979323846;
+  static uint32_t mix(uint32_t x){x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;return x^(x>>16);}
+  static double rand01(uint32_t x){return (mix(x)+.5)/4294967296.;}
+  RGB node(unsigned p,double u,double v,unsigned side) const{
+-  const auto& data=(sided_&&side?reverse_:incident_)[p];if(data.empty())return {};
++  const auto& data=(sided_&&side?reverse_:incident_)[p];
+   unsigned N=panels_[p].grid;double U=std::clamp(u,0.,1.)*N,V=std::clamp(v,0.,1.)*N;
+   unsigned x=std::min(N-1,unsigned(U)),y=std::min(N-1,unsigned(V));U-=x;V-=y;
+-  RGB out{};for(unsigned i=0;i<2;++i)for(unsigned j=0;j<2;++j)out=out+data[(y+j)*(N+1)+x+i]*((i?U:1-U)*(j?V:1-V));return out;
++  RGB out{};for(unsigned i=0;i<2;++i)for(unsigned j=0;j<2;++j)out=out+data.get((y+j)*(N+1)+x+i)*((i?U:1-U)*(j?V:1-V));return out;
+  }
+  Dir roughDir(Dir d,Dir n,double rough,unsigned k,unsigned N) const{
+   Dir a,b;unit(cross(d,std::abs(d.y)<.8?Dir{0,1,0}:Dir{1,0,0}),a);b=cross(d,a);
+@@ -105,19 +126,21 @@
+   sided_=f.sidedIncident(g);
+   // Keep old scalar field and exact sum order when disabled. For enabled sided fields,
+   // represent entirely unlit panel sides as empty vectors (zero-radiance terminals).
+-  auto readSide=[&](unsigned i,unsigned N,unsigned side,std::vector<RGB>& data){
++  auto readSide=[&](unsigned i,unsigned N,unsigned side,Nodes& data){
+    bool any=false;for(unsigned y=0;y<=N;y++)for(unsigned x=0;x<=N;x++){
+     RGB E{};for(unsigned b=0;b<8;b++)E=E+(sided_?f.irradianceSide(i,x,y,b,side,g):f.irradiance(i,x,y,b,g));
+     for(unsigned c=0;c<3;c++){if(E[c]<-1e-8)throw std::logic_error("negative incident");E[c]=std::max(0.,E[c])/PI;}
+-    if(!valid(E,1e12))throw std::logic_error("incident field");data.push_back(E);cap_=std::max(cap_,E.peak());any|=E.peak()>0;
++    if(!valid(E,1e12))throw std::logic_error("incident field");data.dense.push_back(E);cap_=std::max(cap_,E.peak());any|=E.peak()>0;
+    }
+-   if(sided_&&!any)std::vector<RGB>().swap(data);
++   if(sided_&&!any)std::vector<RGB>().swap(data.dense);else if(f.sparseIncident(g))data.pack();
+   };
+   for(unsigned i=0;i<panels_.size();++i){unsigned N=panels_[i].grid;incident_.emplace_back();readSide(i,N,0,incident_.back());if(sided_){reverse_.emplace_back();readSide(i,N,1,reverse_.back());}}
+ 
+  }
+  double bound()const{return cap_;}
+- size_t incidentBytes()const{size_t n=0;for(auto&a:incident_)n+=a.size()*sizeof(RGB);for(auto&a:reverse_)n+=a.size()*sizeof(RGB);return n;}
++ size_t incidentAllocatedBytes()const{size_t n=incident_.capacity()*sizeof(Nodes)+reverse_.capacity()*sizeof(Nodes);for(auto&a:incident_)n+=a.allocatedBytes();for(auto&a:reverse_)n+=a.allocatedBytes();return n;}
++ size_t packedSides()const{size_t n=0;for(auto&a:incident_)n+=a.packed();for(auto&a:reverse_)n+=a.packed();return n;}
++ size_t incidentBytes()const{size_t n=0;for(auto&a:incident_)n+=a.bytes();for(auto&a:reverse_)n+=a.bytes();return n;}
+  RGB trace(Dir origin,Dir direction,Stats&s,unsigned medium=0)const{Dir d;if(!finite(origin)||!finite(direction)||!unit(direction,d))throw std::invalid_argument("camera");s={};return ray(origin,d,medium,0,{1,1,1},s);}
+  // Frame already selected primary geometry by raster depth. Preserve its coverage and
+  // traverse the exact same remaining geometric panels, rather than screen-space lookup.

@@ -1,0 +1,102 @@
+diff --git a/src/physics/collision.rs b/src/physics/collision.rs
+index 271d72d..d800ca0 100644
+--- a/src/physics/collision.rs
++++ b/src/physics/collision.rs
+@@ -149,3 +149,79 @@ mod tests {
+         assert!(result.is_none());
+     }
+ }
++
++/// First contact of a swept sphere with an explicitly positioned static sphere,
++/// returning the time as a fraction of the segment in [0, 1]. Starts in contact
++/// return zero, including stationary or separating overlap. No impulses/bounce
++/// are generated. F64 intermediates keep ordinary scene coordinates robust.
++pub fn swept_sphere_static_sphere_time(
++    start: Point3D,
++    end: Point3D,
++    moving_radius_m: f32,
++    static_center: Point3D,
++    static_radius_m: f32,
++) -> Option<f32> {
++    if !moving_radius_m.is_finite()
++        || !static_radius_m.is_finite()
++        || moving_radius_m <= 0.0
++        || static_radius_m <= 0.0
++    {
++        return None;
++    }
++    let v = [
++        end.x as f64 - start.x as f64,
++        end.y as f64 - start.y as f64,
++        end.z as f64 - start.z as f64,
++    ];
++    let d = [
++        start.x as f64 - static_center.x as f64,
++        start.y as f64 - static_center.y as f64,
++        start.z as f64 - static_center.z as f64,
++    ];
++    let r = moving_radius_m as f64 + static_radius_m as f64;
++    let dot = |x: [f64; 3], y: [f64; 3]| x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
++    let c = dot(d, d) - r * r;
++    let a = dot(v, v);
++    let b = dot(d, v);
++    if !(c.is_finite() && a.is_finite() && b.is_finite()) {
++        return None;
++    }
++    if c <= 0.0 {
++        return Some(0.0);
++    }
++    if a == 0.0 || b >= 0.0 {
++        return None;
++    }
++    let discriminant = b * b - a * c;
++    if discriminant < 0.0 {
++        return None;
++    }
++    // Stable entry root, avoiding subtraction of similarly large numbers.
++    let t = c / (-b + discriminant.sqrt());
++    (t <= 1.0).then_some(t as f32)
++}
++
++#[cfg(test)]
++mod sphere_tests {
++    use super::*;
++    #[test]
++    fn finds_fast_sweep_even_when_both_endpoints_are_far_away() {
++        let hit = swept_sphere_static_sphere_time(
++            Point3D::new(-10.0, 0.0, 0.0),
++            Point3D::new(10.0, 0.0, 0.0),
++            0.25,
++            Point3D::zero(),
++            0.25,
++        );
++        assert_eq!(hit, Some(0.475));
++    }
++    #[test]
++    fn overlap_miss_and_bad_input() {
++        let zero = Point3D::zero();
++        let away = Point3D::new(2.0, 0.0, 0.0);
++        assert_eq!(swept_sphere_static_sphere_time(zero, zero, 0.1, zero, 0.2), Some(0.0));
++        assert_eq!(swept_sphere_static_sphere_time(away, away, 0.1, zero, 0.2), None);
++        assert_eq!(swept_sphere_static_sphere_time(away, zero, 0.0, zero, 0.2), None);
++        assert_eq!(swept_sphere_static_sphere_time(away, Point3D::new(f32::NAN, 0.0, 0.0), 0.1, zero, 0.2), None);
++    }
++}
+diff --git a/src/physics/mod.rs b/src/physics/mod.rs
+index ce24303..2ec846c 100644
+--- a/src/physics/mod.rs
++++ b/src/physics/mod.rs
+@@ -19,6 +19,7 @@ pub mod reflector;
+ pub mod relativity;
+ pub mod shadows;
+ pub mod spacetime;
++pub mod surface_contact;
+ pub mod system;
+ pub mod tessellator;
+ pub mod thermodynamics;
+@@ -41,3 +42,5 @@ pub use system::PhysicsSystem;
+ pub use tessellator::{TessellatedTriangle, TessellationConfig, Tessellator};
+ pub use thermodynamics::{HeatSource, PhaseState, Thermodynamics, ThermodynamicsSystem};
+ pub use wind::{WindConfig, WindSystem};
++
++pub mod flexible_turf;

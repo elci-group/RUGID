@@ -1,0 +1,99 @@
+--- /tmp/foliage-v6/0/native-grove.cpp	2026-12-26 13:57:42.000000000 +0000
++++ /tmp/foliage-local-emitter-v10/native-grove.cpp	2026-12-27 07:58:33.015841982 +0000
+@@ -23,7 +23,7 @@
+ struct Stat{uint64_t evaluated=0,coarseRejected=0,groupsTested=0,groupsRejected=0;uint64_t compoundLeaves=0,compoundLeaflets=0,compoundLamina=0,compoundStem=0;float compoundAttach=0;uint64_t resident=0,active=0,inside=0,culled=0,low=0,mid=0,high=0,pointWrites=0,leafTri=0,woodTri=0,submitted=0,flushes=0,woodyPaths=0,woodCull=0,woodRibbon=0,pixels=0,tex=0,leafColour=0,leafTransmission=0;size_t scratch=0;};
+ struct Stream{
+  struct Stem{C::CubicBranch b;uint16_t ti,ordinal;float arc;};std::vector<Stem> stemCache;
+- Frame &f;Stat k;std::vector<float> substrateDepth;const V sun={-45,85,110};uint32_t tick=0;
++ Frame &f;Stat k;std::vector<teef_luminar::Projection> localLights;std::vector<float> substrateDepth;const V sun={-45,85,110};uint32_t tick=0;
+  struct Group {size_t begin,end;uint64_t active;V lo,hi;};
+  std::vector<Group> groups;const State* carrier=nullptr;bool groupCull=false;
+  uint64_t generation=0,fieldGeneration=0,fieldHash=0,fieldBuilds=0;uint32_t fieldTick=UINT32_MAX;
+@@ -40,7 +40,7 @@
+  std::vector<WoodInvariant> woodInvariant;
+  uint64_t woodVersion=0,cacheWoodVersion=UINT64_MAX,cacheGeneration=0,fieldResets=0;
+  double invariantMs=0,quantMs=0,prefixMs=0,hashMs=0,woodMs=0,leafMs=0,rasterMs=0,groundMs=0;
+- uint64_t cacheBytes()const{return inc.bytes(f.opticalField)+leafInvariant.capacity()*sizeof(LeafInvariant)+woodInvariant.capacity()*sizeof(WoodInvariant)+evalBuffer.capacity()*sizeof(LeafEval)+quantBuffer.capacity()*sizeof(IncrementalField::QuantEval)+pose.capacity()*sizeof(Pose)+ribbon.capacity()*sizeof(Ribbon);}
++ uint64_t cacheBytes()const{return std::accumulate(f.localFields.begin(),f.localFields.end(),uint64_t(0),[](uint64_t a,const LocalCubeField& b){return a+b.bytes();})+inc.bytes(f.opticalField)+leafInvariant.capacity()*sizeof(LeafInvariant)+woodInvariant.capacity()*sizeof(WoodInvariant)+evalBuffer.capacity()*sizeof(LeafEval)+quantBuffer.capacity()*sizeof(IncrementalField::QuantEval)+pose.capacity()*sizeof(Pose)+ribbon.capacity()*sizeof(Ribbon);}
+  static void extend(V& lo,V& hi,V p,float r){lo={std::min(lo.x,p.x-r),std::min(lo.y,p.y-r),std::min(lo.z,p.z-r)};hi={std::max(hi.x,p.x+r),std::max(hi.y,p.y+r),std::max(hi.z,p.z+r)};}
+  void buildGroups(const State&s){
+   auto begin=std::chrono::steady_clock::now();groups.clear();carrier=&s;generation++;
+@@ -127,8 +127,36 @@
+   auto hstart=std::chrono::steady_clock::now();fieldHash=visibilityEarly?hashZeroSkip(sh):sh.hash();hashMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-hstart).count();
+   fieldGeneration=generation;fieldTick=tick;fieldBuilds++;fieldMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
+  }
++ void setLocalEmitters(const std::vector<teef_luminar::Projection>& lights){
++  if(lights.size()>2)throw std::length_error("local emitter limit");
++  for(const auto&p:lights)if(!LocalCubeField::finite(p.source)||!std::isfinite(p.radius)||p.radius<=0||p.radius>24||p.source.y<=.5f||p.source.y>18)throw std::range_error("local emitter domain");
++  localLights=lights;f.localEmitters=!lights.empty();std::vector<LocalCubeField>().swap(f.localFields);
++  inc=IncrementalField{};f.opticalField=OpticalField{};std::vector<LeafInvariant>().swap(leafInvariant);std::vector<WoodInvariant>().swap(woodInvariant);std::vector<LeafEval>().swap(evalBuffer);std::vector<IncrementalField::QuantEval>().swap(quantBuffer);
++  cacheGeneration=0;cacheWoodVersion=UINT64_MAX;fieldGeneration=0;fieldTick=UINT32_MAX;
++ }
++ void ensureLocalFields(){
++  if(fieldGeneration==generation&&fieldTick==tick&&!f.localFields.empty())return;
++  auto begin=std::chrono::steady_clock::now();const State&s=*carrier;
++  // Rebuild at exact source, state generation and motion tick. No camera-dependent states.
++  f.localFields.resize(localLights.size());for(size_t j=0;j<localLights.size();j++)f.localFields[j].init(localLights[j].source,localLights[j].radius);
++  for(auto&st:stemCache){auto&b=st.b;V anchor=vv(s.trees[st.ti].anchor),a=sway(anchor+vu(b.start_um),tick);unsigned N=std::max(2u,unsigned(std::ceil((vu(b.end_um)-vu(b.start_um)).length()/.28f)));
++   for(unsigned j=1;j<=N;j++){V c=sway(anchor+vu(C::point_um(b,j*65535/N)),tick),axis=(c-a).normal(),p=(a+c)*.5f;float L=(c-a).length(),r=C::radius_um(b,uint16_t((j-.5f)*65535/N))*1e-6f;
++    for(auto& field:f.localFields){field.guard(p,L*.5f+r);V ray=(field.source-p).normal();float A=2*r*L*sqrtf(std::max(0.f,1-sq(axis.dot(ray))));field.splat(p,A,5.f,false);}a=c;
++   }
++  }
++  if(reusePose)pose.resize(s.n());
++  for(size_t i=0;i<s.n();i++)if(s.flags[i]&1){
++   V p=sway(vv(s.pos(i)),tick);float yaw=2*pi*s.yaw[i]/65536.f,phase=2*pi*s.phase[i]/65536.f,pitch=(float(s.pitch[i])/65535.f-.5f)*pi;
++   float flutter=.014f*sinf(tick*.21f+phase);p.y+=flutter;p.x+=flutter*.45f;pitch+=.14f*sinf(tick*.14f+phase);
++   V a={cosf(yaw)*cosf(pitch),sinf(pitch),sinf(yaw)*cosf(pitch)},e=cross(a,Y).normal();if(e.dot(e)<.1f)e={1,0,0};V n=cross(e,a).normal();if(reusePose)pose[i]={p,a,e,n};
++   float sz=s.size[i]*.001f,shapeArea=sz*sz*silhouetteArea(s.trees[s.tree[i]].species,s.id[i]);
++   for(auto& field:f.localFields){field.guard(p,sz*1.1f);float area=shapeArea*std::abs(n.dot((field.source-p).normal()));field.splat(p,area,.83f,true);}
++  }
++  fieldHash=1469598103934665603ull;for(auto& field:f.localFields){field.finish();fieldHash=leaves::F(fieldHash,field.hash());}
++  fieldGeneration=generation;fieldTick=tick;fieldBuilds++;fieldMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
++ }
+  void ensureField(){
+-  fieldMs=0;if(!f.foliageOptics||!f.useLuminar)return;
++  fieldMs=0;if(f.localEmitters&&f.useLuminar){ensureLocalFields();return;}if(!f.foliageOptics||!f.useLuminar)return;
+   assert(carrier);if(fieldGeneration==generation&&fieldTick==tick)return;
+   if(incrementalMode){ensureIncremental();return;}
+   auto begin=std::chrono::steady_clock::now();const State&s=*carrier;V lo{1e30f,1e30f,1e30f},hi{-1e30f,-1e30f,-1e30f};uint64_t active=0;
+@@ -153,7 +181,7 @@
+  void tri(V a,V b,V c,float ua,float va,float ub,float vb,float uc,float vc,V tint,int tex,bool leaf){if(cross(b-a,c-a).length()<1e-10f)return;
+   auto p=[&](V v,float x,float y){return Point{f.camera(v),x,y,tint};};
+   f.tri(p(a,ua,va),p(b,ub,vb),p(c,uc,vc),tex,.03f);if(leaf)k.leafTri++;else k.woodTri++;bounded();}
+- void reset(V eye,V look,float focal,uint32_t t,bool on){f.eye=eye;f.forward=(look-eye).normal();f.right=f.forward.side().normal();f.up=cross(f.right,f.forward).normal();f.focus=f.width*focal;tick=t;f.t=t/60.f;f.wet=0;f.fogRamp=0;f.useLuminar=on;f.regionalLights.clear();f.regionalLights.push_back({sun,260.f});f.tris.clear();for(auto&b:f.bins)b.clear();f.texmatShaded.fill(0);f.leafColourSamples.fill(0);f.leafTransmissionSamples.fill(0);f.shadowQueries.fill(0);f.shadowAttenuated.fill(0);for(auto&w:f.wheelSamples)w.fill(0);f.image.assign(f.width*f.height,pack(V{166,195,215}));f.depth.assign(f.image.size(),0.f);k={};woodMs=leafMs=rasterMs=groundMs=0;ribbonHit=ribbonMiss=poseUsed=0;
++ void reset(V eye,V look,float focal,uint32_t t,bool on){f.eye=eye;f.forward=(look-eye).normal();f.right=f.forward.side().normal();f.up=cross(f.right,f.forward).normal();f.focus=f.width*focal;tick=t;f.t=t/60.f;f.wet=0;f.fogRamp=0;f.useLuminar=on;f.regionalLights.clear();if(f.localEmitters)f.regionalLights=localLights;else f.regionalLights.push_back({sun,260.f});f.tris.clear();for(auto&b:f.bins)b.clear();f.texmatShaded.fill(0);f.leafColourSamples.fill(0);f.leafTransmissionSamples.fill(0);f.shadowQueries.fill(0);f.shadowAttenuated.fill(0);for(auto&a:f.localQueries)a.fill(0);for(auto&a:f.localAttenuated)a.fill(0);for(auto&a:f.localUnsupported)a.fill(0);for(auto&w:f.wheelSamples)w.fill(0);f.image.assign(f.width*f.height,pack(f.localEmitters?V{7,11,21}:V{166,195,215}));f.depth.assign(f.image.size(),0.f);k={};woodMs=leafMs=rasterMs=groundMs=0;ribbonHit=ribbonMiss=poseUsed=0;
+     ensureField();auto groundStart=std::chrono::steady_clock::now();
+     // Neutral inspection substrate only: actual root contact at y=0, not a park or surveyed level.
+     f.face({-160,-.006f,-160},{-160,-.006f,160},{160,-.006f,160},{160,-.006f,-160},{139,157,110},Frame::SOLID);f.raster();f.tris.clear();for(auto&b:f.bins)b.clear();substrateDepth=f.depth;groundMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-groundStart).count();
+@@ -172,7 +200,7 @@
+      for(unsigned j=1;j<=segments;j++){
+        V a1=sway(cached?cached->center[j]:anchor+vu(C::point_um(b,j*65535/segments)),tick);V axis=(a1-a0).normal(),side=cross(axis,(f.eye-(a0+a1)*.5f).normal()).normal();float radius0=C::radius_um(b,(j-1)*65535/segments)*1e-6f,radius1=C::radius_um(b,j*65535/segments)*1e-6f;
+        // Actual projected area, no forced one-pixel width; two-sided ribbon is far LOD only.
+-       float h=axial+(a1-a0).length(),v0=axial/.32f,v1=h/.32f;V tint=V{225,225,225}*(.70f+.30f*std::abs(cross(side,axis).dot((sun-a0).normal())));
++       float h=axial+(a1-a0).length(),v0=axial/.32f,v1=h/.32f;V tint=f.localEmitters?V{225,225,225}:V{225,225,225}*(.70f+.30f*std::abs(cross(side,axis).dot((sun-a0).normal())));
+        int tex=Frame::DIESEL_FIRST+2*unsigned(t.species);
+        tri(a0-side*radius0,a0+side*radius0,a1+side*radius1,0,v0,1,v0,1,v1,tint,tex,false);
+        tri(a0-side*radius0,a1+side*radius1,a1-side*radius1,0,v0,1,v1,0,v1,tint,tex,false);axial=h;a0=a1;
+@@ -192,7 +220,7 @@
+      if(j)for(unsigned i=0;i<R;i++){
+        float u=u0+float(i)*wraps/R,un=u0+float(i+1)*wraps/R,va=v0+axial[j-1]/repeat,vb=v0+axial[j]/repeat;
+        V n=cross(prev[i+1]-prev[i],next[i+1]-prev[i]).normal(),c=(prev[i]+next[i+1])*.5f;
+-       V tint=V{255,255,255}*(.55f+.45f*clamp(n.dot((sun-c).normal())));
++       V tint=f.localEmitters?V{255,255,255}:V{255,255,255}*(.55f+.45f*clamp(n.dot((sun-c).normal())));
+        float tt=(j-.5f)/N,aa=(i+.5f)/R,da=std::abs(aa-b.scar_azimuth/32.f);da=std::min(da,1-da);float dt=(tt-b.scar_fraction/65535.f)/.085f;float scar=std::exp(-(dt*dt+sq(da/.14f)))*b.scar_depth_permille/310.f;tint=tint*(1-.35f*scar);
+        tri(prev[i],prev[i+1],next[i+1],u,va,un,va,un,vb,tint,Frame::DIESEL_FIRST+mat-66,false);tri(prev[i],next[i+1],next[i],u,va,un,vb,u,vb,tint,Frame::DIESEL_FIRST+mat-66,false);
+      }
+@@ -227,10 +255,11 @@
+    int lx=0,ly=0;size_t lj=0;float lz=0;
+    if(visibilityEarly&&px<1.5f){k.low++;lx=int(sx);ly=int(sy);if(lx<0||lx>=f.width||ly<0||ly>=f.height)continue;lj=ly*f.width+lx;lz=1/q.z;if(lz<=f.depth[lj])continue;}
+    V axis,edge,bladeN;if(usePose){axis=pose[i].axis;edge=pose[i].edge;bladeN=pose[i].n;}else{axis={cosf(yaw)*cosf(pitch),sinf(pitch),sinf(yaw)*cosf(pitch)};edge=cross(axis,Y).normal();if(edge.dot(edge)<.1f)edge={1,0,0};bladeN=cross(edge,axis).normal();}
+-   V n=bladeN,view=(f.eye-p).normal(),light=(sun-p).normal();
+-   bool abaxial=n.dot(view)<0;if(abaxial)n=n*-1.f;unsigned page=78+species*4+age*2+unsigned(abaxial);float orient=.75f+.25f*leaves::un(s.id[i]+123);V tint=V{255,255,255}*(orient*(.46f+.54f*std::abs(n.dot(light))));
++   V n=bladeN,view=(f.eye-p).normal(),light=f.localEmitters?V{}:(sun-p).normal();
++   bool abaxial=n.dot(view)<0;if(abaxial)n=n*-1.f;unsigned page=78+species*4+age*2+unsigned(abaxial);float orient=.75f+.25f*leaves::un(s.id[i]+123);V tint=f.localEmitters?V{255,255,255}*orient:V{255,255,255}*(orient*(.46f+.54f*std::abs(n.dot(light))));
+    if(px<1.5f){int y;size_t j;float z;if(visibilityEarly){y=ly;j=lj;z=lz;}else{k.low++;int x=int(sx);y=int(sy);if(x<0||x>=f.width||y<0||y>=f.height)continue;j=y*f.width+x;z=1/q.z;if(z<=f.depth[j])continue;}
+       // Low LOD uses the same actual native TexMat/leaf optical evaluator at a mip-sized footprint, with native reciprocal depth.
++      if(f.localEmitters){TexMatTerms basis{{},{},0,edge,axis};auto col=f.localSurface(tint,basis,p,n,page,.5f,.5f,64.f/max(px,.15f),y/Frame::lines,true);f.image[j]=f.scenePixel(pack(col));f.depth[j]=z;k.pointWrites++;continue;}
+       V half=(view+light).normal();TexMatTerms mat{{light.dot(edge),light.dot(axis),light.dot(n)},{half.dot(edge),half.dot(axis),half.dot(n)},min(.78f,f.regionalLights.front().incident(p))};float T=f.foliageT(p,y/Frame::lines);tint=tint*(.48f+.52f*T);mat.direct*=T;auto col=f.leafSurface(tint,mat,page,.5f,.5f,64.f/max(px,.15f),y/Frame::lines,f.texmatActive());
+       f.image[j]=f.scenePixel(pack(col));f.depth[j]=z;k.pointWrites++;continue;
+    }

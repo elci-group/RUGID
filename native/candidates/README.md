@@ -1,6 +1,6 @@
 # RUGID native development checkpoint — 2026-12-29
 
-This directory records 621 recoverable engineering source, test, patch and documentation files as opt-in research candidates. These snapshots are not linked into the Rust crate or activated in a shipped title. The existing Rust default entry points and GitHub branches are unchanged. Individual snapshots preserve the original relative source layout where practicable, including intentionally separate legacy controls and test fixtures. Source checksums below cover the published bytes. Private delivery references were omitted from documentation.
+636 recoverable engineering source, test, patch and documentation files are stored as opt-in research candidates, not linked into the Rust crate or activated in a shipped title. Existing main Rust entry points remain unchanged. Separate legacy controls and relative source layouts are retained where practicable. Private delivery references were omitted from documentation.
 
 ## Inventory
 
@@ -17,7 +17,9 @@ This directory records 621 recoverable engineering source, test, patch and docum
 - `boing/terra-calibration/`: 16 files
 - `boing/terra-commercial/`: 13 files
 - `boing/terra-electric/`: 15 files
+- `foliage/v10-local-emitter/`: 8 files
 - `foliage/v12-index/`: 1 files
+- `foliage/v9-spring/`: 7 files
 - `luminar/dlt-0.1/`: 22 files
 - `luminar/dlt-0.2/`: 22 files
 - `luminar/dlt-0.3/`: 7 files
@@ -59,8 +61,6 @@ This directory records 621 recoverable engineering source, test, patch and docum
 
 ## Qualification and exclusions
 
-Prior native controlled host tests were performed for a number of these packages; their individual documentation describes the actual limits. This publication is not a consolidated integration test or a production, live TEEF, GPU or physical PS4 qualification. The optical snapshots do not claim whole-city streaming or arbitrary mesh coverage. The physics and multiplayer candidates do not claim full-title integration. GNM diagnostics do not establish a production renderer.
+Individual documentation describes prior controlled host tests and limitations. Publication does not establish consolidated integration, production, full-title TEEF, GPU or physical PS4 qualification. External assets, recorded frames, binaries, third-party libraries and noncommercial catalogue data are not redistributed here. Reproduction scripts may require independently acquired original archives, material banks, geometry, source assets and target SDKs. Generated masks and large standalone HTML were excluded pending review. Existing unmerged branches were not automatically merged.
 
-External assets, recorded frames, binaries, third-party libraries and noncommercial catalogue data are intentionally not redistributed. Reproduction scripts which reference original input archives, material banks, model geometry, source-side assets or target SDKs may require those independently acquired inputs. The original rendered or binary evidence is retained outside this public repository. Files exceeding the reviewed source limit, including generated label masks and a large standalone HTML demonstration, are not included in this checkpoint. Existing unmerged published branches are not merged automatically.
-
-`SOURCE-SHA256SUMS` lists the exact published source file bytes. This is a version-control checkpoint, not a release declaration.
+`SOURCE-SHA256SUMS` records exact published bytes. This is a version-control checkpoint, not a release.

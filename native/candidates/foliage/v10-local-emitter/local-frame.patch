@@ -1,0 +1,110 @@
+--- /tmp/foliage-v6/3/render-leaf.hpp	2026-12-26 09:58:48.000000000 +0000
++++ render-leaf.hpp	2026-12-27 07:59:47.721620423 +0000
+@@ -1,3 +1,4 @@
++#include <cassert>
+ #include <algorithm>
+ #include <fstream>
+ #include <stdexcept>
+@@ -13,6 +14,7 @@
+ #include <unordered_map>
+ #include "brixton_lighting.hpp"
+ #include "optical-field.hpp"
++#include "cube-optical.hpp"
+ using U=uint32_t;
+ // Implemented by the platform loop; monotonic time in seconds.
+ double now();
+@@ -28,7 +30,7 @@
+  V p;float u,v;V l;
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+-struct TexMatTerms{V incident{},halfway{};float direct=0;};
++struct TexMatTerms{V incident{},halfway{};float direct=0;V worldT{},worldB{};};
+ struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+@@ -164,6 +166,16 @@
+  V cabinWeaveColour(float u,float v,float footprint)const{
+   int l=min(8,max(0,int(floorf(log2f(max(1.f,footprint*4.f))+.5f))));int n=256>>l;float x=(u-floorf(u))*n-.5f,y=(-v-floorf(-v))*n-.5f;int ix=int(floorf(x)),iy=int(floorf(y));float a=x-ix,b=y-iy;
+   const auto&vtx=cableWeave[l];return lerp(lerp(vtx[(iy&(n-1))*n+(ix&(n-1))],vtx[(iy&(n-1))*n+((ix+1)&(n-1))],a),lerp(vtx[((iy+1)&(n-1))*n+(ix&(n-1))],vtx[((iy+1)&(n-1))*n+((ix+1)&(n-1))],a),b);}
++ bool localEmitters=false,localShadows=true;
++ std::vector<LocalCubeField> localFields;
++ std::array<std::array<uint64_t,256>,2> localQueries{},localAttenuated{},localUnsupported{};
++ static constexpr float localAmbient=.10f;
++ float localT(size_t j,V p,int band) {
++  assert(j<localFields.size()&&j<regionalLights.size());auto& f=localFields[j];
++  assert(band>=0&&band<256);
++  if(!f.ready||!f.domain(p)||(p-f.source).length()<LocalCubeField::inner){localUnsupported[j][band]++;return 0;}
++  auto v=localShadows?f.query(p):1.f;localQueries[j][band]++;localAttenuated[j][band]+=v<.98f;return v;
++ }
+  bool foliageOptics=false;OpticalField opticalField;std::array<uint64_t,256> shadowQueries{},shadowAttenuated{};
+  float foliageT(V world,int band){if(!foliageOptics||!useLuminar)return 1;float v=opticalField.query(world);shadowQueries[band]++;shadowAttenuated[band]+=v<.98f;return v;}
+  const texmat::Bank& texmatBank=texmat::Bank::shared();
+@@ -185,6 +197,7 @@
+    const V t=(raw-n*n.dot(raw)).normal();
+    V k=cross(n,t).normal();if(rawV.dot(k)<0)k=k*-1.f;
+    const V world=eye+right*m.x-up*m.y+forward*m.z;
++   if(localEmitters)return {{},{},0,right*t.x-up*t.y+forward*t.z,right*k.x-up*k.y+forward*k.z};
+    V worldLight{-0.43f,.84f,.32f};float direct=0;
+    if(!regionalLights.empty()){
+       for(const auto& lamp:regionalLights){
+@@ -247,6 +260,26 @@
+    const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f,0.f,1.f);
+    return rgb0*((.74f+.26f*ao)*(1.f+delta*(.29f+.70f*t.direct)))+V{1.f,.90f,.73f}*(shiny*(1.f-rough)*reflect*t.direct*(10.f+11.f*wet));
+  }
++ // Isolated emitter-local mode. Existing material shader retained per source;
++ // additive display-referred diffuse/transmission terms are not spectral calibration.
++ V localSurface(V base,const TexMatTerms& basis,V world,V n,unsigned page,float u,float v,float fp,int band,bool leaf){
++   auto shade=[&](V b,const TexMatTerms&m){return leaf?leafSurface(b,m,page,u,v,fp,band,true):finishDieselTexmat(b,m,page,u,v,fp,band);};
++   V out=shade(base*localAmbient,{});
++   V view=(eye-world).normal();
++   for(size_t j=0;j<regionalLights.size();j++){
++    const auto& lamp=regionalLights[j];float i=lamp.incident(world);if(i<=0)continue;
++    i*=localT(j,world,band);if(i<=0)continue;
++    V l=(lamp.source-world).normal(),h=(view+l).normal();
++    TexMatTerms m{{l.dot(basis.worldT),l.dot(basis.worldB),l.dot(n)},{h.dot(basis.worldT),h.dot(basis.worldB),h.dot(n)},std::min(.78f,i)};
++    float e=i*clamp(l.dot(n));out=out+shade(base*e,m);
++   }
++   return {clamp(out.x,0.f,255.f),clamp(out.y,0.f,255.f),clamp(out.z,0.f,255.f)};
++ }
++ V localGround(V base,V world,V n,int band){
++   float e=localAmbient;
++   for(size_t j=0;j<regionalLights.size();j++){auto& lamp=regionalLights[j];float i=lamp.incident(world);if(i>0)e+=i*localT(j,world,band)*clamp(n.dot((lamp.source-world).normal()));}
++   return base*std::min(e,1.f);
++ }
+  std::vector<U> sky;
+  // Offline-cooked clay material: colour, normal XY, roughness, occlusion.
+  // Five photo-informed platform TexMats, separately cooked and mip-filtered.
+@@ -546,7 +579,7 @@
+        if(z<=depth[i]||z<=.0001f)continue;
+        float depthM=1.f/z,f=x+.5f-l.p.x;
+        V rgb0=(l.l+dl*f)*depthM;
+-       V world=(brixtonMode||(foliageOptics&&useLuminar))?eye+forward*depthM+right*((x+.5f-cx)*depthM/focus)-up*((y+.5f-cy)*depthM/focus):V{};
++       V world=(brixtonMode||localEmitters||(foliageOptics&&useLuminar))?eye+forward*depthM+right*((x+.5f-cx)*depthM/focus)-up*((y+.5f-cy)*depthM/focus):V{};
+        if(t.tex==BRIXTON_EMIT){V em=brixtonTransport?(rgb0.z>rgb0.x?V{8,45,255}:V{255,205,110}):rgb0*.32f;if(!brixtonEmission.empty())brixtonEmission[i]=rgb0.z>rgb0.x?1:2;image[i]=scenePixel(pack(em));depth[i]=z;continue;}
+        // Opt-in district glazing: transparent front faces are composited after
+        // opaque depth-tested surfaces; no house-window albedo or depth write.
+@@ -658,6 +691,7 @@
+          const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+          const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
+          const float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));
++         if(localEmitters){rgb0=localSurface(rgb0,t.material,world,t.normal,78+t.tex-LEAF_FIRST,u,v,footprint,lo/lines,true);image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;}
+          auto material=t.material;float T=foliageT(world,lo/lines);rgb0=rgb0*(.48f+.52f*T);material.direct*=T;
+          rgb0=leafSurface(rgb0,material,78+t.tex-LEAF_FIRST,u,v,footprint,lo/lines,true);
+          image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;
+@@ -669,6 +703,7 @@
+          if(!barkCouponMode&&t.tex==DIESEL_FIRST+7&&!cableWeave[0].empty()){
+            V ww=cabinWeaveColour(u,v,footprint);rgb0=mul(rgb0,V{ww.x/clothBase.x,ww.y/clothBase.y,ww.z/clothBase.z});}
+          if(barkCouponMode&&barkAlbedoEnabled)rgb0=mul(rgb0,barkCouponColour(66+t.tex-DIESEL_FIRST,u,v,footprint))*(1.f/255.f);
++         if(localEmitters&&barkCouponMode){rgb0=localSurface(rgb0,t.material,world,t.normal,66+t.tex-DIESEL_FIRST,u,v,footprint,lo/lines,false);image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;}
+          auto material=t.material;float T=foliageT(world,lo/lines);rgb0=rgb0*(.48f+.52f*T);material.direct*=T;
+          if(texmatActive())rgb0=finishDieselTexmat(rgb0,material,66+t.tex-DIESEL_FIRST,u,v,footprint,lo/lines);
+          if(!barkCouponMode&&t.tex==DIESEL_FIRST+3){
+@@ -740,7 +775,7 @@
+            }
+          }
+        }
+-       if(t.tex==SOLID)rgb0=rgb0*(.48f+.52f*foliageT(world,lo/lines));
++       if(t.tex==SOLID)rgb0=localEmitters?localGround(rgb0,world,t.normal,lo/lines):rgb0*(.48f+.52f*foliageT(world,lo/lines));
+        float fog=clamp((depthM-4)*fogRamp,0,.99f);
+        if(!brixtonEmission.empty())brixtonEmission[i]=0;image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;
+      }

@@ -1,0 +1,70 @@
+--- /tmp/foliage-v6/0/native-grove.cpp	2026-12-26 13:57:42.000000000 +0000
++++ /tmp/foliage-spring-v9/native-grove.cpp	2026-12-27 05:57:27.028968398 +0000
+@@ -1,5 +1,6 @@
+ #include "render-leaf.hpp"
+ #include "canonical-build.hpp"
++#include "spring-phase.hpp"
+ #include "leaf-shapes.hpp"
+ #include "compound.hpp"
+ #include <sys/resource.h>
+@@ -28,7 +29,11 @@
+  std::vector<Group> groups;const State* carrier=nullptr;bool groupCull=false;
+  uint64_t generation=0,fieldGeneration=0,fieldHash=0,fieldBuilds=0;uint32_t fieldTick=UINT32_MAX;
+  double groupMs=0,fieldMs=0;
+- bool incrementalMode=false,parallelGeometry=false,parallelQuant=false,visibilityEarly=false,reusePose=false;
++ bool incrementalMode=false,parallelGeometry=false,parallelQuant=false,visibilityEarly=false,reusePose=false,springAppearance=false;
++ std::vector<uint16_t> visualPhaseQ;
++ float visualSize(const State&s,size_t i) const {float sz=s.size[i]*.001f;if(springAppearance&&visualPhaseQ.at(i)!=T::Q)sz*=float(visualPhaseQ[i])/float(T::Q);return sz;}
++ unsigned visualAge(size_t i) const{return !springAppearance||visualPhaseQ.at(i)==T::Q?1:0;}
++ void buildAppearance(const Grove&g){if(!springAppearance){std::vector<uint16_t>().swap(visualPhaseQ);return;}const auto&s=g.leaf;visualPhaseQ.resize(s.n());for(size_t i=0;i<s.n();i++){const auto&t=g.canonical.at(s.tree[i]);assert((s.id[i]>>32)==t.tree_id);visualPhaseQ[i]=SpringAppearance::potentialSizeQ(t,s.id[i]);}}
+  IncrementalField inc;
+  struct LeafInvariant {V p;float cy,sy,phase,pitch,area;};
+  struct WoodInvariant {V a,b;float radius;bool first;};
+@@ -40,7 +45,7 @@
+  std::vector<WoodInvariant> woodInvariant;
+  uint64_t woodVersion=0,cacheWoodVersion=UINT64_MAX,cacheGeneration=0,fieldResets=0;
+  double invariantMs=0,quantMs=0,prefixMs=0,hashMs=0,woodMs=0,leafMs=0,rasterMs=0,groundMs=0;
+- uint64_t cacheBytes()const{return inc.bytes(f.opticalField)+leafInvariant.capacity()*sizeof(LeafInvariant)+woodInvariant.capacity()*sizeof(WoodInvariant)+evalBuffer.capacity()*sizeof(LeafEval)+quantBuffer.capacity()*sizeof(IncrementalField::QuantEval)+pose.capacity()*sizeof(Pose)+ribbon.capacity()*sizeof(Ribbon);}
++ uint64_t cacheBytes()const{return inc.bytes(f.opticalField)+leafInvariant.capacity()*sizeof(LeafInvariant)+woodInvariant.capacity()*sizeof(WoodInvariant)+evalBuffer.capacity()*sizeof(LeafEval)+quantBuffer.capacity()*sizeof(IncrementalField::QuantEval)+pose.capacity()*sizeof(Pose)+ribbon.capacity()*sizeof(Ribbon)+visualPhaseQ.capacity()*sizeof(uint16_t);}
+  static void extend(V& lo,V& hi,V p,float r){lo={std::min(lo.x,p.x-r),std::min(lo.y,p.y-r),std::min(lo.z,p.z-r)};hi={std::max(hi.x,p.x+r),std::max(hi.y,p.y+r),std::max(hi.z,p.z+r)};}
+  void buildGroups(const State&s){
+   auto begin=std::chrono::steady_clock::now();groups.clear();carrier=&s;generation++;
+@@ -88,7 +93,7 @@
+    sh.init(sun,lo,hi);
+    leafInvariant.resize(s.n());
+    for(size_t i=0;i<s.n();i++){
+-    float yaw=2*pi*s.yaw[i]/65536.f,phase=2*pi*s.phase[i]/65536.f,pitch=(float(s.pitch[i])/65535.f-.5f)*pi,sz=s.size[i]*.001f;
++    float yaw=2*pi*s.yaw[i]/65536.f,phase=2*pi*s.phase[i]/65536.f,pitch=(float(s.pitch[i])/65535.f-.5f)*pi,sz=visualSize(s,i);
+     leafInvariant[i]={vv(s.pos(i)),cosf(yaw),sinf(yaw),phase,pitch,sz*sz*silhouetteArea(s.trees[s.tree[i]].species,s.id[i])};
+    }
+    if(cacheWoodVersion!=woodVersion){
+@@ -141,7 +146,7 @@
+   for(size_t i=0;i<s.n();i++)if(s.flags[i]&1){
+    V p=sway(vv(s.pos(i)),tick);float yaw=2*pi*s.yaw[i]/65536.f,phase=2*pi*s.phase[i]/65536.f,pitch=(float(s.pitch[i])/65535.f-.5f)*pi;
+    float flutter=.014f*sinf(tick*.21f+phase);p.y+=flutter;p.x+=flutter*.45f;pitch+=.14f*sinf(tick*.14f+phase);
+-   V a={cosf(yaw)*cosf(pitch),sinf(pitch),sinf(yaw)*cosf(pitch)},e=cross(a,Y).normal();if(e.dot(e)<.1f)e={1,0,0};V n=cross(e,a).normal();float sz=s.size[i]*.001f,area=sz*sz*silhouetteArea(s.trees[s.tree[i]].species,s.id[i])*std::abs(n.dot((sun-p).normal()));sh.splat(p,area,.83f,true);
++   V a={cosf(yaw)*cosf(pitch),sinf(pitch),sinf(yaw)*cosf(pitch)},e=cross(a,Y).normal();if(e.dot(e)<.1f)e={1,0,0};V n=cross(e,a).normal();float sz=visualSize(s,i),area=sz*sz*silhouetteArea(s.trees[s.tree[i]].species,s.id[i])*std::abs(n.dot((sun-p).normal()));sh.splat(p,area,.83f,true);
+   }
+   sh.finish();assert(sh.nLeaf==active&&sh.nWood>=stemCache.size()&&sh.overflows==0&&sh.bytes()<=OpticalField::maxBytes);
+   fieldHash=sh.hash();fieldGeneration=generation;fieldTick=tick;fieldBuilds++;fieldMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
+@@ -208,7 +213,7 @@
+       stemCache.push_back({b,uint16_t(ti),0,arcs[b.branch_index]});
+       if(b.leaf_slots)for(unsigned i=0;i<C::TWIGLETS;i++){auto w=C::twiglet(t,b,i);stemCache.push_back({w,uint16_t(ti),uint16_t(i+1),arcs[b.branch_index]+arc(b,w.attach_q16)});}
+    }
+- }assert(stemCache.size()==g.leaf.branch.size());if(reusePose){ribbon.clear();ribbon.resize(stemCache.size());}buildGroups(g.leaf);}
++ }assert(stemCache.size()==g.leaf.branch.size());if(reusePose){ribbon.clear();ribbon.resize(stemCache.size());}buildAppearance(g);buildGroups(g.leaf);}
+  void woodAll(const Grove&g){auto begin=std::chrono::steady_clock::now();assert(stemCache.size()==g.leaf.branch.size());for(auto&st:stemCache)wood(st.b,g.canonical.at(st.ti),vv(g.leaf.trees.at(st.ti).anchor),st.ordinal,st.arc,size_t(&st-stemCache.data()));flush();woodMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();}
+  static std::array<float,2> outline(int j,unsigned species){auto p=leaves::Renderer::poly[j];float v=p[1],factor=1;
+  switch(species){case 0:factor=1.18f+.34f*cosf(15*v);break;case 1:factor=1.12f-.25f*v;break;case 2:factor=1.02f+.29f*cosf(30*v);break;case 3:factor=.79f;break;case 4:factor=1.25f+.30f*cosf(17*v);break;case 5:factor=.72f+.2f*v;break;}p[0]*=factor;if(species==1&&j==0)p[1]=-.43f;return p;}
+@@ -221,9 +226,9 @@
+    bool usePose=reusePose&&f.useLuminar&&fieldGeneration==generation&&fieldTick==tick&&pose.size()==s.n();
+    if(usePose){p=pose[i].p;poseUsed++;}else{p=sway(original,tick);yaw=2*pi*s.yaw[i]/65536.f;float phase=2*pi*s.phase[i]/65536.f;pitch=(float(s.pitch[i])/65535.f-.5f)*pi;
+    float flutter=.014f*sinf(tick*.21f+phase);p.y+=flutter;p.x+=flutter*.45f;pitch+=.14f*sinf(tick*.14f+phase);}
+-   V q=f.camera(p);float sz=s.size[i]*.001f,px=q.z>.148f?f.focus*sz/q.z:0;float sx=f.cx+q.x*f.focus/max(.148f,q.z),sy=f.cy+q.y*f.focus/max(.148f,q.z);
++   V q=f.camera(p);float sz=visualSize(s,i),px=q.z>.148f?f.focus*sz/q.z:0;float sx=f.cx+q.x*f.focus/max(.148f,q.z),sy=f.cy+q.y*f.focus/max(.148f,q.z);
+    float margin=s.trees[s.tree[i]].species==5&&px>=5?px*1.9f:px; if(q.z<.148f||sx<-margin||sx>f.width+margin||sy<-margin||sy>f.height+margin){k.culled++;continue;}k.inside++;
+-   unsigned species=s.trees[s.tree[i]].species,age=1; // full summer cohort, mature; age distinction remains available.
++   unsigned species=s.trees[s.tree[i]].species,age=visualAge(i); // optional canonical-date-derived potential stage
+    int lx=0,ly=0;size_t lj=0;float lz=0;
+    if(visibilityEarly&&px<1.5f){k.low++;lx=int(sx);ly=int(sy);if(lx<0||lx>=f.width||ly<0||ly>=f.height)continue;lj=ly*f.width+lx;lz=1/q.z;if(lz<=f.depth[lj])continue;}
+    V axis,edge,bladeN;if(usePose){axis=pose[i].axis;edge=pose[i].edge;bladeN=pose[i].n;}else{axis={cosf(yaw)*cosf(pitch),sinf(pitch),sinf(yaw)*cosf(pitch)};edge=cross(axis,Y).normal();if(edge.dot(edge)<.1f)edge={1,0,0};bladeN=cross(edge,axis).normal();}

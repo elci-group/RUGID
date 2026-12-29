@@ -1,0 +1,12 @@
+{
+  "source": "https://ciaaw.org/abridged-atomic-weights.htm",
+  "sha256": "f9e9554471749c55a624aec55151922470a7f4104c62811eb194fed9731b907d",
+  "bytes": 18489,
+  "row_count": 118,
+  "elements": 118,
+  "standard_weight_known": 84,
+  "asset_pages": 118,
+  "bank_bytes": 160980,
+  "bank_sha256": "da6946e069b191112b993434406c51d3d6f39ad7567d9bb7263e4a435a17bbd2",
+  "scope": "factual identity/abridged standard mass metadata; no isotope or nuclear modeling; optical art swatches only"
+}

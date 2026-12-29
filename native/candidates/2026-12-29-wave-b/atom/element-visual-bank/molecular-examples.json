@@ -1,0 +1,8 @@
+{
+ "scope": "Neutral educational ball-and-stick display topology, not reaction chemistry or force-field data",
+ "examples": [
+ {"id":"water","element_z":[8,1,1],"authored_charge":[0,0,0],"bonds":[[0,1,1],[0,2,1]],"display_positions":[[0,0.3,0],[-0.75,-0.25,0],[0.75,-0.25,0]]},
+ {"id":"carbon-dioxide","element_z":[8,6,8],"authored_charge":[0,0,0],"bonds":[[0,1,2],[1,2,2]],"display_positions":[[-1,0,0],[0,0,0],[1,0,0]]},
+ {"id":"nitrogen","element_z":[7,7],"authored_charge":[0,0],"bonds":[[0,1,3]],"display_positions":[[-0.5,0,0],[0.5,0,0]]}
+ ]
+}

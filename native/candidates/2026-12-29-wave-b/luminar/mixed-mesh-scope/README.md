@@ -1,0 +1,26 @@
+# Luminar Mesh Scope 0.2 – actual Piccadilly arbitrary-triangle optics (HOLD)
+
+This extends the earlier over-the-shoulder panel proof to an actual staged Piccadilly 90,520-triangle source scene. Camera culling is strictly for primary submission. All finite optical paths within an explicitly known local envelope query conservatively admitted chunk AABBs and exact nearest triangle intersections. Stable triangle IDs retain original source order. Immutable shared geometry snapshots separate camera plan and optical generation. Out-of-envelope and over-budget queries fail closed; a clear segment means no hit in the admitted source geometry, not a proven empty London world.
+
+**File-backed admission:** a persistent directory indexes the actual source's 47 12m-centroid chunks by conservative full face bounds, not centroid visibility. The reader performs a full sequential CRC verification scan for integrity while retaining only selected chunk records; the per-record CRC is not a cryptographic signature, so pin the complete source SHA-256 before use. Degenerate, changed, duplicate or invalid inputs are rejected/recorded. Resident geometry and chunk BVH are built for the local rectangle; no source geometry outside the rectangle can produce a known-clear segment unless the bounded query is contained. This proves bounded materialization, not asynchronous I/O bandwidth or a real city streaming scheduler.
+
+## Measured source and geometry
+- Actual existing Piccadilly source 90,520/90,520 accepted, 47 chunks, 20,124,992 byte selected vector capacities in the full mesh. 180 independent plane+barycentric brute reference rays and 2,160 exact scope-vs-full rays; 12 windows with 2–11 chunks. 11,520 camera primary rays exact against camera-cull control, 7,269 visible hits. 67 sampled rear geometry reflections, 36 wrong with deliberate camera-only optical filter. 39,085 rear-eye direct source visible samples across eight cameras.
+- Real file-backed loads for all 12 windows: 2,400 independent full-mesh comparisons exact; 727,744 byte directory, 659–83,399 selected source faces, selected mesh + directory allocations 874,408–19,276,504 bytes (not process RSS or peak transient). Stale record mutation even outside selected window rejected; budget rejected before allocation. O2 and UBSan exact.
+- Actual MINI donor 23,560 non-glass triangles loaded, native donor CRC and metadata validated. Controlled ground pose used as opaque moving occluder; a verified clear optical segment became blocked by ID1000023611, then clear after 8m translation. Old snapshot remained exact. This is a controlled scene test, not a real vehicle traffic or transparent glazing simulation.
+
+## Native rendering proof
+Exact historical Frame host, 75-page TexMat bank. Original scene triangles and UVs, same camera and draw submission. New optional mode 4 resolves direct source geometry and reflection rays against the camera-independent mesh. Direct incident per visible face uses source position (16 previous Piccadilly fixture lamp positions, axes and linear averages from existing 5490×2160 creative); independent source-behind-view remains considered. It uses an illustrative energy-bounded one-bounce reflection split, actual nearest triangle albedo and local TexMat roughness/AO. Not calibrated photometry, full multi-bounce DLT, transmissive glass, deferred inter-region diffuse energy, or full city renderer. Full optical fixture uses the whole source scope; file-backed bounded streaming qualified in separate tests, not yet bound to native live map streaming.
+
+- View1: 82,091 submitted triangles, 660,063 native material writes. 289,649 geometry pixels changed vs deliberately deficient camera-only control; zero background changes, 366,619 behind-eye source writes (control zero), 6,433 rear reflection writes (control 1,918).
+- View7: 4,622 submitted triangles, 760,862 native writes; 102,325 geometry pixels changed, zero background; 10,531 rear reflection writes vs 15 control.
+- Same depths and exact repeats, all four raw RGB hashes O2/UBSan byte-exact. Original mode 0 raw RGB+depth bytes exact original vs patched (7,372,861 bytes incl banner; SHA7e3e4d6df83806bda07ee3214a2456dba83b3448efd56f5af899c74b064af2f4). Native screenshots reflect actual isolated source scene; sparse roads/art are inherited, NOT production visual quality. No PS4/GPU or live title qualification.
+
+## Inputs
+scene.tri SHA14e1035dbaddd737b6b271d79e20fae4404a966eaf4fe0d37f42a69cf3841875
+native-bank.bin SHA78db014ba58e863dbf8b9caaeb818d7262e341e5c8b268b58edf10ffe38c23c1
+original DLT0.9 render-piccadilly.hpp SHA9a1f647534706312c8971a1a3f3af9d6ee12c995a67ce5b5ba4e0234d9ab8a52
+MINI mini.triz SHA0a9dd9b604ad51e4c40f16630a1222c6fcd2b3202612df3372df9eb728d1f60c
+existing LED source image SHAf751cd551ae4c5630e92a362379c916b4ae6665231615861d9769871bce0799b (averaged cue ledger in lamp-source.hpp; original image not redistributed).
+
+The source inputs are the previously delivered historical scene and DLT0.9 kit. Use the original source header/scene/bank/mini donor, not inferred replacements. Next: asynchronous bounded optical activation on moving TEEF regions, source admission through independently verified geometry extents and physically layered TexMat reflections/transmission; optimize heavy statue cells. Preserve legacy modes.

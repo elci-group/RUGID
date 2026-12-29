@@ -1,0 +1,25 @@
+# RCV18 / Dennis Eagle Elite+ narrow • OL10N and Beta 2 lip lift
+
+An independently modelled, editable **St Helier reference vehicle** for a Teef exterior candidate. This is **not** evidence that Hackney’s food-waste vehicles carry this body. No original reference pixels, logos, liveries or restricted/private materials are distributed. Included are the Blender master, authoring script, native rest triangle stream, host renderer source dependencies, proof images, hashes and source audit.
+
+## Source and design decisions
+The Parish of St Helier *Planning & Development Guide*, v6, 22 May 2025, pp. 17, 19, 21: https://sthelier.je/wp-content/uploads/sites/14/2025/06/PoSH-Planning-guidance-manual_V6.pdf
+- Page 17 is the **as-specified dimension anchor for build 36066**: Elite+ narrow 4×2, OL10N, Beta 2 lip lift, nominal 18 tonnes. Length 7.842 m, body width 2.250 m, height 3.501 m, wheelbase 3.250 m, front/rear overhangs 1.685/2.907 m, 3.146 m cab roof, 0.495 m single step, driver/passenger floor heights 0.794/0.849 m. Tyre nominal size 295/80R22.5; art uses unloaded theoretical 0.52175 m radius, with four wheel stations and two rear duals. Right-hand-drive floor layout; drivetrain (Volvo 280 bhp, Allison MD3000) and body/hopper volumes (10.3/2.4 m³) are specification context, **not simulated**.
+- Page 19 shows the nominal **bare body, without a lift**, including its shoulder, sloping tailgate crown, contrasting cab window band, hopper opening, rear framing and ribs; its 7.175 m closed length, 8.695 m raised length and 5.100 m raised height do not supersede p17 or define the candidate’s poses. Page 19’s other floor, step and roof figures are not mixed with fitted p17 figures.
+- Page 21 is a **separate pre-build weight prediction**, 7.610 m overall, 13,172 kg including 3 × 85 kg crew, 17,987 kg loaded. See the independent exact axle/moment reconstruction in reference/. Do not treat any predicted mass, payload or axle figure as an as-built measurement or a Hackney limit.
+- The staged asset has separable cab, wheel/rim, door/window, chassis, body, tailgate and lifter parts. The master has **five** authored mesh collections (the frame/running gear; wheels; cab; body; and tailgate/lifter), not five separately certified subsystems. X is rearward, +Y is driver side, Z is up; all geometry is in metres. Cab and chassis geometry, fitted lift details, mirror mounts, trim, colours, pivots, pin/ram placements and material response are artistic approximations. Mirror projection is explicit in the audit; the 2.250 m check is tool-to-tool geometry excluding the proxy mirrors (including them: 2.485 m). Vehicle glazing is opaque for Teef; no cabin optics/layer/sensor verification is claimed.
+- Can re-use the **evidence** and adopt the asset as a named comparison. Do not assign Hackney branding, exact vehicle identities, OEM engineering or collection-use approval on this evidence.
+
+## Open, inspect and reproduce
+Open **ElitePlus-18t-OL10N-Beta2.blend** (Blender 4.3.2 used). Frame 1 = neutral; 25 = independent lip-lift art pose; 49 = neutral; 74 = illustrative raised tailgate with lift carried by that gate; 96 = neutral. The four wheel stations have their own pivots. Pose animation is illustrative only; no claim to operational paths, actuation, clearance, control interlocks, waste interaction or certified working envelope.
+
+On a Linux host with Blender, g++, zlib development headers, Python, NumPy and Pillow, from the unpacked directory:
+
+    g++ -O2 -std=c++17 -Inative/headers probe.cpp -lz -pthread -o probe
+    python run.py
+    # Optional: regenerate the authored master first
+    blender -b -t 2 -P build.py
+
+Historical native RUGID Frame::tri/raster uses the actual source × surface terms and texture sampler. The fixture cooks twelve isolated material pages on top of the unchanged original 66-page bank, checks matching geometry, camera, and depth between toggles, encodes uncompressed-pixel hashes and repeats the render. The combined OFF→ON comparison tests the native Luminar/TexMat surface path; it is **not** a test of transport accuracy, dynamic reflected geometry or GPU performance. The corruption test must reject the altered bank. Each output is a 1280 × 720 native host raster; the review sheet arranges selected frames. Visible pixels and shaded samples are different measurements. Preserved repeat hashes in native-proof.json make this inspectable.
+
+The Blender fresh-open audit validates world-space fitted dimensions, floor/step/roof datums, four wheel stations/six tyres, all 12 registered native response pages, finite world vertices, nonzero exported areas/metric UVs and repeatable return to the neutral lift pose. Bevel-modifier tessellation produces sub-threshold/degenerate triangles; these are **counted and rejected** before native ingest (audit.json). The release does not certify every editable mesh as manifold, production retopology or calibrated material optics. No PS4/GPU, interactive Teef integration, live waste physics, exact production hardware, SOTA or source-CAD claim.

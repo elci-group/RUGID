@@ -1,0 +1,24 @@
+--- a/render-piccadilly.hpp
++++ b/render-piccadilly.hpp
+@@ -87,6 +87,8 @@
+  // Optional immutable camera-ray optical resolver. Legacy path untouched unless explicitly enabled.
+  using CameraOptics=V(*)(const void*,V origin,int panel,float u,float v,int band);
+  CameraOptics cameraOptics=nullptr;const void* cameraOpticsState=nullptr;
++ using MeshScopeOptics=V(*)(const void*,V,V,int,V,float,float,int);
++ MeshScopeOptics meshScopeOptics=nullptr;const void* meshScopeOpticsState=nullptr;
+  int dltMode=0;struct DLTReceiver{V direct{},indirect{};float wet=0;};
+  std::vector<DLTReceiver> dltReceivers;
+  std::array<uint64_t,1440> dltPixels{};
+@@ -627,7 +629,11 @@
+            rgb0=lerp(rgb0*(.83f+.30f*rn*clamp(1.f-px/.24f)),rgb0*.61f+V{63,61,55},joint*.79f);
+          }
+          if(dltActive){
+-           if(dltMode==3&&cameraOptics){++texmatShaded[lo/lines];++dltPixels[lo/lines];image[i]=scenePixel(pack(cameraOptics(cameraOpticsState,eye,t.dltPatch,u,v,lo/lines)));}
++           if(dltMode==4&&meshScopeOptics){
++             const auto* layer=texmatBank.sample(66+t.tex-DIESEL_FIRST,u,v,unsigned(clamp(log2f(max(1.f,footprint))+.65f,0.f,6.f)));
++             if(layer){++texmatShaded[lo/lines];++dltPixels[lo/lines];const V p=eye+forward*depthM+right*((x+.5f-cx)*depthM/focus)-up*((y+.5f-cy)*depthM/focus);image[i]=scenePixel(pack(meshScopeOptics(meshScopeOpticsState,p,eye,t.dltPatch,rgb0,layer[2]/255.f,layer[3]/255.f,lo/lines)));}
++             else image[i]=scenePixel(pack(dltShade(rgb0,incidentRGB,t,u,v,footprint,lo/lines)));
++           }else if(dltMode==3&&cameraOptics){++texmatShaded[lo/lines];++dltPixels[lo/lines];image[i]=scenePixel(pack(cameraOptics(cameraOpticsState,eye,t.dltPatch,u,v,lo/lines)));}
+            else image[i]=scenePixel(pack(dltShade(rgb0,incidentRGB,t,u,v,footprint,lo/lines)));depth[i]=z;continue;
+          }
+          if(texmatActive())rgb0=finishDieselTexmat(rgb0,t.material,66+t.tex-DIESEL_FIRST,u,v,footprint,lo/lines);

@@ -1,0 +1,1093 @@
+{
+  "checkpoint": "2026-12-29-wave-b",
+  "base_commit": "0dfda0e1890b8c313827aa6e30fbaf5f5e5a933e",
+  "status": "source checkpoint, isolated research candidates; no live production/PS4 promotion",
+  "files": [
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "578186360fde979283172a46ad551df492704b2b2f50e0a920aa26407634c1f9",
+      "size": 5327
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/lamp-source.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0b807f04633e896c08c2d78ca7460b6aa9df23624fc311c8861d09f018e13916",
+      "size": 1942
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/legacy.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "e585960a82937ed2d5e0ffe6668a368e6e660b5ded51a5a098eeabcb9f600844",
+      "size": 1270
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/mesh-scope.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "43652de0d03c9137bdfab20afd2cf3e5efd28b651ee18bb547d3b1d24d867a61",
+      "size": 7094
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/native.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "4368e320bd5842772d88f89ee6a2bd200b6c51657eae8a4198979fe30a70df49",
+      "size": 6759
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/render-mesh-scope.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8ce0000bccf99731970d53da81f433a2f64fae2e9ac8c40c31c02ab84728d10a",
+      "size": 1967
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/render-piccadilly.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "798e574c8b15ab9c7b99b343f0290693e5d561501cbd9257fe06beaa838e5451",
+      "size": 49409
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/report.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "eda5b7ae8cac4c8972c4f58f6400272ef788b1a73ea8da0873eaee7217214062",
+      "size": 1413
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/scene.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "46968508564f5dfce61c19cfb8c0127650fb98b94e980e7bdfda649c6b190287",
+      "size": 2042
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/scope-test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "9333ff8a6181181f3a06ce4eba0fbdde5a3d4bcb9b238a7b16cbc3d6eb809dec",
+      "size": 5910
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/stream-test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "cdb90ecf2c160dd3480f7f5748396da111cd1f4aecbb015cca8a38cba4c1cc75",
+      "size": 2112
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/streamed-scope.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "98879f4df5d86505583b5932f26e701ce1ff4bde1d987fe27be96765129330e4",
+      "size": 3211
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/luminar/mixed-mesh-scope/verify.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha256": "7bd89534c74b9a6856f1fc1a23d977f3cb5bf97f6ae4f3fbe8e724e1a7b61f32",
+      "size": 2030
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "6be3779950f0ee03a01a51f6c0c542e79c43922e16dd271db0784ed0514791cf",
+      "size": 5131
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/native.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8cd7d6e2ffc6890a1934152cac3f962841caea793066abc9e1eb334b93dd4401",
+      "size": 3635
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/render-road-paint.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "bec6e6236b1675c9b6e76c9ee722ff22430d00475d78aea60f46babc38f423bb",
+      "size": 2266
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/render.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "5e65c1ecd73a16ee8279c33f5894659c3eacad28f5d04358dbc915767618d758",
+      "size": 46762
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/road-paint.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0451bba1ce05f120e18724511d5ac013e9e67dba380c3c4db5381aeb54e238f5",
+      "size": 10388
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/source-register-audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "3601fce7fbe493c36a72e32bbf659d4608707ee4f32e7ce6e4282641eef9b309",
+      "size": 1223
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0ea4130a85ec33055d3410dea96689abbe8b45536d2be2e7c82d3bd9c7e3dfb3",
+      "size": 2317
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/paint/verify.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha256": "68fbbdf50465212cca316f11c0bab2926b3830e09fadddda443952a3821d3168",
+      "size": 1296
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/uniforms/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1d1c384d0557ee73ab6053f990fb6101160958d15ee0ed23b2620b5f625b2d84",
+      "size": 7605
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/uniforms/bindings.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0c26dee136c15e329b48a16f348841a4f8f435e24d92ed14c87fc86636746ccb",
+      "size": 1793
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/uniforms/operators.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "ab274a9d04178a2318399f5973e15e0f49ef2c47ade4fc9c153c1343c8290937",
+      "size": 6975
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/uniforms/test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1fb7e782e7b5c821dc09ec9741905d8db4122429e1e42fd1cef18762b0a3b7a2",
+      "size": 4797
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/uniforms/wardrobe.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "99686c655e7b0c8830d7036b2038012b25391d4dde2e38c37d3387dc32469102",
+      "size": 8501
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/shelter/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "b4b5df8b6cff7e0de1f78f226aee7adb59ec969e2a12a480d58c4679e5d270f4",
+      "size": 7809
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/shelter/audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0a4d9927780ed66d581fd4c238f188e19910542a164c865e02c316c5c81d2474",
+      "size": 2328
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/shelter/build.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1aa5b64ef3169106a470c05dd183ce08c3390e5cf0fbdcf20e15f200d1452f2a",
+      "size": 12764
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/shelter/glass-dimensions.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8dac68c7911c4df3069849403d3e0538b5ed73b1d23b6db37363711e61c0f786",
+      "size": 564
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/shelter/native-glass.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8da73271aeecc7df1973726d6e8cd34e6ff62e6b4a672687e4f6a143c10be85a",
+      "size": 2576
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/municipal/shelter/stop_info.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "cdb4155ba86b4d1c1f8fe28aa1607404ada30ea804d8ddcb8c1a1ba8235cf053",
+      "size": 8941
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "5a53af2d3f42e6fac56e5b32992d18e142f5bfdf9db052aa42bf16b5176d7f99",
+      "size": 6883
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/furniture-material.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "6975b4bb593f3726fc28fc2a9011eb01b6cf33ea4c6063a60ff98810b43e7abe",
+      "size": 1797
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/native-props.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "fd30f5d76a755bdaee8c2c4b6d05dd6884d95b63337d5c03471a7b31135eb6da",
+      "size": 9912
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/native.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "2d581ec6bd697fd62e25db4e4b2a6cb227a298d8f943eead4579017a4ef0ecdf",
+      "size": 8239
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/patch.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "dcf36e24b082b93a7d4f1a755b6401d5bf68a0d06b71e2cdce536276e5e5d913",
+      "size": 8626
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/props-candidate.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "adf095f784f29d495445c79e1dd3a97ea2f9802fa6b0fab8184953725175814f",
+      "size": 3127
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/props-original.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "f67b318422f87be3b076865fb415193dbcf1369d8a3cd7fc2f6393cb7b0cae08",
+      "size": 2322
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/render.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "2a69bca8971f4991a973a6a7e411cb0117ba67ec2f31da292abfb287b2622f32",
+      "size": 48236
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/furniture/verify.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "87d7a5b97722c68487cc318b934f0a129dce5d7d7917afdaa488b3db56d2d547",
+      "size": 5001
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/walls/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "33cf51c9da8c795909579a72e17cc5e963ae80e03b0a8706c7ae90ffeb6b884f",
+      "size": 5152
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/walls/probe-original.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "c70d32edc14596d1b68060502a4e809d9c934c1917cf03d8d365d08dd6d2de28",
+      "size": 5999
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/walls/probe.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "3fbb870109b8d489144eed0110dee27245dde32bd93d73497f9d6ad0888858d4",
+      "size": 7833
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/walls/render-wall.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "001a87d4ae1cab5d209bfc56c8891320556582928a364445d2a4777de7f26533",
+      "size": 6487
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/walls/render.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "4ac3a0237e27d590f2c4d16806e7ccef8e8eef3b8ef4e832e0c9050183e68844",
+      "size": 43488
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/walls/scene-wall.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "ea52b018a2c9534bbbb9f77db7ed9113ec7289be6403bf50f038bc664f5ec7aa",
+      "size": 486
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/walls/verify.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "7c7198f86f273a170c5f01176a4810bfeda1bc89c048e716bba7916fc34189b6",
+      "size": 2416
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "c70e59b26fadec1477047a300cd818997ef4d8f6c12c23265e26876f2cb83e9a",
+      "size": 6654
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/human-render.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "a14bf77e3732d70183a258c92399cc2f8f2e5499501e899b04d54e715a7a60e0",
+      "size": 27775
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/human-render.hpp.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "a2e1a3df49630ba3efcbb26c16da21a8d49f871cb4510b4cf581a0c21e7ab63f",
+      "size": 2007
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/human-texmat.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "2494d81909d217de951a469cc0392480f44c9214652f47a1d50a14983214494b",
+      "size": 6144
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/patch.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "60f976452736341acf42b440a5a4db288d96167b8979ca10d339c1b3f83503c3",
+      "size": 3247
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/render.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "4a7f0d711b2b73909bdb197035a9e48e54af6a0b6e6f9172d30c5c06e77f3120",
+      "size": 47408
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/render.hpp.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "f79c4c1babe685949fb08275baef934022bbd0ca70eeb699401a464fea2f84c6",
+      "size": 4996
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "852b0fd18beb62a72677df3a0ea3ddae77a56df88ba76fcc6d963f9ffc816e61",
+      "size": 6169
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/human-optics/unit.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "5a24886ea8488a7c49230e026e1e56756ff7bdf42026241521fa128174de8fba",
+      "size": 1870
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1eb799b2639ebabff51c68bb772bda7a75d3dbd4827967b8b37f5529e858d07c",
+      "size": 7507
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/layered-vehicle-texmat.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "bd57bf61deaccd4d1cd1e0eb935d3e2add28095e87aabd56302c72b9869724a6",
+      "size": 7898
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/multifleet.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "50552b7c41e7c6280dd0dbf54a08affc374dbbb7bc3fc79b77d4b61b9cd96846",
+      "size": 4979
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/probe.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "11fe7ce0463eb9a8b571c5689d4c17631779dca029f17923c70938e44c44f1d7",
+      "size": 5597
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/render-piccadilly.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "dd530d3b84c4c64e93b68eddf106a2b92426ab55171a735be1e9e579a80877bf",
+      "size": 58554
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/repair.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "96a3b5672ac753067ca370279226f3be1a43890583d75d8959b300f41f4613e2",
+      "size": 5938
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/roster.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "b306982cc6ebd1aa26826ce61a184d9a57ce98d195ba07475b6f1587ba839e2b",
+      "size": 7314
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha256": "787904e9c643866c87cfbdb450ce9c00d081c7154b008e2dc423d247a2a47b70",
+      "size": 484
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/sol-lens-owners.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "26145ce5272e3922f178c555b04409c4a3629c465a7397ec36f2b30a8f2c4d61",
+      "size": 1361
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/sol/vehicle-optics/spatial-lens-check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "091bd1ae65914364888a1f1db8da20067e6d71e43b9c16448eb907ec1c121aea",
+      "size": 1882
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "cd698f7060dda3118ef1b2b4ab8f5725ceb5797f25121a0cdb8488fb2ccc9df2",
+      "size": 5194
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/NATIVE-README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "c9b8705109b2d6fbf167147b29f24ef4947b28b6e48b66c896119645a0dce287",
+      "size": 3011
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "cbdde26c05334c1b22b8cb88d163177782d0c3b10a4d93635440c266312a0931",
+      "size": 2915
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/boing.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "660c512a3f7f63ce61980813218db369eea8931f919e06d8f4c1b52d4f2045f7",
+      "size": 9615
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/build-source.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "549dd6656efc5fdfb76cb95638aa241514c248612ebb75ae6e5b56eba2b2dedd",
+      "size": 21806
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/build.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "9d922cc9638f280f1d650c2d2eb91bf9e1bc8529a99bb1ba5def09b5d624fd00",
+      "size": 39638
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/cook.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "d6df159421799a70af2bef7df6918995c7d407e2875b4ebbace85cae54423072",
+      "size": 1472
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/distinct.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "886bfdaf7ca90f4a4b37af7f75799890832a18436932d52abf3e491d96452734",
+      "size": 2610
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/f1sim.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "c14662facc68a4a229d696c2defba13cdf096faba19eed7e1b08b6a15cf10948",
+      "size": 26079
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/measure_planforms.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8faa908df6d388d0366d466f97bf35c9ceee0baef4af3350c7526f016decdc03",
+      "size": 2222
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/probe.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "c79e9888f6448ed92d8d249564df0ad5fef01309ba89216b99820db1fb400154",
+      "size": 3805
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/render-hero.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "d51e490adafcea4a9b285a0b4107d4729caa1e74399c10796ea11a773e9c8753",
+      "size": 256
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/render-underbody.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8c0e7539daa044a3da79ea710559997b8c2497039a78d370f809d1fd513cf6a1",
+      "size": 1005
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/run-native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1addc5f68ac979f1f82422f18317a5642a718e548872b8ebdff09c6e20f94410",
+      "size": 1818
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/f1/1998/verify.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "3f507c0bedb08f4eaaef1b033ecc59df5b4843d18b02a1030ba7ecdd4e9dcce8",
+      "size": 12626
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/race-rules/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "d9c79151a8822c83c4729c6527a6c4e2cec087a35a2ba95f91478eb53d765973",
+      "size": 6168
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/race-rules/improve.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "e1a6ec4ef9d708dc8f192380f3b2970b2bc60516818afec4ae066a7b9b3b4862",
+      "size": 12080
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/race-rules/shader-qa.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "2dd8435fe1ed3a381e501528def5f95672ae54442689d1389291f5c078d10e9b",
+      "size": 2237
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/race-rules/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "79611faa487e93184cc3345772cc5526bd4933770029273cc71337ce0ecc91c1",
+      "size": 3337
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/race-rules/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "b81491f5d4b0755899a2b27f08ea1223e19a02e4fa345b2db364aaa4a32da025",
+      "size": 3323
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/race-rules/game.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1a4a4114782be7fb56f0711c03a9fd6d0fe502ed93122fa50590edc9641e1d68",
+      "size": 33383
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "fdce9b60a05f88cb9f24bf27a76fb0b4186a4aa7d3849a38ff4e8d61d3eee4d0",
+      "size": 4838
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/export.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "dfa3a99b042a70356a5efb27d313e30b23519c8bebf07bce5fe2ee4ea0f5538f",
+      "size": 834
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/luminar-gp.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "d48ec817e61c2f17449a1e3af0262249a874d82e3827a9bb30e17f8d56aa64cd",
+      "size": 6148
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/serve.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "bc4864cfbddfe2ef57c216a8e90a9b77c4b909ecc6ffa63edc8803d6e44de32c",
+      "size": 374
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/shader-qa.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "2dd8435fe1ed3a381e501528def5f95672ae54442689d1389291f5c078d10e9b",
+      "size": 2237
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "9244d995a26553378f0d6c7b0b321e8d7eb69a7c981b33cd8b1d903cd8c8825d",
+      "size": 3030
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8deb1a582d91b054b2b67bb2586c5aa08227e5d91513e40e61db8d6b77f112f5",
+      "size": 2834
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/base/game.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "a3e376f7e459eb4b595b65b14e2ba8a6fd9ecd14dd34aa1aa7e17f654a911e90",
+      "size": 32656
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/capture/qa.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "495560e3d1737f902ad3ef64b16008ae38cb6a562b8094711755fc8c569d9f26",
+      "size": 2301
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/capture/render.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "21516be0721ddac3990e6324c4654e9cabf99dddfef9e49c8d6ba6cc456afa51",
+      "size": 11087
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/hgp/capture/run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha256": "bec05d68ae7ef25ba9acffd92fcd57c660d93459bdafe6afa0ec6a5caaba6168",
+      "size": 199
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/fuso-audit/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "533655438db98907fc6ff9d6563a20287658c25a4d1e1b5f851ac6de775ebcc8",
+      "size": 6328
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/fuso-audit/audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "56ed7ec61c303bcb1530a9fca6a9766999e2938cf26558abbbb9df88772974e6",
+      "size": 9065
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/fuso-audit/terra-dimension-gate.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "16eb0cdf4a51a0428b4ea375aa55ccd6b50a33bc77a8552cd3189af149a4f093",
+      "size": 1867
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/fuso-audit/test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "9fb20a194b648e9db6e2b7163fe98649f32391bd9c45e669992e12f59b663b04",
+      "size": 2759
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/municipal-comparator/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "b111b741f854db41985951f10d7774416a0d2dd60a1e3fd4df8e5f18044c5ffb",
+      "size": 5067
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/municipal-comparator/build.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "70b2db43a177498b372efbe7cd3250c18e74e81525ff5e22b1dbe4dbb7a5bb2c",
+      "size": 17338
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/municipal-comparator/export_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "dde64eef239795d6bbba68b1955eab4b5b5c2f828553eb196a6d0afb3d71e8d9",
+      "size": 5054
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/municipal-comparator/make_review.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "110a9729697f3a725ab90455f424343627bea86c76b4a3fbf2c202f8f8d70658",
+      "size": 1543
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/municipal-comparator/package.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0c70ee5412e24d330ac5ad12ba9c7ef3fbe9c621862e34f1a66e9d727f05c791",
+      "size": 2173
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/municipal-comparator/probe.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "68c1f53e20319a311f7cb30410656488ded694929add8fbcc422ebe023124bc8",
+      "size": 3797
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/terra/municipal-comparator/run.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "51ae56e2d2b0e78688af835d8e2890696f414e3b3c32a6edbebe42d4def47247",
+      "size": 3514
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "4cf5dfe7519bed5c57341ccda5b5118c1b326baeb78a5bd6172a5255905b379e",
+      "size": 5637
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "a9f72e761346fbcd036616f0df4da2f4a1e8504d0c3a5f1c98837d0774ac8ca3",
+      "size": 3006
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/build.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "ffe4eda7fc8318d3b9612effa4dc87a0c30a30d688ab7a7211162386f6615ac3",
+      "size": 12613
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/cook.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "e4ff8d7a1b10e5432644a64081e97fbef9634d81a9eafa8fd8ba076e855e67e3",
+      "size": 1444
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/metric-check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "f98d2e1bc785ba9c01b81dbaf0432a7183e5c6a813491e59c6186bbae0ff1cf5",
+      "size": 1965
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/probe.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "d7ad0317de604d17049b1e3de479103055a5e5dfbe178dcb9e3a280251a8c877",
+      "size": 3808
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/run-native.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "b39857d531e138e0fcf11cc51e5193277ed4dc7823777c202ee827bb50ddcd19",
+      "size": 2297
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/elbio/barren-brome/studio.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "8b0a0762d7daacd9992c002c7520f657ac232ab53a9fe125c5fb9364cc1808e7",
+      "size": 1890
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "a6d0e3c315b2196fa2c516a8a31cfed66316457ad94d0e6eaf10b400497d670c",
+      "size": 2231
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/soft-optical.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "2540ab40a9401db3c65b71d515576633659352bd3b3edd50228ec7a704ca56b9",
+      "size": 3809
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/human-default-optical.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "76788775238dc8f3d0caa3ffd85c7706cccc1699c1e374bce511d466d32f1c0b",
+      "size": 923
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/human-default.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "ed89f2a8b351b3ee843414bd9b22990300e810122874ec5a525f16a53d390257",
+      "size": 1376
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "acb0f2841f17e774296554710569000c93055d0483d825aa0a07c025a0ca5e71",
+      "size": 2055
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/native.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "99fd7596f475fd21be44ce92aeaad32ab824757234b72295ca008943190ae0ee",
+      "size": 2907
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/render.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1887b1d7ec64cd14024961c44c160d9572eb549044e171847577087566759fe6",
+      "size": 2541
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "f5c7f0be504b714d490c365cb7421cf3a0d19b5de4c85625de5b1c40a8be8801",
+      "size": 612
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/test.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "ae4482591a35c66684a2575dc3a05864a4157f47c3059ad4023b62c1287da099",
+      "size": 331
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/test-san.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "ae4482591a35c66684a2575dc3a05864a4157f47c3059ad4023b62c1287da099",
+      "size": 331
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/texmat/soft-optical-roles/native.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "c71ccc4a50bd388720a0a1efd37bf02f7f5af0b2701930f9df259dd2b78b161f",
+      "size": 228
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "541453e0607e3020b5d50ccd091a5bb9068e6ed2df9aab5496fa1688b682d875",
+      "size": 1919
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/lattice.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "adcbbaf78a2215b54a7f7e00ecf25bfe35627a4882ce3de8845e113e5a08549b",
+      "size": 4251
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/lattice.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "f5b315e52bbc7a5014656bba11f615b92f5cf36f2bbee789fef0567e86e169c0",
+      "size": 56862
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/render.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "99a5b26fd8eb1d19ccb2cfbcfa4c79fe95e7ed993b6fcb63f10633a2a5ca6479",
+      "size": 3829
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/review.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "77daddffc9bd1cfc51da14c64a47eeabf28ade2e2885c6e9205f23378ce21a96",
+      "size": 3329
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/export.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "6b405dbf211d8c4f6afad76a18d17281eb991243e52a4e232223cb017ed1ba04",
+      "size": 1768
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "375ceb24b8154593adfd576093165f648e2f1ad416086ca3a955c0e0814e82dc",
+      "size": 982
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/native.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "1e7202727020dd1fa4ea4eb013cd46235350ae8bb5758bcc702f46ab9658d99a",
+      "size": 334
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/materials/generic-cellular/native-hashes.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "36293fcfe5a00cfb7129c692ac5f478f76416d54deaca1b8dcaca063a21bca09",
+      "size": 204
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "6a9bc7fdf4e0b8f9238c54ef2a5c0521bf9e10ac50fa7eafe903beb49ac98efd",
+      "size": 2950
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/atom-texmat.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "61903e1611b5234843641acb2b91aa0345ddc4c7fea0bb0f0d2f3c6a8eadf979",
+      "size": 6302
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/cook.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "77aa090655b2e88e865510f8ca8f8cad08e3d04804d381e13a6313b81b260bc8",
+      "size": 4932
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/elements.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "ab2588f3e9d0d287ae029a45a17c79ceec4393a4e22553deb715f81e371238c4",
+      "size": 9430
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/elements.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "b46b3ddaed33197657cec9bb698c49646ea42d74512f93757508e93434cd58e4",
+      "size": 42565
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/elements.hpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "28cf15566506bb41812799c6f6993abd5431953ec059ff9464c2dc1b73130d0e",
+      "size": 6492
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/source-receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "9b834183df53771be89c93db441bbfa68161f0a951807eff320b0ec8eae87d9e",
+      "size": 485
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/test.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "3184e2e60b87a2063079e1bc3d3beba8e7f5218a97665df00233018a043c44f2",
+      "size": 3326
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/test.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0485a1cc888bd96c80dc47f0e4d907ba8c5b877f169fab1c00a367316245c1c0",
+      "size": 425
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/test-san.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "0485a1cc888bd96c80dc47f0e4d907ba8c5b877f169fab1c00a367316245c1c0",
+      "size": 425
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/native.cpp",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "f3a3968f467e852eae5655b036c374ba9beb5854f7cd4fbec0e43fa74484d959",
+      "size": 2370
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/native.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "3b1c19089279fcbfdb6073cf37e5221f49074d129a8d8cb60edddc69478940da",
+      "size": 208
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/native-proof.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "e155206982e3c92c618e7d6b8cdb1ca54a97acc66eb09b0f7d3173005d268a34",
+      "size": 2255
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/preview.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "e301aa404e663cb2bd69c31bbc6556c2637f241dec62eb2042c1cf050d3e759e",
+      "size": 3080
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/molecular-examples.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "a0127f4f8aa54a877bb8fa5c35892ff8d51458f0fc280d439f72912bc136bbd1",
+      "size": 550
+    },
+    {
+      "path": "native/candidates/2026-12-29-wave-b/atom/element-visual-bank/atom-texmat.bank",
+      "mode": "100644",
+      "type": "blob",
+      "sha256": "da6946e069b191112b993434406c51d3d6f39ad7567d9bb7263e4a435a17bbd2",
+      "size": 160980
+    }
+  ],
+  "excluded": [
+    [
+      "elbio/barren-brome",
+      "update-registry.py",
+      "private reference"
+    ]
+  ],
+  "scope_note": "User-authorized source-only publication. No licensed third-party mesh/image/recorded assets, public street-level imagery/raw geodata, private delivery references, credentials or anatomy-damage/weapon simulation material. Retains optical-only anatomical source adapter and generic cellular fixture. Existing Rust and prior research paths unchanged."
+}

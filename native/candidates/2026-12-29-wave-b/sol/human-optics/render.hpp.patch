@@ -1,0 +1,67 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -28,6 +28,7 @@
+ struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
++#include "human-texmat.hpp"
+ #include "luminar-mesh-shadow.hpp"
+ #include "east_london.hpp"
+ struct Frame{
+@@ -101,6 +102,20 @@
+    float x=clamp(u)*511.f,y=(1.f-clamp(v))*255.f;int i=int(x),j=int(y),k=min(i+1,511),l=min(j+1,255);float a=x-i,b=y-j;
+    auto pix=[&](int X,int Y){size_t t=(size_t(Y)*512+X)*3;return V{float(graffPhoto[t]),float(graffPhoto[t+1]),float(graffPhoto[t+2])};};
+    return lerp(lerp(pix(i,j),pix(k,j),a),lerp(pix(i,l),pix(k,l),a),b);
++ }
++ bool useHumanTexmat=false;
++ human_texmat::Registry humanMaterials;
++ std::array<std::array<uint64_t,human_texmat::Count>,136> humanSamples{},humanLayerReads{};
++ bool enableHumanTexmat(bool on){useHumanTexmat=false;if(!on)return true;useHumanTexmat=humanMaterials.build(texmatBank);return useHumanTexmat;}
++ bool humanTexmatActive() const{return useHumanTexmat&&humanMaterials.ready&&texmatActive();}
++ V finishHumanTexmat(V rgb0,const TexMatTerms&t,int id,float u,float v,float footprint,int band){
++   auto b=humanMaterials.get(id);if(b.role==human_texmat::Unknown)return rgb0;
++   const auto s=human_texmat::stack(b.role);float mod=1;unsigned read=0;
++   for(auto l:{s.top,s.carrier}){human_texmat::Sample q{};const float a=(l.swap?v:u)*l.scale,c=(l.swap?u:v)*l.scale;
++      if(!human_texmat::sample(texmatBank,l.page,a,c,footprint*l.scale*(l.page<=human_texmat::Rubber?64.f:16.f),q))return rgb0;
++      if(l.swap)std::swap(q.nx,q.ny);mod*=1.f+l.weight*(human_texmat::response(q,t)-1.f);++read;}
++   ++humanSamples[band][b.role];humanLayerReads[band][b.role]+=read;
++   return rgb0*mod;
+  }
+  uint64_t texmatPixels() const{uint64_t total=0;for(auto n:texmatShaded)total+=n;return total;}
+  bool texmatActive() const{return (useLuminar||brixtonMode)&&texmatBank.enabled();}
+@@ -423,7 +438,7 @@
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+  void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0){
+-   const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
++   const auto material=(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+    if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal);return;}
+@@ -462,7 +477,7 @@
+  void scan(const Tri&t,int lo,int hi){
+    const Point &a=t.a,&b=t.b,&c=t.c;
+    float clayUy=0.f,clayVy=0.f,clayZy=0.f;
+-   if((t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
++   if((humanTexmatActive()&&teef_human::surface(t.tex))||(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
+      if(fabsf(det)>1e-8f){auto gy=[&](float A,float B,float C){return ((b.p.x-a.p.x)*(C-A)-(c.p.x-a.p.x)*(B-A))/det;};
+        clayUy=gy(a.u,b.u,c.u);clayVy=gy(a.v,b.v,c.v);clayZy=gy(a.p.z,b.p.z,c.p.z);}}
+    int y0=max(lo,(int)ceilf(a.p.y-.5f)),y1=min(hi,(int)ceilf(c.p.y-.5f));
+@@ -596,7 +611,16 @@
+          if(meshReceive&&useLuminar&&t.tex==meshReceiverTex)rgb0=meshShade(rgb0,world,t.normal);
+          image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;
+        }
+-       if(teef_human::surface(t.tex)){float tu=(l.u+du*f)*depthM,tv=(l.v+dv*f)*depthM;U sample=teef_human::sample(t.tex,tu,tv);if((sample>>24)<102)continue;rgb0=mul(rgb0,pix(sample))*(1.f/255.f);}
++       if(teef_human::surface(t.tex)){
++         const float tu=(l.u+du*f)*depthM,tv=(l.v+dv*f)*depthM;
++         const auto&person=teef_human::population[(t.tex-teef_human::TEX)/128];const unsigned slot=(t.tex-teef_human::TEX)%128;
++         if(slot>=person.mats.size())continue;
++         if(person.mats[slot].n){U sample=teef_human::sample(t.tex,tu,tv);if((sample>>24)<102)continue;rgb0=mul(rgb0,pix(sample))*(1.f/255.f);}
++         if(humanTexmatActive()){
++            const float ux=(du-tu*dz)*depthM,vx=(dv-tv*dz)*depthM,uy=(clayUy-tu*clayZy)*depthM,vy=(clayVy-tv*clayZy)*depthM;
++            rgb0=finishHumanTexmat(rgb0,t.material,t.tex,tu,tv,max(hypotf(ux,vx),hypotf(uy,vy)),lo/lines);
++         }
++       }
+        else if(t.tex!=SOLID){
+          float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+          if(t.tex==SHADOW){

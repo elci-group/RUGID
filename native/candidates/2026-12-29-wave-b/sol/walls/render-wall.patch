@@ -1,0 +1,112 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -25,7 +25,7 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
+-struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
++struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};int wallMaterial=-1;};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+ #include "east_london.hpp"
+@@ -84,6 +84,14 @@
+  std::array<uint64_t,1440> texmatShaded{};
+  uint64_t texmatPixels() const{uint64_t total=0;for(auto n:texmatShaded)total+=n;return total;}
+  bool texmatActive() const{return (useLuminar||brixtonMode)&&texmatBank.enabled();}
++ // SOL candidate: original legacy façade pages 8–10 have corresponding
++ // cooked TxMat tiles in the historical stock bank. Never infer semantics
++ // from a mesh's orientation, paint colour, or whole-building identity.
++ bool wallTexmatEnabled=false;
++ std::array<uint64_t,135> wallTexmatShaded{};
++ uint64_t wallTexmatPixels()const{uint64_t n=0;for(auto q:wallTexmatShaded)n+=q;return n;}
++ bool wallTexmatEligible(int id)const{return wallTexmatEnabled&&texmatActive()&&id>=8&&id<=10&&texmatBank.tile(unsigned(id));}
++
+  TexMatTerms texmatTerms(const Point& a,const Point& b,const Point& c,int tex) {
+    if(!texmatActive()||tex==SOLID||tex==SHADOW)return {};
+    const V m=(a.p+b.p+c.p)*(1.f/3),ab=b.p-a.p,ac=c.p-a.p;
+@@ -346,7 +354,12 @@
+     useDistrictArt=true;
+ #endif
+  }
++#ifdef SOL_WALL_PROBE
++ std::vector<uint8_t> wallProbeMask;
++#endif
+  Frame(Park&world,bool allowExtraArt=true):w(world){
++    const char* wallFlag=std::getenv("TEEF_WALL_TEXMAT");
++    wallTexmatEnabled=wallFlag&&std::strcmp(wallFlag,"1")==0;
+     resolution(2);File f("art.raw");File("font.raw").array(font,1024*1024);
+     for(int m=0;m<12;m++){f.array(art[m][0],1024*1024);mipChain(m,1024);}
+     if(allowExtraArt){readExtraArt();if(useExtra){readRiverMaterials();}if(texmatBank.enabled())readDistrictArt();}
+@@ -365,29 +378,36 @@
+  Point project(Point a)const{
+     float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+  }
+- void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal){
++ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,int wallMaterial=-1){
+    if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+    if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+    int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+-   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal});
++   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,wallMaterial});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+- void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0){
+-   const auto material=(tex>=50&&tex<66)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
++ void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int wallMaterial=-1){
++   // Fail closed on a stale or invalid tag, even if an upstream caller errs.
++   if(wallMaterial!=tex||!wallTexmatEligible(wallMaterial))wallMaterial=-1;
++   const auto material=wallMaterial>=0||(tex>=50&&tex<66)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+-   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal);return;}
++   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,wallMaterial);return;}
+    if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+    Point v[3]={a,b,c},clip[5];int n=0;
+    for(int k=0;k<3;k++){
+     Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+     if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+    }
+-   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal);
++   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,wallMaterial);
+  }
+  void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+    tri(l,r,p,tex,lod);tri(l,p,q,tex,lod);
++ }
++ // Identical quad triangulation, UV, texture ID, LOD and vertex light to face().
++ void wallFace(V a,V b,V c,V d,V col,int tex,float u=1,float v=1,float lod=.2f){
++   Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
++   tri(l,r,p,tex,lod,tex);tri(l,p,q,tex,lod,tex);
+  }
+  void box(V p,V x,V y,V z,V col,int tex=SOLID){
+    V a=p-x-z,b=p+x-z,c=p+x+z,d=p-x+z;
+@@ -589,7 +609,19 @@
+            }
+            else {
+            if(t.tex==11&&alpha<.34f)continue;
+-           if(t.tex>=8&&t.tex<=10)rgb0=mul(rgb0,pix(al))+pix(al)*(alpha*.94f);
++           if(t.tex>=8&&t.tex<=10){
++             V diffuse=mul(rgb0,pix(al));
++             // Preserve the original alpha-derived emissive contribution
++             // exactly: only the diffuse receiver gets the existing TxMat.
++             if(t.wallMaterial==t.tex&&wallTexmatEligible(t.wallMaterial)){
++               diffuse=finishTexmat(diffuse,t.material,t.wallMaterial,u,v,lod,lo/lines);
++               ++wallTexmatShaded[lo/lines];
++#ifdef SOL_WALL_PROBE
++               wallProbeMask[i]=1;
++#endif
++             }
++             rgb0=diffuse+pix(al)*(alpha*.94f);
++           }
+            else if(t.tex>=extraFirst)rgb0=mul(rgb0,V{.37f,.37f,.37f}+pix(al)*.0035f);
+            else if(t.tex==6)rgb0=rgb0*(.55f+float((al>>8)&255)*.004f);
+            else rgb0=mul(rgb0,pix(al));
+@@ -640,7 +672,7 @@
+  void garages();
+  void draw(const Game&g){
+    const double frameStart=now();timings={};
+-   blenderSurveyMeshes=0;
++   blenderSurveyMeshes=0;wallTexmatShaded.fill(0);
+    characterShadows.clear();t=g.time;itemFrom=g.itemFrom;tris.clear();glow.clear();for(auto&b:bins)b.clear();
+    gpuCompositeThisFrame=requestGpuComposite&&!g.shop.active();
+    gpuLensThisFrame=requestGpuLens&&!gpuCompositeThisFrame&&!g.shop.active();

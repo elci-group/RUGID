@@ -1,0 +1,150 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -2,6 +2,7 @@
+ #pragma once
+ #include "chase.hpp"
+ #include "texmat.hpp"
++#include "furniture-material.hpp"
+ #include "luminar.hpp"
+ #include "luminar_moving.hpp"
+ #include "luminar_character.hpp"
+@@ -25,7 +26,7 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
+-struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
++struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};teef_furniture::Role legacyFurniture{};};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+ #include "luminar-mesh-shadow.hpp"
+@@ -93,6 +94,19 @@
+    return mul(rgb,ambient+direct*1.95f+street)+direct*18.f+street*7.f;
+  }
+  const texmat::Bank& texmatBank=texmat::Bank::shared();
++ // Opt-in, never globally enable old IDs. Role scopes are used only by Frame::props
++ // primitive calls. Existing textures, alpha, geometry and depth remain unchanged.
++ bool useFurnitureTexmat=false;
++ teef_furniture::Role furnitureSubmit=teef_furniture::Role::None;
++ unsigned furnitureProp=0;
++ struct FurnitureScope{
++   Frame& f;teef_furniture::Role before;unsigned priorProp;
++   FurnitureScope(Frame& x,unsigned p,teef_furniture::Role r):f(x),before(x.furnitureSubmit),priorProp(x.furnitureProp){
++     f.furnitureSubmit=teef_furniture::valid(r,p)?r:teef_furniture::Role::None;f.furnitureProp=p;
++   }
++   ~FurnitureScope(){f.furnitureSubmit=before;f.furnitureProp=priorProp;}
++   FurnitureScope(const FurnitureScope&)=delete;
++ };
+  std::array<uint64_t,1440> texmatShaded{};
+  std::array<std::array<uint64_t,1440>,12> wheelSamples{};
+  std::vector<uint8_t> graffPhoto;
+@@ -415,25 +429,32 @@
+  Point project(Point a)const{
+     float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+  }
+- void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal){
++ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,teef_furniture::Role legacyFurniture={}){
+    if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+    if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+    int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+-   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal});
++   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,legacyFurniture});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+  void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0){
+-   const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
++   auto role=teef_furniture::Role::None;
++   const auto page=teef_furniture::page(furnitureSubmit);
++   if(useFurnitureTexmat&&texmatActive()&&teef_furniture::valid(furnitureSubmit,furnitureProp)&&texmatBank.tile(page)&&
++      (tex==SOLID||(tex>=extraFirst&&tex<extraFirst+extraCount)||(tex==4&&furnitureSubmit==teef_furniture::Role::RampDeck))&&
++      fabsf((b.u-a.u)*(c.v-a.v)-(b.v-a.v)*(c.u-a.u))>=.000001f)
++      role=furnitureSubmit;
++   const auto material=role!=teef_furniture::Role::None?texmatTerms(a,b,c,int(page)):
++      ((tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{});
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+-   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal);return;}
++   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role);return;}
+    if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+    Point v[3]={a,b,c},clip[5];int n=0;
+    for(int k=0;k<3;k++){
+     Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+     if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+    }
+-   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal);
++   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,role);
+  }
+  void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+@@ -449,6 +470,10 @@
+     V edge=cross(b-a,a-eye).normal()*radius;
+     face(a-edge,a+edge,b+edge,b-edge,col,tex);
+  }
++ // All wrappers submit identical original primitive arguments and albedo.
++ void furniturePole(unsigned kind,teef_furniture::Role role,V a,V b,float r,V c,int tex=SOLID){FurnitureScope scope(*this,kind,role);pole(a,b,r,c,tex);}
++ void furnitureBox(unsigned kind,teef_furniture::Role role,V p,V x,V y,V z,V c,int tex=SOLID){FurnitureScope scope(*this,kind,role);box(p,x,y,z,c,tex);}
++ void furnitureFace(unsigned kind,teef_furniture::Role role,V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){FurnitureScope scope(*this,kind,role);face(a,b,c,d,col,tex,u,v,lod);}
+  void ball(V p,float r,V col){
+     V q=p+Y*r,h=p-Y*r;
+     for(int i=0;i<7;i++){
+@@ -655,6 +680,15 @@
+            }
+          }
+        }
++       if(useFurnitureTexmat&&texmatActive()&&t.legacyFurniture!=teef_furniture::Role::None){
++         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
++         const float footprint=t.lod*depthM*(1280.f/width);
++         unsigned bits;memcpy(&bits,&footprint,4);
++         const int lod=min(6,max(0,int(bits>>23)-127));
++         // Existing finishTexmat consumes exact normal X/Y, roughness and AO
++         // and modulates existing albedo/light (no added duplicate light).
++         rgb0=finishTexmat(rgb0,t.material,int(teef_furniture::page(t.legacyFurniture)),u,v,lod,lo/lines);
++       }
+        float fog=clamp((depthM-4)*fogRamp,0,.99f);
+        if(!brixtonEmission.empty())brixtonEmission[i]=0;image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;
+      }
+--- a/scene.hpp
++++ b/scene.hpp
+@@ -252,30 +252,30 @@
+        }
+     }else if(o.k==1){
+        V q=hi+f*.7f;
+-       pole(p,hi,.071,{23,30,37},authored(16));pole(hi,q,.08,{93,99,106},authored(21));
+-       if(d<55){pole(p,p+Y*1.25f,.147,{31,35,43});pole(hi,q,.126,{41,49,62});pole(hi-Y*.11f,q-Y*.11f,.055,{255,244,208},authored(33));}
++       furniturePole(1,teef_furniture::Role::LampMast,p,hi,.071,{23,30,37},authored(16));furniturePole(1,teef_furniture::Role::LampArm,hi,q,.08,{93,99,106},authored(21));
++       if(d<55){furniturePole(1,teef_furniture::Role::LampBase,p,p+Y*1.25f,.147,{31,35,43});furniturePole(1,teef_furniture::Role::LampHousing,hi,q,.126,{41,49,62});furniturePole(1,teef_furniture::Role::LampDiffuser,hi-Y*.11f,q-Y*.11f,.055,{255,244,208},authored(33));}
+        glow.push_back({q-Y*.12f,4.3,{255,178,95}});
+     }else if(o.k==2&&d<83){
+-       box(p+Y*.54,f*.93,Y*.07,r*.32,{133,89,57},authored(17));
+-       for(int k:{-1,1})box(p+Y*.28f+f*(.69*k),f*.05,Y*.3,r*.20,{48,57,68});
+-       box(p+Y*.81+r*.282f,f*.94,Y*.175,r*.044,{121,75,50},authored(17));
++       furnitureBox(2,teef_furniture::Role::BenchWood,p+Y*.54,f*.93,Y*.07,r*.32,{133,89,57},authored(17));
++       for(int k:{-1,1})furnitureBox(2,teef_furniture::Role::BenchLeg,p+Y*.28f+f*(.69*k),f*.05,Y*.3,r*.20,{48,57,68});
++       furnitureBox(2,teef_furniture::Role::BenchWood,p+Y*.81+r*.282f,f*.94,Y*.175,r*.044,{121,75,50},authored(17));
+     }else if(o.k==3||o.k==6){
+-       pole(p,hi,o.k==3?.111f:.148f,o.k==3?V{42,51,62}:V{232,76,20},authored(o.k==3?16:30));
+-       pole(hi-Y*.24f,hi-Y*.11f,.128,{230,193,130});
++       furniturePole(o.k,o.k==3?teef_furniture::Role::PostBody:teef_furniture::Role::ConeBody,p,hi,o.k==3?.111f:.148f,o.k==3?V{42,51,62}:V{232,76,20},authored(o.k==3?16:30));
++       furniturePole(o.k,o.k==3?teef_furniture::Role::PostBand:teef_furniture::Role::ConeBand,hi-Y*.24f,hi-Y*.11f,.128,{230,193,130});
+     }else if(o.k==4){
+        V a=p-f*1.69f,b=p+f*1.69f;
+-       for(int k=1;k<4;k++)pole(a+Y*(k*.37f),b+Y*(k*.37f),.047,{86,111,134},authored(37));
+-       pole(a,a+Y*1.16f,.061,{48,58,67});
++       for(int k=1;k<4;k++)furniturePole(4,teef_furniture::Role::RailTube,a+Y*(k*.37f),b+Y*(k*.37f),.047,{86,111,134},authored(37));
++       furniturePole(4,teef_furniture::Role::RailUpright,a,a+Y*1.16f,.061,{48,58,67});
+     }else if(o.k==5){
+        auto pt=[&](float a,float s){V q=p+f*a+r*s;return w.ground(q)+Y*(.042+o.h*sq((a+3.25)/6.5));};
+        for(int k=0;k<12;k++){
+          float a=-3.25f+6.5f*k/12,b=a+6.5f/12;
+          V x=pt(a,-2.35f),y=pt(a,2.35f),xx=pt(b,-2.35f),yy=pt(b,2.35f);
+-         face(x,y,yy,xx,useExtra?V{121,111,101}:V{.65f,.6f,.55f},authored(28,4),1,.17f);
+-         pole(x,xx,.076,{251,136,44});pole(y,yy,.076,{251,136,44});
+-         if(k%3==1)for(int sign:{-1,1})pole(pt(a,sign*1.34f)+Y*.037f,pt(b,0)+Y*.037f,.084,{238,204,140});
++         furnitureFace(5,teef_furniture::Role::RampDeck,x,y,yy,xx,useExtra?V{121,111,101}:V{.65f,.6f,.55f},authored(28,4),1,.17f);
++         furniturePole(5,teef_furniture::Role::RampEdge,x,xx,.076,{251,136,44});furniturePole(5,teef_furniture::Role::RampEdge,y,yy,.076,{251,136,44});
++         if(k%3==1)for(int sign:{-1,1})furniturePole(5,teef_furniture::Role::RampBrace,pt(a,sign*1.34f)+Y*.037f,pt(b,0)+Y*.037f,.084,{238,204,140});
+        }
+-       V a=pt(3.25,-2.35),b=pt(3.25,2.35);face(a,b,w.ground(b),w.ground(a),{70,74,75},authored(18));
++       V a=pt(3.25,-2.35),b=pt(3.25,2.35);furnitureFace(5,teef_furniture::Role::RampEnd,a,b,w.ground(b),w.ground(a),{70,74,75},authored(18));
+     }
+   }
+ }

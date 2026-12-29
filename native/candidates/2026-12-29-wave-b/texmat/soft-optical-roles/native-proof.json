@@ -1,0 +1,22 @@
+{
+  "raw_sha256": [
+    "507cb0698c614ac8e21e1f3d8ebbeacbb3ea52ab306cbb529d54d153638a5b3f",
+    "569c4e3213c3bfdbe9ab5d8068456e80e1c51fd03e49d1c2d9babb8e65555019",
+    "507cb0698c614ac8e21e1f3d8ebbeacbb3ea52ab306cbb529d54d153638a5b3f",
+    "569c4e3213c3bfdbe9ab5d8068456e80e1c51fd03e49d1c2d9babb8e65555019"
+  ],
+  "changed_pixels_per_role": {
+    "Barrier": 94604,
+    "Dermis": 96949,
+    "Pad": 97584,
+    "Glide": 96587,
+    "Fascia": 95813,
+    "Muscle": 0,
+    "Tendon": 96992,
+    "Ligament": 96171,
+    "Cartilage": 96965
+  },
+  "changed_total": 771665,
+  "legacy_exact": true,
+  "on_repeat_exact": true
+}

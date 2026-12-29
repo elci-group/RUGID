@@ -1,0 +1,2 @@
+synthetic_nonreactive_spring_steps=10000 max_relative_display_energy_drift=2.49999985158e-05 momentum_residual=0 exact_replay=yes invalid_step_transactional=yes
+elements=118 unique_pages=118 native_channel_samples=40238 shared_bank_bytes=160952 corrupt_rejection_transactional=yes explicit_graph_identity_charge_preserved=yes bounded_display_constraints=2.22044604925e-16 centroid_residual=2.92569455715e-16 replay_exact=yes

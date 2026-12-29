@@ -1,0 +1,11 @@
+--- a/scene.hpp
++++ b/scene.hpp
+@@ -216,7 +216,7 @@
+        const auto hit=transport.facade((a+l)*.5f+Y*min(2.f,h*.5f),n);
+        col=col+(hit.direct+hit.bounced)*(.26f*hit.coverage);
+      }
+-     face(a+lift,l+lift,l-Y*4,a-Y*4,col,id,len/14.f,(h+4)/13,.082);
++     wallFace(a+lift,l+lift,l-Y*4,a-Y*4,col,id,len/14.f,(h+4)/13,.082);
+      face(a+lift,l+lift,roof,roof,{23,29,34},authored(15),len*.19f,1.8f);
+      if(d>b.radius+114)continue;
+      pole(a+lift,l+lift,.26,{36,41,52});

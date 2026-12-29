@@ -1,0 +1,27 @@
+--- a/human-render.hpp
++++ b/human-render.hpp
+@@ -471,6 +471,7 @@
+  for(unsigned fi=0;fi<m.f.size();fi++){
+    const auto&face=m.f[fi];const auto&mat=p.mats[face.mat];
+    const int tex=mat.n?TEX+int(who)*128+face.mat:Frame::SOLID;
++   const int drawTex=f.humanTexmatActive()?TEX+int(who)*128+face.mat:tex;
+    seam::Patch* special=nullptr;
+    for(unsigned j=0;j<activeSeams;j++){auto&q=patches[j];if(q.cursor<q.plan->count&&q.plan->face[q.cursor]==fi){special=&q;break;}}
+    auto submitCaster=[&](unsigned a,unsigned b,unsigned c,int texture){
+@@ -479,14 +480,14 @@
+      for(int k=0;k<3;k++){auto&v=m.v[face.i[k]];tri.c[k]={pts[idx[k]].p,v.u,v.v};}
+      f.meshLight.submit(tri);
+    };
+-   if(!special){submitCaster(face.i[0],face.i[1],face.i[2],tex);f.tri(light(face.i[0],mat,face.i[0]),light(face.i[1],mat,face.i[1]),light(face.i[2],mat,face.i[2]),tex);continue;}
++   if(!special){submitCaster(face.i[0],face.i[1],face.i[2],tex);f.tri(light(face.i[0],mat,face.i[0]),light(face.i[1],mat,face.i[1]),light(face.i[2],mat,face.i[2]),drawTex);continue;}
+    // Opaque, entirely fictional neutral backing; retain outer silhouette,
+    // and avoid rendering a graphic or anatomically meaningful opening.
+    auto backing=[&](unsigned idx){const auto&pt=pts[idx];return Point{f.camera(pt.p-pt.n*.0005f),0,0,{67,72,82}};};
+    if(f.meshCollect){teef_meshlight::Triangle tri{};tri.tex=Frame::SOLID;for(int k=0;k<3;k++){auto&pt=pts[face.i[k]];tri.c[k]={pt.p-pt.n*.0005f,0,0};}f.meshLight.submit(tri);}
+    f.tri(backing(face.i[0]),backing(face.i[1]),backing(face.i[2]),Frame::SOLID);
+    const auto&dst=special->index[special->cursor++];submitCaster(dst[0],dst[1],dst[2],tex);
+-   f.tri(light(face.i[0],mat,dst[0]),light(face.i[1],mat,dst[1]),light(face.i[2],mat,dst[2]),tex);
++   f.tri(light(face.i[0],mat,dst[0]),light(face.i[1],mat,dst[1]),light(face.i[2],mat,dst[2]),drawTex);
+  }
+  ++submissions[who];drawnTris[who]+=m.f.size();for(unsigned j=0;j<activeSeams;j++)drawnTris[who]+=patches[j].plan->count;
+ }

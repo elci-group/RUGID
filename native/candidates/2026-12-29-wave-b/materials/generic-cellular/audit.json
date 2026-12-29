@@ -1,0 +1,37 @@
+{
+  "scope": "dimensionless generic engineering coupon; no anatomical or injury calibration",
+  "seed": 18014,
+  "hexagonal_cells_per_level": 12,
+  "levels": 5,
+  "shared_planar_vertices": 38,
+  "nodes": 190,
+  "members": 969,
+  "uniform": {
+    "equilibrium": 3.230808276029934e-16,
+    "force_balance": 5.983224478296153e-16,
+    "energy": 0.011339652693039442,
+    "work": 0.011339652693039446,
+    "active_members": 884,
+    "section_verticals": [
+      -0.9999999999999999,
+      -1.0000000000000002,
+      -0.9999999999999992,
+      -0.9999999999999998
+    ]
+  },
+  "offset_distribution": {
+    "equilibrium": 4.452665602234142e-16,
+    "force_balance": 7.271890668869379e-16,
+    "energy": 0.016044751832601734,
+    "work": 0.016044751832601744,
+    "active_members": 884,
+    "section_verticals": [
+      -0.9999999999999999,
+      -0.9999999999999998,
+      -0.9999999999999993,
+      -0.9999999999999997
+    ]
+  },
+  "exact_replay": true,
+  "linear_superposition": true
+}

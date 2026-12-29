@@ -1,0 +1,42 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -2,6 +2,7 @@
+ #pragma once
+ #include "chase.hpp"
+ #include "texmat.hpp"
++#include "road-paint.hpp"
+ #include "luminar.hpp"
+ #include "luminar_moving.hpp"
+ #include "luminar_character.hpp"
+@@ -74,6 +75,9 @@
+    float above=max(0.f,p.y-bil(routeGround));float height=clamp(1.f-above/8.f);
+    return bil(routeLightMap)*(edge/255.f)*height*(.42f+.58f*max(0.f,n.y));
+  }
++ const roadpaint::Registry* roadPaint=nullptr;
++ std::function<uint64_t(float,float)> roadPaintOwner; // immutable caller-owned carriageway registration
++ std::array<uint64_t,1440> roadPaintWrites{};
+  bool routeMode=false;std::vector<unsigned> routeAdmitted; bool southMode=false,hackneyMode=false,highburyDay=false,brixtonMode=false,brixtonTransport=false;std::vector<uint8_t> brixtonEmission;
+  void brixtonBloom(){if(!brixtonTransport||brixtonEmission.empty())return;
+  // Optical glare generated only from depth-tested fixture pixels in this engine frame.
+@@ -623,6 +627,21 @@
+            if(!authoredGround&&id==10)diff=mul(diff,V{1.31f,.65f,.55f});
+            if(!authoredGround&&id==8)diff=diff*1.28f;
+            if(!authoredGround&&id==9&&int((u+v)*4)%2==0)diff=diff*.57f;
++           // Road marking is a material layer, never a screen-space decal.
++           // Road ownership must be provided by the registered carriageway polygon query.
++           if(roadPaint && roadPaintOwner && texmatActive() && id!=2 && id!=6){
++             const uint64_t road=roadPaintOwner(u,v);
++             if(road){
++               auto paint=roadPaint->at({u,v},std::max(.008f,depthM/focus),true,road);
++               if(paint.coverage>0){
++                 const float c=float(paint.coverage);
++                 const auto encode=[](double v){return float(255.*std::pow(std::clamp(v,0.,1.),1./2.2));};
++                 diff=lerp(diff,V{encode(paint.r),encode(paint.g),encode(paint.b)},c);
++                 high=mix(high,float(1.-paint.roughness)*.20f,c);
++                 ++roadPaintWrites[lo/lines];
++               }
++             }
++           }
+            if(id!=2&&id!=6&&depthM<40){
+              // Low-frequency wet patches interrupt the dry paving and lamplight.
+              float puddle=clamp(((texel(4,u*.034f,v*.034f,2)>>8&255)-148.f)*.047f);

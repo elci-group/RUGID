@@ -1,0 +1,20 @@
+--- human-default-original.hpp	2026-12-29 13:53:43.860330485 +0000
++++ human-default.hpp	2026-12-29 13:53:43.888084395 +0000
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include "skeletal-core.hpp"
+ #include "body-state.hpp"
++#include "soft-optical.hpp"
+ #include <optional>
+ namespace trauma_core {
+ // Default new human actor construction is skeletal-bound and fails closed on
+@@ -14,6 +15,9 @@
+   if(mode==Mode::SkeletonRequired)core_.emplace(std::move(m));
+  }
+  Mode mode()const{return mode_;}
++ std::optional<trauma_soft_visual::Result> softOptical(trauma_soft_visual::Role role,unsigned u,unsigned v,unsigned mip,bool enable=true)const{
++  return trauma_soft_visual::sample(role,u,v,mip,enable&&mode_==Mode::SkeletonRequired);
++ }
+  const trauma_body::Combined& state()const{return state_;}
+  const Core* core()const{return core_?&*core_:nullptr;}
+  bool apply(trauma::Event e,trauma_body::Stimulus s){return state_.apply(e,s);}

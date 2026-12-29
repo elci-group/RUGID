@@ -193,9 +193,9 @@ impl SpacetimeSystem {
         let mut vertices = Vec::new();
         let res = self.config.resolution;
 
-        for i in 0..res {
-            for j in 0..res {
-                vertices.push(self.grid[i][j].position);
+        for row in &self.grid[..res] {
+            for node in &row[..res] {
+                vertices.push(node.position);
             }
         }
 
@@ -324,5 +324,44 @@ impl SpacetimeSystem {
         }
 
         self.grid[xi][yi].time_dilation
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mesh_vertices_preserve_configured_square_and_order() {
+        let mut system = SpacetimeSystem::new(SpacetimeConfig {
+            resolution: 2,
+            ..SpacetimeConfig::default()
+        });
+        system.grid[0][0].position = Point3D::new(1.0, 2.0, 3.0);
+        system.grid[0][1].position = Point3D::new(4.0, 5.0, 6.0);
+        system.grid[1][0].position = Point3D::new(7.0, 8.0, 9.0);
+        system.grid[1][1].position = Point3D::new(10.0, 11.0, 12.0);
+        system.grid[0].push(SpacetimeNode::new(99.0, 99.0, 99.0));
+        system.grid.push(vec![SpacetimeNode::new(99.0, 99.0, 99.0); 2]);
+        assert_eq!(
+            system.generate_mesh_vertices(),
+            vec![
+                Point3D::new(1.0, 2.0, 3.0),
+                Point3D::new(4.0, 5.0, 6.0),
+                Point3D::new(7.0, 8.0, 9.0),
+                Point3D::new(10.0, 11.0, 12.0),
+            ]
+        );
+    }
+
+    #[test]
+    #[should_panic]
+    fn mesh_vertices_reject_short_grid_row() {
+        let mut system = SpacetimeSystem::new(SpacetimeConfig {
+            resolution: 2,
+            ..SpacetimeConfig::default()
+        });
+        system.grid[1].truncate(1);
+        let _ = system.generate_mesh_vertices();
     }
 }

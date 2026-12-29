@@ -307,7 +307,9 @@ impl FlexibleTurf {
     }
     fn blade_at(&self, x: u32, y: u32) -> Blade {
         let id = y * NX + x;
-        let a = mix(self.seed.wrapping_add(u64::from(id) * 0x0019_ca25_8f13));
+        // This seed mixer is intentionally modular. Debug and release
+        // must select the same blade traits even near the far touchline.
+        let a = mix(self.seed.wrapping_add(u64::from(id).wrapping_mul(0x0019_ca25_8f13)));
         let b = mix(a ^ 0x7c8a_09b5_273e_c4d1);
         let root = V::new(
             ROOT_X + (x as f32 + 0.1 + unit(a, 0) * 0.8) * CELL_M,

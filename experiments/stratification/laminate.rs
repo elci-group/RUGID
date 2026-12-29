@@ -1,3 +1,4 @@
+#[path = "../morphology/texmat_shatter.rs"]
 mod texmat_shatter;
 use texmat_shatter::*;
 const C:u16=38;const R:u16=26;const S:u16=20;

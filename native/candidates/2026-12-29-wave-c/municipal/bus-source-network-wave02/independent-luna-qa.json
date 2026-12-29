@@ -1,0 +1,17 @@
+{
+  "status":"PASS",
+  "method":"Independent source re-derivation: integer segment dot products, rational squared-distance comparison, heading dot threshold, one-sided derivative at adjacent source vertices, exact source arclength deduplication and unique monotonic stop chain.",
+  "new_patterns_checked":48,
+  "stop_calls_checked":1375,
+  "zero_differences_in_stop_arcs_offsets_and_segment_ids":true,
+  "false_endpoint_candidates_removed":1416,
+  "same_arc_duplicates_removed":229,
+  "single_candidate_stop_layers":1371,
+  "two_candidate_layers_with_unique_full_chain":4,
+  "max_admitted_point_offset_m":14.845149,
+  "min_admitted_heading_cosine":0.344254649,
+  "old_pattern_joint_ids_untouched":1079,
+  "remaining_held_patterns":1836,
+  "55_direction_2_pattern_6830_still_held":true,
+  "independent_review_scope":"Pattern projection integrity only; not physical vehicle dynamics, road lane geometry, or legal road authorisation."
+}

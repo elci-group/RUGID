@@ -1,0 +1,68 @@
+{
+  "version": "20261223",
+  "valid_service_days_inclusive": [
+    "2026-12-22",
+    "2027-01-21"
+  ],
+  "timezone": "Europe/London",
+  "retrieved_utc_date": "2026-12-29",
+  "full_official_listing_url": "https://s3-eu-west-1.amazonaws.com/ibus.data.tfl.gov.uk/?list-type=2&prefix=Base_Version_20261223%2F",
+  "documentation": "https://ibus.data.tfl.gov.uk/ibus-static-data-documentation.pdf",
+  "tfl_terms": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service",
+  "publisher_archives": [
+    {
+      "url": "https://ibus.data.tfl.gov.uk/Base_Version.xml",
+      "bytes": 404,
+      "sha256": "fcb92b9d9ee86c446cf9c485674211f67cb492aed811011211c277dc8f70ed69"
+    },
+    {
+      "url": "https://ibus.data.tfl.gov.uk/Base_Version_20261223/Route_Geometry_20261223.zip",
+      "bytes": 7421150,
+      "sha256": "dea3cce6a0d59c6981ac1bddf64b9eb5d4a361fd51314af5839f168bb3f5a6f4"
+    },
+    {
+      "url": "https://ibus.data.tfl.gov.uk/Base_Version_20261223/Stop_Point_20261223.zip",
+      "bytes": 2145195,
+      "sha256": "0a7ac0fa8b49c3d08f8869f570c143c26774e6af712a081a61b30c119a9f30ee"
+    },
+    {
+      "url": "https://ibus.data.tfl.gov.uk/Base_Version_20261223/Line_20261223.zip",
+      "bytes": 7405,
+      "sha256": "33a5549225277eeb2005c25c362ad4e9587f975e1f4664077de7bfb4b85fe4da"
+    },
+    {
+      "url": "https://ibus.data.tfl.gov.uk/Base_Version_20261223/Destination_20261223.zip",
+      "bytes": 42453,
+      "sha256": "dc761b731d8df2b21e52f39384642aaf5be07d99453d8726c2562723ba0110b7"
+    },
+    {
+      "url": "https://ibus.data.tfl.gov.uk/Base_Version_20261223/Operator_20261223.zip",
+      "bytes": 918,
+      "sha256": "4e426535a5e09caaaa34248de472da28dc3128cd789f14a14f464c788d3c4bd7"
+    }
+  ],
+  "publisher_manifest_sha256": "6b82c7719dd66cd42343dcd41daf7ae42f9aa8a5a83aec97081286726625df58",
+  "verified_pattern_archive_rows": 764,
+  "verified_operator_schedule_archive_rows": 29,
+  "verified_aux_archive_rows": 3,
+  "naptan_input": {
+    "url": "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv&atcoAreaCodes=490",
+    "scope": "ATCO area 490; earlier pinned project output, not a borough survey",
+    "local_transformed_csv_sha256": "3741cdcbc501cf5d39a01d1d104701c3d1bfc1011ab3a24a5cc113f8604b869f",
+    "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "lane_input": {
+    "url": "https://services1.arcgis.com/YswvgzOodUvqkoCN/arcgis/rest/services/Bus_Lanes/FeatureServer/layers",
+    "sampled_snapshot_not_live": true,
+    "source_sha256": "b32d85c7e2c3b33951bd947342906c096164f030bd88d3d308adca133ef57a32",
+    "normalized_input_sha256": "72d42508899d606471acf83d5812edfe616eb8d69c0503f57d3e1c2cf2d27ea4",
+    "data_credit": "Adiona, NMR GIS Team, TfL"
+  },
+  "bank_holidays_url": "https://www.gov.uk/bank-holidays",
+  "attribution": [
+    "Powered by TfL Open Data",
+    "Contains OS data © Crown copyright and database rights 2016",
+    "Geomni UK Map data © and database rights [2019]",
+    "NaPTAN: Department for Transport, Open Government Licence v3"
+  ]
+}

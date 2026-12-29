@@ -1,0 +1,844 @@
+#include <functional>
+#pragma once
+#include "chase.hpp"
+#include "texmat.hpp"
+#include "luminar.hpp"
+#include "luminar_moving.hpp"
+#include "luminar_character.hpp"
+#include "luminar_transport_scene.hpp"
+#include <pthread.h>
+#include <unordered_map>
+#include "brixton-pic.hpp"
+#include "texmat-dlt.hpp"
+#include "vehicle-paint.hpp"
+using U=uint32_t;
+// Implemented by the platform loop; monotonic time in seconds.
+double now();
+struct FrameProfile{double sceneMs=0,rasterMs=0,overlayMs=0;size_t triangles=0;int rays=0;};
+inline int sat(int i){return max(0,min(i,255));}
+inline U rgb(int r,int g,int b){return sat(r)|sat(g)<<8|sat(b)<<16|0xff000000U;}
+inline V color(U c){return {float((c>>16)&255),float(c>>8&255),float(c&255)};}
+inline U pack(V v){return rgb(int(v.x),int(v.y),int(v.z));}
+inline V pix(U c){return {float(c&255),float(c>>8&255),float(c>>16&255)};}
+inline V mul(V a,V b){return {a.x*b.x,a.y*b.y,a.z*b.z};}
+inline V lerp(V a,V b,float f){return a+(b-a)*f;}
+struct Point{
+ V p;float u,v;V l;
+ Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+};
+struct TexMatTerms{V incident{},halfway{};float direct=0;};
+struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};int dltPatch=-1;V dltAlbedo{};};
+struct Glow{V p;float size;V c;};
+#include "human-bank.hpp"
+#include "east_london.hpp"
+inline int adW=896,adH=352;
+inline std::vector<unsigned char> adPixels(896*352*3);
+struct Frame{
+ bool a2Glass=true,a2DropFilm=false,a2SkipGlass=false,a2CabinMarker=false;
+ std::vector<uint8_t> a2PaneTouched,a2FilmSeen; std::array<uint64_t,1440> a2Laminated{},a2Tempered{};
+ static constexpr int A2_LAMINATED=157,A2_TEMPERED=158;
+ bool a2Pane(int m)const{return m==A2_LAMINATED||m==A2_TEMPERED;}
+ bool useBlenderSurveys=true; unsigned blenderSurveyMeshes=0, surveyMeshId=0;
+ bool surveyCam=false;V surveyEye{},surveyTarget{};
+ teef_east::LocationNotice eastNotice;
+ bool eastAtlas=false;int eastSelection=0;
+ Park&w;
+ teef_luminar::StaticCache luminar; bool useLuminar=false;
+ bool useLuminarMoving=true,useCharacterShadows=true,useLuminarTransport=false;
+ teef_transport_scene::PatchField transport;
+ teef_luminar::MovingStats luminarMovingStats{};
+ teef_luminar::CharacterShadows characterShadows;
+ bool useDistrictArt=false; bool useDistricts=true,useDistrictTextures=true; unsigned districtMeshes=0,districtMeshId=0; bool districtTesco=false;
+ std::vector<U> image,art[66][7];std::vector<float> depth;std::vector<uint8_t> font;
+ std::vector<Tri> tris;std::vector<Glow> glow;
+ int width=1920,height=1080,res=2;
+ float cx,cy,focus,t;
+ V itemFrom,eye,forward,right,up,rider,facing;float wet=1;
+ V haze={29,45,61};float wobble=0;
+ float traceSum=0;int traces=0;
+ std::vector<teef_luminar::Projection> regionalLights;
+ bool routeDusk=false;bool routeContinuousGround=false;std::function<bool(V)> routeCoverage;const uint8_t* routeLightMap=nullptr;const float* routeGround=nullptr;int routeLightCX=0,routeLightCZ=0;
+ std::array<uint64_t,1440> routeStreetLit{};
+ uint64_t routeStreetPixels()const{uint64_t n=0;for(auto q:routeStreetLit)n+=q;return n;}
+ float routeEnergy(V p,V n){
+   if(!routeDusk||!routeLightMap||!routeGround)return 0;
+   constexpr int Side=193;float x=p.x-(routeLightCX-96),z=p.z-(routeLightCZ-96);
+   if(x<0||z<0||x>=192||z>=192)return 0;
+   int ix=int(x),iz=int(z),k=iz*Side+ix;float a=x-ix,b=z-iz;
+   auto bil=[&](auto map){return mix(mix(float(map[k]),float(map[k+1]),a),mix(float(map[k+Side]),float(map[k+Side+1]),a),b);};
+   float edge=clamp((max(fabsf(p.x-routeLightCX),fabsf(p.z-routeLightCZ))-76.f)/19.f);edge=1.f-edge*edge*(3-2*edge);
+   float above=max(0.f,p.y-bil(routeGround));float height=clamp(1.f-above/8.f);
+   return bil(routeLightMap)*(edge/255.f)*height*(.42f+.58f*max(0.f,n.y));
+ }
+ bool routeMode=false;std::vector<unsigned> routeAdmitted; bool southMode=false,hackneyMode=false,highburyDay=false,brixtonMode=false,brixtonTransport=false;std::vector<uint8_t> brixtonEmission;
+ void brixtonBloom(){if(!brixtonTransport||brixtonEmission.empty())return;
+ // Optical glare generated only from depth-tested fixture pixels in this engine frame.
+ // Source lighting itself is already evaluated in the material raster, before this lens stage.
+ if(routeDusk){for(int y=0;y<height;y++)for(int x=0;x<width;x++){uint8_t e=brixtonEmission[y*width+x];if(!e)continue;V c=e==1?V{3,13,60}:V{33,20,7};for(int dy=-6;dy<=6;dy++)for(int dx=-6;dx<=6;dx++){int xx=x+dx,yy=y+dy;float dd=dx*dx+dy*dy;if(xx<0||yy<0||xx>=width||yy>=height||dd>36)continue;size_t j=yy*width+xx;image[j]=pack(pix(image[j])+c*(.022f*expf(-dd/14.f)));}}return;}
+ std::vector<V> glow(image.size());for(int y=0;y<height;y++)for(int x=0;x<width;x++){uint8_t e=brixtonEmission[y*width+x];if(!e)continue;V c=e==1?V{4,22,155}:V{105,62,21};for(int dy=-5;dy<=5;dy++)for(int dx=-5;dx<=5;dx++){int xx=x+dx,yy=y+dy;float dd=dx*dx+dy*dy;if(xx<0||yy<0||xx>=width||yy>=height||dd>25)continue;glow[yy*width+xx]=glow[yy*width+xx]+c*(.08f*expf(-dd/9.f));}}
+ for(size_t i=0;i<image.size();i++)image[i]=pack(pix(image[i])+glow[i]);}
+
+ brixton::Field brixtonField;std::array<uint64_t,1440> brixtonLit{};
+ uint64_t brixtonLitPixels()const{uint64_t n=0;for(auto i:brixtonLit)n+=i;return n;}
+ V cycleAmbient{.4f,.44f,.57f},cycleSunDir{},cycleSunTint{};float cycleNight=1.f;
+ V brixtonShade(V rgb,V p,V n,int band){if(!brixtonMode)return rgb;
+   V ambient=cycleAmbient+V{.13f,.14f,.15f}*cycleNight+cycleSunTint*max(0.f,n.dot(cycleSunDir));
+   V direct{};if(brixtonTransport&&brixtonField.valid(p))direct=brixtonField.sample(p,n)*cycleNight;
+   if(direct.span()>.015f)++brixtonLit[band];
+   float e=routeEnergy(p,n);if(e>.015f)++routeStreetLit[band];
+   V street=V{.79f,.65f,.43f}*e;
+   return mul(rgb,ambient+direct*1.95f+street)+direct*18.f+street*7.f;
+ }
+ // Differential transport host adapter: immutable patch response for raster workers.
+ std::vector<uint8_t> paintVisible; bool usePaintLayers=false; bool forceMattePaint=false; float vehiclePaintDirt=0; std::array<uint64_t,1440> vehiclePaintWrites{},vehicleMatteWrites{};
+ int dltMode=0;struct DLTReceiver{V direct{},indirect{};float wet=0;};
+ std::vector<DLTReceiver> dltReceivers;
+ std::array<uint64_t,1440> dltPixels{},carMaterialPixels{};std::vector<uint8_t> fullEmission,wetVisible;bool fullFX=false;
+ static float dltLinear(float u){
+   static const std::array<float,256> tab=[](){std::array<float,256> x{};for(unsigned i=0;i<256;i++)x[i]=float(texmat_dlt::srgb(i/255.));return x;}();
+   return tab[unsigned(clamp(u,0.f,255.f)+.5f)];
+ }
+ static float dltOutput(float x){
+   // Exposure is in the caller's linear irradiance units; bounded linear tone compression.
+   const float l=max(0.f,x)/(1.f+max(0.f,x));
+   static const std::array<float,4097> tab=[](){std::array<float,4097> x{};for(unsigned i=0;i<x.size();i++)x[i]=float(255*texmat_dlt::linearDisplay(i/4096.));return x;}();
+   return tab[unsigned(clamp(l,0.f,1.f)*4096.f+.5f)];
+ }
+ V dltShade(V base,V interpolated,const Tri&t,float u,float v,float footprint,int band){
+   const auto& rec=dltReceivers[size_t(t.dltPatch)];
+   const auto* px=texmatBank.sample(66+t.tex-DIESEL_FIRST,u,v,unsigned(clamp(log2f(max(1.f,footprint))+.65f,0.f,6.f)));
+   if(!px)return base;
+   ++texmatShaded[band];++dltPixels[band];
+   const float rough=px[2]/255.f,ao=px[3]/255.f;
+   // Same diffuse partition as fromCooked; local albedo is evaluated in linear RGB,
+   // and neither the emitted source nor its colour is overwritten by the receiver.
+   const float spec=(.035f+.085f*rec.wet)*(.55f+.45f*(1-rough));
+   const float diffuse=(1-spec)*(1-.22f*rec.wet);
+   const V incoming=interpolated+cycleAmbient*ao;
+   V L=mul(V{dltLinear(base.x),dltLinear(base.y),dltLinear(base.z)},incoming)*diffuse;
+   return {dltOutput(L.x),dltOutput(L.y),dltOutput(L.z)};
+ }
+ const texmat::Bank& texmatBank=texmat::Bank::shared();
+ std::array<uint64_t,1440> texmatShaded{};
+ std::array<std::array<uint64_t,1440>,12> wheelSamples{};
+ std::vector<uint8_t> graffPhoto;
+ V graffAlbedo(float u,float v) const {
+   if(graffPhoto.size()!=512u*256u*3u)return {255,255,255};
+   float x=clamp(u)*511.f,y=(1.f-clamp(v))*255.f;int i=int(x),j=int(y),k=min(i+1,511),l=min(j+1,255);float a=x-i,b=y-j;
+   auto pix=[&](int X,int Y){size_t t=(size_t(Y)*512+X)*3;return V{float(graffPhoto[t]),float(graffPhoto[t+1]),float(graffPhoto[t+2])};};
+   return lerp(lerp(pix(i,j),pix(k,j),a),lerp(pix(i,l),pix(k,l),a),b);
+ }
+ uint64_t texmatPixels() const{uint64_t total=0;for(auto n:texmatShaded)total+=n;return total;}
+ bool texmatActive() const{return (useLuminar||brixtonMode)&&texmatBank.enabled();}
+ TexMatTerms texmatTerms(const Point& a,const Point& b,const Point& c,int tex) {
+   if(!texmatActive()||tex==SOLID||tex==SHADOW)return {};
+   const V m=(a.p+b.p+c.p)*(1.f/3),ab=b.p-a.p,ac=c.p-a.p;
+   V n=cross(ab,ac).normal();
+   const V view=(m*-1.f).normal();
+   if(n.dot(view)<0)n=n*-1.f;
+   if(!n.dot(n))return {};
+   const float d=(b.u-a.u)*(c.v-a.v)-(b.v-a.v)*(c.u-a.u);
+   if(fabsf(d)<.000001f)return {};
+   const V raw=(ab*(c.v-a.v)-ac*(b.v-a.v))*(d>0?1.f:-1.f);
+   const V rawV=(ac*(b.u-a.u)-ab*(c.u-a.u))*(d>0?1.f:-1.f);
+   const V t=(raw-n*n.dot(raw)).normal();
+   V k=cross(n,t).normal();if(rawV.dot(k)<0)k=k*-1.f;
+   const V world=eye+right*m.x-up*m.y+forward*m.z;
+   V worldLight{-0.43f,.84f,.32f};float direct=0;
+   if(!regionalLights.empty()){
+      for(const auto& lamp:regionalLights){
+         float w=lamp.incident(world);
+         if(w>direct){direct=w;worldLight=(lamp.source-world).normal();}
+      }
+      // Existing shadow/pool visibility owns actual light. This surface
+      // term modulates established light; it must not add a second lamp.
+      direct=std::min(.78f,direct);
+   }else if(world.x>=0&&world.x<MW-1&&world.z>=0&&world.z<MH-1&&(world-eye).span()<34.f){
+      teef_luminar::Light light;
+      if(luminar.query(w,world.x,world.z,light)&&light.direct()>0&&light.moment.length()>.001f){
+         worldLight=light.moment.normal();direct=std::min(.78f,light.direct());
+      }
+   }
+   const V incoming={worldLight.dot(right),-worldLight.dot(up),worldLight.dot(forward)};
+   const V half=(incoming+view).normal();
+   return {{incoming.dot(t),incoming.dot(k),incoming.dot(n)},
+           {half.dot(t),half.dot(k),half.dot(n)},direct};
+ }
+ inline V finishTexmat(V rgb0,const TexMatTerms& t,int id,float u,float v,int albedoLOD,int band){
+   const int base=id>=50?256:id>=extraFirst?extraSize:1024;
+   const auto* px=texmatBank.sample(id,u,v,max(0,albedoLOD-(base==1024?4:base==512?3:2)));
+   if(!px)return rgb0;
+   ++texmatShaded[band];
+   const float nx=(float(px[0])-128.f)*(1.f/127.f),ny=(float(px[1])-128.f)*(1.f/127.f);
+   const float nz=sqrtf(max(0.f,1.f-nx*nx-ny*ny)),ao=float(px[3])*(1.f/255.f),rough=float(px[2])*(1.f/255.f);
+   const V normal={nx,ny,nz};
+   const float delta=clamp(normal.dot(t.incident))-clamp(t.incident.z);
+   const float facing=clamp(normal.dot(t.halfway)),flat=clamp(t.halfway.z);
+   const float wide=sq(sq(facing)),flatWide=sq(sq(flat));
+   const float shiny=mix(sq(sq(wide))-sq(sq(flatWide)),wide-flatWide,rough);
+   const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))*(1.f/150.f),.0f,1.f);
+   const float response=(.74f+.26f*ao)*(1.f+delta*(.29f+.70f*t.direct));
+   const float sheen=shiny*(1.f-rough)*reflect*t.direct*(10.f+11.f*wet);
+   return rgb0*response+V{1.0f,.90f,.73f}*sheen;
+ }
+ // Isolated powertrain-only role branch. Preserve production texture code.
+ V finishDieselTexmat(V rgb0,const TexMatTerms& t,unsigned id,float u,float v,float footprint,int band){
+   const float lod=clamp(log2f(max(1.f,footprint))+.65f,0.f,6.f);
+   const unsigned lo=unsigned(lod),hi=min(6u,lo+1u);float val[4]={};
+   for(unsigned layer=0;layer<2;layer++){
+     const unsigned m=layer?hi:lo,n=64u>>m;const auto* page=texmatBank.tile(id,m);
+     if(!page)return rgb0;
+     const float fx=(u-floorf(u))*n-.5f,fy=(v-floorf(v))*n-.5f;
+     const int ix=int(floorf(fx)),iy=int(floorf(fy));
+     const unsigned x0=unsigned(ix)&(n-1),x1=(x0+1)&(n-1),y0=unsigned(iy)&(n-1),y1=(y0+1)&(n-1);
+     const float tx=fx-floorf(fx),ty=fy-floorf(fy),lw=layer?lod-lo:1.f-(lod-lo);
+     const unsigned taps[]={y0*n+x0,y0*n+x1,y1*n+x0,y1*n+x1};
+     const float ws[]={(1-tx)*(1-ty),tx*(1-ty),(1-tx)*ty,tx*ty};
+     for(unsigned k=0;k<4;k++)for(unsigned c=0;c<4;c++)val[c]+=lw*ws[k]*page[taps[k]*4+c];
+   }
+   ++texmatShaded[band];
+   if(id>=66&&id<78) ++wheelSamples[id-66][band];
+   const float nx=(val[0]-128.f)/127.f,ny=(val[1]-128.f)/127.f;
+   const float nz=sqrtf(max(0.f,1.f-nx*nx-ny*ny)),ao=val[3]/255.f,rough=val[2]/255.f;
+   const V n{nx,ny,nz};const float delta=clamp(n.dot(t.incident))-clamp(t.incident.z);
+   const float wide=sq(sq(clamp(n.dot(t.halfway)))),flat=sq(sq(clamp(t.halfway.z)));
+   const float shiny=mix(sq(sq(wide))-sq(sq(flat)),wide-flat,rough);
+   const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f,0.f,1.f);
+   return rgb0*((.74f+.26f*ao)*(1.f+delta*(.29f+.70f*t.direct)))+V{1.f,.90f,.73f}*(shiny*(1.f-rough)*reflect*t.direct*(10.f+11.f*wet));
+ }
+ std::vector<U> sky;
+ // Offline-cooked clay material: colour, normal XY, roughness, occlusion.
+ // Five photo-informed platform TexMats, separately cooked and mip-filtered.
+ std::array<std::array<std::vector<U>,7>,5> highburyColour;
+ std::array<std::array<std::vector<uint8_t>,7>,5> highburyMaterial;
+ std::array<std::array<uint64_t,1440>,5> highburySamples{};
+ std::array<bool,5> highburyReady{};bool highburyTried=false,highburyAll=false;
+ std::unordered_map<uint64_t,std::array<float,6>> highburyUV;
+ bool loadHighbury(){
+   if(highburyTried)return highburyAll;highburyTried=true;bool all=true;
+   for(int role=21;role<=25;role++){
+    char filename[128];snprintf(filename,sizeof(filename),TEEF_MAP_FILE("highbury-%d.texmat"),role);
+    FILE*f=fopen(filename,"rb");if(!f){all=false;continue;}
+    unsigned char header[16]{};bool ok=fread(header,1,16,f)==16&&!memcmp(header,"HIPLAT1\0",8)&&header[8]==0&&header[9]==1&&header[10]==0&&header[11]==0&&header[12]==7&&!header[13]&&!header[14]&&!header[15];
+    int k=role-21;for(int m=0;ok&&m<7;m++){size_t n=256u>>m,n2=n*n;highburyColour[k][m].resize(n2);highburyMaterial[k][m].resize(n2*4);ok=fread(highburyColour[k][m].data(),4,n2,f)==n2&&fread(highburyMaterial[k][m].data(),1,n2*4,f)==n2*4;}
+    highburyReady[k]=ok&&fgetc(f)==EOF;fclose(f);all=all&&highburyReady[k];
+   }
+   FILE*uv=fopen(TEEF_MAP_FILE("highbury-uv.bin"),"rb");if(!uv)return false;
+   uint32_t hdr[2]{};bool ok=fread(hdr,4,2,uv)==2&&hdr[0]==0x31565548u&&hdr[1]<=20000;
+   for(uint32_t i=0;ok&&i<hdr[1];i++){uint32_t key[2];std::array<float,6> a{};ok=fread(key,4,2,uv)==2&&fread(a.data(),4,6,uv)==6;for(float f:a)if(!std::isfinite(f))ok=false;if(ok)highburyUV.emplace((uint64_t(key[0])<<32)|key[1],a);}
+   ok=ok&&fgetc(uv)==EOF&&highburyUV.size()==hdr[1];fclose(uv);highburyAll=all&&ok;return highburyAll;
+ }
+ // Eight neighbourhood surfaces and two photo-based seasonal ad materials, separately cooked and mip-filtered.
+ std::array<std::array<std::vector<U>,7>,14> hackneyColour;
+ std::array<std::array<std::vector<uint8_t>,7>,14> hackneyMaterial;
+ std::array<std::array<uint64_t,1440>,14> hackneySamples{};
+ std::array<bool,14> hackneyReady{};bool hackneyTried=false,hackneyAll=false;
+ std::unordered_map<uint64_t,std::array<float,6>> hackneyUV;
+ bool loadHackney(){
+   if(hackneyTried)return hackneyAll;hackneyTried=true;bool all=true;
+   for(int role=26;role<=(southMode?39:35);role++){
+    char filename[128];snprintf(filename,sizeof(filename),TEEF_MAP_FILE("hackney-%d.texmat"),role);
+    FILE*f=fopen(filename,"rb");if(!f){all=false;continue;}
+    unsigned char header[16]{};bool ok=fread(header,1,16,f)==16&&!memcmp(header,"HACKTX1\0",8)&&header[8]==0&&header[9]==1&&header[10]==0&&header[11]==0&&header[12]==7&&!header[13]&&!header[14]&&!header[15];
+    int k=role-26;for(int m=0;ok&&m<7;m++){size_t n=256u>>m,n2=n*n;hackneyColour[k][m].resize(n2);hackneyMaterial[k][m].resize(n2*4);ok=fread(hackneyColour[k][m].data(),4,n2,f)==n2&&fread(hackneyMaterial[k][m].data(),1,n2*4,f)==n2*4;}
+    hackneyReady[k]=ok&&fgetc(f)==EOF;fclose(f);all=all&&hackneyReady[k];
+   }
+   FILE*uv=fopen(TEEF_MAP_FILE("hackney-uv.bin"),"rb");if(!uv)return false;
+   uint32_t hdr[2]{};bool ok=fread(hdr,4,2,uv)==2&&hdr[0]==0x3156554bu&&hdr[1]<=80000;
+   for(uint32_t i=0;ok&&i<hdr[1];i++){uint32_t key[2];std::array<float,6> a{};ok=fread(key,4,2,uv)==2&&fread(a.data(),4,6,uv)==6;for(float f:a)if(!std::isfinite(f))ok=false;if(ok)hackneyUV.emplace((uint64_t(key[0])<<32)|key[1],a);}
+   ok=ok&&fgetc(uv)==EOF&&hackneyUV.size()==hdr[1];fclose(uv);hackneyAll=all&&ok;return hackneyAll;
+ }
+ std::array<std::vector<U>,7> narrowClayColour;
+ std::array<std::vector<uint8_t>,7> narrowClayMaterial;
+ std::array<uint64_t,1440> narrowClayShaded{};
+ bool narrowClayTried=false,narrowClayReady=false,narrowDaylight=false;
+ bool loadNarrowClay(){
+   if(narrowClayTried)return narrowClayReady;narrowClayTried=true;
+   FILE*f=fopen(TEEF_MAP_FILE("narrow-clay.texmat"),"rb");if(!f)return false;
+   unsigned char header[16]{};bool ok=fread(header,1,16,f)==16&&!memcmp(header,"NCLAY1\0\0",8)&&texmat::Bank::baseSize==64&&header[8]==0&&header[9]==1&&header[10]==0&&header[11]==0&&header[12]==7&&!header[13]&&!header[14]&&!header[15];
+   for(int m=0;ok&&m<7;m++){size_t n=256u>>m,n2=n*n;narrowClayColour[m].resize(n2);narrowClayMaterial[m].resize(n2*4);ok=fread(narrowClayColour[m].data(),sizeof(U),n2,f)==n2&&fread(narrowClayMaterial[m].data(),1,n2*4,f)==n2*4;}
+   narrowClayReady=ok&&fgetc(f)==EOF;fclose(f);
+   if(!narrowClayReady){for(auto&a:narrowClayColour)a.clear();for(auto&a:narrowClayMaterial)a.clear();}return narrowClayReady;
+ }
+ uint64_t narrowClayPixels()const{uint64_t n=0;for(auto k:narrowClayShaded)n+=k;return n;}
+
+ std::array<std::vector<U>,2> brixtonAds;
+ std::array<uint64_t,1440> brixtonAdShaded{};
+ bool brixtonAdsTried=false,brixtonAdsReady=false;
+ bool loadBrixtonAds(){
+    if(brixtonAdsTried)return brixtonAdsReady;brixtonAdsTried=true;
+    FILE*f=fopen(TEEF_MAP_FILE("brixton-ads.rgba"),"rb");if(!f)return false;
+    const size_t count=384u*544u;
+    for(auto& a:brixtonAds){a.resize(count);if(fread(a.data(),sizeof(U),count,f)!=count){fclose(f);for(auto& b:brixtonAds)b.clear();return false;}}
+    brixtonAdsReady=fgetc(f)==EOF;fclose(f);if(!brixtonAdsReady)for(auto& b:brixtonAds)b.clear();return brixtonAdsReady;
+ }
+ uint64_t brixtonAdPixels() const{uint64_t total=0;for(auto n:brixtonAdShaded)total+=n;return total;}
+
+ enum{GROUND=12,SOLID=13,SHADOW=14,BRIXTON_GLASS=66,BRIXTON_AD_A=67,BRIXTON_AD_B=68,BRIXTON_EMIT=69,NARROW_CLAY=70,HIGHBURY_FIRST=71,HIGHBURY_LAST=75,HACKNEY_FIRST=76,HACKNEY_LAST=89,DIESEL_FIRST=90,DIESEL_LAST=101,CAR_FIRST=140,CAR_LAST=152,CAR_LAMP=153,CAR_PAINT_GLOSS=154,CAR_PAINT_MATTE=155,CAR_PAINT_SOLID=156,VEHICLE_OPAQUE_GLASS=CAR_FIRST+1};
+ static constexpr int extraFirst=15,extraCount=24,extraSize=512;
+ static constexpr int riverFirst=42,riverCount=8; bool useRiverMaterials=false;bool riverLightProbe=false;V riverLamp{};float fogRamp=.0033f;
+ bool useExtra=false;
+ int authored(int requested,int fallback=SOLID)const{return useExtra?requested:fallback;}
+ void mipChain(int m,int base){
+    for(int j=1;j<7;j++){
+       int n=base>>j;auto &b=art[m][j-1],&a=art[m][j];a.resize(n*n);
+       for(int y=0;y<n;y++)for(int x=0;x<n;x++){
+         int k=4*y*n+x*2;
+         auto avg=[](U a,U b){return (a&b)+(((a^b)&0xfefefefe)>>1);};
+         a[y*n+x]=avg(avg(b[k],b[k+1]),avg(b[k+2*n],b[k+2*n+1]));
+       }
+    }
+ }
+ void readExtraArt(){
+#ifdef POLLO_PS4
+    const char* path="/app0/assets/misc/art.extra.raw";
+#else
+    const char* path="assets/art.extra.raw";
+#endif
+    FILE*f=fopen(path,"rb");if(!f)return;
+    constexpr size_t pixels=size_t(extraSize)*extraSize;
+    bool ok=fseek(f,0,SEEK_END)==0&&ftell(f)==long(extraCount*pixels*sizeof(U))&&fseek(f,0,SEEK_SET)==0;
+    for(int i=0;i<extraCount&&ok;i++){
+      auto &base=art[extraFirst+i][0];base.resize(pixels);
+      ok=fread(base.data(),sizeof(U),pixels,f)==pixels;
+    }
+    fclose(f);
+    if(!ok){
+      for(int i=0;i<extraCount;i++)std::vector<U>().swap(art[extraFirst+i][0]);
+      puts("Optional material atlas invalid; using original materials.");
+      return;
+    }
+    for(int i=0;i<extraCount;i++)mipChain(extraFirst+i,extraSize);
+    useExtra=true;
+ }
+ static constexpr int lines=16,maxHeight=2160,resolutions=5;
+ std::vector<int> bins[(maxHeight+lines-1)/lines];
+ FrameProfile timings;
+ // Experimental host GPU lens may reinterpret RGBA alpha as a coverage bit.
+ // Untouched scene pixels are transparent here solely as an internal tag;
+ // submitted/presented pixels are always opaque.
+ bool requestGpuLens=false,gpuLensThisFrame=false;
+ bool requestGpuComposite=false,gpuCompositeThisFrame=false;
+ // Horizontal bands, packed once per touched HUD band for the persistent GPU layer.
+ struct HudBand{int lo=0,hi=0;};
+ static constexpr int hudBandRows=36;
+ std::array<HudBand,(maxHeight+hudBandRows-1)/hudBandRows> hudDirty{};
+ std::vector<U> hudLayer;
+ void startGpuHud(){
+    hudLayer.resize(image.size());
+    for(auto& b:hudDirty)b={width,0};
+ }
+ void pushGpuHud(int x,int y,V c,float alpha){
+    auto& b=hudDirty[y/hudBandRows];
+    if(!b.hi){
+      const int top=y/hudBandRows*hudBandRows,bottom=min(height,top+hudBandRows);
+      std::fill(hudLayer.begin()+size_t(top)*width,hudLayer.begin()+size_t(bottom)*width,0u);
+    }
+    b.lo=min(b.lo,x);b.hi=max(b.hi,x+1);
+    U& p=hudLayer[size_t(y)*width+x];
+    const float a=clamp(alpha), left=1-a;
+    p=(pack(pix(p)*left+c*a)&0x00ffffffu)|(U(sat(int((p>>24)*left+255*a+.5f)))<<24);
+ }
+ // Reconstruct the legacy frame after the CPU/GPU path is rejected.
+ void redrawCpu(const Game&g){
+   const bool wanted=requestGpuComposite;requestGpuComposite=false;draw(g);requestGpuComposite=wanted;
+ }
+ U scenePixel(U color)const{return gpuLensThisFrame?color&0x00ffffffU:color;}
+ inline U lensPixel(U color,int x,int y)const{
+    float yy=sq((y-cy)/cy),k=1-.203f*(yy+sq((x-cx)/cx));
+    float grain=(rng((unsigned)(y*width+x)+int(t*20)*773)-.5f)*3.25f;
+    return pack(pix(color)*k+V{grain,grain,grain});
+ }
+ void prepareHudPixel(U&color,int x,int y)const{
+   if(gpuLensThisFrame&&!(color>>24))color=lensPixel(color,x,y);
+ }
+ void completeGpuLens(){if(gpuLensThisFrame){raster(true);gpuLensThisFrame=false;}}
+ // Worker bands own disjoint rows, including their depth values.
+ std::atomic<int> next{0};pthread_t workers[4]{};int workerCount=0,epoch=0,complete=0;
+ pthread_mutex_t mutex=PTHREAD_MUTEX_INITIALIZER;
+ pthread_cond_t wake=PTHREAD_COND_INITIALIZER,done=PTHREAD_COND_INITIALIZER;
+ bool quit=false,lensPass=false;
+ static void* worker(void*p){
+  auto&f=*(Frame*)p;int seen=0;
+  for(;;){
+   pthread_mutex_lock(&f.mutex);
+   while(seen==f.epoch&&!f.quit)pthread_cond_wait(&f.wake,&f.mutex);
+   if(f.quit){pthread_mutex_unlock(&f.mutex);return nullptr;}
+   seen=f.epoch;pthread_mutex_unlock(&f.mutex);f.bands();
+   pthread_mutex_lock(&f.mutex);if(++f.complete==f.workerCount)pthread_cond_signal(&f.done);pthread_mutex_unlock(&f.mutex);
+  }
+ }
+ void raster(bool lens=false){
+    next=0;pthread_mutex_lock(&mutex);lensPass=lens;complete=0;epoch++;pthread_cond_broadcast(&wake);pthread_mutex_unlock(&mutex);
+    bands();pthread_mutex_lock(&mutex);
+    while(complete<workerCount)pthread_cond_wait(&done,&mutex);
+    pthread_mutex_unlock(&mutex);
+ }
+ ~Frame(){pthread_mutex_lock(&mutex);quit=true;pthread_cond_broadcast(&wake);pthread_mutex_unlock(&mutex);
+  for(int i=0;i<workerCount;i++)pthread_join(workers[i],nullptr);}
+ void resolution(int q){
+   static constexpr int widths[]={960,1280,1920,2560,3840};
+   res=(q%resolutions+resolutions)%resolutions;width=widths[res];height=width*9/16;
+   image.resize(width*height);depth.resize(width*height);cx=width*.5f;cy=height*.5f;
+ }
+ void readRiverMaterials(){
+#ifndef POLLO_PS4
+   FILE* in=fopen("assets/thames-materials.rgba","rb");if(!in)return;
+   if(fseek(in,0,SEEK_END)||ftell(in)!=long(riverCount*extraSize*extraSize*sizeof(U))||fseek(in,0,SEEK_SET)){fclose(in);return;}
+   for(int slot=riverFirst;slot<riverFirst+riverCount;slot++){
+      auto& image=art[slot][0];image.resize(extraSize*extraSize);
+      if(fread(image.data(),sizeof(U),image.size(),in)!=image.size()){
+          fclose(in);
+          for(int i=riverFirst;i<riverFirst+riverCount;i++)for(auto& j:art[i])j.clear();
+          return;
+      }
+      mipChain(slot,extraSize);
+   }
+   fclose(in);useRiverMaterials=true;
+#endif
+ }
+ void readDistrictArt(){
+#ifdef TEEF_MAP_IO
+    constexpr int DistrictSize=256,DistrictCount=16,DistrictFirst=50;
+    constexpr size_t rawSize=DistrictCount*DistrictSize*DistrictSize*sizeof(U);
+    FILE* in=fopen(TEEF_MAP_FILE("district-textures.dta"),"rb");if(!in)return;
+    unsigned char tag[8];bool ok=fread(tag,1,8,in)==8&&!memcmp(tag,"TEEFDX1\0",8);
+    ok=ok&&!fseek(in,0,SEEK_END);const long len=ok?ftell(in):0;
+    if(len<=8||len>long(rawSize+65536)||fseek(in,8,SEEK_SET)){fclose(in);return;}
+    std::vector<unsigned char> packed(size_t(len)-8);
+    ok=fread(packed.data(),1,packed.size(),in)==packed.size();fclose(in);
+    std::vector<U> raw(rawSize/sizeof(U));
+    if(!ok||len!=1122547||crc32(0,packed.data(),packed.size())!=0x2e063091u||!teef_map_io::block(raw.data(),rawSize,packed.data(),packed.size()))return;
+    for(int i=0;i<DistrictCount;i++){
+       const auto begin=raw.begin()+size_t(i)*DistrictSize*DistrictSize;
+       art[DistrictFirst+i][0].assign(begin,begin+DistrictSize*DistrictSize);
+       mipChain(DistrictFirst+i,DistrictSize);
+    }
+    useDistrictArt=true;
+#endif
+ }
+ struct DistrictProbeTag{};
+ Frame(Park&world,DistrictProbeTag):w(world){
+    resolution(0);tris.reserve(110000);
+    for(int i=0;i<4;i++)if(pthread_create(&workers[workerCount],nullptr,worker,this)==0)workerCount++;
+ }
+ Frame(Park&world,bool allowExtraArt=true):w(world){
+    resolution(2);File f("art.raw");File("font.raw").array(font,1024*1024);
+    for(int m=0;m<12;m++){f.array(art[m][0],1024*1024);mipChain(m,1024);}
+    if(allowExtraArt){readExtraArt();if(useExtra){readRiverMaterials();}if(texmatBank.enabled())readDistrictArt();}
+    tris.reserve(110000);
+    for(int i=0;i<4;i++)if(pthread_create(&workers[workerCount],nullptr,worker,this)==0)workerCount++;
+ }
+ inline U texel(int id,float x,float y,int lod)const{
+   int n=(id>=50?256:id>=extraFirst?extraSize:1024)>>lod;int u=int(x*n)&(n-1),v=int(y*n)&(n-1);
+   return art[id][lod][v*n+u];
+ }
+ V camera(V p)const{p=p-eye;return {p.dot(right),-p.dot(up),p.dot(forward)};}
+ V screen(V p)const{auto q=camera(p);return {cx+q.x*focus/max(.01f,q.z),cy+q.y*focus/max(.01f,q.z),q.z};}
+ bool visible(V p,float r,float range=320)const{
+   V d=camera(p);return d.z+r>.09f&&d.z-r<range&&fabsf(d.x)<d.z*cx/focus+r*1.6f&&fabsf(d.y)<d.z*cy/focus+r*1.6f;
+ }
+ Point project(Point a)const{
+    float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+ }
+ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,int dltPatch=-1,V dltAlbedo={}){
+   if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+   if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+   int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,dltPatch,dltAlbedo});
+   for(int k=from;k<=to;k++)bins[k].push_back(i);
+ }
+ void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int dltPatch=-1,V dltAlbedo={}){
+   const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||(tex>=CAR_FIRST&&tex<=CAR_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
+   V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+   constexpr float near=.148f;
+   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,dltPatch,dltAlbedo);return;}
+   if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+   Point v[3]={a,b,c},clip[5];int n=0;
+   for(int k=0;k<3;k++){
+    Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+    if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+   }
+   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,dltPatch,dltAlbedo);
+ }
+ void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+   Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+   tri(l,r,p,tex,lod);tri(l,p,q,tex,lod);
+ }
+ void box(V p,V x,V y,V z,V col,int tex=SOLID){
+   V a=p-x-z,b=p+x-z,c=p+x+z,d=p-x+z;
+   face(a+y,b+y,b-y,a-y,col*.9f,tex);face(b+y,c+y,c-y,b-y,col*.64f,tex);
+   face(d+y,c+y,c-y,d-y,col*.82f,tex);face(a+y,d+y,d-y,a-y,col*.58f,tex);
+   face(a+y,b+y,c+y,d+y,col*1.13f,tex);face(a-y,b-y,c-y,d-y,col*.42f,tex);
+ }
+ void pole(V a,V b,float radius,V col,int tex=SOLID){
+    V edge=cross(b-a,a-eye).normal()*radius;
+    face(a-edge,a+edge,b+edge,b-edge,col,tex);
+ }
+ void ball(V p,float r,V col){
+    V q=p+Y*r,h=p-Y*r;
+    for(int i=0;i<7;i++){
+      V a=dir(i*2*pi/7)*r,b=dir((i+1)*2*pi/7)*r;
+      face(q,p+a*.87f+Y*(r*.45f),p+b*.87f+Y*(r*.45f),q,col*1.33f);
+      face(p+a*.87f+Y*(r*.45f),p+a*.94f-Y*(r*.35f),p+b*.94f-Y*(r*.35f),p+b*.87f+Y*(r*.45f),col*(.76f+a.x*.12f/r));
+      face(p+a*.94f-Y*(r*.35f),h,h,p+b*.94f-Y*(r*.35f),col*.6f);
+    }
+ }
+ // Perspective-correct texture and light interpolation over subspans.
+ void scan(const Tri&t,int lo,int hi){
+   const Point &a=t.a,&b=t.b,&c=t.c;
+   float clayUy=0.f,clayVy=0.f,clayZy=0.f;
+   if((t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||(t.tex>=CAR_FIRST&&t.tex<=CAR_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
+     if(fabsf(det)>1e-8f){auto gy=[&](float A,float B,float C){return ((b.p.x-a.p.x)*(C-A)-(c.p.x-a.p.x)*(B-A))/det;};
+       clayUy=gy(a.u,b.u,c.u);clayVy=gy(a.v,b.v,c.v);clayZy=gy(a.p.z,b.p.z,c.p.z);}}
+   int y0=max(lo,(int)ceilf(a.p.y-.5f)),y1=min(hi,(int)ceilf(c.p.y-.5f));
+   for(int y=y0;y<y1;y++){
+     float fy=y+.5f;Point l=a.interpolate(c,(fy-a.p.y)/(c.p.y-a.p.y));
+     Point r=fy<b.p.y?a.interpolate(b,(fy-a.p.y)/(b.p.y-a.p.y)):b.interpolate(c,(fy-b.p.y)/(c.p.y-b.p.y));
+     if(l.p.x>r.p.x)std::swap(l,r);
+     int begin=max(0,int(ceilf(l.p.x-.5f))),end=min(width,int(ceilf(r.p.x-.5f)));if(begin>=end)continue;
+     float inv=1.f/(r.p.x-l.p.x);float du=(r.u-l.u)*inv,dv=(r.v-l.v)*inv,dz=(r.p.z-l.p.z)*inv;V dl=(r.l-l.l)*inv;
+     float z=l.p.z+(begin+.5f-l.p.x)*dz;
+     int offset=y*width;
+     for(int x=begin;x<end;x++,z+=dz){
+       int i=offset+x;
+       if(z<=depth[i]||z<=.0001f)continue;
+       float depthM=1.f/z,f=x+.5f-l.p.x;
+       V rgb0=(l.l+dl*f)*depthM;
+       V world=(a2Pane(t.tex)||brixtonMode||t.tex==CAR_PAINT_GLOSS||t.tex==CAR_PAINT_MATTE||t.tex==CAR_PAINT_SOLID)?eye+forward*depthM+right*((x+.5f-cx)*depthM/focus)-up*((y+.5f-cy)*depthM/focus):V{};
+       if(a2Pane(t.tex)){
+         // Single straight-through path: actual opaque scene behind this pane. No invented interior texture.
+         // Planar optical stack: angular Fresnel, Snell path length and Beer-Lambert absorption, linear RGB.
+         // Secondary internal reflections and scene-reflection rays are not traced by this host path.
+         V view=(eye-world).normal(); float c=clamp(fabsf(view.dot(t.normal)),.0001f,1.f);
+         const float s2=1.f-c*c,ng=1.52f,np=1.48f,cg=sqrtf(max(0.f,1.f-s2/(ng*ng))),cp=sqrtf(max(0.f,1.f-s2/(np*np)));
+         auto fres=[](float a,float ca,float b,float cb){float s=(a*ca-b*cb)/(a*ca+b*cb),p=(b*ca-a*cb)/(b*ca+a*cb);return .5f*(s*s+p*p);};
+         float af=fres(1.f,c,ng,cg),pg=fres(ng,cg,np,cp);bool lam=t.tex==A2_LAMINATED;
+         float nf=1.49f, cf=sqrtf(max(0.f,1.f-s2/(nf*nf))),gf=fres(ng,cg,nf,cf),fa=fres(nf,cf,1.f,c);
+         float tt=lam?(1-af)*(1-af)*(1-pg)*(1-pg):(1-af)*(1-gf)*(1-fa),refl=1.f-tt;
+         float tg=(lam?.004f:.003775f)/cg, ti=lam?.00075f/cp:0.f,tf=lam?0.f:.000025f/cf;
+         if(!lam){if(!a2FilmSeen.empty())a2FilmSeen[i]=1;if(a2DropFilm){tt=(1-af)*(1-af);refl=1-tt;tg=.0038f/cg;tf=0;}}
+         const auto* smp=texmatBank.sample(79,(l.u+du*f)*depthM,(l.v+dv*f)*depthM,0);
+         float rough=smp?smp[2]/255.f:.12f;
+         V rv=t.normal*(2.f*view.dot(t.normal))-view;
+         V sky=cycleAmbient*(.45f+.42f*clamp(rv.y*.5f+.5f));
+         sky=sky+cycleSunTint*powf(max(0.f,rv.dot(cycleSunDir)),max(8.f,96.f*(1-rough)));
+         V back=pix(image[i]);
+         auto ch=[&](float v,float light,float ag,float ai,float ac){float T=tt*expf(-ag*tg-ai*ti-ac*tf);float L=dltLinear(v)*T+clamp(light,0.f,1.f)*refl;return float(255.*texmat_dlt::linearDisplay(clamp(L,0.f,1.f)));};
+         image[i]=scenePixel(pack(V{ch(back.x,sky.x,11.f,3.f,750.f),ch(back.y,sky.y,3.f,1.f,220.f),ch(back.z,sky.z,6.f,2.f,390.f)}));
+         ++(lam?a2Laminated:a2Tempered)[lo/lines];if(smp)++texmatShaded[lo/lines];if(!a2PaneTouched.empty())a2PaneTouched[i]=1;continue;
+       }
+       if(!paintVisible.empty())paintVisible[i]=0;
+       if(fullFX){fullEmission[i]=0;wetVisible[i]=0;}
+       if(t.tex==129){if(fullFX)fullEmission[i]=1;float u=clamp((l.u+du*f)*depthM,0.f,.99999f),v=clamp((l.v+dv*f)*depthM,0.f,.99999f);int j=(int(v*adH)*adW+int(u*adW))*3;image[i]=scenePixel(rgb(adPixels[j],adPixels[j+1],adPixels[j+2]));depth[i]=z;continue;}
+       if(t.tex==CAR_LAMP){if(fullFX)fullEmission[i]=1;image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;}
+       if(t.tex==CAR_PAINT_GLOSS||t.tex==CAR_PAINT_MATTE||t.tex==CAR_PAINT_SOLID){
+         using namespace vehicle_paint;
+         auto D=[](V v){return Dir{v.x,v.y,v.z};};auto R=[](V v){return RGB{std::clamp(double(v.x),0.,30.),std::clamp(double(v.y),0.,30.),std::clamp(double(v.z),0.,30.)};};
+         const bool matte=t.tex==CAR_PAINT_MATTE;const auto finish=matte?Finish::Matte:t.tex==CAR_PAINT_SOLID?Finish::SolidGloss:Finish::Gloss;
+         auto p=recipe({dltLinear(rgb0.x),dltLinear(rgb0.y),dltLinear(rgb0.z)},finish);
+         Condition cond{clamp(wet),clamp(vehiclePaintDirt),0};V view=(eye-world).normal(),n=t.normal;
+         // Explicit split of the existing Astral sky and known directional sources;
+         // do not multiply or add the old brixtonShade again.
+         V sky=cycleAmbient,ground=cycleAmbient*.20f,ambient=cycleAmbient*.72f;
+         auto L=environment(p,cond,D(n),D(view),R(ambient),R(sky),R(ground));
+         if(cycleSunDir.dot(cycleSunDir)>.1f)L=L+directRadiance(p,cond,D(n),D(view),D(cycleSunDir),R(cycleSunTint));
+         if(brixtonTransport&&brixtonField.valid(world)){
+           V inc=brixtonField.sample(world,n)*cycleNight;
+           L=L+environment(p,cond,D(n),D(view),R(inc),R(inc),R(inc));
+         }
+         float e=routeEnergy(world,n);if(e>0){auto inc=R(V{.79f,.65f,.43f}*e);L=L+environment(p,cond,D(n),D(view),inc,inc,inc);}
+         image[i]=scenePixel(pack(V{dltOutput(float(L.r)),dltOutput(float(L.g)),dltOutput(float(L.b))}));depth[i]=z;
+         if(!paintVisible.empty())paintVisible[i]=matte?2:1;
+         ++vehiclePaintWrites[lo/lines];if(matte)++vehicleMatteWrites[lo/lines];++carMaterialPixels[lo/lines];++texmatShaded[lo/lines];continue;
+       }
+       // Vehicle bank role 79 / VEHICLE_OPAQUE_GLASS is deliberately an opaque
+       // depth writer, never routed to BRIXTON_GLASS. Original TexMat roughness/specular intact.
+       if(t.tex>=CAR_FIRST&&t.tex<=CAR_LAST){const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));if(texmatActive()){rgb0=finishDieselTexmat(rgb0,t.material,78+t.tex-CAR_FIRST,u,v,footprint,lo/lines);++carMaterialPixels[lo/lines];}image[i]=scenePixel(pack(brixtonShade(rgb0,world,t.normal,lo/lines)));depth[i]=z;continue;}
+       if(t.tex==BRIXTON_EMIT){V em=brixtonTransport?(rgb0.z>rgb0.x?V{8,45,255}:V{255,205,110}):rgb0*.32f;if(!brixtonEmission.empty())brixtonEmission[i]=rgb0.z>rgb0.x?1:2;image[i]=scenePixel(pack(em));depth[i]=z;continue;}
+       // Opt-in district glazing: transparent front faces are composited after
+       // opaque depth-tested surfaces; no house-window albedo or depth write.
+       if(t.tex==BRIXTON_GLASS){
+         const float coverage=clamp(t.lod,0.f,1.f);
+         const float fog=clamp((depthM-4)*fogRamp,0,.99f);
+         const V reflection=lerp(brixtonShade(rgb0,world,t.normal,lo/lines),V{14,26,48},.18f);
+         const V transmission=lerp(pix(image[i]),lerp(reflection,haze,fog),coverage);
+         image[i]=scenePixel(pack(transmission));continue;
+       }
+       if(t.tex==BRIXTON_AD_A||t.tex==BRIXTON_AD_B){
+         const int ad=t.tex-BRIXTON_AD_A;
+         const float u=clamp((l.u+du*f)*depthM),v=clamp((l.v+dv*f)*depthM);
+         const int ix=min(383,int(u*384)),iy=min(543,int((1.f-v)*544));
+         if(brixtonAdsReady){
+            const V photo=pix(brixtonAds[ad][iy*384+ix]);
+            rgb0=mul(rgb0,photo)*(1.f/255.f);++brixtonAdShaded[lo/lines];
+         }
+         const float fog=clamp((depthM-4)*fogRamp,0,.99f);
+         if(!brixtonEmission.empty())brixtonEmission[i]=0;image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;continue;
+       }
+       if(t.tex==NARROW_CLAY){
+         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+         const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
+         const float footprint=256.f*max(hypotf(ux,vx),hypotf(uy,vy));
+         const int lod=min(6,max(0,int(floorf(log2f(max(1.f,footprint))))));const unsigned n=256u>>lod;
+         if(narrowClayReady){
+           const float fx=(u-floorf(u))*n-.5f,fy=(v-floorf(v))*n-.5f;const int ix=int(floorf(fx)),iy=int(floorf(fy));
+           const float tx=fx-floorf(fx),ty=fy-floorf(fy);const unsigned x0=unsigned(ix)&(n-1),x1=(x0+1)&(n-1),y0=unsigned(iy)&(n-1),y1=(y0+1)&(n-1);
+           const unsigned q[4]={y0*n+x0,y0*n+x1,y1*n+x0,y1*n+x1};
+           const float w[4]={(1-tx)*(1-ty),tx*(1-ty),(1-tx)*ty,tx*ty};V col{};float px[4]={};
+           for(int j=0;j<4;j++){col=col+pix(narrowClayColour[lod][q[j]])*w[j];for(int c=0;c<4;c++)px[c]+=float(narrowClayMaterial[lod][q[j]*4+c])*w[j];}
+           rgb0=mul(rgb0,col)*(1.f/255.f);
+           if(texmatActive()){
+             const float nx=(float(px[0])-128.f)/127.f,ny=(float(px[1])-128.f)/127.f,nz=sqrtf(max(0.f,1-nx*nx-ny*ny));
+             const float ao=float(px[3])/255.f,rough=float(px[2])/255.f;
+             const V gn={nx,ny,nz};const auto&m=t.material;
+             const float delta=clamp(gn.dot(m.incident))-clamp(m.incident.z);
+             const float wide=sq(sq(clamp(gn.dot(m.halfway)))),flatWide=sq(sq(clamp(m.halfway.z)));
+             const float shiny=mix(sq(sq(wide))-sq(sq(flatWide)),wide-flatWide,rough);
+             const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f);
+             const float response=(.74f+.26f*ao)*(1.f+delta*(.29f+.70f*m.direct));
+             rgb0=rgb0*response+V{1.f,.90f,.73f}*(shiny*(1-rough)*reflect*m.direct*10.f);
+             ++narrowClayShaded[lo/lines];++texmatShaded[lo/lines];
+           }
+         }else rgb0=mul(rgb0,V{.51f,.34f,.25f});
+         const float fog=clamp((depthM-4)*fogRamp,0,.99f);
+         image[i]=scenePixel(pack(lerp(routeDusk?brixtonShade(rgb0,world,t.normal,lo/lines):rgb0,haze,fog)));depth[i]=z;continue;
+       }
+       if(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST){
+         const int mat=t.tex-HIGHBURY_FIRST;
+         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+         const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
+         const float footprint=256.f*max(hypotf(ux,vx),hypotf(uy,vy));
+         const int lod=min(6,max(0,int(floorf(log2f(max(1.f,footprint))))));const unsigned n=256u>>lod;
+         if(highburyReady[mat]){
+           const float fx=(u-floorf(u))*n-.5f,fy=(v-floorf(v))*n-.5f;const int ix=int(floorf(fx)),iy=int(floorf(fy));
+           const float tx=fx-floorf(fx),ty=fy-floorf(fy);const unsigned x0=unsigned(ix)&(n-1),x1=(x0+1)&(n-1),y0=unsigned(iy)&(n-1),y1=(y0+1)&(n-1);
+           const unsigned q[4]={y0*n+x0,y0*n+x1,y1*n+x0,y1*n+x1};
+           const float w[4]={(1-tx)*(1-ty),tx*(1-ty),(1-tx)*ty,tx*ty};V col{};float px[4]={};
+           for(int j=0;j<4;j++){col=col+pix(highburyColour[mat][lod][q[j]])*w[j];for(int c=0;c<4;c++)px[c]+=float(highburyMaterial[mat][lod][q[j]*4+c])*w[j];}
+           rgb0=mul(rgb0,col)*(1.f/255.f);
+           if(texmatActive()){
+             const float nx=(float(px[0])-128.f)/127.f,ny=(float(px[1])-128.f)/127.f,nz=sqrtf(max(0.f,1-nx*nx-ny*ny));
+             const float ao=float(px[3])/255.f,rough=float(px[2])/255.f;
+             const V gn={nx,ny,nz};const auto&m=t.material;
+             const float delta=clamp(gn.dot(m.incident))-clamp(m.incident.z);
+             const float wide=sq(sq(clamp(gn.dot(m.halfway)))),flatWide=sq(sq(clamp(m.halfway.z)));
+             const float shiny=mix(sq(sq(wide))-sq(sq(flatWide)),wide-flatWide,rough);
+             const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f);
+             const float response=(.74f+.26f*ao)*(1.f+delta*(.29f+.70f*m.direct));
+             rgb0=rgb0*response+V{1.f,.90f,.73f}*(shiny*(1-rough)*reflect*m.direct*10.f);
+             ++highburySamples[mat][lo/lines];++texmatShaded[lo/lines];
+           }
+         }else rgb0=V{255.f,0.f,255.f};
+         const float fog=clamp((depthM-4)*fogRamp,0,.99f);
+         image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;continue;
+       }
+       if(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST){
+         const int mat=t.tex-HACKNEY_FIRST;
+         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+         const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
+         const float footprint=256.f*max(hypotf(ux,vx),hypotf(uy,vy));
+         const int lod=min(6,max(0,int(floorf(log2f(max(1.f,footprint))))));const unsigned n=256u>>lod;
+         if(hackneyReady[mat]){
+           const float fx=(u-floorf(u))*n-.5f,fy=(v-floorf(v))*n-.5f;const int ix=int(floorf(fx)),iy=int(floorf(fy));
+           const float tx=fx-floorf(fx),ty=fy-floorf(fy);const unsigned x0=unsigned(ix)&(n-1),x1=(x0+1)&(n-1),y0=unsigned(iy)&(n-1),y1=(y0+1)&(n-1);
+           const unsigned q[4]={y0*n+x0,y0*n+x1,y1*n+x0,y1*n+x1};
+           const float w[4]={(1-tx)*(1-ty),tx*(1-ty),(1-tx)*ty,tx*ty};V col{};float px[4]={};
+           for(int j=0;j<4;j++){col=col+pix(hackneyColour[mat][lod][q[j]])*w[j];for(int c=0;c<4;c++)px[c]+=float(hackneyMaterial[mat][lod][q[j]*4+c])*w[j];}
+           rgb0=mul(rgb0,col)*(1.f/255.f);
+           if(texmatActive()){
+             const float nx=(float(px[0])-128.f)/127.f,ny=(float(px[1])-128.f)/127.f,nz=sqrtf(max(0.f,1-nx*nx-ny*ny));
+             const float ao=float(px[3])/255.f,rough=float(px[2])/255.f;
+             const V gn={nx,ny,nz};const auto&m=t.material;
+             const float delta=clamp(gn.dot(m.incident))-clamp(m.incident.z);
+             const float wide=sq(sq(clamp(gn.dot(m.halfway)))),flatWide=sq(sq(clamp(m.halfway.z)));
+             const float shiny=mix(sq(sq(wide))-sq(sq(flatWide)),wide-flatWide,rough);
+             const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f);
+             const float response=(.74f+.26f*ao)*(1.f+delta*(.29f+.70f*m.direct));
+             rgb0=rgb0*response+V{1.f,.90f,.73f}*(shiny*(1-rough)*reflect*m.direct*10.f);
+             ++hackneySamples[mat][lo/lines];++texmatShaded[lo/lines];
+           }
+         }else rgb0=V{255.f,0.f,255.f};
+         const float fog=clamp((depthM-4)*fogRamp,0,.99f);
+         image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;continue;
+       }
+       if(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST){
+         const bool dltActive=dltMode&&useLuminar&&t.dltPatch>=0&&size_t(t.dltPatch)<dltReceivers.size()&&texmatBank.enabled();
+         const V incidentRGB=rgb0;
+         if(dltActive)rgb0=t.dltAlbedo;
+         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+         const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
+         const float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));
+         if(t.tex==DIESEL_LAST&&!graffPhoto.empty())rgb0=mul(rgb0,graffAlbedo(u,v))*(1.f/255.f);
+         if(t.tex==DIESEL_FIRST+3||t.tex==DIESEL_FIRST+4){
+           float y=v/.075f;int row=(int)floorf(y);float xx=u/.225f+.5f*(row&1);int brick=(int)floorf(xx);
+           auto hash=[](uint32_t a){a^=a>>16;a*=0x7feb352du;a^=a>>15;a*=0x846ca68bu;return a^(a>>16);};
+           float rn=float(hash(uint32_t(brick)*0x9e3779b9u^uint32_t(row)*0x27d4eb2du)&255)/255.f;
+           float d=min(min(xx-floorf(xx),1-(xx-floorf(xx)))*.225f,min(y-floorf(y),1-(y-floorf(y)))*.075f);
+           float px=max(.0005f,max(hypotf(ux,vx),hypotf(uy,vy)));float joint=clamp((.004f-d)/px+.5f)*clamp((.12f-px)/.095f);
+           rgb0=lerp(rgb0*(.83f+.30f*rn*clamp(1.f-px/.24f)),rgb0*.61f+V{63,61,55},joint*.79f);
+         }
+         if(dltActive){
+           if(fullFX&&t.normal.y>.85f&&world.y<.25f&&world.y>-.15f&&(t.tex==DIESEL_FIRST+5||t.tex==DIESEL_FIRST+10))wetVisible[i]=uint8_t(std::clamp(dltReceivers[size_t(t.dltPatch)].wet,0.f,1.f)*255);
+           image[i]=scenePixel(pack(dltShade(rgb0,incidentRGB,t,u,v,footprint,lo/lines)));depth[i]=z;continue;
+         }
+         if(texmatActive())rgb0=finishDieselTexmat(rgb0,t.material,66+t.tex-DIESEL_FIRST,u,v,footprint,lo/lines);
+         { V radiance=brixtonShade(rgb0,world,t.normal,lo/lines);auto shoulder=[](float x){return x<=211?x:211+42*(1-expf(-(x-211)/42));};image[i]=scenePixel(pack(V{shoulder(radiance.x),shoulder(radiance.y),shoulder(radiance.z)}));}depth[i]=z;continue;
+       }
+       if(teef_human::surface(t.tex)){float tu=(l.u+du*f)*depthM,tv=(l.v+dv*f)*depthM;U sample=teef_human::sample(t.tex,tu,tv);if((sample>>24)<102)continue;rgb0=mul(rgb0,pix(sample))*(1.f/255.f);}
+       else if(t.tex!=SOLID){
+         float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+         if(t.tex==SHADOW){
+           float alpha=clamp(1-sq(2*u-1)-sq(2*v-1));
+           image[i]=scenePixel(pack(pix(image[i])*(1-rgb0.x*alpha*alpha)));continue;
+         }
+         float footprint=t.lod*depthM*(1280.f/width);
+         unsigned bits;memcpy(&bits,&footprint,4);
+         int lod=min(6,max(0,int(bits>>23)-127));
+         if(t.tex==GROUND){
+           int id=w.visualMat(u,v);int m=id<=5?id:id==6?0:id==8?4:id==9?1:0;
+           float scale=m==1?.222222f:m==0?.245f:.20f;
+           const int accent=id==7?23:id==8?24:id==9?25:id==10?26:id==11?27:-1;
+           bool authoredGround=useExtra&&accent>=0;
+           U al=texel(authoredGround?accent:m,u*scale,v*scale,lod);
+           float high=(al>>24)*.0039f;
+           V diff=pix(al);
+           if(id==2)diff=mul(diff,V{.78f,.89f,.86f});
+           if(id==6){
+             float ripple=(texel(authored(22,0),u*.083f+this->t*.0075f,v*.37f,2)&255)/255.f;
+             diff=(calmShallows(u,v)?V{45,83,78}:V{31,59,82})*(.67f+ripple*.82f);
+           }
+           if(!authoredGround&&id==7)diff=diff*1.22f+V{76,69,58};
+           if(!authoredGround&&id==10)diff=mul(diff,V{1.31f,.65f,.55f});
+           if(!authoredGround&&id==8)diff=diff*1.28f;
+           if(!authoredGround&&id==9&&int((u+v)*4)%2==0)diff=diff*.57f;
+           if(id!=2&&id!=6&&depthM<40){
+             // Low-frequency wet patches interrupt the dry paving and lamplight.
+             float puddle=clamp(((texel(4,u*.034f,v*.034f,2)>>8&255)-148.f)*.047f);
+             puddle*=clamp((40-depthM)*.1f);
+             diff=diff*(1-.23f*puddle)+V{28,40,52}*(puddle*clamp(.22f+high*1.35f));
+             high+=puddle*.48f;
+           }
+           rgb0=mul(diff,rgb0)*(id==6?.79f:1.f)+(id!=2?V{7,10,12}*high:V{});
+           if(useLuminar&&useCharacterShadows)
+              rgb0=rgb0*(1.f-characterShadows.opacity(u,v));
+         }else if(t.tex>=50){
+           if(useDistrictArt){
+             rgb0=mul(rgb0,V{.52f,.52f,.52f}+pix(texel(t.tex,u,v,lod))*(.68f/255.f));
+             if(texmatActive())rgb0=finishTexmat(rgb0,t.material,t.tex,u,v,lod,lo/lines);
+           }
+         }else{
+           U al=texel(t.tex,u,v,lod);float alpha=(al>>24)/255.f;
+           if(t.tex>=riverFirst){
+             const V sampled=pix(al);
+             const V diffuse=mul(sampled,rgb0);
+             const float paintedMetal=t.tex==riverFirst+2||t.tex==riverFirst+6||t.tex==riverFirst+7?.14f:.032f;
+             rgb0=diffuse+V{34,41,47}*((1-alpha)*paintedMetal);
+           }
+           else {
+           if(t.tex==11&&alpha<.34f)continue;
+           if(t.tex>=8&&t.tex<=10)rgb0=mul(rgb0,pix(al))+pix(al)*(alpha*.94f);
+           else if(t.tex>=extraFirst)rgb0=mul(rgb0,V{.37f,.37f,.37f}+pix(al)*.0035f);
+           else if(t.tex==6)rgb0=rgb0*(.55f+float((al>>8)&255)*.004f);
+           else rgb0=mul(rgb0,pix(al));
+           }
+         }
+       }
+       float fog=clamp((depthM-4)*fogRamp,0,.99f);
+       if(!brixtonEmission.empty())brixtonEmission[i]=0;image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;
+     }
+   }
+ }
+ void contactShadow(V p,V f,float length,float width,float fade){
+   auto on=[&](float x,float z){V q=p+f*x+f.side()*z;q.y=w.floor(q)+.048f;return q;};
+   face(on(-length,-width),on(-length,width),on(length,width),on(length,-width),{fade,0,0},SHADOW);
+ }
+ void bands(){
+   while(true){int k=next.fetch_add(1);if(k*lines>=height)break;
+    int y=k*lines,h=min(y+lines,height);
+    if(lensPass)lensBand(y,h);else {
+      std::vector<int> glass;
+      for(int i:bins[k]){if(tris[i].tex==BRIXTON_GLASS||a2Pane(tris[i].tex))glass.push_back(i);else scan(tris[i],y,h);}
+      // Projected p.z is reciprocal depth, so distant glazing is ordered first.
+      std::stable_sort(glass.begin(),glass.end(),[&](int a,int b){
+         const auto& A=tris[a];const auto& B=tris[b];
+         return A.a.p.z+A.b.p.z+A.c.p.z < B.a.p.z+B.b.p.z+B.c.p.z;
+      });
+      for(int i:glass)scan(tris[i],y,h);
+    }
+   }
+ }
+ void lensBand(int lo,int hi);
+ void terrain(const Game&);
+ void buildings();
+ void props();
+ void avatar(const Bike&,int);
+ void people(const Game&);
+ void combatPeople(const Game&);
+ void mountingPerson(const Game&);
+ void streetDecor(const Game&);
+ void streetTraffic(const Game&);
+ void eastStreet(const Game&);
+ void londonInfrastructure(const Game&);
+ void effects(const Game&);
+ void hud(const Game&);
+ bool standAlone=false,studio=false;
+ int civilianDetailSlots=0;
+ void tuningUI(const Game&);
+ void garages();
+ void draw(const Game&g){
+   const double frameStart=now();timings={};
+   blenderSurveyMeshes=0;
+   characterShadows.clear();t=g.time;itemFrom=g.itemFrom;tris.clear();glow.clear();for(auto&b:bins)b.clear();
+   gpuCompositeThisFrame=requestGpuComposite&&!g.shop.active();
+   gpuLensThisFrame=requestGpuLens&&!gpuCompositeThisFrame&&!g.shop.active();
+   if(g.shop.active()){tuningUI(g);timings.overlayMs=(now()-frameStart)*1000;return;}
+   const Bike&r=g.r;const bool onFoot=g.fight.active||g.inBikeTransition();
+   civilianDetailSlots=onFoot?1:2;
+   const V anchor=g.fight.active?g.fight.p:g.inBikeTransition()?teef_bike_transition::pose(w,r,g.bikeTransition).root:r.p;
+   rider=anchor;facing=g.fight.active?dir(g.fight.yaw):r.facing();
+   V aim=dir(r.yaw+g.pan);float speed=r.v.span();
+   V target=r.p+Y*(1.11f+.02f*r.pitch)+aim*1.65f;
+   eye=r.p+Y*(1.92f+.31f*clamp(speed/18)+r.hit*.06f*sinf(75*t))-aim*(4.02f+speed*.044f);
+   if(g.fight.active){
+     aim=facing;
+     target=anchor+aim*1.54f+Y*.91f;
+     eye=anchor-aim*3.23f+aim.side()*1.21f+Y*2.47f;
+   }else if(g.inBikeTransition()){
+     const float t=teef_bike_transition::ease(g.bikeTransition.progress());
+     const float off=g.bikeTransition.mount?1-t:t;
+     target=lerp(target,anchor+facing*1.54f+Y*.91f,off);
+     eye=lerp(eye,anchor-facing*3.23f+facing.side()*(g.bikeTransition.side()*.78f)+Y*2.47f,off);
+   }
+   // Camera obstruction sweep.
+   V start=anchor+Y*1.52f;
+   for(int i=1;i<=12;i++){V p=lerp(start,eye,i/12.f);if(w.solid[cell(p)]==1){eye=lerp(start,eye,(i-1)*.083333f);break;}}
+   eye.y=max(eye.y,w.base(eye.x,eye.z)+.83f);if(surveyCam){eye=surveyEye;target=surveyTarget;}forward=(target-eye).normal();right=forward.side().normal();up=cross(right,forward).normal();
+   float bank=onFoot?0.f:-r.roll*.047f;
+   right=(right+up*bank).normal();up=cross(right,forward).normal();
+   focus=width*(.707f-.065f*clamp(speed/28));haze={30,45,63};
+   std::fill(depth.begin(),depth.end(),0.f);
+   for(int y=0;y<height;y++){
+    float v=clamp((cy-y)/focus+forward.y);
+    V c=lerp(haze,{3,7,19},clamp(v*2.52f));std::fill(image.begin()+y*width,image.begin()+(y+1)*width,scenePixel(pack(c)));
+   }
+   terrain(g);buildings();props();garages();streetDecor(g);
+   if(onFoot){
+     if(visible(r.p+Y,1.5f,30)){
+       const bool was=standAlone;standAlone=true;avatar(r,g.skin);standAlone=was;
+       contactShadow(r.p,r.facing(),1.37f,.52f,.68f);
+     }
+     if(g.fight.active)combatPeople(g);else mountingPerson(g);
+   }else avatar(r,g.skin);
+   people(g);streetTraffic(g);eastStreet(g);londonInfrastructure(g);
+   if(g.mode==HOT)for(auto&b:g.police)if(visible(b.p,2,100))avatar(b,3);
+   if(!onFoot)contactShadow(rider,facing,1.73f,.73f,.89f*clamp(1-(rider.y-w.floor(rider))*.42f));
+   if(g.mode==HOT)for(auto&b:g.police)if(visible(b.p,2,62))contactShadow(b.p,b.facing(),1.79f,.85f,.89f);
+   for(auto&m:g.marks)if(visible(m.home,6,42))contactShadow(m.position(w,t),dir(m.phase),.77f,.51f,.85f);
+   const double rasterStart=now();
+   raster();const double postStart=now();effects(g);
+   if(gpuCompositeThisFrame)startGpuHud();
+   if(!surveyCam)hud(g);
+   timings={(rasterStart-frameStart)*1000,(postStart-rasterStart)*1000,(now()-postStart)*1000,tris.size(),traces};
+ }
+};

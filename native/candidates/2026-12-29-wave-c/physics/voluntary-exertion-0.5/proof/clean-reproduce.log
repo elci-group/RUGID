@@ -1,0 +1,11 @@
+/tmp/trauma-physiology-v05/reference/Trauma-Cellular-0.4.zip: OK
+include/rugid/submacro_pool.hpp: OK
+biology.hpp: OK
+body-state.hpp: OK
+catalog.hpp: OK
+soft.hpp: OK
+trauma.hpp: OK
+CHECKS 1355122 PARALLEL_STATES 92160 RESTORED 2304 CHECKPOINT_BYTES 192 CHECKPOINT_XOR 912787626461701932
+BRIEF end readiness 0.721345 central 0.007514 peripheral 0.503989 after rest 0.984759
+SUSTAINED end readiness 0.575896 central 0.234067 peripheral 0.459482 after rest 0.866077
+PASS actual 0.4 Context/Profile/Reserves read-only bridge; exact 24 tick aggregation, invalid mode rollback, partial checkpoint rejected, mixed sleep intent and snapshot restore. No legacy damage or force gate called.

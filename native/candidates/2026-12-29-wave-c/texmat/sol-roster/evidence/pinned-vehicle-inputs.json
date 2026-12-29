@@ -1,0 +1,182 @@
+[
+  {
+    "name": "BMW",
+    "file": "BMW.bin.gz",
+    "source": "f26a0a6e23657d04378b26504957e93fd77e11480f8bf62797aec2df1c8403ac",
+    "triangles": 9649,
+    "twoWheel": false,
+    "headingOffset": 0,
+    "extent": [
+      2.12336802482605,
+      1.5793242454528809,
+      4.364100456237793
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "passenger-car",
+    "policy": "HOLD_SOURCE",
+    "rawSha256": "ab20d5ae8c77b936ece89f7b8f3ae253769c13179031df500ca0c6d8e86a0c64"
+  },
+  {
+    "name": "Prius",
+    "file": "Prius.bin.gz",
+    "source": "9cb817bd08a7f05a1dea74a1c79dd48bd2c27d4ef16c90cdbb644f6f7bee45db",
+    "triangles": 13326,
+    "twoWheel": false,
+    "headingOffset": 0,
+    "extent": [
+      1.9213697910308838,
+      1.459008812904358,
+      4.3227033615112305
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "passenger-car",
+    "policy": "KEEP",
+    "rawSha256": "d4378919ec4ce506f8d2f1060717bfd9e53b9e70e3f3c1cffa5167d18b1ad004"
+  },
+  {
+    "name": "Leon",
+    "file": "Leon.bin.gz",
+    "source": "afc291530158dd6aa534b98fa74db1601ad33d1e1308ec1c7f5d301d92e56755",
+    "triangles": 25198,
+    "twoWheel": false,
+    "headingOffset": 0,
+    "extent": [
+      1.8161858320236206,
+      1.473831057548523,
+      4.1928300857543945
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "passenger-car",
+    "policy": "KEEP",
+    "rawSha256": "720a383a6faacbdcadd91db44132d80efd8af440862d8451ad7ac580de436a76"
+  },
+  {
+    "name": "Etron",
+    "file": "Etron.bin.gz",
+    "source": "b187bb1a72b20359f73da2db50d742384072bb96365142aedd42c37edb5cc528",
+    "triangles": 11039,
+    "twoWheel": false,
+    "headingOffset": 0,
+    "extent": [
+      2.0495545864105225,
+      1.6610331535339355,
+      4.902490615844727
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "passenger-car",
+    "policy": "KEEP",
+    "rawSha256": "2b37e56b6101d24126033a4070f75d0b7d98ef03928024c8596a05e4caeacb88"
+  },
+  {
+    "name": "Micra",
+    "file": "Micra.bin.gz",
+    "source": "6d927748fef59cde7222b5d40ad553b0ac8ca61a1c8991ed7e327fb75a7fd520",
+    "triangles": 15803,
+    "twoWheel": false,
+    "headingOffset": 0,
+    "extent": [
+      1.8451138734817505,
+      1.5012826919555664,
+      3.633375883102417
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "passenger-car",
+    "policy": "HOLD_SOURCE",
+    "rawSha256": "73c8e56a933478e01ae6f562d5a9a6f2b964f17d0ab9cd7b6b6e55f5b205ea65"
+  },
+  {
+    "name": "Tesla",
+    "file": "Tesla.bin.gz",
+    "source": "51764fc8818aca1d078e24dfa724ebf6dc0c8726147606930dcdf457248fbd57",
+    "triangles": 14820,
+    "twoWheel": false,
+    "headingOffset": 0,
+    "extent": [
+      2.070101261138916,
+      1.423470377922058,
+      4.585023403167725
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "passenger-car",
+    "policy": "HOLD_OPTICS_NOT_APPLIED",
+    "rawSha256": "916639158a8cab6bf76464e4e6e471ab670483f072a2f935d26bce5b389ba80c"
+  },
+  {
+    "name": "LimeGen4",
+    "file": "LimeGen4.bin.gz",
+    "source": "fcb32429d1c041322f2a27f32c562a452e86741b9815d954b51b2e0054544bcd",
+    "triangles": 29984,
+    "twoWheel": true,
+    "headingOffset": 0,
+    "extent": [
+      0.6138899326324463,
+      1.0967998504638672,
+      1.789337396621704
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "bicycle",
+    "policy": "KEEP",
+    "rawSha256": "a4d61631a1eda2a990ebd2be43f62f75a9286f44e225b05a8d0d8b1bf3d15a66"
+  },
+  {
+    "name": "LimeScooter",
+    "file": "LimeScooter.bin.gz",
+    "source": "671693e149fe90821980b4b07906a051d45b699e700476ab1a56531cbd469e7d",
+    "triangles": 21348,
+    "twoWheel": true,
+    "headingOffset": 0,
+    "extent": [
+      0.5928732752799988,
+      1.1537901163101196,
+      1.3387000560760498
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "scooter",
+    "policy": "KEEP",
+    "rawSha256": "975b54fc38292df4e981ffa539038366ffa4254fd0f79c830b610b16ab8ffb05"
+  },
+  {
+    "name": "CityBike",
+    "file": "CityBike.bin.gz",
+    "source": "266c6faf4e659d0ebbdc50915580e994667c8782ab710dd2cc01562dfa1f0b41",
+    "triangles": 15878,
+    "twoWheel": true,
+    "headingOffset": 0,
+    "extent": [
+      0.3289288878440857,
+      1.1256572008132935,
+      1.8354403972625732
+    ],
+    "sourceRoleRange": [
+      78,
+      90
+    ],
+    "sourceClass": "bicycle",
+    "policy": "HOLD_SOURCE",
+    "rawSha256": "5248af07d250904222fbec808400398663192e34caae39f87b17efd4e5b4394e"
+  }
+]

@@ -1,0 +1,7 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+weave=0 neural_accepted=0 native_faces=1152 submitted_tris=1206 active_reads=90324 changed=84240 macro_changed=732161 exact_disabled=1 depth_exact=1 repeat_exact=1 luminar_off_exact=1
+weave=1 neural_accepted=0 native_faces=1152 submitted_tris=1206 active_reads=115579 changed=108304 macro_changed=727433 exact_disabled=1 depth_exact=1 repeat_exact=1 luminar_off_exact=1
+weave=2 neural_accepted=0 native_faces=1152 submitted_tris=1206 active_reads=104295 changed=89858 macro_changed=771516 exact_disabled=1 depth_exact=1 repeat_exact=1 luminar_off_exact=1
+weave=3 neural_accepted=0 native_faces=1152 submitted_tris=1206 active_reads=116173 changed=108847 macro_changed=753701 exact_disabled=1 depth_exact=1 repeat_exact=1 luminar_off_exact=1
+weave=4 neural_accepted=2614 native_faces=288 submitted_tris=342 active_reads=114757 changed=107396 macro_changed=908082 exact_disabled=1 depth_exact=1 repeat_exact=1 luminar_off_exact=1
+total_changed=498645 samples=541128 exact_comparison_pixels=4608000

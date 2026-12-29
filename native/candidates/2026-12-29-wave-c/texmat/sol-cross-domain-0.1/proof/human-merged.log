@@ -1,0 +1,184 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+H10-full-off tris=26219 geom=1f8bca536bef5447 rgb=bdd0ead4ff3e03a8 depth=6dc6d0d5c8714292
+H10-full-on tris=26219 geom=1f8bca536bef5447 rgb=a824f6c8f680d513 depth=6dc6d0d5c8714292
+changed_human_pixels=46120
+role skin pixels=6307 layer_reads=12614
+role hair pixels=2716 layer_reads=5432
+role brow pixels=17 layer_reads=34
+role lash pixels=9 layer_reads=18
+role eye pixels=122 layer_reads=244
+role tooth pixels=345 layer_reads=690
+role outfit pixels=61205 layer_reads=122410
+role shoes pixels=3636 layer_reads=7272
+H10-close-off tris=22305 geom=c4d044bcd906f3cc rgb=4c74b8bea3a31c96 depth=f930e844270fc94a
+H10-close-on tris=22305 geom=c4d044bcd906f3cc rgb=b30f9f2fe9c43a9c depth=f930e844270fc94a
+changed_human_pixels=72179
+role skin pixels=12185 layer_reads=24370
+role hair pixels=4666 layer_reads=9332
+role brow pixels=23 layer_reads=46
+role lash pixels=13 layer_reads=26
+role eye pixels=209 layer_reads=418
+role tooth pixels=593 layer_reads=1186
+role outfit pixels=96837 layer_reads=193674
+H01-full-off tris=26368 geom=d10356dbac93ae9d rgb=7a25a2c5578e8ef9 depth=4db8139e767dc0d3
+H01-full-on tris=26368 geom=d10356dbac93ae9d rgb=fcc95c0044cab84 depth=4db8139e767dc0d3
+changed_human_pixels=57084
+role skin pixels=3923 layer_reads=7846
+role brow pixels=29 layer_reads=58
+role lash pixels=7 layer_reads=14
+role eye pixels=152 layer_reads=304
+role tooth pixels=384 layer_reads=768
+role outfit pixels=50934 layer_reads=101868
+role lower pixels=27766 layer_reads=55532
+role shoes pixels=3309 layer_reads=6618
+role underlayer pixels=1590 layer_reads=3180
+role knit pixels=3588 layer_reads=7176
+role trim pixels=652 layer_reads=1304
+role zip pixels=62 layer_reads=124
+role headcover pixels=2960 layer_reads=5920
+role webbing pixels=2145 layer_reads=4290
+role bag pixels=3741 layer_reads=7482
+H02-full-off tris=26541 geom=1df1b508604e5df0 rgb=a00b35d3adad6fd6 depth=c4af33ed97332ce
+H02-full-on tris=26541 geom=1df1b508604e5df0 rgb=c5144be5969911bf depth=c4af33ed97332ce
+changed_human_pixels=44203
+role skin pixels=3127 layer_reads=6254
+role hair pixels=7558 layer_reads=15116
+role brow pixels=2 layer_reads=4
+role lash pixels=3 layer_reads=6
+role eye pixels=47 layer_reads=94
+role tooth pixels=321 layer_reads=642
+role outfit pixels=30580 layer_reads=61160
+role lower pixels=26717 layer_reads=53434
+role shoes pixels=2881 layer_reads=5762
+role knit pixels=1114 layer_reads=2228
+role trim pixels=1248 layer_reads=2496
+role zip pixels=205 layer_reads=410
+role webbing pixels=1522 layer_reads=3044
+role bag pixels=3385 layer_reads=6770
+H03-full-off tris=26283 geom=6d23babc48cbcff2 rgb=2c68472048969860 depth=72415d2b6525c1d3
+H03-full-on tris=26283 geom=6d23babc48cbcff2 rgb=abd15257e551a553 depth=72415d2b6525c1d3
+changed_human_pixels=55482
+role skin pixels=6444 layer_reads=12888
+role hair pixels=3405 layer_reads=6810
+role brow pixels=10 layer_reads=20
+role lash pixels=9 layer_reads=18
+role eye pixels=94 layer_reads=188
+role tooth pixels=410 layer_reads=820
+role outfit pixels=48160 layer_reads=96320
+role lower pixels=27325 layer_reads=54650
+role shoes pixels=3208 layer_reads=6416
+role underlayer pixels=1497 layer_reads=2994
+role knit pixels=3348 layer_reads=6696
+role trim pixels=60 layer_reads=120
+role zip pixels=7 layer_reads=14
+H04-full-off tris=26512 geom=6738555c18bde35b rgb=6bd01b3cade70ca0 depth=ee0b6d820a386a0c
+H04-full-on tris=26512 geom=6738555c18bde35b rgb=8bb362608ccd00a depth=ee0b6d820a386a0c
+changed_human_pixels=47201
+role skin pixels=5232 layer_reads=10464
+role hair pixels=4149 layer_reads=8298
+role brow pixels=19 layer_reads=38
+role lash pixels=11 layer_reads=22
+role eye pixels=154 layer_reads=308
+role tooth pixels=383 layer_reads=766
+role outfit pixels=34538 layer_reads=69076
+role lower pixels=29913 layer_reads=59826
+role shoes pixels=3127 layer_reads=6254
+role knit pixels=1172 layer_reads=2344
+role trim pixels=1353 layer_reads=2706
+role zip pixels=228 layer_reads=456
+role webbing pixels=1928 layer_reads=3856
+role bag pixels=4064 layer_reads=8128
+H05-full-off tris=26322 geom=261b814ea5a9a5e3 rgb=95f94225babb6b36 depth=e59756abc3d62a00
+H05-full-on tris=26322 geom=261b814ea5a9a5e3 rgb=ae2ac7e9533ae1ce depth=e59756abc3d62a00
+changed_human_pixels=64411
+role skin pixels=4655 layer_reads=9310
+role brow pixels=17 layer_reads=34
+role lash pixels=13 layer_reads=26
+role eye pixels=192 layer_reads=384
+role tooth pixels=549 layer_reads=1098
+role outfit pixels=56127 layer_reads=112254
+role lower pixels=33565 layer_reads=67130
+role shoes pixels=3685 layer_reads=7370
+role underlayer pixels=1729 layer_reads=3458
+role knit pixels=4010 layer_reads=8020
+role trim pixels=322 layer_reads=644
+role zip pixels=9 layer_reads=18
+role headcover pixels=4192 layer_reads=8384
+H06-full-off tris=26442 geom=c95a24375e09d7b4 rgb=4cd1c482e399df7d depth=55fce2d9919c552b
+H06-full-on tris=26442 geom=c95a24375e09d7b4 rgb=20a10237c152b5aa depth=55fce2d9919c552b
+changed_human_pixels=43679
+role skin pixels=3313 layer_reads=6626
+role hair pixels=5314 layer_reads=10628
+role brow pixels=8 layer_reads=16
+role lash pixels=2 layer_reads=4
+role eye pixels=69 layer_reads=138
+role tooth pixels=302 layer_reads=604
+role outfit pixels=29852 layer_reads=59704
+role lower pixels=25512 layer_reads=51024
+role shoes pixels=2404 layer_reads=4808
+role knit pixels=974 layer_reads=1948
+role trim pixels=1322 layer_reads=2644
+role zip pixels=208 layer_reads=416
+role webbing pixels=1813 layer_reads=3626
+role bag pixels=5118 layer_reads=10236
+H07-full-off tris=26219 geom=a55fbb6e222a816d rgb=48cd6ba2302fbe27 depth=2e5881c8c2cd5557
+H07-full-on tris=26219 geom=a55fbb6e222a816d rgb=b796b262dc8f5e74 depth=2e5881c8c2cd5557
+changed_human_pixels=61365
+role skin pixels=6510 layer_reads=13020
+role hair pixels=3328 layer_reads=6656
+role brow pixels=29 layer_reads=58
+role lash pixels=9 layer_reads=18
+role eye pixels=152 layer_reads=304
+role tooth pixels=441 layer_reads=882
+role outfit pixels=88216 layer_reads=176432
+role shoes pixels=4034 layer_reads=8068
+H08-full-off tris=26220 geom=3511cf3e92031c4a rgb=f995a78ddc6f5e87 depth=3d832d313f800eb2
+H08-full-on tris=26220 geom=3511cf3e92031c4a rgb=28cbdea9a9a8de0f depth=3d832d313f800eb2
+changed_human_pixels=42628
+role skin pixels=12137 layer_reads=24274
+role hair pixels=4770 layer_reads=9540
+role brow pixels=10 layer_reads=20
+role lash pixels=6 layer_reads=12
+role eye pixels=133 layer_reads=266
+role tooth pixels=364 layer_reads=728
+role outfit pixels=46391 layer_reads=92782
+role shoes pixels=6556 layer_reads=13112
+H09-full-off tris=26217 geom=2e6236eea32d7eb4 rgb=93e963657a93b538 depth=a3d7b40ff8e0e12c
+H09-full-on tris=26217 geom=2e6236eea32d7eb4 rgb=297147ac7ef72371 depth=a3d7b40ff8e0e12c
+changed_human_pixels=49052
+role skin pixels=13671 layer_reads=27342
+role hair pixels=3014 layer_reads=6028
+role brow pixels=20 layer_reads=40
+role lash pixels=7 layer_reads=14
+role eye pixels=171 layer_reads=342
+role tooth pixels=511 layer_reads=1022
+role outfit pixels=58495 layer_reads=116990
+role shoes pixels=3414 layer_reads=6828
+all-role-cards tris=32 geom=5dafa370f0230c4e rgb=9a5ee1fb85227864 depth=a995ebf3245dd703
+role skin pixels=16500 layer_reads=33000
+role hair pixels=5192 layer_reads=10384
+role brow pixels=12640 layer_reads=25280
+role lash pixels=7612 layer_reads=15224
+role eye pixels=16500 layer_reads=33000
+role tooth pixels=16500 layer_reads=33000
+role outfit pixels=16500 layer_reads=33000
+role lower pixels=16500 layer_reads=33000
+role shoes pixels=16500 layer_reads=33000
+role underlayer pixels=16500 layer_reads=33000
+role knit pixels=16500 layer_reads=33000
+role trim pixels=16500 layer_reads=33000
+role zip pixels=16500 layer_reads=33000
+role headcover pixels=16500 layer_reads=33000
+role webbing pixels=16500 layer_reads=33000
+role bag pixels=16500 layer_reads=33000
+all_16_role_cards_changed=197299 registry=133/133

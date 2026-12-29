@@ -1,0 +1,22 @@
+{
+  "old_accepted_unchanged": 1079,
+  "prior_held_patterns": 1884,
+  "new_unique_stitched_shapes": 0,
+  "remaining_held": 1884,
+  "new_unique_runs": 0,
+  "new_contract_lines": [],
+  "wave01_shape_joins_sha256": "fb2f0dc18347b902511a5d0881caf2d96c6222fc8338bee7c626ae54a74860d5",
+  "wave01_route_geometry_sha256": "83d898be12a38b831450a65f4f29414aefb34fb410cc565b52ce1f1ca9446b79",
+  "published_shape_link_is_inferred": true,
+  "stats": {
+    "exact_endpoint_or_interior_links": 115,
+    "candidate_contract_directions": 36,
+    "candidate_composites": 98,
+    "held_patterns_retested": 102,
+    "non_equivalent_source_paths": 19,
+    "no_composite_with_ordered_calls": 77,
+    "alternative_stop_projection_ambiguous": 4,
+    "cyclic_or_reversed_candidate": 2
+  },
+  "new_pat_ids": []
+}

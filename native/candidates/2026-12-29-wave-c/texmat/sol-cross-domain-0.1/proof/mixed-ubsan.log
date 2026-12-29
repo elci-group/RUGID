@@ -1,0 +1,17 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+case=1 facade=1927376410 page=9 prop_source=3538 human=01 bank=1 submitted=26572 wall_pixels=292783 furniture_pixels=8988 human_pixels=15589 wall_samples=1067184 furniture_samples=16598 human_samples=26253 layer_reads=52506 role_mask=0000a overlap=0 exact_composition=8 repeat_dark_exact=1 depth=12f40e77ce23c55b off=1cf6231686d9aedb all=6c5bd7a786b26084
+case=2 facade=1286621048 page=10 prop_source=10013 human=02 bank=1 submitted=26806 wall_pixels=250352 furniture_pixels=17092 human_pixels=12754 wall_samples=650161 furniture_samples=41488 human_samples=22204 layer_reads=44408 role_mask=000c0 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=ecc9e2c570e74c33 off=6d3604efd6ab1515 all=63ce282b2d30cf8d
+case=3 facade=1720294014 page=8 prop_source=10653 human=03 bank=1 submitted=26448 wall_pixels=0 furniture_pixels=2530 human_pixels=13967 wall_samples=1070710 furniture_samples=4043 human_samples=24161 layer_reads=48322 role_mask=00300 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=eac515ac44062ee7 off=0e05c2c93bbad1c7 all=e8aac8102dc8bf55
+case=4 facade=1927376410 page=9 prop_source=10949 human=04 bank=1 submitted=26666 wall_pixels=294784 furniture_pixels=15769 human_pixels=13080 wall_samples=1067184 furniture_samples=18160 human_samples=19729 layer_reads=39458 role_mask=03000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=3fedde5cf999d235 off=4ebfbad7b26529cc all=f5255110a1aff4a0
+case=5 facade=1286621048 page=10 prop_source=11466 human=05 bank=1 submitted=26633 wall_pixels=221589 furniture_pixels=83986 human_pixels=18242 wall_samples=650161 furniture_samples=104451 human_samples=30735 layer_reads=61470 role_mask=3c000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=fa9576e130922151 off=5c054159e9757c70 all=361b6844ba071c10
+case=6 facade=1720294014 page=8 prop_source=11486 human=10 bank=1 submitted=26362 wall_pixels=0 furniture_pixels=3241 human_pixels=11200 wall_samples=1070710 furniture_samples=4254 human_samples=17788 layer_reads=35576 role_mask=00c00 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=161efec29ca77b60 off=79396d54c7e30b14 all=54851006185ce5bb
+finished bank=1 sizeof_Tri=152

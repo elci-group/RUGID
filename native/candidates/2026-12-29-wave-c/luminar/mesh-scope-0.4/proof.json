@@ -1,0 +1,35 @@
+{
+  "native_raw_bytes": 25804925,
+  "native_raw_sha256": "1ec3b33c12b0728f47be6084097c04c074db8343f72c5e46fd43990b35900fd3",
+  "source_static_0_3_exact": true,
+  "views": [
+    {
+      "view": 0,
+      "static_rgb_sha256": "1aa3d0e70f0c168fa5d3dd3766a06ebe85463b23c651199e5d967ce87e6c33d6",
+      "actor_rgb_sha256": "0cab45e20b2df0fc6bf59195d39dcd1ee8f2ab056bc7d79199656bbec9caa994",
+      "exact_depth_sha256": "1e8454ed8be1dc4883ee0cb3d78087c9a50e7b41875c6ae82c04ab0f257e8e38",
+      "changed_pixels": 551,
+      "changed_background": 0,
+      "delta_bbox_native_xyxy": [
+        1214,
+        701,
+        1269,
+        719
+      ]
+    },
+    {
+      "view": 1,
+      "static_rgb_sha256": "381474ae0f6bd402ae586d71e9ea9673ea2e969429f9a8fc781259dabb46eea7",
+      "actor_rgb_sha256": "5dd17b36cf6274b6356342467ff292cd254fb060a8bcb4edc2c237680de21ec6",
+      "exact_depth_sha256": "5053df248d599c4f92eba0033839fb9ed565a1ba4841dd01a023fc0215b38952",
+      "changed_pixels": 217,
+      "changed_background": 0,
+      "delta_bbox_native_xyxy": [
+        0,
+        420,
+        37,
+        435
+      ]
+    }
+  ]
+}

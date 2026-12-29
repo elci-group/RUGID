@@ -1,0 +1,5 @@
+oracle01 lanes=1 median_ms=809.566 min=717.476 max=1062.22 ratio_to_oracle=1
+tile02 lanes=1 median_ms=105.946 min=91.8302 max=135.609 ratio_to_oracle=7.64128
+tile02 lanes=2 median_ms=126.504 min=93.7605 max=130.524 ratio_to_oracle=6.39955
+tile02 lanes=4 median_ms=112.161 min=88.1527 max=153.274 ratio_to_oracle=7.21787
+tile02 lanes=8 median_ms=111.272 min=86.1523 max=138.362 ratio_to_oracle=7.27557

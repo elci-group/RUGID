@@ -1,0 +1,5 @@
+TEEF TexMat v1: on (88 cooked pages, 1987804 bytes resident)
+BASE AudiA2 tris 26162 geo 18283533848760442734 image 6597348055459741967 depth 1012002453612761093
+PASS native host triangles 26749 A/B changed pixels 218008 nonpaint changed 0 same depth and geometry; repeat exact; stock and forced matte differ
+PASS film-only differential 16226 changed, 0 outside film fragments, depth exact.
+PASS layered native A2 panes: 31866 through-pane pixels changed vs no panes; 0 non-pane pixels changed; identical opaque depth; 21476 windscreen / 19833 other pane writes; changing only seats reached 14283 through-pane pixels; repeat exact.

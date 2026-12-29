@@ -1,0 +1,68 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -137,6 +137,8 @@
+  // cooked TxMat tiles in the historical stock bank. Never infer semantics
+  // from a mesh's orientation, paint colour, or whole-building identity.
+  bool wallTexmatEnabled=false;
++ bool eastBrickEnabled=false;
++ bool eastBrickActive()const{return eastBrickEnabled&&useLuminar&&texmatActive()&&texmatBank.tile(3);}
+  std::array<uint64_t,135> wallTexmatShaded{};
+  uint64_t wallTexmatPixels()const{uint64_t n=0;for(auto q:wallTexmatShaded)n+=q;return n;}
+  bool wallTexmatEligible(int id)const{return wallTexmatEnabled&&texmatActive()&&id>=8&&id<=10&&texmatBank.tile(unsigned(id));}
+@@ -439,6 +441,8 @@
+  Frame(Park&world,bool allowExtraArt=true):w(world){
+     const char* wallFlag=std::getenv("TEEF_WALL_TEXMAT");
+     wallTexmatEnabled=wallFlag&&std::strcmp(wallFlag,"1")==0;
++    const char* brickFlag=std::getenv("TEEF_EAST_BRICK_TEXMAT");
++    eastBrickEnabled=brickFlag&&std::strcmp(brickFlag,"1")==0;
+     resolution(2);File f("art.raw");File("font.raw").array(font,1024*1024);
+     for(int m=0;m<12;m++){f.array(art[m][0],1024*1024);mipChain(m,1024);}
+     if(allowExtraArt){readExtraArt();if(useExtra){readRiverMaterials();}if(texmatBank.enabled())readDistrictArt();}
+@@ -465,7 +469,8 @@
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+  void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int wallMaterial=-1){
+-   if(wallMaterial!=tex||!wallTexmatEligible(wallMaterial))wallMaterial=-1;
++   const bool eastBrick=tex==SOLID&&wallMaterial==3&&eastBrickActive();
++   if(!eastBrick&&(wallMaterial!=tex||!wallTexmatEligible(wallMaterial)))wallMaterial=-1;
+    auto role=teef_furniture::Role::None;
+    const auto page=teef_furniture::page(furnitureSubmit);
+    if(useFurnitureTexmat&&texmatActive()&&teef_furniture::valid(furnitureSubmit,furnitureProp)&&texmatBank.tile(page)&&
+@@ -474,7 +479,7 @@
+       role=furnitureSubmit;
+    if(role!=teef_furniture::Role::None)wallMaterial=-1;
+    const auto material=role!=teef_furniture::Role::None?texmatTerms(a,b,c,int(page)):
+-      (wallMaterial>=0||(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{});
++      (wallMaterial>=0||(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,eastBrick?3:tex):TexMatTerms{});
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+    if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role,wallMaterial);return;}
+@@ -495,6 +500,12 @@
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+    tri(l,r,p,tex,lod,tex);tri(l,p,q,tex,lod,tex);
+  }
++ void eastBrickFace(V a,V b,V c,V d,V col){
++   if(!eastBrickActive()){face(a,b,c,d,col);return;}
++   const float u=(b-a).span()*.5f,v=((c.y-b.y)+(d.y-a.y))*.25f;
++   Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
++   tri(l,r,p,SOLID,.2f,3);tri(l,p,q,SOLID,.2f,3);
++ }
+  void box(V p,V x,V y,V z,V col,int tex=SOLID){
+    V a=p-x-z,b=p+x-z,c=p+x+z,d=p-x+z;
+    face(a+y,b+y,b-y,a-y,col*.9f,tex);face(b+y,c+y,c-y,b-y,col*.64f,tex);
+@@ -736,6 +747,15 @@
+            }
+          }
+        }
++       if(t.tex==SOLID&&t.wallMaterial==3&&eastBrickActive()){
++         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
++         float footprint=t.lod*depthM*(1280.f/width);unsigned bits;memcpy(&bits,&footprint,4);
++         int lod=min(6,max(0,int(bits>>23)-127));
++         rgb0=finishTexmat(rgb0,t.material,3,u,v,lod,lo/lines);++wallTexmatShaded[lo/lines];
++#ifdef SOL_WALL_PROBE
++         wallProbeMask[i]=1;
++#endif
++       }
+        if(useFurnitureTexmat&&texmatActive()&&t.legacyFurniture!=teef_furniture::Role::None){
+          const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+          const float footprint=t.lod*depthM*(1280.f/width);

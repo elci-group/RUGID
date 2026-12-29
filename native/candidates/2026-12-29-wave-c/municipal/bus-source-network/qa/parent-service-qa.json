@@ -1,0 +1,19 @@
+{
+  "actual_operator_normalized_rows": {
+    "timetable_rows": 451311,
+    "dated_instances": 2594080,
+    "call_time_positions": 18293696,
+    "movement_rows": 159387,
+    "movement_dated_instances": 879528,
+    "timed_only": 291924
+  },
+  "operators": 29,
+  "productive_timed_patterns": 2933,
+  "movement_patterns": 1026,
+  "timed_contract_lines": 761,
+  "movement_contract_lines": 452,
+  "overnight_rows": 27792,
+  "strict_geometry_stop_order_checks": 1079,
+  "max_movement_leg_speed_mm_per_s_QA_not_limits": 34875.0,
+  "scope": "Independent normalized parse to service data identity, exact stop adjacency, all date masks and movement guard; not independent reparse of every original XML calendar row or live validation. Original selected sample routes source timing independently cross-checked by Luna."
+}

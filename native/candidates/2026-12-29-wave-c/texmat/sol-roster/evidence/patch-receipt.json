@@ -1,0 +1,19 @@
+{
+  "auditSha256": "bc6898fd727b0aa3c336216324f7b0e3674bb157c2d51ea32ce614c8d40187eb",
+  "candidateClassCounts": {
+    "bicycle": 1,
+    "passenger-car": 3,
+    "scooter": 1
+  },
+  "deployed": {
+    "inputGameSha256": "8634af251b9639e7855d2d0b6531152175728182dc3ce9b803e12fea14390837",
+    "outputGameSha256": "8a2d0decf51a0df9410427b9cdf919e3a2a4acf4efd84c7e0910b60762590d8e",
+    "patchSha256": "97d749cfb3b17fb08af37776005b2cb1ca4d0583c59add15094964d88e712390"
+  },
+  "moduleSha256": "1dfb01ecc641a35e0c1aed7360f4d8d1ea3aebba20544ebabdea02a3a37ed7ca",
+  "p0-stage": {
+    "inputGameSha256": "c63b8498bd6859f5f2f33158c8ab7d906d4f83eed3ce483a8823029f3844614f",
+    "outputGameSha256": "b9f45ca61911239b4430a2caae197ba07cfb456ef242e2e21514deaa7de82d8a",
+    "patchSha256": "d721b761f305b09bb0bdbcd080faecdf1f1bac529316e68eadda807e4c4d4d9a"
+  }
+}

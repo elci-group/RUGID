@@ -1,0 +1,5 @@
+workers,ticks,elapsed_ms,mean_ms_per_tick,max_edges,max_active_tiles,max_dirty_cells,exact_checkpoint
+1,24,708.984,29.541,43808,32,16128,1
+2,24,839.025,34.959,43808,32,16128,1
+4,24,913.968,38.082,43808,32,16128,1
+8,24,885.790,36.908,43808,32,16128,1

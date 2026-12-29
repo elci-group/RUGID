@@ -1,0 +1,9 @@
+{
+ "base_commit": "ade61e58337753ee64cee575e8be8511cc8e83da",
+ "native_reference": {"library_id":"[private artifact reference omitted]","sha256":"18ef128bd15d8fb94a2128ba8be5ef2eed8f662a13a2ce26643739febaf77088","scope":"Earlier native Piccadilly source and reflection tests; not browser proof"},
+ "sol_audit": {"library_id":"[private artifact reference omitted]","sha256":"7d45461fff4b680b8907824c3e26e0d2b6a58f76b1ef1e5d7148149806906e2a","scope":"Read-only browser source audit of exact commit. Prius geometry retained qualification candidate."},
+ "managed_preview":"BLOCKED_WEBGL2_CONTEXT_UNAVAILABLE",
+ "measured_browser_ab_pixels":null,
+ "published":false,
+ "qualification":"SOURCE_CPU_AND_SHADER_COMPILER_ONLY_HOLD"
+}

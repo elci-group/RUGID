@@ -1,0 +1,82 @@
+[
+  {
+    "name": "BMW",
+    "source_sha": "f26a0a6e23657d04378b26504957e93fd77e11480f8bf62797aec2df1c8403ac",
+    "native_sha": "7a214d30a583289942022d02407e37a77151b81fa9dcd5457f61b520c6c3deb3",
+    "raw_crc32": 2365396611,
+    "triangles": 9649,
+    "cabin_retained": 0,
+    "transparent_lamp_lens": 45,
+    "emission_role86_retained": 0,
+    "profile": 13,
+    "ranges": [
+      [
+        6141,
+        45
+      ]
+    ],
+    "xyz_uv_rgba_wheel_lamp_source_bytes_changed": 0,
+    "source_role79_externally_classified_as_lens": 45
+  },
+  {
+    "name": "Patrol",
+    "source_sha": "65c0f726d3ffa585715fb858fdd8f065d5d90a3f07ee19c74481f10b19f6532f",
+    "native_sha": "d06119b507323828eb7da6741d181ff0212133a60a009f56a091a86163192809",
+    "raw_crc32": 4214212770,
+    "triangles": 41774,
+    "cabin_retained": 3980,
+    "transparent_lamp_lens": 3603,
+    "emission_role86_retained": 4608,
+    "profile": 11,
+    "ranges": [
+      [
+        31831,
+        2229
+      ],
+      [
+        35432,
+        1374
+      ]
+    ],
+    "xyz_uv_rgba_wheel_lamp_source_bytes_changed": 0,
+    "source_role79_externally_classified_as_lens": 3603
+  },
+  {
+    "name": "Tesla",
+    "source_sha": "51764fc8818aca1d078e24dfa724ebf6dc0c8726147606930dcdf457248fbd57",
+    "native_sha": "e02eacf74c8e94f4fe779d746894538ae2fa5403cb0d48fe482170bfd3de0bdb",
+    "raw_crc32": 133184431,
+    "triangles": 14820,
+    "cabin_retained": 244,
+    "transparent_lamp_lens": 512,
+    "emission_role86_retained": 414,
+    "profile": 12,
+    "ranges": [
+      [
+        7668,
+        512
+      ]
+    ],
+    "xyz_uv_rgba_wheel_lamp_source_bytes_changed": 0,
+    "source_role79_externally_classified_as_lens": 512
+  },
+  {
+    "name": "Bus",
+    "source_sha": "e2f6c1f7a2ba1159c4f4f1dcfc54421efac383fe496a705e572fd16fee035a62",
+    "native_sha": "2735518c5c580d624703f223a287c80d9daf5cbf22b38d9b3205d1103adb05e6",
+    "raw_crc32": 2414593214,
+    "triangles": 135543,
+    "cabin_retained": 4276,
+    "transparent_lamp_lens": 3052,
+    "emission_role86_retained": 1996,
+    "profile": 10,
+    "ranges": [
+      [
+        130353,
+        3052
+      ]
+    ],
+    "xyz_uv_rgba_wheel_lamp_source_bytes_changed": 0,
+    "source_role79_externally_classified_as_lens": 3052
+  }
+]

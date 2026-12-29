@@ -1,0 +1,44 @@
+Counter({'MI_LightsText_Mustang · Optic atlas': 260}) 260
+{
+  "master_sha": "55e0e2979c9acc3149474d6c63e291fa1f4eaa8101297fb300b5592a89f1e4e3",
+  "native_sha": "40ed8752f0e064182150408b05041e69fbaf55fbecb2d2faeb2dd505a5176d91",
+  "triangles": 16927,
+  "geometry_delta_m": 0.0,
+  "uv_exact": true,
+  "crc32": 719715788,
+  "front_lens_material": "MI_LightsText_Mustang \u00b7 Optic atlas.001",
+  "front_lens_roles": {
+    "2": 76,
+    "3": 76
+  },
+  "front_lens_count": 152,
+  "front_backing_count": 296,
+  "front": {
+    "samples": 15960,
+    "matched": 15960,
+    "outward": 0,
+    "behind_over_100um": 15960,
+    "gap_mm_percentiles": [
+      4.61769080565988,
+      4.6176910400390625,
+      7.937918799981514
+    ]
+  },
+  "rear": {
+    "samples": 27300,
+    "matched": 11002,
+    "outward": 4198,
+    "behind_over_100um": 6804,
+    "gap_mm_percentiles": [
+      -9.338350445865373,
+      4.766688228750482,
+      21.661277947335744
+    ]
+  },
+  "role79_cabin": 74,
+  "role86_count": 920
+}
+Blender 4.3.2
+Read blend: "/tmp/sol-mustang/Mustang/Ford-Mustang-1966.blend"
+
+Blender quit

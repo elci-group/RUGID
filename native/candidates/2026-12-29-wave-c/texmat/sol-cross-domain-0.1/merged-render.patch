@@ -1,0 +1,306 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -2,6 +2,7 @@
+ #pragma once
+ #include "chase.hpp"
+ #include "texmat.hpp"
++#include "furniture-material.hpp"
+ #include "luminar.hpp"
+ #include "luminar_moving.hpp"
+ #include "luminar_character.hpp"
+@@ -25,9 +26,10 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
+-struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
++struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};teef_furniture::Role legacyFurniture{};int wallMaterial=-1;};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
++#include "human-texmat.hpp"
+ #include "luminar-mesh-shadow.hpp"
+ #include "east_london.hpp"
+ struct Frame{
+@@ -93,6 +95,19 @@
+    return mul(rgb,ambient+direct*1.95f+street)+direct*18.f+street*7.f;
+  }
+  const texmat::Bank& texmatBank=texmat::Bank::shared();
++ // Opt-in, never globally enable old IDs. Role scopes are used only by Frame::props
++ // primitive calls. Existing textures, alpha, geometry and depth remain unchanged.
++ bool useFurnitureTexmat=false;
++ teef_furniture::Role furnitureSubmit=teef_furniture::Role::None;
++ unsigned furnitureProp=0;
++ struct FurnitureScope{
++   Frame& f;teef_furniture::Role before;unsigned priorProp;
++   FurnitureScope(Frame& x,unsigned p,teef_furniture::Role r):f(x),before(x.furnitureSubmit),priorProp(x.furnitureProp){
++     f.furnitureSubmit=teef_furniture::valid(r,p)?r:teef_furniture::Role::None;f.furnitureProp=p;
++   }
++   ~FurnitureScope(){f.furnitureSubmit=before;f.furnitureProp=priorProp;}
++   FurnitureScope(const FurnitureScope&)=delete;
++ };
+  std::array<uint64_t,1440> texmatShaded{};
+  std::array<std::array<uint64_t,1440>,12> wheelSamples{};
+  std::vector<uint8_t> graffPhoto;
+@@ -102,8 +117,30 @@
+    auto pix=[&](int X,int Y){size_t t=(size_t(Y)*512+X)*3;return V{float(graffPhoto[t]),float(graffPhoto[t+1]),float(graffPhoto[t+2])};};
+    return lerp(lerp(pix(i,j),pix(k,j),a),lerp(pix(i,l),pix(k,l),a),b);
+  }
++ bool useHumanTexmat=false;
++ human_texmat::Registry humanMaterials;
++ std::array<std::array<uint64_t,human_texmat::Count>,136> humanSamples{},humanLayerReads{};
++ bool enableHumanTexmat(bool on){useHumanTexmat=false;if(!on)return true;useHumanTexmat=humanMaterials.build(texmatBank);return useHumanTexmat;}
++ bool humanTexmatActive() const{return useHumanTexmat&&humanMaterials.ready&&texmatActive();}
++ V finishHumanTexmat(V rgb0,const TexMatTerms&t,int id,float u,float v,float footprint,int band){
++   auto b=humanMaterials.get(id);if(b.role==human_texmat::Unknown)return rgb0;
++   const auto s=human_texmat::stack(b.role);float mod=1;unsigned read=0;
++   for(auto l:{s.top,s.carrier}){human_texmat::Sample q{};const float a=(l.swap?v:u)*l.scale,c=(l.swap?u:v)*l.scale;
++      if(!human_texmat::sample(texmatBank,l.page,a,c,footprint*l.scale*(l.page<=human_texmat::Rubber?64.f:16.f),q))return rgb0;
++      if(l.swap)std::swap(q.nx,q.ny);mod*=1.f+l.weight*(human_texmat::response(q,t)-1.f);++read;}
++   ++humanSamples[band][b.role];humanLayerReads[band][b.role]+=read;
++   return rgb0*mod;
++ }
+  uint64_t texmatPixels() const{uint64_t total=0;for(auto n:texmatShaded)total+=n;return total;}
+  bool texmatActive() const{return (useLuminar||brixtonMode)&&texmatBank.enabled();}
++ // SOL candidate: original legacy façade pages 8–10 have corresponding
++ // cooked TxMat tiles in the historical stock bank. Never infer semantics
++ // from a mesh's orientation, paint colour, or whole-building identity.
++ bool wallTexmatEnabled=false;
++ std::array<uint64_t,135> wallTexmatShaded{};
++ uint64_t wallTexmatPixels()const{uint64_t n=0;for(auto q:wallTexmatShaded)n+=q;return n;}
++ bool wallTexmatEligible(int id)const{return wallTexmatEnabled&&texmatActive()&&id>=8&&id<=10&&texmatBank.tile(unsigned(id));}
++
+  TexMatTerms texmatTerms(const Point& a,const Point& b,const Point& c,int tex) {
+    if(!texmatActive()||tex==SOLID||tex==SHADOW)return {};
+    const V m=(a.p+b.p+c.p)*(1.f/3),ab=b.p-a.p,ac=c.p-a.p;
+@@ -391,12 +428,17 @@
+     useDistrictArt=true;
+ #endif
+  }
++#ifdef SOL_WALL_PROBE
++ std::vector<uint8_t> wallProbeMask;
++#endif
+  struct DistrictProbeTag{};
+  Frame(Park&world,DistrictProbeTag):w(world){
+     resolution(0);tris.reserve(110000);
+     for(int i=0;i<4;i++)if(pthread_create(&workers[workerCount],nullptr,worker,this)==0)workerCount++;
+  }
+  Frame(Park&world,bool allowExtraArt=true):w(world){
++    const char* wallFlag=std::getenv("TEEF_WALL_TEXMAT");
++    wallTexmatEnabled=wallFlag&&std::strcmp(wallFlag,"1")==0;
+     resolution(2);File f("art.raw");File("font.raw").array(font,1024*1024);
+     for(int m=0;m<12;m++){f.array(art[m][0],1024*1024);mipChain(m,1024);}
+     if(allowExtraArt){readExtraArt();if(useExtra){readRiverMaterials();}if(texmatBank.enabled())readDistrictArt();}
+@@ -415,29 +457,43 @@
+  Point project(Point a)const{
+     float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+  }
+- void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal){
++ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,teef_furniture::Role legacyFurniture={},int wallMaterial=-1){
+    if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+    if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+    int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+-   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal});
++   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,legacyFurniture,wallMaterial});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+- void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0){
+-   const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
++ void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int wallMaterial=-1){
++   if(wallMaterial!=tex||!wallTexmatEligible(wallMaterial))wallMaterial=-1;
++   auto role=teef_furniture::Role::None;
++   const auto page=teef_furniture::page(furnitureSubmit);
++   if(useFurnitureTexmat&&texmatActive()&&teef_furniture::valid(furnitureSubmit,furnitureProp)&&texmatBank.tile(page)&&
++      (tex==SOLID||(tex>=extraFirst&&tex<extraFirst+extraCount)||(tex==4&&furnitureSubmit==teef_furniture::Role::RampDeck))&&
++      fabsf((b.u-a.u)*(c.v-a.v)-(b.v-a.v)*(c.u-a.u))>=.000001f)
++      role=furnitureSubmit;
++   if(role!=teef_furniture::Role::None)wallMaterial=-1;
++   const auto material=role!=teef_furniture::Role::None?texmatTerms(a,b,c,int(page)):
++      (wallMaterial>=0||(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{});
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+-   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal);return;}
++   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role,wallMaterial);return;}
+    if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+    Point v[3]={a,b,c},clip[5];int n=0;
+    for(int k=0;k<3;k++){
+     Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+     if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+    }
+-   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal);
++   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,role,wallMaterial);
+  }
+  void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+    tri(l,r,p,tex,lod);tri(l,p,q,tex,lod);
++ }
++ // Identical quad triangulation, UV, texture ID, LOD and vertex light to face().
++ void wallFace(V a,V b,V c,V d,V col,int tex,float u=1,float v=1,float lod=.2f){
++   Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
++   tri(l,r,p,tex,lod,tex);tri(l,p,q,tex,lod,tex);
+  }
+  void box(V p,V x,V y,V z,V col,int tex=SOLID){
+    V a=p-x-z,b=p+x-z,c=p+x+z,d=p-x+z;
+@@ -449,6 +505,10 @@
+     V edge=cross(b-a,a-eye).normal()*radius;
+     face(a-edge,a+edge,b+edge,b-edge,col,tex);
+  }
++ // All wrappers submit identical original primitive arguments and albedo.
++ void furniturePole(unsigned kind,teef_furniture::Role role,V a,V b,float r,V c,int tex=SOLID){FurnitureScope scope(*this,kind,role);pole(a,b,r,c,tex);}
++ void furnitureBox(unsigned kind,teef_furniture::Role role,V p,V x,V y,V z,V c,int tex=SOLID){FurnitureScope scope(*this,kind,role);box(p,x,y,z,c,tex);}
++ void furnitureFace(unsigned kind,teef_furniture::Role role,V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){FurnitureScope scope(*this,kind,role);face(a,b,c,d,col,tex,u,v,lod);}
+  void ball(V p,float r,V col){
+     V q=p+Y*r,h=p-Y*r;
+     for(int i=0;i<7;i++){
+@@ -462,7 +522,7 @@
+  void scan(const Tri&t,int lo,int hi){
+    const Point &a=t.a,&b=t.b,&c=t.c;
+    float clayUy=0.f,clayVy=0.f,clayZy=0.f;
+-   if((t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
++   if((humanTexmatActive()&&teef_human::surface(t.tex))||(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
+      if(fabsf(det)>1e-8f){auto gy=[&](float A,float B,float C){return ((b.p.x-a.p.x)*(C-A)-(c.p.x-a.p.x)*(B-A))/det;};
+        clayUy=gy(a.u,b.u,c.u);clayVy=gy(a.v,b.v,c.v);clayZy=gy(a.p.z,b.p.z,c.p.z);}}
+    int y0=max(lo,(int)ceilf(a.p.y-.5f)),y1=min(hi,(int)ceilf(c.p.y-.5f));
+@@ -596,7 +656,16 @@
+          if(meshReceive&&useLuminar&&t.tex==meshReceiverTex)rgb0=meshShade(rgb0,world,t.normal);
+          image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;
+        }
+-       if(teef_human::surface(t.tex)){float tu=(l.u+du*f)*depthM,tv=(l.v+dv*f)*depthM;U sample=teef_human::sample(t.tex,tu,tv);if((sample>>24)<102)continue;rgb0=mul(rgb0,pix(sample))*(1.f/255.f);}
++       if(teef_human::surface(t.tex)){
++         const float tu=(l.u+du*f)*depthM,tv=(l.v+dv*f)*depthM;
++         const auto&person=teef_human::population[(t.tex-teef_human::TEX)/128];const unsigned slot=(t.tex-teef_human::TEX)%128;
++         if(slot>=person.mats.size())continue;
++         if(person.mats[slot].n){U sample=teef_human::sample(t.tex,tu,tv);if((sample>>24)<102)continue;rgb0=mul(rgb0,pix(sample))*(1.f/255.f);}
++         if(humanTexmatActive()){
++            const float ux=(du-tu*dz)*depthM,vx=(dv-tv*dz)*depthM,uy=(clayUy-tu*clayZy)*depthM,vy=(clayVy-tv*clayZy)*depthM;
++            rgb0=finishHumanTexmat(rgb0,t.material,t.tex,tu,tv,max(hypotf(ux,vx),hypotf(uy,vy)),lo/lines);
++         }
++       }
+        else if(t.tex!=SOLID){
+          float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+          if(t.tex==SHADOW){
+@@ -648,12 +717,33 @@
+            }
+            else {
+            if(t.tex==11&&alpha<.34f)continue;
+-           if(t.tex>=8&&t.tex<=10)rgb0=mul(rgb0,pix(al))+pix(al)*(alpha*.94f);
++           if(t.tex>=8&&t.tex<=10){
++             V diffuse=mul(rgb0,pix(al));
++             // Preserve the original alpha-derived emissive contribution
++             // exactly: only the diffuse receiver gets the existing TxMat.
++             if(t.wallMaterial==t.tex&&wallTexmatEligible(t.wallMaterial)){
++               diffuse=finishTexmat(diffuse,t.material,t.wallMaterial,u,v,lod,lo/lines);
++               ++wallTexmatShaded[lo/lines];
++#ifdef SOL_WALL_PROBE
++               wallProbeMask[i]=1;
++#endif
++             }
++             rgb0=diffuse+pix(al)*(alpha*.94f);
++           }
+            else if(t.tex>=extraFirst)rgb0=mul(rgb0,V{.37f,.37f,.37f}+pix(al)*.0035f);
+            else if(t.tex==6)rgb0=rgb0*(.55f+float((al>>8)&255)*.004f);
+            else rgb0=mul(rgb0,pix(al));
+            }
+          }
++       }
++       if(useFurnitureTexmat&&texmatActive()&&t.legacyFurniture!=teef_furniture::Role::None){
++         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
++         const float footprint=t.lod*depthM*(1280.f/width);
++         unsigned bits;memcpy(&bits,&footprint,4);
++         const int lod=min(6,max(0,int(bits>>23)-127));
++         // Existing finishTexmat consumes exact normal X/Y, roughness and AO
++         // and modulates existing albedo/light (no added duplicate light).
++         rgb0=finishTexmat(rgb0,t.material,int(teef_furniture::page(t.legacyFurniture)),u,v,lod,lo/lines);
+        }
+        float fog=clamp((depthM-4)*fogRamp,0,.99f);
+        if(!brixtonEmission.empty())brixtonEmission[i]=0;image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;
+@@ -699,7 +789,8 @@
+  void garages();
+  void draw(const Game&g){
+    const double frameStart=now();timings={};
+-   blenderSurveyMeshes=0;
++   blenderSurveyMeshes=0;wallTexmatShaded.fill(0);
++   for(auto& band:humanSamples)band.fill(0);for(auto& band:humanLayerReads)band.fill(0);
+    characterShadows.clear();t=g.time;itemFrom=g.itemFrom;tris.clear();glow.clear();for(auto&b:bins)b.clear();
+    gpuCompositeThisFrame=requestGpuComposite&&!g.shop.active();
+    gpuLensThisFrame=requestGpuLens&&!gpuCompositeThisFrame&&!g.shop.active();
+--- a/human-render.hpp
++++ b/human-render.hpp
+@@ -471,6 +471,7 @@
+  for(unsigned fi=0;fi<m.f.size();fi++){
+    const auto&face=m.f[fi];const auto&mat=p.mats[face.mat];
+    const int tex=mat.n?TEX+int(who)*128+face.mat:Frame::SOLID;
++   const int drawTex=f.humanTexmatActive()?TEX+int(who)*128+face.mat:tex;
+    seam::Patch* special=nullptr;
+    for(unsigned j=0;j<activeSeams;j++){auto&q=patches[j];if(q.cursor<q.plan->count&&q.plan->face[q.cursor]==fi){special=&q;break;}}
+    auto submitCaster=[&](unsigned a,unsigned b,unsigned c,int texture){
+@@ -479,14 +480,14 @@
+      for(int k=0;k<3;k++){auto&v=m.v[face.i[k]];tri.c[k]={pts[idx[k]].p,v.u,v.v};}
+      f.meshLight.submit(tri);
+    };
+-   if(!special){submitCaster(face.i[0],face.i[1],face.i[2],tex);f.tri(light(face.i[0],mat,face.i[0]),light(face.i[1],mat,face.i[1]),light(face.i[2],mat,face.i[2]),tex);continue;}
++   if(!special){submitCaster(face.i[0],face.i[1],face.i[2],tex);f.tri(light(face.i[0],mat,face.i[0]),light(face.i[1],mat,face.i[1]),light(face.i[2],mat,face.i[2]),drawTex);continue;}
+    // Opaque, entirely fictional neutral backing; retain outer silhouette,
+    // and avoid rendering a graphic or anatomically meaningful opening.
+    auto backing=[&](unsigned idx){const auto&pt=pts[idx];return Point{f.camera(pt.p-pt.n*.0005f),0,0,{67,72,82}};};
+    if(f.meshCollect){teef_meshlight::Triangle tri{};tri.tex=Frame::SOLID;for(int k=0;k<3;k++){auto&pt=pts[face.i[k]];tri.c[k]={pt.p-pt.n*.0005f,0,0};}f.meshLight.submit(tri);}
+    f.tri(backing(face.i[0]),backing(face.i[1]),backing(face.i[2]),Frame::SOLID);
+    const auto&dst=special->index[special->cursor++];submitCaster(dst[0],dst[1],dst[2],tex);
+-   f.tri(light(face.i[0],mat,dst[0]),light(face.i[1],mat,dst[1]),light(face.i[2],mat,dst[2]),tex);
++   f.tri(light(face.i[0],mat,dst[0]),light(face.i[1],mat,dst[1]),light(face.i[2],mat,dst[2]),drawTex);
+  }
+  ++submissions[who];drawnTris[who]+=m.f.size();for(unsigned j=0;j<activeSeams;j++)drawnTris[who]+=patches[j].plan->count;
+ }
+--- a/scene.hpp
++++ b/scene.hpp
+@@ -216,7 +216,7 @@
+        const auto hit=transport.facade((a+l)*.5f+Y*min(2.f,h*.5f),n);
+        col=col+(hit.direct+hit.bounced)*(.26f*hit.coverage);
+      }
+-     face(a+lift,l+lift,l-Y*4,a-Y*4,col,id,len/14.f,(h+4)/13,.082);
++     wallFace(a+lift,l+lift,l-Y*4,a-Y*4,col,id,len/14.f,(h+4)/13,.082);
+      face(a+lift,l+lift,roof,roof,{23,29,34},authored(15),len*.19f,1.8f);
+      if(d>b.radius+114)continue;
+      pole(a+lift,l+lift,.26,{36,41,52});
+@@ -252,30 +252,30 @@
+        }
+     }else if(o.k==1){
+        V q=hi+f*.7f;
+-       pole(p,hi,.071,{23,30,37},authored(16));pole(hi,q,.08,{93,99,106},authored(21));
+-       if(d<55){pole(p,p+Y*1.25f,.147,{31,35,43});pole(hi,q,.126,{41,49,62});pole(hi-Y*.11f,q-Y*.11f,.055,{255,244,208},authored(33));}
++       furniturePole(1,teef_furniture::Role::LampMast,p,hi,.071,{23,30,37},authored(16));furniturePole(1,teef_furniture::Role::LampArm,hi,q,.08,{93,99,106},authored(21));
++       if(d<55){furniturePole(1,teef_furniture::Role::LampBase,p,p+Y*1.25f,.147,{31,35,43});furniturePole(1,teef_furniture::Role::LampHousing,hi,q,.126,{41,49,62});furniturePole(1,teef_furniture::Role::LampDiffuser,hi-Y*.11f,q-Y*.11f,.055,{255,244,208},authored(33));}
+        glow.push_back({q-Y*.12f,4.3,{255,178,95}});
+     }else if(o.k==2&&d<83){
+-       box(p+Y*.54,f*.93,Y*.07,r*.32,{133,89,57},authored(17));
+-       for(int k:{-1,1})box(p+Y*.28f+f*(.69*k),f*.05,Y*.3,r*.20,{48,57,68});
+-       box(p+Y*.81+r*.282f,f*.94,Y*.175,r*.044,{121,75,50},authored(17));
++       furnitureBox(2,teef_furniture::Role::BenchWood,p+Y*.54,f*.93,Y*.07,r*.32,{133,89,57},authored(17));
++       for(int k:{-1,1})furnitureBox(2,teef_furniture::Role::BenchLeg,p+Y*.28f+f*(.69*k),f*.05,Y*.3,r*.20,{48,57,68});
++       furnitureBox(2,teef_furniture::Role::BenchWood,p+Y*.81+r*.282f,f*.94,Y*.175,r*.044,{121,75,50},authored(17));
+     }else if(o.k==3||o.k==6){
+-       pole(p,hi,o.k==3?.111f:.148f,o.k==3?V{42,51,62}:V{232,76,20},authored(o.k==3?16:30));
+-       pole(hi-Y*.24f,hi-Y*.11f,.128,{230,193,130});
++       furniturePole(o.k,o.k==3?teef_furniture::Role::PostBody:teef_furniture::Role::ConeBody,p,hi,o.k==3?.111f:.148f,o.k==3?V{42,51,62}:V{232,76,20},authored(o.k==3?16:30));
++       furniturePole(o.k,o.k==3?teef_furniture::Role::PostBand:teef_furniture::Role::ConeBand,hi-Y*.24f,hi-Y*.11f,.128,{230,193,130});
+     }else if(o.k==4){
+        V a=p-f*1.69f,b=p+f*1.69f;
+-       for(int k=1;k<4;k++)pole(a+Y*(k*.37f),b+Y*(k*.37f),.047,{86,111,134},authored(37));
+-       pole(a,a+Y*1.16f,.061,{48,58,67});
++       for(int k=1;k<4;k++)furniturePole(4,teef_furniture::Role::RailTube,a+Y*(k*.37f),b+Y*(k*.37f),.047,{86,111,134},authored(37));
++       furniturePole(4,teef_furniture::Role::RailUpright,a,a+Y*1.16f,.061,{48,58,67});
+     }else if(o.k==5){
+        auto pt=[&](float a,float s){V q=p+f*a+r*s;return w.ground(q)+Y*(.042+o.h*sq((a+3.25)/6.5));};
+        for(int k=0;k<12;k++){
+          float a=-3.25f+6.5f*k/12,b=a+6.5f/12;
+          V x=pt(a,-2.35f),y=pt(a,2.35f),xx=pt(b,-2.35f),yy=pt(b,2.35f);
+-         face(x,y,yy,xx,useExtra?V{121,111,101}:V{.65f,.6f,.55f},authored(28,4),1,.17f);
+-         pole(x,xx,.076,{251,136,44});pole(y,yy,.076,{251,136,44});
+-         if(k%3==1)for(int sign:{-1,1})pole(pt(a,sign*1.34f)+Y*.037f,pt(b,0)+Y*.037f,.084,{238,204,140});
++         furnitureFace(5,teef_furniture::Role::RampDeck,x,y,yy,xx,useExtra?V{121,111,101}:V{.65f,.6f,.55f},authored(28,4),1,.17f);
++         furniturePole(5,teef_furniture::Role::RampEdge,x,xx,.076,{251,136,44});furniturePole(5,teef_furniture::Role::RampEdge,y,yy,.076,{251,136,44});
++         if(k%3==1)for(int sign:{-1,1})furniturePole(5,teef_furniture::Role::RampBrace,pt(a,sign*1.34f)+Y*.037f,pt(b,0)+Y*.037f,.084,{238,204,140});
+        }
+-       V a=pt(3.25,-2.35),b=pt(3.25,2.35);face(a,b,w.ground(b),w.ground(a),{70,74,75},authored(18));
++       V a=pt(3.25,-2.35),b=pt(3.25,2.35);furnitureFace(5,teef_furniture::Role::RampEnd,a,b,w.ground(b),w.ground(a),{70,74,75},authored(18));
+     }
+   }
+ }

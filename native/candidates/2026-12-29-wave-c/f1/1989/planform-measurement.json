@@ -1,0 +1,20 @@
+{
+  "front_span_m": 1.4559999704360962,
+  "rear_span_m": 0.972000002861023,
+  "resolution_m": 0.002,
+  "floor_union_area_m2": 2.958396,
+  "front_selected_objects": [
+    "Low nose wing flap -1",
+    "Low nose wing flap 1",
+    "Low nose wing main -1",
+    "Low nose wing main 1"
+  ],
+  "rear_selected_objects": [
+    "Fixed rear aerofoil beam",
+    "Fixed rear aerofoil flap",
+    "Fixed rear aerofoil main"
+  ],
+  "front_union_area_m2": 0.541984,
+  "rear_union_area_m2": 0.432456,
+  "note": "Actual horizontal projected union area for lifting-element meshes; excludes pylons/plates; aerodynamic effective area remains independent."
+}

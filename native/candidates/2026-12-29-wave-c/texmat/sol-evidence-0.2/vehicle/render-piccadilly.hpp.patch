@@ -1,0 +1,25 @@
+--- a/render-piccadilly.hpp
++++ b/render-piccadilly.hpp
+@@ -268,7 +268,7 @@
+  }
+  uint64_t brixtonAdPixels() const{uint64_t total=0;for(auto n:brixtonAdShaded)total+=n;return total;}
+ 
+- enum{GROUND=12,SOLID=13,SHADOW=14,BRIXTON_GLASS=66,BRIXTON_AD_A=67,BRIXTON_AD_B=68,BRIXTON_EMIT=69,NARROW_CLAY=70,HIGHBURY_FIRST=71,HIGHBURY_LAST=75,HACKNEY_FIRST=76,HACKNEY_LAST=89,DIESEL_FIRST=90,DIESEL_LAST=101,CAR_FIRST=140,CAR_LAST=152,CAR_LAMP=153,VEHICLE_OLD_GLASS=CAR_FIRST+1,VEHICLE_GLASS_FIRST=154,VEHICLE_GLASS_LAST=167};
++ enum{GROUND=12,SOLID=13,SHADOW=14,BRIXTON_GLASS=66,BRIXTON_AD_A=67,BRIXTON_AD_B=68,BRIXTON_EMIT=69,NARROW_CLAY=70,HIGHBURY_FIRST=71,HIGHBURY_LAST=75,HACKNEY_FIRST=76,HACKNEY_LAST=89,DIESEL_FIRST=90,DIESEL_LAST=101,CAR_FIRST=140,CAR_LAST=152,CAR_LAMP=153,VEHICLE_OLD_GLASS=CAR_FIRST+1,VEHICLE_GLASS_FIRST=154,VEHICLE_GLASS_LAST=168};
+  static bool layeredVehicleID(int tex){return tex>=VEHICLE_GLASS_FIRST&&tex<=VEHICLE_GLASS_LAST;}
+  static int vehicleGlassTex(vehicle_texmat::Profile p){return VEHICLE_GLASS_FIRST+int(p);}
+  bool vehicleGlassEnabled=!(getenv("TEEF_VEHICLE_GLASS")&&std::string(getenv("TEEF_VEHICLE_GLASS"))=="0");
+@@ -768,10 +768,10 @@
+  }
+  static vehicle_texmat::Result glassOptics(uint8_t profile,float cosine,bool reverse){
+    constexpr unsigned N=512;
+-   static const auto lut=[](){std::array<std::array<vehicle_texmat::Result,N+1>,28>a{};
+-    for(unsigned p=0;p<28;p++){auto st=vehicle_texmat::stack(vehicle_texmat::Profile(p%14));if(p>=14)std::reverse(st.plies.begin(),st.plies.begin()+st.n);for(unsigned i=0;i<=N;i++)a[p][i]=vehicle_texmat::solve(st,std::max(.0001,double(i)/N));}return a;}();
++   static const auto lut=[](){std::array<std::array<vehicle_texmat::Result,N+1>,30>a{};
++    for(unsigned p=0;p<30;p++){auto st=vehicle_texmat::stack(vehicle_texmat::Profile(p%15));if(p>=15)std::reverse(st.plies.begin(),st.plies.begin()+st.n);for(unsigned i=0;i<=N;i++)a[p][i]=vehicle_texmat::solve(st,std::max(.0001,double(i)/N));}return a;}();
+    float x=clamp(cosine)*N;unsigned k=std::min(N-1,unsigned(x));float w=x-k;
+-   unsigned p=profile+(reverse?14:0);auto a=lut[p][k];auto&b=lut[p][k+1];for(int i=0;i<3;i++){a.R[i]+=(b.R[i]-a.R[i])*w;a.T[i]+=(b.T[i]-a.T[i])*w;a.A[i]=1-a.R[i]-a.T[i];}a.lateralOffsetM+=(b.lateralOffsetM-a.lateralOffsetM)*w;return a;
++   unsigned p=profile+(reverse?15:0);auto a=lut[p][k];auto&b=lut[p][k+1];for(int i=0;i<3;i++){a.R[i]+=(b.R[i]-a.R[i])*w;a.T[i]+=(b.T[i]-a.T[i])*w;a.A[i]=1-a.R[i]-a.T[i];}a.lateralOffsetM+=(b.lateralOffsetM-a.lateralOffsetM)*w;return a;
+  }
+  static vehicle_texmat::RGB physicalLinear(V v){return {vehicle_texmat::srgbToLinear(v.x/255.),vehicle_texmat::srgbToLinear(v.y/255.),vehicle_texmat::srgbToLinear(v.z/255.)};}
+  static V physicalDisplay(vehicle_texmat::RGB v){return {float(255*vehicle_texmat::linearToSrgb(v[0])),float(255*vehicle_texmat::linearToSrgb(v[1])),float(255*vehicle_texmat::linearToSrgb(v[2]))};}

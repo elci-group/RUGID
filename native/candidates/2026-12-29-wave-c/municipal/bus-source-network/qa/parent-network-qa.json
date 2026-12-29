@@ -1,0 +1,19 @@
+{
+  "route_raw_exact_original_points": 412514,
+  "route_raw_exact_series": 1641,
+  "contract_lines": 764,
+  "stop_raw_exact_atco_bng_name_heading": 27448,
+  "productive_patterns": 2963,
+  "pattern_admitted": 1079,
+  "pattern_held": 1884,
+  "distinct_runs_with_admitted_pattern": 629,
+  "admitted_calls": 41062,
+  "max_admitted_offset_mm": 21260,
+  "cross_snapshot_placeable_points": 15631,
+  "cross_snapshot_placeable_aliases": 17894,
+  "max_cross_snapshot_offset_m": 12.0,
+  "source_geometry_sha256": "dea3cce6a0d59c6981ac1bddf64b9eb5d4a361fd51314af5839f168bb3f5a6f4",
+  "source_stop_sha256": "0a7ac0fa8b49c3d08f8869f570c143c26774e6af712a081a61b30c119a9f30ee",
+  "naptan_input_sha256": "3741cdcbc501cf5d39a01d1d104701c3d1bfc1011ab3a24a5cc113f8604b869f",
+  "scope": "Independent parent data QA: decoded raw route tuples, stop IDs/British National Grid/name/heading, exact pattern partition, monotonic offsets, cross-snapshot active stop point match. Not a survey, service prediction or lane-edge verification."
+}

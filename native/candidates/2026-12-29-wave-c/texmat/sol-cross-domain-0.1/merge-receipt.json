@@ -1,0 +1,20 @@
+{
+  "common_frame": "87103797ddbd063549cbb092cd750633334c5266749f83653c787cdb33a1a81d",
+  "common_human": "2e6cf3816bd1496626ca272c36f27738c549a7f5c5e3a0fd2344d54f95649742",
+  "corrected_scene": "00e12eefd653af97ea91e4f89cb56fecb1c0999ff5cfb24f3718cd9af7c05cc7",
+  "wall_original": "fcf4d74a7674ad0be13a14507c3b007e5686d0279190f31dbb1b2fdec42e7edc",
+  "isolated_furniture": "2a69bca8971f4991a973a6a7e411cb0117ba67ec2f31da292abfb287b2622f32",
+  "isolated_wall": "4ac3a0237e27d590f2c4d16806e7ccef8e8eef3b8ef4e832e0c9050183e68844",
+  "isolated_human_frame": "4a7f0d711b2b73909bdb197035a9e48e54af6a0b6e6f9172d30c5c06e77f3120",
+  "isolated_human_draw": "a14bf77e3732d70183a258c92399cc2f8f2e5499501e899b04d54e715a7a60e0",
+  "candidate": {
+    "furniture-material.hpp": "9d10f7e5da4b562debb85cb1d92ffb52a2fc49c8f56ddf19dfa1a2a7bc72a167",
+    "human-render.hpp": "a14bf77e3732d70183a258c92399cc2f8f2e5499501e899b04d54e715a7a60e0",
+    "human-texmat.hpp": "2494d81909d217de951a469cc0392480f44c9214652f47a1d50a14983214494b",
+    "props-candidate.hpp": "adf095f784f29d495445c79e1dd3a97ea2f9802fa6b0fab8184953725175814f",
+    "props-original.hpp": "f67b318422f87be3b076865fb415193dbcf1369d8a3cd7fc2f6393cb7b0cae08",
+    "render.hpp": "7055e471cbfcdc2c629c86364cd0852b45c0390e16e5123b166ffe3a8330376b",
+    "scene.hpp": "0df05ef56208c6d36b351be724bc47a83fde30449c5e892ff3b6cc13ab9aceab"
+  },
+  "merge_conflict": "single exact overlapping selector, resolved to scoped furniture material priority and OR existing human/wall/district routing; all original source geometry preserved; wall semantic port individually anchored to exact P0 renderer"
+}

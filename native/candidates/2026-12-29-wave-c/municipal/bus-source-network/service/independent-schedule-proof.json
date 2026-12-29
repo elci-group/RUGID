@@ -1,0 +1,16 @@
+{
+  "operator_files": 29,
+  "journey_templates": 451311,
+  "dated_journeys": 2594080,
+  "ordered_stop_times": 18293696,
+  "movement_templates": 159387,
+  "movement_dated_journeys": 879528,
+  "independent_exact_stop_times": 23401,
+  "independent_exact_journeys": 519,
+  "independent_exact_journeys_by_route": {
+    "N55": 18,
+    "55": 266,
+    "106": 235
+  },
+  "status": "PASS"
+}

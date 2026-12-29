@@ -1,0 +1,17 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+case=1 facade=1927376410 page=9 prop_source=3538 human=01 bank=0 submitted=26572 wall_pixels=0 furniture_pixels=0 human_pixels=0 wall_samples=0 furniture_samples=0 human_samples=0 layer_reads=0 role_mask=00000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=12f40e77ce23c55b off=1cf6231686d9aedb all=1cf6231686d9aedb
+case=2 facade=1286621048 page=10 prop_source=10013 human=02 bank=0 submitted=26806 wall_pixels=0 furniture_pixels=0 human_pixels=0 wall_samples=0 furniture_samples=0 human_samples=0 layer_reads=0 role_mask=00000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=ecc9e2c570e74c33 off=6d3604efd6ab1515 all=6d3604efd6ab1515
+case=3 facade=1720294014 page=8 prop_source=10653 human=03 bank=0 submitted=26448 wall_pixels=0 furniture_pixels=0 human_pixels=0 wall_samples=0 furniture_samples=0 human_samples=0 layer_reads=0 role_mask=00000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=eac515ac44062ee7 off=0e05c2c93bbad1c7 all=0e05c2c93bbad1c7
+case=4 facade=1927376410 page=9 prop_source=10949 human=04 bank=0 submitted=26666 wall_pixels=0 furniture_pixels=0 human_pixels=0 wall_samples=0 furniture_samples=0 human_samples=0 layer_reads=0 role_mask=00000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=3fedde5cf999d235 off=4ebfbad7b26529cc all=4ebfbad7b26529cc
+case=5 facade=1286621048 page=10 prop_source=11466 human=05 bank=0 submitted=26633 wall_pixels=0 furniture_pixels=0 human_pixels=0 wall_samples=0 furniture_samples=0 human_samples=0 layer_reads=0 role_mask=00000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=fa9576e130922151 off=5c054159e9757c70 all=5c054159e9757c70
+case=6 facade=1720294014 page=8 prop_source=11486 human=10 bank=0 submitted=26362 wall_pixels=0 furniture_pixels=0 human_pixels=0 wall_samples=0 furniture_samples=0 human_samples=0 layer_reads=0 role_mask=00000 overlap=0 exact_composition=8 repeat_dark_exact=1 depth=161efec29ca77b60 off=79396d54c7e30b14 all=79396d54c7e30b14
+finished bank=0 sizeof_Tri=152

@@ -1,0 +1,183 @@
+{
+  "BMW": {
+    "changed": 17496,
+    "eligible_visible": 22709,
+    "outside_changed": 0,
+    "role79_visible": 500,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 14419,
+      "80": 1879,
+      "81": 1198
+    },
+    "off_rgba_sha": "fbc472dbeee87791a5d659ef42a3782a329e01de7126eb0d482cfedb48f6b3a1",
+    "on_rgba_sha": "4e41affe7755569e38505b497e7221c0d49fadad8dae77198287b851123d4fd2",
+    "depth_bits_sha": "c60dc57b4901e7a9b4526e5f353e07b5d5971117b4b50efdff30157c7abcdc60",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "Prius": {
+    "changed": 14145,
+    "eligible_visible": 15890,
+    "outside_changed": 0,
+    "role79_visible": 4380,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 12032,
+      "80": 958,
+      "81": 240,
+      "82": 914,
+      "86": 1
+    },
+    "off_rgba_sha": "2f478502544a325fbfae112efb79a87d37a1a787a1a852d1c05f8aca38ded762",
+    "on_rgba_sha": "c009459fa9af151336903a6b3ae2c638361671ba931256d41300fa117f144032",
+    "depth_bits_sha": "93ed8491a9bdcf084787514a0104077066fbbb21f5640bcdfd60c6865232ab08",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "Leon": {
+    "changed": 14000,
+    "eligible_visible": 16291,
+    "outside_changed": 0,
+    "role79_visible": 2757,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 10907,
+      "80": 1508,
+      "81": 697,
+      "82": 839,
+      "86": 49
+    },
+    "off_rgba_sha": "894e81c3db09917070ebadfca88834ca9cfc13a59c56de6c68b8c05bc841ace5",
+    "on_rgba_sha": "ee874deb973f5162de364c20057cef07992fa9b671103b71a7c2f5c334dbfd6d",
+    "depth_bits_sha": "fef5794ae6649f48da6947df9de80d268c88f4855d68b30db2219a7cd39e0272",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "Etron": {
+    "changed": 18060,
+    "eligible_visible": 21662,
+    "outside_changed": 0,
+    "role79_visible": 4049,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 12856,
+      "82": 2466,
+      "85": 2738
+    },
+    "off_rgba_sha": "033d00350c8889753ecd29812617e86dcd6b58879322bdfe1a5fd127fd52005d",
+    "on_rgba_sha": "fdb52759b538801a6a9979f33a53677032339c7ee3207090231f6b5e31cb57fd",
+    "depth_bits_sha": "795ba3faa84249eae2b31b5ed051d816d8cc00c7b4ca9b7c395e037619ad9886",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "Micra": {
+    "changed": 11839,
+    "eligible_visible": 13672,
+    "outside_changed": 0,
+    "role79_visible": 3615,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 10129,
+      "82": 1556,
+      "85": 154
+    },
+    "off_rgba_sha": "ff57bf5c1c79be7482e14321bcbaafaa73e6c1a27e5420c8d16d58569a685104",
+    "on_rgba_sha": "8cd6fcb509e2bf89cb69e81f0a667c4260f8b4f706797f1b713d3b8e0d0a25cd",
+    "depth_bits_sha": "4a033d2a61f551842b504254bcfca81ccb52d76bd5fcb5ae2d47c64524f20b24",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "Tesla": {
+    "changed": 13559,
+    "eligible_visible": 15489,
+    "outside_changed": 0,
+    "role79_visible": 5483,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 12338,
+      "82": 1217,
+      "86": 4
+    },
+    "off_rgba_sha": "2fdb638f8162a0598914072fe91d120ed74994513cb4500326fad984d8ecadda",
+    "on_rgba_sha": "79ce1e3d6511fc8a2e75157a7173170e3996827eb604c43f5ccd01139ba5b138",
+    "depth_bits_sha": "9c62aeead399bd09da8760978ff3a85be7e64ffa651c9e97d3d9b0aba986da34",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "LimeGen4": {
+    "changed": 8538,
+    "eligible_visible": 9273,
+    "outside_changed": 0,
+    "role79_visible": 0,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 5166,
+      "80": 1186,
+      "81": 1533,
+      "82": 641,
+      "86": 12
+    },
+    "off_rgba_sha": "f780c70e94add08942cba590d7ca9eda6b47cc6610d6e7d7e2a5ce5bacef4428",
+    "on_rgba_sha": "e4a35063b3c9952b119d8ce828c1e278435ef5039713c8f6c86b68c7b0f0901a",
+    "depth_bits_sha": "75aa8a8e72f6a0e8fab87247194d3c572005c6e31b95bd88ffcb5b2bbe6522a2",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "LimeScooter": {
+    "changed": 3845,
+    "eligible_visible": 4119,
+    "outside_changed": 0,
+    "role79_visible": 0,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 1930,
+      "80": 1032,
+      "81": 762,
+      "82": 108,
+      "86": 13
+    },
+    "off_rgba_sha": "df9ec938ba90772cfdc64ad2d38da03f96db716639729dfad6af6d145de28389",
+    "on_rgba_sha": "d26e0de250509258265a0bbd149c8cba34414b4342eb3781a47bec11f026d749",
+    "depth_bits_sha": "a213edc25a1061a1b7c30b36f5ccf510121dd8467431b8ce2e7fb2381ef0e452",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "CityBike": {
+    "changed": 4913,
+    "eligible_visible": 5158,
+    "outside_changed": 0,
+    "role79_visible": 0,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 1187,
+      "81": 968,
+      "82": 2758
+    },
+    "off_rgba_sha": "1f06b888c3787c690270a32d704e5e0a56a9338add7243639450885c8ab5c646",
+    "on_rgba_sha": "455ef93d8906852d44eef605ac56cd216b1ddcf4718d60eb0bc2d46592e00ae0",
+    "depth_bits_sha": "86fd5aeaec3da46195f2baa12f66da2db8f440a8477c7ac21ec30121b3a27755",
+    "depth_and_off_exact": true,
+    "repeat_exact": true
+  },
+  "Prius-mixed": {
+    "changed": 6236,
+    "eligible_visible": 7552,
+    "outside_changed": 0,
+    "role79_visible": 2468,
+    "role79_changed": 0,
+    "roles_changed": {
+      "78": 5601,
+      "80": 143,
+      "81": 278,
+      "82": 214
+    },
+    "off_rgba_sha": "b93f486d4812653c865d63d204dbb857eb758787a130c36d1708dc49149f889c",
+    "on_rgba_sha": "435e2bf384c7221c0a81862dde9f8c87c83a23370fff140d6286e79ed99ff4b0",
+    "depth_bits_sha": "82d06b4593612d5eb25b5468da99f5c521a47cecf0698eeee520d8d39f69df5e",
+    "depth_and_off_exact": true,
+    "repeat_exact": true,
+    "nonvehicle_visible": 901
+  },
+  "p0_no_dynamic_shadow_fixture_matches": true
+}

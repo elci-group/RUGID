@@ -1,0 +1,12 @@
+{
+  "source_timed_templates": 7310,
+  "source_timed_date_instances": 44613,
+  "new_movement_templates": 7071,
+  "new_movement_dated_instances": 42284,
+  "speed_hold": 239,
+  "prior_shapes_unchanged": 1079,
+  "new_shapes": 48,
+  "remaining_held": 1836,
+  "new_lane_intervals": 81,
+  "matched_public_lane_ids": 753
+}

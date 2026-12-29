@@ -1,0 +1,128 @@
+{
+  "scope": "Mesa GLES offscreen pbuffer with exact web city GLSL, fixed fixture lighting/uniforms, source actors. Not browser/live title.",
+  "unboundVehicleAndHeldHumanExact": true,
+  "rows": [
+    {
+      "actor": "Human-01",
+      "angle": 1,
+      "changed": 36667,
+      "visible": 44163,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-01",
+      "angle": -1,
+      "changed": 22549,
+      "visible": 49595,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-02",
+      "angle": 1,
+      "changed": 34415,
+      "visible": 38049,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-02",
+      "angle": -1,
+      "changed": 32990,
+      "visible": 36613,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-03",
+      "angle": 1,
+      "changed": 36793,
+      "visible": 42802,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-03",
+      "angle": -1,
+      "changed": 32456,
+      "visible": 43743,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-04",
+      "angle": 1,
+      "changed": 33610,
+      "visible": 38993,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-04",
+      "angle": -1,
+      "changed": 36481,
+      "visible": 39021,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-05",
+      "angle": 1,
+      "changed": 34303,
+      "visible": 40037,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-05",
+      "angle": -1,
+      "changed": 31194,
+      "visible": 40025,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-06",
+      "angle": 1,
+      "changed": 44285,
+      "visible": 46549,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    },
+    {
+      "actor": "Human-06",
+      "angle": -1,
+      "changed": 40572,
+      "visible": 44762,
+      "offSame": true,
+      "repeatSame": true,
+      "encodedDepthSame": true,
+      "backgroundSame": true
+    }
+  ],
+  "changedTotal": 416315,
+  "visibleTotal": 504352
+}

@@ -1,0 +1,56 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -26,6 +26,7 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
++#include "fabric-texmat.hpp"
+ struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};teef_furniture::Role legacyFurniture{};int wallMaterial=-1;};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+@@ -136,6 +137,10 @@
+  // SOL candidate: original legacy façade pages 8–10 have corresponding
+  // cooked TxMat tiles in the historical stock bank. Never infer semantics
+  // from a mesh's orientation, paint colour, or whole-building identity.
++ bool useFabricMaterial=false;
++ std::array<uint64_t,136> fabricSamples{};
++ uint64_t fabricPixels()const{uint64_t n=0;for(auto x:fabricSamples)n+=x;return n;}
++ bool fabricActive()const{return useFabricMaterial&&texmatActive()&&texmatBank.tile(68);}
+  bool wallTexmatEnabled=false;
+  std::array<uint64_t,135> wallTexmatShaded{};
+  uint64_t wallTexmatPixels()const{uint64_t n=0;for(auto q:wallTexmatShaded)n+=q;return n;}
+@@ -474,7 +479,7 @@
+       role=furnitureSubmit;
+    if(role!=teef_furniture::Role::None)wallMaterial=-1;
+    const auto material=role!=teef_furniture::Role::None?texmatTerms(a,b,c,int(page)):
+-      (wallMaterial>=0||(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{});
++      ((fabricActive()&&rugid_fabric_optics::is(tex))||wallMaterial>=0||(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{});
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+    if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role,wallMaterial);return;}
+@@ -522,7 +527,7 @@
+  void scan(const Tri&t,int lo,int hi){
+    const Point &a=t.a,&b=t.b,&c=t.c;
+    float clayUy=0.f,clayVy=0.f,clayZy=0.f;
+-   if((humanTexmatActive()&&teef_human::surface(t.tex))||(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
++   if((fabricActive()&&rugid_fabric_optics::is(t.tex))||(humanTexmatActive()&&teef_human::surface(t.tex))||(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
+      if(fabsf(det)>1e-8f){auto gy=[&](float A,float B,float C){return ((b.p.x-a.p.x)*(C-A)-(c.p.x-a.p.x)*(B-A))/det;};
+        clayUy=gy(a.u,b.u,c.u);clayVy=gy(a.v,b.v,c.v);clayZy=gy(a.p.z,b.p.z,c.p.z);}}
+    int y0=max(lo,(int)ceilf(a.p.y-.5f)),y1=min(hi,(int)ceilf(c.p.y-.5f));
+@@ -656,7 +661,15 @@
+          if(meshReceive&&useLuminar&&t.tex==meshReceiverTex)rgb0=meshShade(rgb0,world,t.normal);
+          image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;
+        }
+-       if(teef_human::surface(t.tex)){
++       if(rugid_fabric_optics::is(t.tex)){
++         if(fabricActive()){
++           const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
++           const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
++           rgb0=rugid_fabric_optics::apply(rgb0,t.material,texmatBank,t.tex,u,v,max(hypotf(ux,vx),hypotf(uy,vy)));
++           ++fabricSamples[lo/lines];
++         }
++       }
++       else if(teef_human::surface(t.tex)){
+          const float tu=(l.u+du*f)*depthM,tv=(l.v+dv*f)*depthM;
+          const auto&person=teef_human::population[(t.tex-teef_human::TEX)/128];const unsigned slot=(t.tex-teef_human::TEX)%128;
+          if(slot>=person.mats.size())continue;

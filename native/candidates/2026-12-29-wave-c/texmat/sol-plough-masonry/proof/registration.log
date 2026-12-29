@@ -1,0 +1,46 @@
+{
+  "source_list_url": "https://historicengland.org.uk/listing/the-list/list-entry/1226765",
+  "photo": {
+    "page": "https://www.geograph.org.uk/photo/5041564",
+    "jpeg_source": "https://s0.geograph.org.uk/geophotos/05/04/15/5041564_a07afc93.jpg",
+    "sha256": "815461bca39c2dd42da7fe86fe48d0432d548929eb7c5f4befe6eed21d2eed40",
+    "author": "Jim Osley",
+    "taken": "2016-07-17",
+    "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "private_bytes_inspected": true,
+    "pixels_distributed": false
+  },
+  "footprint": {
+    "source": "https://api.openstreetmap.org/api/0.6/way/900501405/full.json",
+    "way": 900501405,
+    "version": 9,
+    "osm_sha256": "696db55520424a44a6135d810e22e22a0428dd1d15a86c1979196c3dc7f740b1",
+    "attribution": "OpenStreetMap contributors, ODbL 1.0",
+    "osm_area_m2": 157.16958784451708,
+    "legacy_owner_area_m2": 2289.71875,
+    "intersection_area_m2": 146.43357948045013,
+    "iou": 0.06365418791569026,
+    "osm_overlap_fraction": 0.931691566343689,
+    "alignment": "west edge4 vs OSM nodes 8365304793 and 8365304792, not entire mixed owner",
+    "west_edge_horizontal_offset_m": [
+      0.5975749670760706,
+      0.5977639207849279
+    ],
+    "west_edge_overlap_parameter": [
+      0.0344317404501554,
+      0.9830358176492154
+    ],
+    "ostn15_sha256": "5d6ed64d2119952c4c559fa1fccbc594b6520fc3ec3ef2fc10be13202c4384fa",
+    "pipeline": "+proj=pipeline +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +inv +proj=hgridshift +grids=uk_os_OSTN15_NTv2_OSGBtoETRS.tif +step +proj=tmerc +lat_0=49 +lon_0=-2 +k=0.9996012717 +x_0=400000 +y_0=-100000 +ellps=airy"
+  },
+  "owner": "0x80000386",
+  "raw_record_offset": 37264,
+  "raw_record_hex": "83000b00abeeffff5f100000eeeeffff68100000eeeeffff86100000c2eeffff851000007beeffff7d1000007beeffff5010000028eeffff080f00004aeefffff20e000074eeffffe40e0000dbeeffff2e100000abeeffff3c100000",
+  "raw_record_sha256": "d2f33f30330a2ad19b291b887d2687cb9c43ccfe096211324b47061113a0510f",
+  "record_bytes": 92,
+  "edge_index": 4,
+  "edge_m": 11.25,
+  "wall_height_fallback_m": 13.100000000000001,
+  "mask_coverage_fraction_of_whole_coarse_edge": 0.0767515209733125,
+  "status": "staged only. Photo proportions, approximate optics and legacy geometry, not survey; all trim, openings, ground and roof held"
+}

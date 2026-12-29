@@ -1,0 +1,8 @@
+{
+  "join_records": 2544,
+  "distinct_lane_register_ids": 1232,
+  "matched_lane_ids": 730,
+  "distinct_contract_lines": 351,
+  "actual_map_lane_edges_authorized": 0,
+  "scope": "Checked source IDs/label/direction alignment gates and arclength bounds over accepted patterns, candidate corridors only."
+}

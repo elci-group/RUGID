@@ -1,0 +1,116 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -10,6 +10,7 @@
+ #include <pthread.h>
+ #include <unordered_map>
+ #include "brixton_lighting.hpp"
++#include "rugid/submacro_texmat.hpp"
+ using U=uint32_t;
+ // Implemented by the platform loop; monotonic time in seconds.
+ double now();
+@@ -26,7 +27,7 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
+-struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};teef_furniture::Role legacyFurniture{};int wallMaterial=-1;};
++struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};teef_furniture::Role legacyFurniture{};int wallMaterial=-1;int submacroSlot=-1;};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+ #include "human-texmat.hpp"
+@@ -137,6 +138,11 @@
+  // cooked TxMat tiles in the historical stock bank. Never infer semantics
+  // from a mesh's orientation, paint colour, or whole-building identity.
+  bool wallTexmatEnabled=false;
++ // Opt-in explicit local chart binding, immutable throughout triangle submission/raster.
++ bool useSubmacro=false;std::array<rugid_submacro::Chart,32> submacroCharts{};
++ std::array<uint64_t,136> submacroReads{};
++ bool submacroEligible(int slot, uint64_t owner,int page)const{return useSubmacro&&slot>=0&&slot<int(submacroCharts.size())&&submacroCharts[slot].matches(owner,page)&&wallTexmatEligible(page);}
++ uint64_t submacroPixels()const{uint64_t n=0;for(auto q:submacroReads)n+=q;return n;}
+  std::array<uint64_t,135> wallTexmatShaded{};
+  uint64_t wallTexmatPixels()const{uint64_t n=0;for(auto q:wallTexmatShaded)n+=q;return n;}
+  bool wallTexmatEligible(int id)const{return wallTexmatEnabled&&texmatActive()&&id>=8&&id<=10&&texmatBank.tile(unsigned(id));}
+@@ -175,13 +181,16 @@
+    return {{incoming.dot(t),incoming.dot(k),incoming.dot(n)},
+            {half.dot(t),half.dot(k),half.dot(n)},direct};
+  }
+- inline V finishTexmat(V rgb0,const TexMatTerms& t,int id,float u,float v,int albedoLOD,int band){
++ inline V finishTexmat(V rgb0,const TexMatTerms& t,int id,float u,float v,int albedoLOD,int band,rugid_submacro::Optical macro={}){
+    const int base=id>=50?256:id>=extraFirst?extraSize:1024;
+    const auto* px=texmatBank.sample(id,u,v,max(0,albedoLOD-(base==1024?4:base==512?3:2)));
+    if(!px)return rgb0;
+    ++texmatShaded[band];
+    const float nx=(float(px[0])-128.f)*(1.f/127.f),ny=(float(px[1])-128.f)*(1.f/127.f);
+-   const float nz=sqrtf(max(0.f,1.f-nx*nx-ny*ny)),ao=float(px[3])*(1.f/255.f),rough=float(px[2])*(1.f/255.f);
++   const float nz=sqrtf(max(0.f,1.f-nx*nx-ny*ny)),ao=float(px[3])*(1.f/255.f);
++   float rough=float(px[2])*(1.f/255.f);
++   if(macro.albedoQ!=rugid_submacro::Q)rgb0=rgb0*(float(macro.albedoQ)/rugid_submacro::Q);
++   if(macro.roughQ!=rugid_submacro::Q)rough=clamp(rough*(float(macro.roughQ)/rugid_submacro::Q));
+    const V normal={nx,ny,nz};
+    const float delta=clamp(normal.dot(t.incident))-clamp(t.incident.z);
+    const float facing=clamp(normal.dot(t.halfway)),flat=clamp(t.halfway.z);
+@@ -457,14 +466,14 @@
+  Point project(Point a)const{
+     float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+  }
+- void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,teef_furniture::Role legacyFurniture={},int wallMaterial=-1){
++ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,teef_furniture::Role legacyFurniture={},int wallMaterial=-1,int submacroSlot=-1){
+    if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+    if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+    int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+-   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,legacyFurniture,wallMaterial});
++   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,legacyFurniture,wallMaterial,submacroSlot});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+- void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int wallMaterial=-1){
++ void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int wallMaterial=-1,int submacroSlot=-1,uint64_t submacroOwner=0){
+    if(wallMaterial!=tex||!wallTexmatEligible(wallMaterial))wallMaterial=-1;
+    auto role=teef_furniture::Role::None;
+    const auto page=teef_furniture::page(furnitureSubmit);
+@@ -473,18 +482,19 @@
+       fabsf((b.u-a.u)*(c.v-a.v)-(b.v-a.v)*(c.u-a.u))>=.000001f)
+       role=furnitureSubmit;
+    if(role!=teef_furniture::Role::None)wallMaterial=-1;
++   if(wallMaterial<0||!submacroEligible(submacroSlot,submacroOwner,tex))submacroSlot=-1;
+    const auto material=role!=teef_furniture::Role::None?texmatTerms(a,b,c,int(page)):
+       (wallMaterial>=0||(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{});
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+-   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role,wallMaterial);return;}
++   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role,wallMaterial,submacroSlot);return;}
+    if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+    Point v[3]={a,b,c},clip[5];int n=0;
+    for(int k=0;k<3;k++){
+     Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+     if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+    }
+-   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,role,wallMaterial);
++   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,role,wallMaterial,submacroSlot);
+  }
+  void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+@@ -495,6 +505,12 @@
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+    tri(l,r,p,tex,lod,tex);tri(l,p,q,tex,lod,tex);
+  }
++ // The explicitly owned chart uses normalized UVs; arbitrary repeated texture
++ // coordinates intentionally do not acquire micro state.
++ void submacroFace(V a,V b,V c,V d,V col,int tex,int slot,uint64_t owner,float lod=.2f){
++   Point l={camera(a),0,0,col},r={camera(b),1,0,col},p={camera(c),1,1,col},q={camera(d),0,1,col};
++   tri(l,r,p,tex,lod,tex,slot,owner);tri(l,p,q,tex,lod,tex,slot,owner);
++ }
+  void box(V p,V x,V y,V z,V col,int tex=SOLID){
+    V a=p-x-z,b=p+x-z,c=p+x+z,d=p-x+z;
+    face(a+y,b+y,b-y,a-y,col*.9f,tex);face(b+y,c+y,c-y,b-y,col*.64f,tex);
+@@ -722,7 +738,11 @@
+              // Preserve the original alpha-derived emissive contribution
+              // exactly: only the diffuse receiver gets the existing TxMat.
+              if(t.wallMaterial==t.tex&&wallTexmatEligible(t.wallMaterial)){
+-               diffuse=finishTexmat(diffuse,t.material,t.wallMaterial,u,v,lod,lo/lines);
++               rugid_submacro::Optical macro{};
++               if(useSubmacro&&t.submacroSlot>=0&&t.submacroSlot<int(submacroCharts.size())){
++                 macro=submacroCharts[t.submacroSlot].at(u,v);++submacroReads[lo/lines];
++               }
++               diffuse=finishTexmat(diffuse,t.material,t.wallMaterial,u,v,lod,lo/lines,macro);
+                ++wallTexmatShaded[lo/lines];
+ #ifdef SOL_WALL_PROBE
+                wallProbeMask[i]=1;

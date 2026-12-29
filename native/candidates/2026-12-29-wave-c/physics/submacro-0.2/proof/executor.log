@@ -1,0 +1,1 @@
+PASS partition=1,2,4,8 oracle_checkpoints=480 matching_reports=480 restored_at=60 restored_continuation=60 ack_through=60 six_seams=6 max_edges=9498 max_dirty=3364 state_and_ledger_rollback=1 pool_exception_reuse=1

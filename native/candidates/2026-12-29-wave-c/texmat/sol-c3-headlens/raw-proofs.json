@@ -1,0 +1,9 @@
+{
+ "width":1280,"height":720,
+ "pair_payload_bytes":88473600,
+ "optimized_and_ubsan_sha256":"8242d50afcaf018f4ecba95c0a6221cf43584728563b74a04eda6f5687a1141b",
+ "disabled_payload_bytes":58982400,
+ "original_and_disabled_sha256":"a1ee786212cb4d98ca0abb23eb96a935792cdb642986779a3280252108ef10ed",
+ "frame_schema":"4 views * 3 variants * [uint32 RGB, float32 reciprocal depth], little endian",
+ "outcomes":{"stock_to_scoped_pixel_changes":[6161,4966,4970,0],"non_aperture_rgb_and_depth_changes":[0,0,0,0],"lamp_switch_through_lens_changes":[3179,2607,2417,0],"geometry_uv_equal":true,"unmodified_source_records":22827,"depth_equals_no_lens_control":true}
+}

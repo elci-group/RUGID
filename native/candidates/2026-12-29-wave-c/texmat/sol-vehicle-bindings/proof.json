@@ -1,0 +1,261 @@
+{
+  "native_hash": "48e3e3f6b64e741b0d96c65a59241489d8a4c9b271c9a3f6da3a69a6c4129c53",
+  "native_source_hash": "d0d98633bbb303d1b58af729528139c415f65d8db5ed5b21b24ad18f1b104139",
+  "native_header_crc": "369d2303",
+  "supplement_compressed_sha": "c426794ec72e2a3eb6fc134861a54f34862511f609cdea9191bb06d4c985df59",
+  "supplement_sha": "e2e2040c69259b128868f7da4b2176291045002f14e05b1fe50b7fed142ce01d",
+  "supplement_bytes": 196608,
+  "supplement_compressed_bytes": 47259,
+  "pages": [
+    {
+      "role": 78,
+      "array_index": 0,
+      "sha256": "a99d981161ae03513a016fc1d7a08519bba58c1dce57ced132c7b033afbcd7a9",
+      "native_offset": 1277992
+    },
+    {
+      "role": 80,
+      "array_index": 1,
+      "sha256": "9b45f9e2e9892fa589f6c960c8f9efe4280b69037d562ea5db537d1277b04058",
+      "native_offset": 1310760
+    },
+    {
+      "role": 81,
+      "array_index": 2,
+      "sha256": "ec196b3901bd06edf3398a0b0c6d1a25d3e89e49131e41ffba28710ffe65e85f",
+      "native_offset": 1327144
+    },
+    {
+      "role": 82,
+      "array_index": 3,
+      "sha256": "2a759594632f10976f4fd7d8bd6cde148ef2859f47fa04c0cd4f6d2e177fe42e",
+      "native_offset": 1343528
+    },
+    {
+      "role": 83,
+      "array_index": 4,
+      "sha256": "a5958df0355d6eeb62e7af9c6ba44c9796e156d73ff204350fd48ad0010b5971",
+      "native_offset": 1359912
+    },
+    {
+      "role": 84,
+      "array_index": 5,
+      "sha256": "df2791c926d2def750f00ddd6089d9771eec9c4a9cfb9bb7e86b8c05cec6d4b7",
+      "native_offset": 1376296
+    },
+    {
+      "role": 85,
+      "array_index": 6,
+      "sha256": "4273a2a9babc201a2d25437a6daa763fa52ccc0090df62dccbd2b2cc869f0383",
+      "native_offset": 1392680
+    },
+    {
+      "role": 86,
+      "array_index": 7,
+      "sha256": "b431ca6d488a2936bc9782891a735cdd02a5be4b021aaa01f092ccf1103d5375",
+      "native_offset": 1409064
+    },
+    {
+      "role": 87,
+      "array_index": 8,
+      "sha256": "68f09fe9ebba5d33241a323e6ca67eb2f65686efdcc122e582fcbcf26d4dc866",
+      "native_offset": 1425448
+    },
+    {
+      "role": 88,
+      "array_index": 9,
+      "sha256": "6effc41cb6dc30a12d979fc62d8988410b1c523165b1ca65d1972b4736eafebf",
+      "native_offset": 1441832
+    },
+    {
+      "role": 89,
+      "array_index": 10,
+      "sha256": "c444fee45f43bf2b80d9a87b30c80776553aa0c44d6635ae9bcf2d56e5ccd5bb",
+      "native_offset": 1458216
+    },
+    {
+      "role": 90,
+      "array_index": 11,
+      "sha256": "65ff91fb8d0e6e02d66d1e7988f2afe37e59fa6d95f85cf5bf45def56fa49d41",
+      "native_offset": 1474600
+    }
+  ],
+  "teams": [
+    {
+      "base": "deployed",
+      "original": "8634af251b9639e7855d2d0b6531152175728182dc3ce9b803e12fea14390837",
+      "patched": "373b861f4ee5212f81bdfcb7b6bbefb059f380bcd52c3280a2bb112d2ad1ab04"
+    },
+    {
+      "base": "p0",
+      "original": "c63b8498bd6859f5f2f33158c8ab7d906d4f83eed3ce483a8823029f3844614f",
+      "patched": "068096ed0d516392bb765f6528fcb00819694704b561d8e8b1401396ec4b810b"
+    },
+    {
+      "base": "composed",
+      "original": "b9f45ca61911239b4430a2caae197ba07cfb456ef242e2e21514deaa7de82d8a",
+      "patched": "710a46be6622e4f26cdfa43c9e6b1dba71a0ee7edbc4920e5ee55d03ab663c06"
+    }
+  ],
+  "vehicles": [
+    {
+      "name": "BMW",
+      "triangles": 9649,
+      "scoped": 9604,
+      "glazing": 45,
+      "roles": {
+        "80": 6293,
+        "81": 871,
+        "78": 2440,
+        "79": 45
+      },
+      "decoded_sha": "ab20d5ae8c77b936ece89f7b8f3ae253769c13179031df500ca0c6d8e86a0c64"
+    },
+    {
+      "name": "Prius",
+      "triangles": 13326,
+      "scoped": 12983,
+      "glazing": 343,
+      "roles": {
+        "82": 167,
+        "80": 6300,
+        "81": 2507,
+        "78": 3743,
+        "79": 343,
+        "86": 266
+      },
+      "decoded_sha": "d4378919ec4ce506f8d2f1060717bfd9e53b9e70e3f3c1cffa5167d18b1ad004"
+    },
+    {
+      "name": "Leon",
+      "triangles": 25198,
+      "scoped": 24790,
+      "glazing": 408,
+      "roles": {
+        "78": 12870,
+        "79": 408,
+        "80": 9926,
+        "86": 136,
+        "81": 418,
+        "82": 1440
+      },
+      "decoded_sha": "720a383a6faacbdcadd91db44132d80efd8af440862d8451ad7ac580de436a76"
+    },
+    {
+      "name": "Etron",
+      "triangles": 11039,
+      "scoped": 9375,
+      "glazing": 1664,
+      "roles": {
+        "85": 3594,
+        "78": 2243,
+        "82": 2114,
+        "86": 1424,
+        "79": 1664
+      },
+      "decoded_sha": "2b37e56b6101d24126033a4070f75d0b7d98ef03928024c8596a05e4caeacb88"
+    },
+    {
+      "name": "Micra",
+      "triangles": 15803,
+      "scoped": 15559,
+      "glazing": 244,
+      "roles": {
+        "82": 5424,
+        "78": 7432,
+        "79": 244,
+        "85": 2703
+      },
+      "decoded_sha": "73c8e56a933478e01ae6f562d5a9a6f2b964f17d0ab9cd7b6b6e55f5b205ea65"
+    },
+    {
+      "name": "Tesla",
+      "triangles": 14820,
+      "scoped": 14064,
+      "glazing": 756,
+      "roles": {
+        "78": 9650,
+        "79": 756,
+        "86": 414,
+        "82": 4000
+      },
+      "decoded_sha": "916639158a8cab6bf76464e4e6e471ab670483f072a2f935d26bce5b389ba80c"
+    },
+    {
+      "name": "LimeGen4",
+      "triangles": 29984,
+      "scoped": 29984,
+      "glazing": 0,
+      "roles": {
+        "80": 9440,
+        "78": 12528,
+        "82": 4092,
+        "81": 3736,
+        "86": 188
+      },
+      "decoded_sha": "a4d61631a1eda2a990ebd2be43f62f75a9286f44e225b05a8d0d8b1bf3d15a66"
+    },
+    {
+      "name": "LimeScooter",
+      "triangles": 21348,
+      "scoped": 21348,
+      "glazing": 0,
+      "roles": {
+        "80": 8716,
+        "78": 8384,
+        "82": 504,
+        "81": 3556,
+        "86": 188
+      },
+      "decoded_sha": "975b54fc38292df4e981ffa539038366ffa4254fd0f79c830b610b16ab8ffb05"
+    },
+    {
+      "name": "CityBike",
+      "triangles": 15878,
+      "scoped": 15878,
+      "glazing": 0,
+      "roles": {
+        "82": 4232,
+        "81": 3708,
+        "78": 7938
+      },
+      "decoded_sha": "5248af07d250904222fbec808400398663192e34caae39f87b17efd4e5b4394e"
+    }
+  ],
+  "eligible_triangles": 153585,
+  "held_glazing_triangles": 3460,
+  "unchanged_original_source_files": 30,
+  "original_source": {
+    "style.css": "b56560cd6c3fce239af96a253aef88f59b876d25bb0df2d4afe6d3a4b243a8ee",
+    "index.html": "c4cb2a7a632aeab0b2b727deb7abb75b10f8fb5f52dc1d61bb97d1c9fde6fd6d",
+    "game.js": "8634af251b9639e7855d2d0b6531152175728182dc3ce9b803e12fea14390837",
+    "credits.txt": "012d3a880c8b6d8ed4b76345c3c63db569a49388de6a636a9854bcb16d43c4e4",
+    "astral.json": "ee6ad5a669383230e373d1bd44dbc195de26fc72b7da3bff0938fb554b3e3bda",
+    "assets/world.bin.gz": "3eac1168f5ffd9bbf6c3735b2fd507849491b369faafa81dc7017129d11f47a7",
+    "assets/texmat.bin.gz": "60b2cb48b62787e38cfe441e9538659b909da0b2d278542f0922c74162e06f0f",
+    "assets/texmat-receipt.json": "bd4767d1ee39cafe9f7d43529e26e9f98b9c01eec041f8c36d07f33033e30732",
+    "assets/meta.json": "a77d0fb587275a5ffb16a16ca35883e2473b0623b9a3705c5bd68daab0afdd26",
+    "assets/luminar-native-patches.json": "929b48ac7e7c65fb57785a97eb8af9e26788083abac32945330721a252e3501a",
+    "assets/astral.json": "3db5b3ffe98c079d3988d646cdd71d489b11693d98d258afcaea3cecce512b14",
+    "assets/albedo.bin.gz": "0fbfc5e4ef6b7d22d5143fd5d3a2e6f6e4535f900c844b7e0ab5d8e1982ff909",
+    "assets/Tesla.bin.gz": "2479c7c90cfff19880df7f35a0316bfc332798e3b386aa7a1f48849edaafdef3",
+    "assets/Prius.bin.gz": "7180cf62bab067d661ea9aca2d0b3c9ce9cdf0f44585b3d22efc5c18b5cc4cc1",
+    "assets/Pigeon.bin.gz": "0c4bd85aabb611977bee42940a9cce1ddd545d2887ab490dc898fde1f58dd2eb",
+    "assets/Micra.bin.gz": "72f5724c5197d31c238a372abb68b7164a9c4cb95d6d4b38437eeb86c4de3fd6",
+    "assets/Mallard.bin.gz": "c21d465499c87b08d0410df2424fa3f5f152be2c66eff89565b9cac7caaaa40b",
+    "assets/LimeScooter.bin.gz": "a6d52e7b7aed86616394cefae25aabaae120ad81db0d6ceb8f638518c89668c4",
+    "assets/LimeGen4.bin.gz": "e280006a3964787e7c65999c00a21f8e455da9f3fb1152b7ed6b58f158e507e7",
+    "assets/Leon.bin.gz": "c5a15d1fa489c8c199a0fc4af075016d5d58e46419aeaf676d9ff39a6a9fb9fd",
+    "assets/Human-06.bin.gz": "3fc3729ca0d182bd7fcae5e1845e177a4f65aaa3bb76bc1be6ad053d262840f9",
+    "assets/Human-05.bin.gz": "5c3ee49cd8182b0e0f127de0473b6c754695ffc741af03314d4a2f72897ca8ce",
+    "assets/Human-04.bin.gz": "27f8ad91c5efab0ddcecfdf1718602c28231e8c15c1210ce4fcb2861aca5a060",
+    "assets/Human-03.bin.gz": "7cf68950b14f8136c187fdd8840408dcdd1fc9eb100247450dd0eee5e75a368c",
+    "assets/Human-02.bin.gz": "cec746cc2001dd144e3ee2996ea8eddb81a6f43c5fd9482d73c02ef9c4df8537",
+    "assets/Human-01.bin.gz": "82f39020d818c632a1760ca46dbacca8e0c58c401f9e91502c3ffced8f952987",
+    "assets/FieldMaple.bin.gz": "c8ba95b1e369e6ef4321195ee3375cec82d8d5c916df2fe679ae314de0335079",
+    "assets/Etron.bin.gz": "eb65bb11c57f5e9a59126e9260620fa98b9002e65da61b1e6567cbbf1d1e8e29",
+    "assets/ClubRush.bin.gz": "03b95032c79e6fefadba3ac56d63651f7901fbf6adad1ae99241b7c45d977fe3",
+    "assets/CityBike.bin.gz": "d1630d9259b6842055a26e11876fc5020fe7899f5615be67a3367cb37ca1227f",
+    "assets/BMW.bin.gz": "79f0eb1a7adcbbedd15730e9531d9a1ceb49d7d18874c9f5008908af45d68bf5"
+  }
+}

@@ -1,0 +1,6 @@
+exact load=1 verified=1 name=AudiA2
+renamed-valid-source load=1 verified=0 name=OtherDonor
+repacked-altered-rgb load=0 verified=0 name=AudiA2
+repacked-shorter load=0 verified=0 name=AudiA2
+repacked-changed-eligible-paint load=0 verified=0 name=AudiA2
+truncated load=0 verified=0 name=AudiA2

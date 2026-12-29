@@ -1,0 +1,73 @@
+{
+  "coordinates": "source glTF x forward, y up, z right; source driver wheel is on left. No presumed UK RHD conversion.",
+  "mass_kg": 75,
+  "standard_gravity": 9.80665,
+  "weight_N": 735.49875,
+  "seat_source": {
+    "primitive": 9,
+    "group": 13,
+    "upward_cushion_samples": 77,
+    "sum_triangle_area_m2": 0.17684271755377615,
+    "centroid_vertical_cut_m": [
+      0.56,
+      0.75
+    ],
+    "up_normal_min": 0.75,
+    "area_centroid_xyz_m": [
+      0.16575145155684035,
+      0.6513223151570338,
+      -0.34598517940229506
+    ],
+    "selected_surface_bounds_m": [
+      [
+        -0.029344376176595688,
+        0.6188405156135559,
+        -0.5664097666740417
+      ],
+      [
+        0.38849225640296936,
+        0.6941896677017212,
+        -0.12398499250411987
+      ]
+    ]
+  },
+  "axles_x_m": [
+    1.2502,
+    -1.25629
+  ],
+  "track_z_m": [
+    -0.714904,
+    0.7149
+  ],
+  "wheelbase_m": 2.50649,
+  "wheel_order": [
+    "front left",
+    "front right",
+    "rear left",
+    "rear right"
+  ],
+  "added_load_N": [
+    309.61364575372403,
+    107.66697777489226,
+    236.11130909597122,
+    82.10681737541242
+  ],
+  "total_added_front_N": 417.2806235286163,
+  "total_added_rear_N": 318.21812647138364,
+  "per_wheel_ranges_if_load_applied_at_any_sample_vertex_N": [
+    [
+      212.29019742916563,
+      38.446413019757976,
+      162.48086369966973,
+      29.415010286131782
+    ],
+    [
+      410.82734176276244,
+      188.7527709715074,
+      335.3720025409786,
+      154.075596541924
+    ]
+  ],
+  "checked_point_loads": 232,
+  "method": "Passenger mass applied vertically through one declared area centroid of outward upward seat cushion triangles. Bilinear sharing across equal front/rear tracks is a game assumption; four corner reactions are not uniquely determined by rigid static equilibrium. Total, longitudinal and lateral moments independently checked at all selected vertices. No 3D passenger centre of mass, dynamic force, tyre coefficient, curb mass or engine/trim calibrated. Not measured suspension loads; no live engine hookup."
+}

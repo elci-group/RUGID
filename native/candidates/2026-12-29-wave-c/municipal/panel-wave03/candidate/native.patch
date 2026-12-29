@@ -1,0 +1,32 @@
+--- /tmp/sol-merge-1515/base/render.hpp	2026-12-29 15:17:21.640254463 +0000
++++ candidate/render.hpp	2026-12-29 16:22:11.768800854 +0000
+@@ -28,9 +28,12 @@
+ struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
++#include "municipal-panel.hpp"
+ #include "luminar-mesh-shadow.hpp"
+ #include "east_london.hpp"
+ struct Frame{
++ municipal::Panel municipalPanel;
++ static constexpr int MUNICIPAL_PANEL=102;
+  bool useBlenderSurveys=true; unsigned blenderSurveyMeshes=0, surveyMeshId=0;
+  bool surveyCam=false;V surveyEye{},surveyTarget{};
+  teef_east::LocationNotice eastNotice;
+@@ -501,6 +504,16 @@
+          const float fog=clamp((depthM-4)*fogRamp,0,.99f);
+          if(!brixtonEmission.empty())brixtonEmission[i]=0;image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;continue;
+        }
++       if(t.tex==MUNICIPAL_PANEL){
++         if(municipalPanel.active && municipalPanel.pixels.size()==municipal::Panel::W*municipal::Panel::H){
++           const float u=clamp((l.u+du*f)*depthM),v=clamp((l.v+dv*f)*depthM);
++           const unsigned ix=min(int(municipal::Panel::W-1),int(u*municipal::Panel::W)),iy=min(int(municipal::Panel::H-1),int(v*municipal::Panel::H));
++           rgb0=mul(rgb0,pix(municipalPanel.pixels[iy*municipal::Panel::W+ix]))*(1.f/255.f);
++         }
++         const float fog=clamp((depthM-4)*fogRamp,0,.99f);
++         if(!brixtonEmission.empty())brixtonEmission[i]=0;
++         image[i]=scenePixel(pack(lerp(brixtonShade(rgb0,world,t.normal,lo/lines),haze,fog)));depth[i]=z;continue;
++       }
+        if(t.tex==NARROW_CLAY){
+          const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+          const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;

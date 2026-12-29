@@ -1,0 +1,14 @@
+window=0 active=2779 coarse_active=2779 chunks=11 authenticated_read_bytes=188972 active_mesh_and_records_plus_index=812500
+window=1 active=2362 coarse_active=2362 chunks=11 authenticated_read_bytes=160616 active_mesh_and_records_plus_index=692024
+window=2 active=2362 coarse_active=2362 chunks=11 authenticated_read_bytes=160616 active_mesh_and_records_plus_index=692024
+window=3 active=1742 coarse_active=1742 chunks=10 authenticated_read_bytes=118456 active_mesh_and_records_plus_index=513624
+window=4 active=7669 coarse_active=36156 chunks=11 authenticated_read_bytes=521492 active_mesh_and_records_plus_index=2226588
+window=5 active=83399 coarse_active=83399 chunks=40 authenticated_read_bytes=5671132 active_mesh_and_records_plus_index=24227284
+window=6 active=83364 coarse_active=83364 chunks=38 authenticated_read_bytes=5668752 active_mesh_and_records_plus_index=24216432
+window=7 active=83347 coarse_active=83347 chunks=37 authenticated_read_bytes=5667596 active_mesh_and_records_plus_index=24211476
+window=8 active=83347 coarse_active=83347 chunks=37 authenticated_read_bytes=5667596 active_mesh_and_records_plus_index=24211476
+window=9 active=6535 coarse_active=47669 chunks=4 authenticated_read_bytes=444380 active_mesh_and_records_plus_index=1900612
+window=10 active=659 coarse_active=659 chunks=2 authenticated_read_bytes=44812 active_mesh_and_records_plus_index=198868
+window=11 active=659 coarse_active=659 chunks=2 authenticated_read_bytes=44812 active_mesh_and_records_plus_index=198868
+reference_queries=2400 directory_chunks=77 directory_bytes=7392 packed_extent=6155360 selected_bytes=44812..5671132 total_selected_bytes=24359232 prior_sequential_bytes=69519360 root/budget/truncated/selected_corrupt_rejected=yes unselected_corrupt_detected_on_admission=yes
+manifest_bytes=7150 root=600ecb72afb1e702b1ed8ad01a87ef0aeea4c625eb00a3c2fe4db4301e06782f reopen_without_source_scan=yes tampered_manifest_rejected=yes

@@ -1,0 +1,321 @@
+{
+  "master_sha256": "c6c8f036e774357555270a31055fcc67c3a807bb732c6fbccec70a0e1145b03e",
+  "closed_degenerate_triangles": 0,
+  "decal_degenerate_triangles": 0,
+  "nonmanifold_closed_meshes": [],
+  "mesh_count": 346,
+  "triangle_count": 82701,
+  "source_roles": {
+    "composite.carbon_epoxy": 30,
+    "alloy.magnesium": 101,
+    "paint.lacquer_stack": 22,
+    "paint.logo": 12,
+    "polymer.seat_foam": 3,
+    "titanium.exhaust": 24,
+    "steel.machined": 124,
+    "alloy.aluminium_brake_caliper": 4,
+    "carbon_carbon.brake_disc": 4,
+    "rubber.sidewall_marking": 11,
+    "rubber.tyre_slick": 4,
+    "glass.display_cover": 3,
+    "glass.mirror_reflector": 2,
+    "optical.led_lens": 1,
+    "rubber.fuel_bladd": 1
+  },
+  "tests": [
+    {
+      "name": "zero closed degenerate triangle",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "zero decal degenerate triangle",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "closed mesh manifold",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "every mesh role assigned",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "FL circumferential tread no intermediate trough",
+      "error": 0.0,
+      "tolerance": 2e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "FL five spokes",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "FR circumferential tread no intermediate trough",
+      "error": 0.0,
+      "tolerance": 2e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "FR five spokes",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "RL circumferential tread no intermediate trough",
+      "error": 0.0,
+      "tolerance": 2e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "RL five spokes",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "RR circumferential tread no intermediate trough",
+      "error": 0.0,
+      "tolerance": 2e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "RR five spokes",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "3.1 neutral complete width",
+      "error": 0.0,
+      "tolerance": 1e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "3.5 neutral front overhang",
+      "error": 0.0,
+      "tolerance": 1e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "3.5 neutral rear overhang",
+      "error": 0.0,
+      "tolerance": 1e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "3.6 entire neutral height including hoop",
+      "error": 0.0,
+      "tolerance": 1e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "front selected mesh width",
+      "error": 0.0,
+      "tolerance": 1e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "central pods selected mesh width",
+      "error": 0.0,
+      "tolerance": 1e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "rear selected mesh width",
+      "error": 0.0,
+      "tolerance": 1e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "regular underside grid on authored floor",
+      "error": 2.3037195207020744e-08,
+      "tolerance": 2e-06,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "eight actual liners",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "32 valve stems",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "six manual gears",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "25 poses fixed wing vertices exactly static",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "wishbone outer ball closure",
+      "error": 2.682209014892578e-07,
+      "tolerance": 1e-05,
+      "unit": "m",
+      "pass": true
+    },
+    {
+      "name": "chassis hinge drift",
+      "error": 8.940696716308594e-08,
+      "tolerance": 1e-05,
+      "unit": "m",
+      "pass": true
+    },
+    {
+      "name": "rod length change",
+      "error": 1.2413614514095173e-07,
+      "tolerance": 1e-05,
+      "unit": "m",
+      "pass": true
+    },
+    {
+      "name": "FL commanded spin end 2pi",
+      "error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "FR commanded spin end 2pi",
+      "error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "RL commanded spin end 2pi",
+      "error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "RR commanded spin end 2pi",
+      "error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "unit": "",
+      "pass": true
+    },
+    {
+      "name": "nearest-surface projected decal missed vertices",
+      "error": 0.0,
+      "tolerance": 0.0,
+      "unit": "",
+      "pass": true
+    }
+  ],
+  "visible_bbox_m": [
+    [
+      -1.972000002861023,
+      -1.0444999933242798,
+      0.0
+    ],
+    [
+      2.490000009536743,
+      1.0444999933242798,
+      0.9949999451637268
+    ]
+  ],
+  "wheel_mesh_measurements": [
+    {
+      "name": "FL",
+      "c": [
+        1.4150000214576721,
+        0.8900000154972076,
+        0.3149999976158142
+      ],
+      "radius": 0.31500007338896274,
+      "width": 0.3050000071525574
+    },
+    {
+      "name": "FR",
+      "c": [
+        1.4150000214576721,
+        -0.8900000154972076,
+        0.3149999976158142
+      ],
+      "radius": 0.31500007338896274,
+      "width": 0.3050000071525574
+    },
+    {
+      "name": "RL",
+      "c": [
+        -1.4300000071525574,
+        0.820000022649765,
+        0.3330000042915344
+      ],
+      "radius": 0.3330000476843442,
+      "width": 0.4280000329017639
+    },
+    {
+      "name": "RR",
+      "c": [
+        -1.4300000071525574,
+        -0.820000022649765,
+        0.3330000042915344
+      ],
+      "radius": 0.3330000476843442,
+      "width": 0.4280000329017639
+    }
+  ],
+  "interaxle_floor_hits": 1579,
+  "decal_projection_misses": {
+    "constructor-1": 0,
+    "constructor1": 0,
+    "Engine sponsor -1": 0,
+    "Engine sponsor 1": 0,
+    "nose race number": 0,
+    "nose secondary": 0,
+    "primary-1": 0,
+    "primary1": 0,
+    "Rear number -1": 0,
+    "Rear number 1": 0,
+    "Rear sponsor -1": 0,
+    "Rear sponsor 1": 0
+  },
+  "scope": "Neutral authored geometry, stationary floor, four parallel wishbone linkages. Not a full underbody template, driver egress, brake or power test or regulatory approval."
+}

@@ -1,0 +1,115 @@
+{
+  "year": 1989,
+  "model_id": "Racing Plum",
+  "wheelbase_m": 2.8449999999999998,
+  "front_track_m": 1.78,
+  "rear_track_m": 1.64,
+  "front_tyre_radius_m": 0.315,
+  "rear_tyre_radius_m": 0.333,
+  "front_tyre_width_m": 0.305,
+  "rear_tyre_width_m": 0.428,
+  "wheels": [
+    {
+      "name": "FL",
+      "centre_m": [
+        1.415,
+        0.89,
+        0.315
+      ],
+      "radius_m": 0.315,
+      "inflated_casing_width_m_proxy": 0.305,
+      "tread_width_m_nominal": 0.263,
+      "rim_nominal_mounting_diameter_m": 0.33,
+      "rim_nominal_mounting_width_m": 0.27,
+      "rim_nominal_lip_external_diameter_m": 0.3522,
+      "rim_nominal_overall_width_m": 0.282,
+      "actual_inboard_rim_plane_abs_y_m": 0.749,
+      "source_tire_obj": "FL ungrooved dry slick"
+    },
+    {
+      "name": "FR",
+      "centre_m": [
+        1.415,
+        -0.89,
+        0.315
+      ],
+      "radius_m": 0.315,
+      "inflated_casing_width_m_proxy": 0.305,
+      "tread_width_m_nominal": 0.263,
+      "rim_nominal_mounting_diameter_m": 0.33,
+      "rim_nominal_mounting_width_m": 0.27,
+      "rim_nominal_lip_external_diameter_m": 0.3522,
+      "rim_nominal_overall_width_m": 0.282,
+      "actual_inboard_rim_plane_abs_y_m": 0.749,
+      "source_tire_obj": "FR ungrooved dry slick"
+    },
+    {
+      "name": "RL",
+      "centre_m": [
+        -1.43,
+        0.82,
+        0.333
+      ],
+      "radius_m": 0.333,
+      "inflated_casing_width_m_proxy": 0.428,
+      "tread_width_m_nominal": 0.381,
+      "rim_nominal_mounting_diameter_m": 0.33,
+      "rim_nominal_mounting_width_m": 0.383,
+      "rim_nominal_lip_external_diameter_m": 0.3522,
+      "rim_nominal_overall_width_m": 0.4,
+      "actual_inboard_rim_plane_abs_y_m": 0.6199999999999999,
+      "source_tire_obj": "RL ungrooved dry slick"
+    },
+    {
+      "name": "RR",
+      "centre_m": [
+        -1.43,
+        -0.82,
+        0.333
+      ],
+      "radius_m": 0.333,
+      "inflated_casing_width_m_proxy": 0.428,
+      "tread_width_m_nominal": 0.381,
+      "rim_nominal_mounting_diameter_m": 0.33,
+      "rim_nominal_mounting_width_m": 0.383,
+      "rim_nominal_lip_external_diameter_m": 0.3522,
+      "rim_nominal_overall_width_m": 0.4,
+      "actual_inboard_rim_plane_abs_y_m": 0.6199999999999999,
+      "source_tire_obj": "RR ungrooved dry slick"
+    }
+  ],
+  "mesh_measurement": {
+    "meshes": 346,
+    "triangles": 82701,
+    "verts": 43367,
+    "degenerate_closed_triangles": 0,
+    "degenerate_decal_triangles": 0,
+    "degenerate_objects": {},
+    "nonmanifold_closed_meshes": 0,
+    "projected_frontal_area_m2": 1.39608,
+    "projection_pixel_pitch_m": 0.004,
+    "body_max_abs_y_m": 0.8518000245094299,
+    "all_max_abs_y_m": 1.0444999933242798,
+    "visible_bbox_m": [
+      [
+        -1.972000002861023,
+        -1.0444999933242798,
+        0.0
+      ],
+      [
+        2.490000009536743,
+        1.0444999933242798,
+        0.9949999451637268
+      ]
+    ]
+  },
+  "engine": {
+    "cylinders": 8,
+    "bore_m": 0.0945,
+    "stroke_m": 0.06223443478927224,
+    "displacement_cc": 3492.0,
+    "aspiration": "natural"
+  },
+  "documentation": "See rules.md for source and limitations",
+  "blend_sha256": "c6c8f036e774357555270a31055fcc67c3a807bb732c6fbccec70a0e1145b03e"
+}

@@ -1,0 +1,22 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+H10-full-off tris=26219 geom=1f8bca536bef5447 rgb=bdd0ead4ff3e03a8 depth=6dc6d0d5c8714292
+H10-close-off tris=22305 geom=c4d044bcd906f3cc rgb=4c74b8bea3a31c96 depth=f930e844270fc94a
+H01-full-off tris=26368 geom=d10356dbac93ae9d rgb=7a25a2c5578e8ef9 depth=4db8139e767dc0d3
+H02-full-off tris=26541 geom=1df1b508604e5df0 rgb=a00b35d3adad6fd6 depth=c4af33ed97332ce
+H03-full-off tris=26283 geom=6d23babc48cbcff2 rgb=2c68472048969860 depth=72415d2b6525c1d3
+H04-full-off tris=26512 geom=6738555c18bde35b rgb=6bd01b3cade70ca0 depth=ee0b6d820a386a0c
+H05-full-off tris=26322 geom=261b814ea5a9a5e3 rgb=95f94225babb6b36 depth=e59756abc3d62a00
+H06-full-off tris=26442 geom=c95a24375e09d7b4 rgb=4cd1c482e399df7d depth=55fce2d9919c552b
+H07-full-off tris=26219 geom=a55fbb6e222a816d rgb=48cd6ba2302fbe27 depth=2e5881c8c2cd5557
+H08-full-off tris=26220 geom=3511cf3e92031c4a rgb=f995a78ddc6f5e87 depth=3d832d313f800eb2
+H09-full-off tris=26217 geom=2e6236eea32d7eb4 rgb=93e963657a93b538 depth=a3d7b40ff8e0e12c

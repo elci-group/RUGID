@@ -1,0 +1,1 @@
+PASS actual 0.4 Context/Profile/Reserves read-only bridge; exact 24 tick aggregation, invalid mode rollback, partial checkpoint rejected, mixed sleep intent and snapshot restore. No legacy damage or force gate called.

@@ -1,0 +1,3 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+PASS coating_front_vs_rear_pixels=2650 bbox=352,304,399,359 front_face_mK=27000 rear_face_mK=20000 equal_macro_heat_uJ=34850000 identical_world_checkpoint=1 geometry_and_depth_exact=1 unbound_background_unchanged=1
+PASS native=1280x720 wet_changed=115114 frozen_changed=112538 wet_vs_ice=115114 unbound_changed=0 background_changed=0 chart_reads=172032 depth_exact=1 geometry_exact=1 disabled_exact=1 dry_exact=1 wrong_owner_exact=1 repeat_exact=1 triangles=4 sizeof_Tri=156

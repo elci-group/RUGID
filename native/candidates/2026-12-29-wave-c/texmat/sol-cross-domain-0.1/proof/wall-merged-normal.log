@@ -1,0 +1,5 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+asset=1720294014 page=8 source_height=6.950 T=202 geo=d10431df2aa3f092 depth=4890384a8d6bd4c1 off=d0ada0647dd2703c on=d0ada0647dd2703c tagged=8 samples=991225 mask=581030 changed=0 outside=0 exact_repeat=1 control_exact=1 luminaroff_exact=1
+asset=1927376410 page=9 source_height=6.950 T=250 geo=4b58b0e9ebd6b44e depth=4e665281984ce010 off=2de060a5b52beba7 on=33e7df8db2ab6c83 tagged=12 samples=989035 mask=580064 changed=166129 outside=0 exact_repeat=1 control_exact=1 luminaroff_exact=1
+asset=1286621048 page=10 source_height=6.950 T=258 geo=f172a97e1fcba78d depth=54d50e259eac9638 off=9f78ee6159096c08 on=b10db9fc6548a547 tagged=16 samples=581041 mask=581041 changed=95031 outside=0 exact_repeat=1 control_exact=1 luminaroff_exact=1
+nearplane_clipped_T=2 geometry_exact=1; unknown_SOLID_and_dedicated53_exact=1 dedicated_samples=41820 new_wall_samples=0; sizeof_Tri=152

@@ -1,0 +1,15 @@
+Parent release: RUGID-Submacro-0.1-HOLD.zip
+Parent archive SHA256 2126fadf57a6df4b6c8e70a80d36773d6770c3df0486734e265ce935cad82588
+Parent size 2,041,969 bytes. reference/submacro_01.hpp is the unmodified archive kernel.
+The new implementation requires only the standard C++17 library and threads.
+Only the optional renderer test requires the historical SOL material host below.
+
+SOL-TexMat-Cross-Domain-Merge-0.1-HOLD.zip
+SHA256 1989419bba4c4e80ebb1d591db15d8ac78e93b3eb3185cd61d3c202993dd0f72
+Historical recovered merged Frame and assets by existing SOL authorized workflow; exact host pins:
+7055e471cbfcdc2c629c86364cd0852b45c0390e16e5123b166ffe3a8330376b  merged/render.hpp
+78db014ba58e863dbf8b9caaeb818d7262e341e5c8b268b58edf10ffe38c23c1  source-assets/native-bank.bin
+683e98bcd0bfdde9ace5dbf5bc7a27b9d5385941a249e1272bc697ca70285c32  source-assets/art.raw
+8ba8bd71cfd5ab6b06bac7e9a1bf6a630a1a2ac063d13abcf4e8850aaca17326  source-assets/art.extra.raw
+11f4064960f98675b6e0038801ab49ed6f32a6d8458a9e7b2824b5315fa6b961  source-assets/font.raw
+c7c6199567354e113ee78cab4f99e79842c8a8374a5c6860585de7fcd77a57f2  source-assets/district-textures.dta

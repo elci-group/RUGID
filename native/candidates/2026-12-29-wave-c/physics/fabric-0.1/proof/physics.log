@@ -1,0 +1,9 @@
+gradient_checks=141 max_abs=3.31198277354e-11 contact_reaction_residual_N=0
+coupled_min_y=-0.091646451908 one_way_min_y=-2.694390625 peak_contact_N=9.36654881361 max_vertex_penetration_m=0 max_final_gradient_norm_N=0.360985896905 sampled_face_penetration_m=0.00278501520663 exact_replay_vertex_steps=79380
+material=0 warp_energy_8pct_J=0.126327598386 weft_energy_8pct_J=0.106167598386
+material=1 warp_energy_8pct_J=0.253019825574 weft_energy_8pct_J=0.183899825574
+material=2 warp_energy_8pct_J=0.0330368908753 weft_energy_8pct_J=0.0192128908753
+material=3 warp_energy_8pct_J=0.372867423961 weft_energy_8pct_J=0.321027423961
+rejected_bad_proposals=16 accepted_descent_proposals=16
+soft_weight_anchor_y=0.0999697035437 unweighted_y=0
+two_layer_paired_vertices=882 spatial_pairs=3721 max_ball_vertex_penetration=0

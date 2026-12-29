@@ -1,0 +1,71 @@
+{
+  "scope": "actual source JavaScript with mocked GL & DOM, 3 actual RAF frames; not browser/pixel evidence",
+  "legacyShaderStringsExact": true,
+  "legacyGLCallsExact": true,
+  "legacyFetchesExact": true,
+  "legacyCharactersVehiclesEcologyAndSeedExact": true,
+  "admitted": [
+    "Human-01",
+    "Human-02",
+    "Human-03",
+    "Human-04",
+    "Human-05",
+    "Human-06"
+  ],
+  "bankMips": 7,
+  "actorAttributeUploads": 6,
+  "corruptMeshHeld": 1,
+  "corruptSupplementsAndNoDigestHeld": true,
+  "combos": [
+    {
+      "name": "deployed",
+      "eligibleVehicles": [
+        "Prius",
+        "Leon",
+        "Etron",
+        "LimeGen4",
+        "LimeScooter"
+      ],
+      "humanBindings": [
+        "Human-01",
+        "Human-02",
+        "Human-03",
+        "Human-04",
+        "Human-05",
+        "Human-06"
+      ],
+      "counts": {
+        "human": 2405,
+        "vehicle": 966,
+        "flora": 346,
+        "fauna": 12
+      },
+      "compiledPairs": 3
+    },
+    {
+      "name": "p0",
+      "eligibleVehicles": [
+        "Prius",
+        "Leon",
+        "Etron",
+        "LimeGen4",
+        "LimeScooter"
+      ],
+      "humanBindings": [
+        "Human-01",
+        "Human-02",
+        "Human-03",
+        "Human-04",
+        "Human-05",
+        "Human-06"
+      ],
+      "counts": {
+        "human": 2405,
+        "vehicle": 966,
+        "flora": 346,
+        "fauna": 12
+      },
+      "compiledPairs": 4
+    }
+  ]
+}

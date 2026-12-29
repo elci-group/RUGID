@@ -1,0 +1,111 @@
+{
+  "tests": {
+    "demo_trips": 4,
+    "exact_stop_calls_arrival_departure": 404,
+    "dwell_stationary_checks": 202,
+    "exact_repeat_monotone_seconds": 13504,
+    "map_edge_contract_true_and_closure_tests": 2524,
+    "after_midnight_wall_day_seconds": 4021,
+    "source_mismatch_fails_closed": 5,
+    "direct_source_lane_window_and_holiday_checks": 4
+  },
+  "sample_actual_lane_time": {
+    "id": 190162,
+    "road": "Northolt Road",
+    "weekday_min": [
+      420,
+      600
+    ]
+  },
+  "admitted_demo_trips": [
+    {
+      "op_journey": "IF:106683",
+      "service_day": "2026-12-29",
+      "line": "55",
+      "direction": 1,
+      "wall_start": "2026-12-29T09:07:00+00:00",
+      "wall_end": "2026-12-29T10:17:00+00:00",
+      "stop_calls": 52,
+      "clip_distance_m": 14580.407,
+      "actual_lane_candidates_seen": [
+        190239,
+        190313,
+        190359,
+        190597,
+        190668,
+        190943,
+        190975,
+        191200,
+        191312,
+        191340
+      ],
+      "seconds_in_each_priority_evidence": {
+        "SOURCE_PRIORITY_WINDOW": 425
+      }
+    },
+    {
+      "op_journey": "IF:108028",
+      "service_day": "2026-12-29",
+      "line": "N55",
+      "direction": 1,
+      "wall_start": "2026-12-30T00:25:00+00:00",
+      "wall_end": "2026-12-30T01:32:00+00:00",
+      "stop_calls": 78,
+      "clip_distance_m": 23092.929,
+      "actual_lane_candidates_seen": [
+        190597,
+        190975
+      ],
+      "seconds_in_each_priority_evidence": {
+        "OUTSIDE_WINDOW": 215,
+        "SOURCE_PRIORITY_WINDOW": 92
+      }
+    },
+    {
+      "op_journey": "LG:145696",
+      "service_day": "2026-12-29",
+      "line": "106",
+      "direction": 1,
+      "wall_start": "2026-12-29T09:02:00+00:00",
+      "wall_end": "2026-12-29T09:44:00+00:00",
+      "stop_calls": 35,
+      "clip_distance_m": 10110.815,
+      "actual_lane_candidates_seen": [
+        190239,
+        190597,
+        190767,
+        191200,
+        191318,
+        191340
+      ],
+      "seconds_in_each_priority_evidence": {
+        "SOURCE_PRIORITY_WINDOW": 327
+      }
+    },
+    {
+      "op_journey": "LG:145868",
+      "service_day": "2026-12-29",
+      "line": "106",
+      "direction": 2,
+      "wall_start": "2026-12-29T09:04:00+00:00",
+      "wall_end": "2026-12-29T09:50:00+00:00",
+      "stop_calls": 37,
+      "clip_distance_m": 10338.556,
+      "actual_lane_candidates_seen": [
+        190190,
+        190237,
+        190240,
+        190524,
+        190569,
+        190604,
+        190719,
+        190916
+      ],
+      "seconds_in_each_priority_evidence": {
+        "SOURCE_PRIORITY_WINDOW": 447
+      }
+    }
+  ],
+  "map_lane_edges_admitted": 0,
+  "note": "Independent exact status and geometry integration with external map-edge availability mock for routing API, no native title or actual lane geometry admission."
+}

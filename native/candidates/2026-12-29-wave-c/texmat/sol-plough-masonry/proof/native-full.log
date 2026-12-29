@@ -1,0 +1,20 @@
+/tmp/sol-wave03-agent-wall/stage
+raw_admitted_buildings=2659 exact_owner=1 panels=11 triangles=349 tagged_plough=2 old_st_john_tags=0 texmat_writes=33389 changed=33389 tagged_sample_pixels=33389 outside=0 depth_exact=1 repeat_exact=1 luminar_off_exact=1 bank_active=1 page_pin=1
+raw_admitted_buildings=2659 exact_owner=1 panels=11 triangles=326 tagged_plough=2 old_st_john_tags=0 texmat_writes=11676 changed=11676 tagged_sample_pixels=11676 outside=0 depth_exact=1 repeat_exact=1 luminar_off_exact=1 bank_active=1 page_pin=1
+raw_admitted_buildings=2659 exact_owner=1 panels=11 triangles=133 tagged_plough=0 old_st_john_tags=2 texmat_writes=337615 changed=0 tagged_sample_pixels=0 outside=0 depth_exact=1 repeat_exact=1 luminar_off_exact=1 bank_active=1 page_pin=1
+raw_admitted_buildings=2659 exact_owner=0 panels=11 triangles=349 tagged_plough=0 old_st_john_tags=0 texmat_writes=0 changed=0 tagged_sample_pixels=0 outside=0 depth_exact=1 repeat_exact=1 luminar_off_exact=1 bank_active=1 page_pin=1
+raw_admitted_buildings=2659 exact_owner=1 panels=11 triangles=349 tagged_plough=0 old_st_john_tags=0 texmat_writes=0 changed=0 tagged_sample_pixels=0 outside=0 depth_exact=1 repeat_exact=1 luminar_off_exact=1 bank_active=0 page_pin=0
+raw_admitted_buildings=2659 exact_owner=1 panels=11 triangles=349 tagged_plough=0 old_st_john_tags=0 texmat_writes=0 changed=0 tagged_sample_pixels=0 outside=0 depth_exact=1 repeat_exact=1 luminar_off_exact=1 bank_active=0 page_pin=0
+raw_admitted_buildings=2659 exact_owner=1 panels=11 triangles=349 tagged_plough=0 old_st_john_tags=0 texmat_writes=0 changed=0 tagged_sample_pixels=0 outside=0 depth_exact=1 repeat_exact=1 luminar_off_exact=1 bank_active=1 page_pin=0
+190c9137671e2395b04950de5c7b53c6941dcfaabc16bea4ad08f1c20c0f36bd  church-pair.raw
+91decf8f80e947b6db7876ee439a3cf4fa84557585bce8d07b70ae4dae547e72  far-pair.raw
+f3e671a69d85fb32c8faf6532b23c64e9f521655cb8c2b331674bb169ba508ed  near-pair.raw
+730e16a604251cf0c0a08580096e06137f955118136982ca589737e306564319  church-wave02.raw
+c7cfb77adc2bb0b3cd3fd5a979177a910092b6d8ec2cc4ff6c6cbd7a9ef12b96  far-wave02.raw
+ad957db54d5adb730a7ba81cbbf8199e00948160cc8cc3baee847465baf787a6  near-wave02.raw
+730e16a604251cf0c0a08580096e06137f955118136982ca589737e306564319  church-disabled.raw
+c7cfb77adc2bb0b3cd3fd5a979177a910092b6d8ec2cc4ff6c6cbd7a9ef12b96  far-disabled.raw
+ad957db54d5adb730a7ba81cbbf8199e00948160cc8cc3baee847465baf787a6  near-disabled.raw
+190c9137671e2395b04950de5c7b53c6941dcfaabc16bea4ad08f1c20c0f36bd  church-ubsan.raw
+91decf8f80e947b6db7876ee439a3cf4fa84557585bce8d07b70ae4dae547e72  far-ubsan.raw
+f3e671a69d85fb32c8faf6532b23c64e9f521655cb8c2b331674bb169ba508ed  near-ubsan.raw

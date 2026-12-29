@@ -1,0 +1,2 @@
+analytic relative_RMS_N8=0.0008328945679 N16=0.0002061827863 N32=5.559949369e-05 order8to16=2.014209992 order16to32=1.89078024
+PASS sealed_dry_column=16 near_face_after_first_mK=27000 opposite_face_after_first_mK=20000 final_near_mK=20999 final_far_mK=19910 net_external_uJ=7000000 heat_residual_uJ=0 dual_checkpoint_exact_ticks=40 atomic_rollback=1 independent_writer_rejected=1

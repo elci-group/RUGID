@@ -1,0 +1,12 @@
+False Door.FL first 0.25 samples 168 max 104 closure 0.0
+False Door.FR first 0.25 samples 168 max 94 closure 0.0
+False Door.RL first 0.25 samples 168 max 107 closure 0.0
+False Door.RR first 0.25 samples 168 max 112 closure 0.0
+True Door.FL first 0.25 samples 168 max 104 closure 0.0
+True Door.FR first 0.25 samples 168 max 94 closure 0.0
+True Door.RL first 0.25 samples 168 max 107 closure 0.0
+True Door.RR first 0.25 samples 168 max 112 closure 0.0
+Blender 4.3.2
+Read blend: "/tmp/car1000-wave03-stock/C0030-Citroen-C3.blend"
+
+Blender quit

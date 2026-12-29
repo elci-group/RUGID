@@ -1,0 +1,17 @@
+PASS Micra materials 6 objects 1
+PASS BMW materials 17 objects 5
+PASS Mustang materials 10 objects 5
+PASS Patrol materials 11 objects 26
+PASS Tesla materials 19 objects 4
+PASS Van materials 11 objects 17
+PASS Van materials 11 objects 17
+Blender 4.3.2
+Read blend: "/tmp/car1000-hatch/release/Nissan_Micra.blend"
+Read blend: "/tmp/car1000-saloons/tourer/BMW-2-Series-Gran-Tourer.blend"
+Read blend: "/tmp/car1000-performance/Mustang/Ford-Mustang-1966.blend"
+Read blend: "/tmp/car1000-suvs/Nissan.blend"
+Read blend: "/tmp/teef-cad-tesla-1551/Tesla-Model3-Source-Mechanical-Candidate.blend"
+Read blend: "/tmp/picc-cycle/input/VEH-081.blend"
+Read blend: "/tmp/picc-cycle/input/VEH-081.blend"
+
+Blender quit

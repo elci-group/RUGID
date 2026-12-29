@@ -1,0 +1,45 @@
+{
+  "six_original_vs_merged_disabled_raw_RGBA_and_depth_exact_bytes": 44236800,
+  "raw_SHA256": "0affcbc5be8290be7d424b87c5e60c7ddf18753a12fde3a0b393e3dee7582c25",
+  "all_48_mode_compositions_exact": true,
+  "o2_ubsan_output_byte_exact": true,
+  "eight_combinations_per_scene": 8,
+  "scenes": 6,
+  "mapped_source_props": 6,
+  "source_wall_ids": [
+    1286621048,
+    1720294014,
+    1927376410
+  ],
+  "source_human_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    10
+  ],
+  "totals": {
+    "submitted": 159487,
+    "wall_pixels": 1059508,
+    "furniture_pixels": 131606,
+    "human_pixels": 84832,
+    "wall_samples": 5576110,
+    "furniture_samples": 188994,
+    "human_samples": 140870,
+    "layer_reads": 281740,
+    "overlap": 0
+  },
+  "Tri_layout_original": 144,
+  "Tri_layout_merged": 152,
+  "validation": {
+    "missing": {
+      "same_raw_bytes_as_disabled_original": 44236800,
+      "all_48_mode_changes_zero": true
+    },
+    "corrupt": {
+      "same_raw_bytes_as_disabled_original": 44236800,
+      "all_48_mode_changes_zero": true
+    }
+  }
+}

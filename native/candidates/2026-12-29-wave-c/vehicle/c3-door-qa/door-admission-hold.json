@@ -1,0 +1,45 @@
+{
+  "master_sha256": "f84090a714ec6f234cf88596a6d469a67de6aaf5265ca439c39f1a32c2d9538d",
+  "scope": "source-bound door admission evidence; never authorizes live movement. Discrete samples only, requires geometry revision and continuous swept validation.",
+  "total_pose_checks": 1352,
+  "flagged_nonzero_pose_checks": 1344,
+  "direct_vs_Blender_pose_checks": 56,
+  "new_pair_mismatches": 0,
+  "closure_m": 0,
+  "max_pose_transform_error_m": 3.371747880871523e-07,
+  "native_motion_admitted": 0,
+  "doors": {
+    "Door.FL": {
+      "status": "HOLD",
+      "first_new_pair_sample_deg": 0.25,
+      "last_clean_prefix_deg": 0.0,
+      "new_pairs_at_first": 44,
+      "peak_new_pairs": 104,
+      "new_pairs_at_42": 20
+    },
+    "Door.FR": {
+      "status": "HOLD",
+      "first_new_pair_sample_deg": 0.25,
+      "last_clean_prefix_deg": 0.0,
+      "new_pairs_at_first": 37,
+      "peak_new_pairs": 94,
+      "new_pairs_at_42": 27
+    },
+    "Door.RL": {
+      "status": "HOLD",
+      "first_new_pair_sample_deg": 0.25,
+      "last_clean_prefix_deg": 0.0,
+      "new_pairs_at_first": 62,
+      "peak_new_pairs": 107,
+      "new_pairs_at_42": 9
+    },
+    "Door.RR": {
+      "status": "HOLD",
+      "first_new_pair_sample_deg": 0.25,
+      "last_clean_prefix_deg": 0.0,
+      "new_pairs_at_first": 52,
+      "peak_new_pairs": 112,
+      "new_pairs_at_42": 38
+    }
+  }
+}

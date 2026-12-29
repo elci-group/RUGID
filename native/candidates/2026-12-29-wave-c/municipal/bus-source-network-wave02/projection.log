@@ -1,0 +1,36 @@
+{
+  "source_old_joins_sha256": "fb2f0dc18347b902511a5d0881caf2d96c6222fc8338bee7c626ae54a74860d5",
+  "unchanged_prior_shapes": 1079,
+  "new_unique_shapes": 48,
+  "remaining_held": 1836,
+  "new_distinct_lines": 30,
+  "new_contract_lines": [
+    "104",
+    "116",
+    "213",
+    "225",
+    "362",
+    "368",
+    "4",
+    "411",
+    "640",
+    "67",
+    "672",
+    "687",
+    "A10",
+    "H19",
+    "H20",
+    "W3",
+    "W8"
+  ],
+  "stats": {
+    "nonlocal_endpoint_removed": 56362,
+    "same_vertex_duplicate_removed": 10074,
+    "offset_or_heading": 445,
+    "ambiguous": 1100,
+    "multi_run_unchanged": 289,
+    "single_run_unique_projection": 48,
+    "nonmonotonic": 2
+  },
+  "max_new_offset_mm": 14845
+}

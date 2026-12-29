@@ -1,0 +1,29 @@
+--- a/layered-vehicle-texmat.hpp
++++ b/layered-vehicle-texmat.hpp
+@@ -8,8 +8,8 @@
+ #include <cstdint>
+ namespace vehicle_texmat {
+ using RGB=std::array<double,3>;
+-enum class MaterialID:uint16_t { SodaLimeOuter=7901, PVBInterlayer=7902, SodaLimeInner=7903, TemperedPly=7904, NeutralTintFilm=7905, PolycarbonateScreen=7906, BusOuterSafety=7907, BusInterlayer=7908, BusInnerSafety=7909, RailOuterSafety=7910, RailInterlayer=7911, RailInnerSafety=7912, LightTintFilm=7913, RailTintFilm=7914, TaxiOuter=7915, TaxiInner=7916, CommercialOuter=7917, CommercialInterlayer=7918, CommercialInner=7919, CableOuter=7920, CableInterlayer=7921, CableInner=7922, LampFusoProxy=7923, LampPatrol=7924, LampTesla=7925, LampBMW=7926 };
+-enum class Profile:uint8_t { Laminated=0, Tempered=1, Privacy=2, Polycarbonate=3, BusSafety=4, RailSafety=5, TaxiMPV=6, Commercial=7, CableSafety=8, Classic=9, LampFuso=10, LampPatrol=11, LampTesla=12, LampBMW=13 };
++enum class MaterialID:uint16_t { SodaLimeOuter=7901, PVBInterlayer=7902, SodaLimeInner=7903, TemperedPly=7904, NeutralTintFilm=7905, PolycarbonateScreen=7906, BusOuterSafety=7907, BusInterlayer=7908, BusInnerSafety=7909, RailOuterSafety=7910, RailInterlayer=7911, RailInnerSafety=7912, LightTintFilm=7913, RailTintFilm=7914, TaxiOuter=7915, TaxiInner=7916, CommercialOuter=7917, CommercialInterlayer=7918, CommercialInner=7919, CableOuter=7920, CableInterlayer=7921, CableInner=7922, LampFusoProxy=7923, LampPatrol=7924, LampTesla=7925, LampBMW=7926, LampMustangProxy=7927 };
++enum class Profile:uint8_t { Laminated=0, Tempered=1, Privacy=2, Polycarbonate=3, BusSafety=4, RailSafety=5, TaxiMPV=6, Commercial=7, CableSafety=8, Classic=9, LampFuso=10, LampPatrol=11, LampTesla=12, LampBMW=13, LampMustang=14 };
+ struct Material {MaterialID id;double ior,thicknessM;RGB extinction;double roughness;};
+ constexpr Material outer{MaterialID::SodaLimeOuter,1.52,.0021,{10.,6.,9.},.025};
+ constexpr Material pvb{MaterialID::PVBInterlayer,1.48,.00076,{8.,6.,7.},.01};
+@@ -39,6 +39,7 @@
+ constexpr Material lampPatrol{MaterialID::LampPatrol,1.50,.0025,{5.,5.,5.},.12};
+ constexpr Material lampTesla{MaterialID::LampTesla,1.51,.0025,{5.,5.,5.},.15};
+ constexpr Material lampBMW{MaterialID::LampBMW,1.48,.0025,{5.,5.,5.},.08};
++constexpr Material lampMustang{MaterialID::LampMustangProxy,1.52,.0025,{5.,5.,5.},.12};
+ struct Stack {std::array<Material,4> plies{};unsigned n=0;};
+ constexpr Stack stack(Profile p){
+  switch(p){
+@@ -53,6 +54,7 @@
+  case Profile::LampPatrol:return {{lampPatrol,{},{},{}},1};
+  case Profile::LampTesla:return {{lampTesla,{},{},{}},1};
+  case Profile::LampBMW:return {{lampBMW,{},{},{}},1};
++ case Profile::LampMustang:return {{lampMustang,{},{},{}},1};
+  case Profile::Classic:return {{outer,pvb,inner,{}},3}; // P09
+  case Profile::Privacy:return {{tempered,film,{},{}},2}; // explicit rear-only option, not shared OEM profile
+  case Profile::Polycarbonate:return {{poly,{},{},{}},1}; // only explicit two-wheel windshield source

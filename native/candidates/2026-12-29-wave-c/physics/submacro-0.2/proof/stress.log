@@ -1,0 +1,5 @@
+workers=1 elapsed_ms=714.838 ratio_1worker=1 edges=43808 active=32 dirty=16128
+workers=2 elapsed_ms=713.426 ratio_1worker=1.00198 edges=43808 active=32 dirty=16128
+workers=4 elapsed_ms=696.872 ratio_1worker=1.02578 edges=43808 active=32 dirty=16128
+workers=8 elapsed_ms=873.464 ratio_1worker=0.818394 edges=43808 active=32 dirty=16128
+PASS observer_reentry_tiles=2 timelines_exact=30 max_capacity_ug=2000000 max_pending_events=65536 elapsed_total_ms=5213.13

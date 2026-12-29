@@ -1,0 +1,6 @@
+epoch 0 heldout_loss 0.005926871769285451
+epoch 3 heldout_loss 0.0004412402542786569
+epoch 7 heldout_loss 0.00012739641897496767
+epoch 11 heldout_loss 0.000281923546127574
+holdout descent 36 36 mean directional derivative -0.5465554752283626
+parameters 3574 torch 2.16.0+cpu

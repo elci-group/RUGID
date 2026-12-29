@@ -1,0 +1,18 @@
+dep/scene/scene/fullstack-bank.bin: OK
+dep/scene/source/fleet-data.hpp: OK
+dep/paint/src/vehicle-paint.hpp: OK
+dep/paint/src/texmat-dlt.hpp: OK
+dep/paint/src/render-piccadilly.hpp: OK
+dep/paint/src/multifleet.hpp: OK
+dep/paint/src/fleetdraw.hpp: OK
+native/adapter/render-piccadilly.hpp: OK
+native/adapter/multifleet.hpp: OK
+view=0 clip_aperture_tris=60 visible_lens=6161 optics_writes=6161 changed_vs_stock=6161 changed_vs_no_lens=6161 nonowned=0 depth_nonowned=0 head_toggle_lens=3179 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+view=1 clip_aperture_tris=60 visible_lens=4966 optics_writes=5028 changed_vs_stock=4966 changed_vs_no_lens=4938 nonowned=0 depth_nonowned=0 head_toggle_lens=2607 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+view=2 clip_aperture_tris=60 visible_lens=4970 optics_writes=5033 changed_vs_stock=4970 changed_vs_no_lens=4943 nonowned=0 depth_nonowned=0 head_toggle_lens=2417 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+view=3 clip_aperture_tris=60 visible_lens=0 optics_writes=0 changed_vs_stock=0 changed_vs_no_lens=0 nonowned=0 depth_nonowned=0 head_toggle_lens=0 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+view=0 clip_aperture_tris=60 visible_lens=6161 optics_writes=6161 changed_vs_stock=6161 changed_vs_no_lens=6161 nonowned=0 depth_nonowned=0 head_toggle_lens=3179 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+view=1 clip_aperture_tris=60 visible_lens=4966 optics_writes=5028 changed_vs_stock=4966 changed_vs_no_lens=4938 nonowned=0 depth_nonowned=0 head_toggle_lens=2607 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+view=2 clip_aperture_tris=60 visible_lens=4970 optics_writes=5033 changed_vs_stock=4970 changed_vs_no_lens=4943 nonowned=0 depth_nonowned=0 head_toggle_lens=2417 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+view=3 clip_aperture_tris=60 visible_lens=0 optics_writes=0 changed_vs_stock=0 changed_vs_no_lens=0 nonowned=0 depth_nonowned=0 head_toggle_lens=0 native_emitter_draws=260 geometryUV_same=1 no_lens_depth_same=1 replay=1
+/tmp/tmp.SRblNWQA6H

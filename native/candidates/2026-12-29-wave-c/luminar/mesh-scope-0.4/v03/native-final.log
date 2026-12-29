@@ -1,0 +1,2 @@
+view=0 active=4047 coarse_active=4047 chunks=15 payload_read=275196 triangles=604 native_writes=245009 rear_source_writes=0 rear_reflection_writes=0 all_16_sources_in_optical_envelope=yes primary_boundary_clipped=yes sequential/indexed_rgb_depth_exact=yes repeat_exact=yes
+view=1 active=12114 coarse_active=86117 chunks=18 payload_read=823752 triangles=1505 native_writes=246560 rear_source_writes=7203 rear_reflection_writes=156 all_16_sources_in_optical_envelope=yes primary_boundary_clipped=yes sequential/indexed_rgb_depth_exact=yes repeat_exact=yes

@@ -1,0 +1,15 @@
+{
+  "isolated_roles": {
+    "71": "c80c96ddfd8bc4eb9fcd5409f080767612a33a35e50dd4964e01c3b87381fa33",
+    "72": "fadb171bbac0eb7764c2a04b9268ce0271e0cf64910773b77be337884f0a0d72",
+    "73": "1000e8e535945d89bb582daf53ed47b61f148d464a6abe63d2cb30b8f1b9e227",
+    "74": "2b4cd8ead87d294d013f7df0b3cbf366df5017bd12a3b028df4ab57e41a5a1e5",
+    "75": "619a75899efc5ec05c9c95ad71c9a2ec1bfffde8a53f9532e14de8bfb5108d6c",
+    "76": "6acb5facc88ed55da255cb146a38334653afd6c126fe402bd70153e023462d10",
+    "77": "0e4cf6d5221c5ebd3c452a4f34b58af4e3970375593bcd267664a552e46db8e9"
+  },
+  "unchanged_prior_pages": 71,
+  "source_sha256": "ae3e4766a9d3ec2f25673ff37ffc56110e84c1e2c51d5ef4dbd698ffc02f512d",
+  "output_sha256": "44122093e0aa36d28ce9bfab835bca9beab704cad7b5107d233db6f0d38d29ef",
+  "material_scope": "F1 isolated material optical proxies, synthetic not measured tyre/brake/carbon/paint stack or glazing"
+}

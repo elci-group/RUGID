@@ -1,0 +1,86 @@
+{
+  "active": {
+    "status": "active",
+    "scopedDraws": [
+      [
+        "vehicle",
+        1,
+        1
+      ],
+      [
+        "human",
+        3,
+        0
+      ],
+      [
+        "flora",
+        7,
+        0
+      ],
+      [
+        "vehicle",
+        5,
+        1
+      ]
+    ],
+    "uploadCount": 1
+  },
+  "off": {
+    "status": "off",
+    "write": 0,
+    "deleted": 0,
+    "draws": 4
+  },
+  "shaderHeld": {
+    "status": "held",
+    "write": 0,
+    "deleted": 0,
+    "draws": 4
+  },
+  "corrupt": {
+    "status": "held",
+    "write": 0,
+    "deleted": 0,
+    "draws": 4
+  },
+  "short": {
+    "status": "held",
+    "write": 0,
+    "deleted": 0,
+    "draws": 4
+  },
+  "unavailable": {
+    "status": "held",
+    "write": 0,
+    "deleted": 0,
+    "draws": 4
+  },
+  "insecure": {
+    "status": "held",
+    "write": 0,
+    "deleted": 0,
+    "draws": 4
+  },
+  "limit": {
+    "status": "held",
+    "write": 0,
+    "deleted": 0,
+    "draws": 4
+  },
+  "glError": {
+    "status": "held",
+    "write": 1,
+    "deleted": 1,
+    "draws": 4
+  },
+  "loss": {
+    "status": "held",
+    "write": 1,
+    "deleted": 1,
+    "draws": 4
+  },
+  "fallbackCompile": {
+    "activeProgramSource": "exact original fallback",
+    "programsAttempted": 4
+  }
+}

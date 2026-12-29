@@ -1,0 +1,545 @@
+{
+  "method": "Each body leaf, complete evaluated meshes including glass thickness, vs all other donor components with others closed; Blender BVHTree overlap at 0/7/14/21/28/35/42\u00b0. Source seam contact kept as rest baseline. Counts broad collision flags for intersecting triangle pairs, not penetration depths, admissible clearance, continuous collision or measured vehicle data.",
+  "doors": {
+    "Door.FL": [
+      {
+        "degrees": 0,
+        "all_surface_pairs": 55,
+        "new_vs_rest_pairs": 0,
+        "most_common_new_pairs": []
+      },
+      {
+        "degrees": 7,
+        "all_surface_pairs": 8,
+        "new_vs_rest_pairs": 2,
+        "most_common_new_pairs": [
+          {
+            "moving": "Mirror.Housing__04.21",
+            "fixed": "Window.FixedSeal__08.7",
+            "pairs": 2
+          }
+        ]
+      },
+      {
+        "degrees": 14,
+        "all_surface_pairs": 17,
+        "new_vs_rest_pairs": 17,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.17",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 12
+          },
+          {
+            "moving": "Door.FrontCard__09.3",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 21,
+        "all_surface_pairs": 21,
+        "new_vs_rest_pairs": 21,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.17",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 16
+          },
+          {
+            "moving": "Door.FrontCard__09.3",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 28,
+        "all_surface_pairs": 23,
+        "new_vs_rest_pairs": 23,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.17",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 18
+          },
+          {
+            "moving": "Door.FrontCard__09.3",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 35,
+        "all_surface_pairs": 23,
+        "new_vs_rest_pairs": 23,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.17",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 18
+          },
+          {
+            "moving": "Door.FrontCard__09.3",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 42,
+        "all_surface_pairs": 23,
+        "new_vs_rest_pairs": 23,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.17",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 18
+          },
+          {
+            "moving": "Door.FrontCard__09.3",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      }
+    ],
+    "Door.FR": [
+      {
+        "degrees": 0,
+        "all_surface_pairs": 47,
+        "new_vs_rest_pairs": 0,
+        "most_common_new_pairs": []
+      },
+      {
+        "degrees": 7,
+        "all_surface_pairs": 14,
+        "new_vs_rest_pairs": 9,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontCard__09.4",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 4
+          },
+          {
+            "moving": "Mirror.Housing__04.20",
+            "fixed": "Window.FixedSeal__08.9",
+            "pairs": 4
+          },
+          {
+            "moving": "Door.FrontOuterPanel__04.18",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 14,
+        "all_surface_pairs": 21,
+        "new_vs_rest_pairs": 18,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.18",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 13
+          },
+          {
+            "moving": "Door.FrontCard__09.4",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 21,
+        "all_surface_pairs": 23,
+        "new_vs_rest_pairs": 21,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.18",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 16
+          },
+          {
+            "moving": "Door.FrontCard__09.4",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 28,
+        "all_surface_pairs": 25,
+        "new_vs_rest_pairs": 23,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.18",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 18
+          },
+          {
+            "moving": "Door.FrontCard__09.4",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 35,
+        "all_surface_pairs": 26,
+        "new_vs_rest_pairs": 24,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.18",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 18
+          },
+          {
+            "moving": "Door.FrontCard__09.4",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 6
+          }
+        ]
+      },
+      {
+        "degrees": 42,
+        "all_surface_pairs": 26,
+        "new_vs_rest_pairs": 24,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.FrontOuterPanel__04.18",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 18
+          },
+          {
+            "moving": "Door.FrontCard__09.4",
+            "fixed": "Body.PaintedPanel__04.4",
+            "pairs": 6
+          }
+        ]
+      }
+    ],
+    "Door.RL": [
+      {
+        "degrees": 0,
+        "all_surface_pairs": 30,
+        "new_vs_rest_pairs": 0,
+        "most_common_new_pairs": []
+      },
+      {
+        "degrees": 7,
+        "all_surface_pairs": 15,
+        "new_vs_rest_pairs": 11,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 6
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 4
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Chassis.Sill.L__09.11",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 14,
+        "all_surface_pairs": 85,
+        "new_vs_rest_pairs": 82,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 41
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 38
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.11",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 1
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.11",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 1
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Cabin.FloorDash__09.14",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 21,
+        "all_surface_pairs": 85,
+        "new_vs_rest_pairs": 82,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 41
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 38
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.11",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 1
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.11",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 1
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Cabin.FloorDash__09.14",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 28,
+        "all_surface_pairs": 85,
+        "new_vs_rest_pairs": 82,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 40
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 39
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.11",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 2
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Cabin.FloorDash__09.14",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 35,
+        "all_surface_pairs": 85,
+        "new_vs_rest_pairs": 82,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 40
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 39
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.11",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 2
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Cabin.FloorDash__09.14",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 42,
+        "all_surface_pairs": 84,
+        "new_vs_rest_pairs": 82,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 40
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Door.FrontCard__09.3",
+            "pairs": 39
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.11",
+            "fixed": "Door.FrontOuterPanel__04.17",
+            "pairs": 2
+          },
+          {
+            "moving": "Door.RearCard__09.9",
+            "fixed": "Cabin.FloorDash__09.14",
+            "pairs": 1
+          }
+        ]
+      }
+    ],
+    "Door.RR": [
+      {
+        "degrees": 0,
+        "all_surface_pairs": 36,
+        "new_vs_rest_pairs": 0,
+        "most_common_new_pairs": []
+      },
+      {
+        "degrees": 7,
+        "all_surface_pairs": 6,
+        "new_vs_rest_pairs": 1,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Chassis.Sill.R__09.12",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 14,
+        "all_surface_pairs": 65,
+        "new_vs_rest_pairs": 60,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 31
+          },
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 29
+          }
+        ]
+      },
+      {
+        "degrees": 21,
+        "all_surface_pairs": 84,
+        "new_vs_rest_pairs": 79,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 40
+          },
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 37
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.12",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 1
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.12",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 28,
+        "all_surface_pairs": 85,
+        "new_vs_rest_pairs": 81,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 40
+          },
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 39
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.12",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 2
+          }
+        ]
+      },
+      {
+        "degrees": 35,
+        "all_surface_pairs": 89,
+        "new_vs_rest_pairs": 85,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 42
+          },
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 40
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.12",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 2
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.12",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 42,
+        "all_surface_pairs": 89,
+        "new_vs_rest_pairs": 86,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 42
+          },
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 40
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.12",
+            "fixed": "Door.FrontOuterPanel__04.18",
+            "pairs": 2
+          },
+          {
+            "moving": "Door.RearCard__09.7",
+            "fixed": "Cabin.FloorDash__09.14",
+            "pairs": 1
+          },
+          {
+            "moving": "Door.RearOuterPanel__04.12",
+            "fixed": "Door.FrontCard__09.4",
+            "pairs": 1
+          }
+        ]
+      }
+    ]
+  }
+}

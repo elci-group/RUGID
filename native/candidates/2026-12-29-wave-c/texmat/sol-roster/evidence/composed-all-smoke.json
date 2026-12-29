@@ -1,0 +1,120 @@
+{
+  "deployed": {
+    "sourceSha": "488f2544b80b4626141ae7a74babd8b7ce8ca2d3121c7ccd4b3e31165c3f43e2",
+    "texmatStatus": "active",
+    "human": {
+      "admitted": 6,
+      "held": 0,
+      "active": true
+    },
+    "population": {
+      "human": 2405,
+      "vehicle": 966,
+      "flora": 346,
+      "fauna": 12
+    },
+    "sameRostersAndActorState": true,
+    "humanBindingBytes": 162342,
+    "supplementUploads": [
+      [
+        "texture3D-sub",
+        98304,
+        "eaa084ff071c3bc17614d0c48f10f7f426425c48d1b693caff4777e8d2c53990"
+      ],
+      [
+        "texture3D-sub",
+        24576,
+        "336fe02742aca53315b775d0ff239256ad74efc98a5386f8e20ad0971cf03c11"
+      ],
+      [
+        "texture3D-sub",
+        6144,
+        "bc8c592b569bfc5c1c1d47921acce270df9d7feb57c207ef02da8337358d233d"
+      ],
+      [
+        "texture3D-sub",
+        1536,
+        "77d3eec860d83f6a996a409f95bb9f17ece5079bc35f46958a8b265f29b9cee8"
+      ],
+      [
+        "texture3D-sub",
+        384,
+        "2d00bdf8ab6cbbbfbec2963605a678a1c258778dc3caf4c11aa3c73af7022c89"
+      ],
+      [
+        "texture3D-sub",
+        96,
+        "a658e92aff2f68af655e9b505ace06f59d771887165ff8fd11a8413fe3db14e2"
+      ],
+      [
+        "texture3D-sub",
+        24,
+        "c8ea89e15362093e91ed2f32d466da8b23429074401ed5b08f0d27599b04c6e4"
+      ],
+      [
+        "texture3D-sub",
+        196608,
+        "e2e2040c69259b128868f7da4b2176291045002f14e05b1fe50b7fed142ce01d"
+      ]
+    ]
+  },
+  "p0": {
+    "sourceSha": "9051d0c84c17c6377fa4b6e0ef758bd59bf21b2496f0f86ad930ecdc4c311c06",
+    "texmatStatus": "active",
+    "human": {
+      "admitted": 6,
+      "held": 0,
+      "active": true
+    },
+    "population": {
+      "human": 2405,
+      "vehicle": 966,
+      "flora": 346,
+      "fauna": 12
+    },
+    "sameRostersAndActorState": true,
+    "humanBindingBytes": 162342,
+    "supplementUploads": [
+      [
+        "texture3D-sub",
+        98304,
+        "eaa084ff071c3bc17614d0c48f10f7f426425c48d1b693caff4777e8d2c53990"
+      ],
+      [
+        "texture3D-sub",
+        24576,
+        "336fe02742aca53315b775d0ff239256ad74efc98a5386f8e20ad0971cf03c11"
+      ],
+      [
+        "texture3D-sub",
+        6144,
+        "bc8c592b569bfc5c1c1d47921acce270df9d7feb57c207ef02da8337358d233d"
+      ],
+      [
+        "texture3D-sub",
+        1536,
+        "77d3eec860d83f6a996a409f95bb9f17ece5079bc35f46958a8b265f29b9cee8"
+      ],
+      [
+        "texture3D-sub",
+        384,
+        "2d00bdf8ab6cbbbfbec2963605a678a1c258778dc3caf4c11aa3c73af7022c89"
+      ],
+      [
+        "texture3D-sub",
+        96,
+        "a658e92aff2f68af655e9b505ace06f59d771887165ff8fd11a8413fe3db14e2"
+      ],
+      [
+        "texture3D-sub",
+        24,
+        "c8ea89e15362093e91ed2f32d466da8b23429074401ed5b08f0d27599b04c6e4"
+      ],
+      [
+        "texture3D-sub",
+        196608,
+        "e2e2040c69259b128868f7da4b2176291045002f14e05b1fe50b7fed142ce01d"
+      ]
+    ]
+  }
+}

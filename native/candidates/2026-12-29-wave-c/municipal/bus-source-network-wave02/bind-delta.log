@@ -1,0 +1,120 @@
+{
+  "counts": {
+    "newly_resolved_timed_templates": 7310,
+    "newly_resolved_dated_trips": 44613,
+    "new_movement_templates": 7071,
+    "new_movement_date_instances": 42284,
+    "held_legacy_speed_sanity": 239
+  },
+  "old_service_files_sha256": {
+    "AT.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "BE.ndjson.gz": "06ed2b33867304e1f2f84f5441df5a76a01072cf341df91799033d4aa03902c9",
+    "CV.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "CX.ndjson.gz": "4eb7225effef248d9a4c9b768acc55349ebf53e7add1a7f7dfe1783db28d412f",
+    "DC.ndjson.gz": "3e8a35dbd247b2002742e92a8a1353c0910276c557cbfe5fe1149d6805b4ac5c",
+    "EB.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "FB.ndjson.gz": "d4850d2ccfb776ca12a629a6587dcfdf1696e032f02ba322793aaac18e5cc6ce",
+    "FT.ndjson.gz": "733931837fe8fd3c167a6bf8602d77da203efde9f9930e6bcf9530def65f1a15",
+    "GC.ndjson.gz": "2350a76d95b382d8ee77af93478a2d07ab83d7c05c6df320e616248048495141",
+    "HY.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "IF.ndjson.gz": "db40ff5feb3f46190607ec6c011621695213f83fcfeb865a81ce74d2114622e1",
+    "KE.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "LC.ndjson.gz": "c13d3fe106742bd296f334de0cf4eb06ce50da0087f0a5446a4072949f527814",
+    "LD.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "LG.ndjson.gz": "d977b2ddbc97e21cf8c95ad0641f0922bcb2d7fc88b27c38d16c6a21f9532e41",
+    "LI.ndjson.gz": "619b470f1d181fea514c8ddfcd5a8f2a1fc034fea7d7246a04fc4754d3db8a9f",
+    "LO.ndjson.gz": "fb70502801f6e190d918fa9232b4f19ab4e8ad0c7d08a857c110096b8988a270",
+    "LU.ndjson.gz": "11ba7442019a2035fb4826892ab60a33c17c773e466b53e8c43056e148a2589a",
+    "ME.ndjson.gz": "2239f06a6e991d9d748eba757f9252f640d5a5cfe35f2c09db3e9f15f05537ed",
+    "ML.ndjson.gz": "11a82d9d285ba778a3b9f12ba6079b4fa8ef49f9a4c5735a2bf009c47b1706cd",
+    "MN.ndjson.gz": "5fc1bd92f59aa313ad350314eddf59aed8203ad712a1a4c5584b6126ca7108be",
+    "MT.ndjson.gz": "41b4052d541d3ddee5bbe0eaed595d13e282eb7c173c9d866840a962072780f3",
+    "SK.ndjson.gz": "a7af5e270efc0eafa1098930ed4b19c65693a161139547ab79bca2e301a9dfcf",
+    "SL.ndjson.gz": "6be9f1f0730545751b10ffbf19ef9fbc34d2979d1384643615f7bced6cd60a79",
+    "SN.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "SV.ndjson.gz": "50acf857e633f47170ddca51e6b27472470eaa2b791cf28baab87801891876e3",
+    "TE.ndjson.gz": "2238c3c01eb712354ca39a69d77071bbae07b09a1c728582822585f3bdd91469",
+    "TN.ndjson.gz": "ac73670af3abed54ac6fb4695131f4099be9fbe39d6076c5d0264a6bbdae9d83",
+    "UN.ndjson.gz": "483da6dd8afa9b3d3cc12c7582e9f458d386444803ed19ce2f55c7d64878d1e3"
+  },
+  "new_movement_patterns": 45,
+  "new_movement_contract_lines": 28,
+  "movement_contract_lines_not_in_prior_shapes": [
+    "104",
+    "116",
+    "213",
+    "225",
+    "362",
+    "368",
+    "4",
+    "411",
+    "640",
+    "67",
+    "672",
+    "687",
+    "A10",
+    "H19",
+    "H20",
+    "W3",
+    "W8"
+  ],
+  "largest_new_candidate_leg_average_m_s": 298.137,
+  "largest_new_admitted_leg_average_m_s": 29.798461538461538,
+  "speed_diagnostic_not_legal_limits": {
+    "max_mean_above_20mph": 1024,
+    "max_mean_above_30mph": 217,
+    "max_mean_above_40mph": 164,
+    "max_mean_above_50mph": 75
+  },
+  "new_lane_intervals": 81,
+  "new_lane_unique_ids": 72,
+  "lane_ids_not_in_prior_join": 23,
+  "new_lanes_combined_source_interval_count": 2625,
+  "engine_lane_edges_authorized": 0,
+  "demo_replays": [
+    {
+      "line": "104",
+      "run": 1,
+      "journey": "BE:26485",
+      "calls": 22,
+      "start": "2026-12-29T07:14:00+00:00",
+      "end": "2026-12-29T07:35:00+00:00"
+    },
+    {
+      "line": "116",
+      "run": 2,
+      "journey": "LU:234078",
+      "calls": 27,
+      "start": "2026-12-29T07:10:00+00:00",
+      "end": "2026-12-29T07:35:00+00:00"
+    },
+    {
+      "line": "153",
+      "run": 1,
+      "journey": "ML:692992",
+      "calls": 33,
+      "start": "2026-12-29T07:28:00+00:00",
+      "end": "2026-12-29T07:58:00+00:00"
+    },
+    {
+      "line": "225",
+      "run": 1,
+      "journey": "SK:339576",
+      "calls": 31,
+      "start": "2026-12-29T08:15:00+00:00",
+      "end": "2026-12-29T08:47:00+00:00"
+    },
+    {
+      "line": "303",
+      "run": 1,
+      "journey": "SV:432650",
+      "calls": 33,
+      "start": "2026-12-29T07:20:00+00:00",
+      "end": "2026-12-29T07:54:00+00:00"
+    }
+  ],
+  "checks": {
+    "stop_arrival_departure_assertions": 292,
+    "exact_repeat_seconds": 8525
+  }
+}

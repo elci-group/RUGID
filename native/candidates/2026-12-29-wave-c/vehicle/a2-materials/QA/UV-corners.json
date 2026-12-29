@@ -1,0 +1,9 @@
+{
+  "missing": 0,
+  "extra": 0,
+  "corners": 80247,
+  "quantisation": 1e-05,
+  "source_triangles": 26749,
+  "unchanged": true,
+  "meaning": "Joint triangle-corner multiset of XYZ and one source UV layer, source primitive by source primitive (proper glTF/Blender axis and UV conversion)."
+}

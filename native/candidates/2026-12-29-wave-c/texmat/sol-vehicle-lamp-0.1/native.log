@@ -1,0 +1,14 @@
+TEEF TexMat v1: on (88 cooked pages, 1987804 bytes resident)
+BMW view=0 repaired_source=45 postclip_retyped=45 visible_lens_pixels=7036 lens_changed=7036 unaffected_cabin_glass_pixels=0 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=1801 overflow=0
+BMW view=1 repaired_source=45 postclip_retyped=45 visible_lens_pixels=2155 lens_changed=2155 unaffected_cabin_glass_pixels=0 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=433 overflow=0
+BMW view=2 repaired_source=45 postclip_retyped=45 visible_lens_pixels=6 lens_changed=6 unaffected_cabin_glass_pixels=0 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=0 overflow=0
+Patrol view=0 repaired_source=3603 postclip_retyped=3593 visible_lens_pixels=8779 lens_changed=8688 unaffected_cabin_glass_pixels=30940 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=22973 overflow=0
+Patrol view=1 repaired_source=3603 postclip_retyped=3599 visible_lens_pixels=4912 lens_changed=4895 unaffected_cabin_glass_pixels=33848 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=17703 overflow=0
+Patrol view=2 repaired_source=3603 postclip_retyped=3601 visible_lens_pixels=9276 lens_changed=9239 unaffected_cabin_glass_pixels=39532 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=21118 overflow=0
+Tesla view=0 repaired_source=512 postclip_retyped=512 visible_lens_pixels=7270 lens_changed=7270 unaffected_cabin_glass_pixels=35302 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=6818 overflow=0
+Tesla view=1 repaired_source=512 postclip_retyped=512 visible_lens_pixels=2874 lens_changed=2874 unaffected_cabin_glass_pixels=30551 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=4880 overflow=0
+Tesla view=2 repaired_source=512 postclip_retyped=512 visible_lens_pixels=6560 lens_changed=6560 unaffected_cabin_glass_pixels=32644 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=3643 overflow=0
+Bus view=0 repaired_source=3052 postclip_retyped=3046 visible_lens_pixels=2942 lens_changed=2942 unaffected_cabin_glass_pixels=68498 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=43826 overflow=0
+Bus view=1 repaired_source=3052 postclip_retyped=3052 visible_lens_pixels=1034 lens_changed=1034 unaffected_cabin_glass_pixels=82338 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=36068 overflow=0
+Bus view=2 repaired_source=3052 postclip_retyped=3041 visible_lens_pixels=2884 lens_changed=2884 unaffected_cabin_glass_pixels=57353 outside_lens_delta=0 depth_delta=0 legacy_exact=1 repeat_exact=1 actual_reflection_hits=20118 overflow=0
+PASS roles=7212 views=12 lens_changed=55583 visible_lens=55728 energy_checks=24000

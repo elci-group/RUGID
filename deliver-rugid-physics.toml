@@ -1,0 +1,16 @@
+[[file]]
+path = "docs/RUGID-PHYSICS-001.md"
+required = true
+forbid_symlinks = true
+
+[[command]]
+name = "Opt-in static solver, cooked geometry and regression tests"
+cmd = ["cargo", "test", "--locked", "--no-default-features", "--lib", "--test", "asset_ingestion", "--test", "gameplay_physics"]
+expect_exit = 0
+timeout_secs = 600
+
+[[command]]
+name = "Two-minute synthetic static-contact soak and deterministic replay"
+cmd = ["cargo", "run", "--release", "--locked", "--no-default-features", "--example", "gameplay_physics", "--", "--ticks", "14400"]
+expect_exit = 0
+timeout_secs = 600

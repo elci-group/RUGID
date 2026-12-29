@@ -1,0 +1,1133 @@
+{
+  "model": "estate",
+  "source_triangles": 30508,
+  "rgd_groups": [
+    {
+      "part": 0,
+      "slot": 0,
+      "triangles": 2964,
+      "bounds_m": [
+        -0.9099927544593811,
+        0.11611863970756531,
+        -2.4023118019104004,
+        0.9020235538482666,
+        1.5807539224624634,
+        1.7084819078445435
+      ],
+      "optical_texmat": "alloy",
+      "component": "chassis",
+      "physical_role": "decorative_alloy",
+      "law_id": 0
+    },
+    {
+      "part": 0,
+      "slot": 1,
+      "triangles": 720,
+      "bounds_m": [
+        -1.013796329498291,
+        0.8014469146728516,
+        -2.239060401916504,
+        0.9968147873878479,
+        1.5357327461242676,
+        0.8623708486557007
+      ],
+      "optical_texmat": "glass",
+      "component": "chassis",
+      "physical_role": "side_or_rear_glazing_proxy",
+      "law_id": 1
+    },
+    {
+      "part": 0,
+      "slot": 2,
+      "triangles": 5216,
+      "bounds_m": [
+        -0.8284335732460022,
+        0.2589859366416931,
+        -1.542260766029358,
+        0.8262927532196045,
+        1.3388514518737793,
+        0.8190382719039917
+      ],
+      "optical_texmat": "interior",
+      "component": "chassis",
+      "physical_role": "interior_trim_proxy",
+      "law_id": 2
+    },
+    {
+      "part": 0,
+      "slot": 3,
+      "triangles": 560,
+      "bounds_m": [
+        -0.4386621415615082,
+        0.522487461566925,
+        -2.3798506259918213,
+        0.4602033793926239,
+        0.5826491713523865,
+        -2.329620599746704
+      ],
+      "optical_texmat": "lightAmber",
+      "component": "chassis",
+      "physical_role": "lamp_lens_polymer",
+      "law_id": 3
+    },
+    {
+      "part": 0,
+      "slot": 4,
+      "triangles": 728,
+      "bounds_m": [
+        -0.7010656595230103,
+        0.6575847268104553,
+        -2.3839449882507324,
+        0.722667932510376,
+        0.8475527167320251,
+        -2.335498332977295
+      ],
+      "optical_texmat": "lightRed",
+      "component": "chassis",
+      "physical_role": "lamp_lens_polymer",
+      "law_id": 3
+    },
+    {
+      "part": 0,
+      "slot": 5,
+      "triangles": 944,
+      "bounds_m": [
+        -0.687339723110199,
+        0.4610554575920105,
+        -2.381089687347412,
+        0.6627395749092102,
+        0.761440098285675,
+        2.5183074474334717
+      ],
+      "optical_texmat": "lightWhite",
+      "component": "chassis",
+      "physical_role": "lamp_lens_polymer",
+      "law_id": 3
+    },
+    {
+      "part": 0,
+      "slot": 6,
+      "triangles": 4247,
+      "bounds_m": [
+        -0.9555680751800537,
+        0.15900474786758423,
+        -2.522778034210205,
+        1.013796329498291,
+        1.5880887508392334,
+        2.499547243118286
+      ],
+      "optical_texmat": "paintD",
+      "component": "chassis",
+      "physical_role": "painted_shell_steel_proxy",
+      "law_id": 4
+    },
+    {
+      "part": 0,
+      "slot": 7,
+      "triangles": 12492,
+      "bounds_m": [
+        -1.0019190311431885,
+        0.0,
+        -2.3985743522644043,
+        0.98488849401474,
+        0.9863677024841309,
+        2.5088937282562256
+      ],
+      "optical_texmat": "trim",
+      "component": "chassis",
+      "physical_role": "mixed_trim_proxy",
+      "law_id": 5
+    },
+    {
+      "part": 2,
+      "slot": 0,
+      "triangles": 348,
+      "bounds_m": [
+        -0.5088691115379333,
+        0.2738335132598877,
+        2.387587070465088,
+        0.4716971516609192,
+        0.6721960306167603,
+        2.522778034210205
+      ],
+      "optical_texmat": "alloy",
+      "component": "bumper",
+      "physical_role": "bumper_reinforcement_alloy_proxy",
+      "law_id": 10
+    },
+    {
+      "part": 2,
+      "slot": 7,
+      "triangles": 816,
+      "bounds_m": [
+        -0.7021351456642151,
+        0.2183266282081604,
+        2.221555233001709,
+        0.6660024523735046,
+        0.7001467943191528,
+        2.4928503036499023
+      ],
+      "optical_texmat": "trim",
+      "component": "bumper",
+      "physical_role": "bumper_cover_polymer",
+      "law_id": 9
+    },
+    {
+      "part": 3,
+      "slot": 6,
+      "triangles": 48,
+      "bounds_m": [
+        -0.7359595894813538,
+        0.7195959091186523,
+        0.850800633430481,
+        0.7126476764678955,
+        0.8773839473724365,
+        2.368675947189331
+      ],
+      "optical_texmat": "paintD",
+      "component": "bonnet",
+      "physical_role": "bonnet_sheet_steel",
+      "law_id": 6
+    },
+    {
+      "part": 4,
+      "slot": 6,
+      "triangles": 88,
+      "bounds_m": [
+        -0.9308337569236755,
+        0.29836225509643555,
+        1.1881463527679443,
+        -0.7250279188156128,
+        0.8490577936172485,
+        2.2738702297210693
+      ],
+      "optical_texmat": "paintD",
+      "component": "left_fender",
+      "physical_role": "fender_sheet_steel",
+      "law_id": 7
+    },
+    {
+      "part": 5,
+      "slot": 6,
+      "triangles": 73,
+      "bounds_m": [
+        0.7021414637565613,
+        0.35101354122161865,
+        1.1990792751312256,
+        0.9086644053459167,
+        0.8426294922828674,
+        2.174696207046509
+      ],
+      "optical_texmat": "paintD",
+      "component": "right_fender",
+      "physical_role": "fender_sheet_steel",
+      "law_id": 7
+    },
+    {
+      "part": 6,
+      "slot": 3,
+      "triangles": 280,
+      "bounds_m": [
+        -0.7098715305328369,
+        0.5251679420471191,
+        2.4480443000793457,
+        -0.5813726782798767,
+        0.595158040523529,
+        2.4986188411712646
+      ],
+      "optical_texmat": "lightAmber",
+      "component": "left_lamp",
+      "physical_role": "lamp_lens_polymer",
+      "law_id": 3
+    },
+    {
+      "part": 6,
+      "slot": 5,
+      "triangles": 190,
+      "bounds_m": [
+        -0.6526838541030884,
+        0.4610554575920105,
+        2.4464337825775146,
+        -0.25954553484916687,
+        0.6850003004074097,
+        2.513073682785034
+      ],
+      "optical_texmat": "lightWhite",
+      "component": "left_lamp",
+      "physical_role": "lamp_lens_polymer",
+      "law_id": 3
+    },
+    {
+      "part": 7,
+      "slot": 3,
+      "triangles": 280,
+      "bounds_m": [
+        0.5437464118003845,
+        0.5251679420471191,
+        2.455721378326416,
+        0.6722452640533447,
+        0.595158040523529,
+        2.506296157836914
+      ],
+      "optical_texmat": "lightAmber",
+      "component": "right_lamp",
+      "physical_role": "lamp_lens_polymer",
+      "law_id": 3
+    },
+    {
+      "part": 7,
+      "slot": 5,
+      "triangles": 190,
+      "bounds_m": [
+        0.22183118760585785,
+        0.4610554575920105,
+        2.4516658782958984,
+        0.6152681112289429,
+        0.6850003004074097,
+        2.5183074474334717
+      ],
+      "optical_texmat": "lightWhite",
+      "component": "right_lamp",
+      "physical_role": "lamp_lens_polymer",
+      "law_id": 3
+    },
+    {
+      "part": 8,
+      "slot": 1,
+      "triangles": 24,
+      "bounds_m": [
+        -0.8672001957893372,
+        0.8014469146728516,
+        0.8500198125839233,
+        0.8494343161582947,
+        0.861442506313324,
+        0.8605300784111023
+      ],
+      "optical_texmat": "glass",
+      "component": "windscreen",
+      "physical_role": "laminated_windscreen",
+      "law_id": 11
+    },
+    {
+      "part": 10,
+      "slot": 1,
+      "triangles": 288,
+      "bounds_m": [
+        -0.6983409523963928,
+        0.8013662099838257,
+        -2.338961362838745,
+        0.7184128165245056,
+        1.5219711065292358,
+        -2.230403423309326
+      ],
+      "optical_texmat": "glass",
+      "component": "rear_closure",
+      "physical_role": "rear_glazing_proxy",
+      "law_id": 12
+    },
+    {
+      "part": 10,
+      "slot": 6,
+      "triangles": 12,
+      "bounds_m": [
+        -0.5771551728248596,
+        0.3989036977291107,
+        -2.3532814979553223,
+        0.5983288884162903,
+        0.8214335441589355,
+        -2.2961628437042236
+      ],
+      "optical_texmat": "paintD",
+      "component": "rear_closure",
+      "physical_role": "closure_sheet_steel",
+      "law_id": 8
+    }
+  ],
+  "source_binding": [
+    {
+      "node": "estate/bonnet/bonnet.001",
+      "source_material": "paintD",
+      "triangles": 48,
+      "component": "bonnet",
+      "physical_role": "bonnet_sheet_steel",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.722,
+          -2.31,
+          0.726
+        ],
+        [
+          0.722,
+          -0.8,
+          0.874
+        ]
+      ],
+      "law_id": 6
+    },
+    {
+      "node": "estate/boot/boot/glass",
+      "source_material": "glass",
+      "triangles": 288,
+      "component": "rear_closure",
+      "physical_role": "rear_glazing_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.702,
+          2.29,
+          0.801
+        ],
+        [
+          0.702,
+          2.39,
+          1.5
+        ]
+      ],
+      "law_id": 12
+    },
+    {
+      "node": "estate/boot/boot/paintD",
+      "source_material": "paintD",
+      "triangles": 12,
+      "component": "rear_closure",
+      "physical_role": "closure_sheet_steel",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.588,
+          2.355,
+          0.399
+        ],
+        [
+          0.588,
+          2.405,
+          0.821
+        ]
+      ],
+      "law_id": 8
+    },
+    {
+      "node": "estate/door-front-left/door-front-left.001",
+      "source_material": "paintD",
+      "triangles": 60,
+      "component": "door-front-left",
+      "physical_role": "door_sheet_steel",
+      "centroid_bounds_authoring_m": [
+        [
+          -1.008,
+          -0.75,
+          0.259
+        ],
+        [
+          -0.918,
+          0.641,
+          0.849
+        ]
+      ],
+      "law_id": 15
+    },
+    {
+      "node": "estate/door-front-right/door-front-right.001",
+      "source_material": "paintD",
+      "triangles": 60,
+      "component": "door-front-right",
+      "physical_role": "door_sheet_steel",
+      "centroid_bounds_authoring_m": [
+        [
+          0.88,
+          -0.751,
+          0.259
+        ],
+        [
+          0.949,
+          0.64,
+          0.849
+        ]
+      ],
+      "law_id": 15
+    },
+    {
+      "node": "estate/door-rear-left/door-rear-left.001",
+      "source_material": "paintD",
+      "triangles": 60,
+      "component": "door-rear-left",
+      "physical_role": "door_sheet_steel",
+      "centroid_bounds_authoring_m": [
+        [
+          -1.006,
+          0.657,
+          0.259
+        ],
+        [
+          -0.913,
+          1.941,
+          0.849
+        ]
+      ],
+      "law_id": 15
+    },
+    {
+      "node": "estate/door-rear-right/door-rear-right.001",
+      "source_material": "paintD",
+      "triangles": 60,
+      "component": "door-rear-right",
+      "physical_role": "door_sheet_steel",
+      "centroid_bounds_authoring_m": [
+        [
+          0.844,
+          0.656,
+          0.259
+        ],
+        [
+          0.952,
+          1.938,
+          0.849
+        ]
+      ],
+      "law_id": 15
+    },
+    {
+      "node": "estate/estate_0",
+      "source_material": "paintD",
+      "triangles": 4168,
+      "component": "body_shell",
+      "physical_role": "painted_shell_steel_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.922,
+          -2.44,
+          0.159
+        ],
+        [
+          0.922,
+          2.574,
+          1.587
+        ]
+      ],
+      "law_id": 4
+    },
+    {
+      "node": "estate/estate_1",
+      "source_material": "trim",
+      "triangles": 4820,
+      "component": "shared_trim",
+      "physical_role": "mixed_trim_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.992,
+          -2.45,
+          0.009
+        ],
+        [
+          0.992,
+          2.45,
+          0.986
+        ]
+      ],
+      "law_id": 5
+    },
+    {
+      "node": "estate/estate_2",
+      "source_material": "glass",
+      "triangles": 744,
+      "component": "shared_glazing",
+      "physical_role": "side_or_rear_glazing_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          -1.005,
+          -0.801,
+          0.801
+        ],
+        [
+          1.005,
+          2.29,
+          1.535
+        ]
+      ],
+      "law_id": 1
+    },
+    {
+      "node": "estate/estate_22",
+      "source_material": "lightAmber",
+      "triangles": 1120,
+      "component": "amber_lamps",
+      "physical_role": "lamp_lens_polymer",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.69,
+          -2.446,
+          0.522
+        ],
+        [
+          0.69,
+          2.432,
+          0.595
+        ]
+      ],
+      "law_id": 3
+    },
+    {
+      "node": "estate/estate_23",
+      "source_material": "lightRed",
+      "triangles": 728,
+      "component": "red_lamps",
+      "physical_role": "lamp_lens_polymer",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.711,
+          2.396,
+          0.658
+        ],
+        [
+          0.711,
+          2.434,
+          0.848
+        ]
+      ],
+      "law_id": 3
+    },
+    {
+      "node": "estate/estate_3",
+      "source_material": "interior",
+      "triangles": 5216,
+      "component": "cabin_trim",
+      "physical_role": "interior_trim_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.821,
+          -0.758,
+          0.259
+        ],
+        [
+          0.821,
+          1.592,
+          1.339
+        ]
+      ],
+      "law_id": 2
+    },
+    {
+      "node": "estate/estate_4",
+      "source_material": "lightWhite",
+      "triangles": 1324,
+      "component": "clear_lamps",
+      "physical_role": "lamp_lens_polymer",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.651,
+          -2.46,
+          0.461
+        ],
+        [
+          0.68,
+          2.432,
+          0.761
+        ]
+      ],
+      "law_id": 3
+    },
+    {
+      "node": "estate/estate_6",
+      "source_material": "alloy",
+      "triangles": 928,
+      "component": "shared_alloy_accents",
+      "physical_role": "decorative_alloy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.876,
+          -2.466,
+          0.133
+        ],
+        [
+          0.876,
+          2.456,
+          1.576
+        ]
+      ],
+      "law_id": 0
+    },
+    {
+      "node": "estate/steering/steering.001",
+      "source_material": "trim",
+      "triangles": 568,
+      "component": "steering_wheel",
+      "physical_role": "steering_trim_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          0.193,
+          -0.449,
+          0.522
+        ],
+        [
+          0.584,
+          -0.311,
+          0.901
+        ]
+      ],
+      "law_id": 16
+    },
+    {
+      "node": "estate/wheel-front-left/wheel-front-left/alloy",
+      "source_material": "alloy",
+      "triangles": 596,
+      "component": "wheel-front-left-rim",
+      "physical_role": "wheel_rim_alloy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.896,
+          -1.646,
+          0.118
+        ],
+        [
+          -0.643,
+          -1.214,
+          0.55
+        ]
+      ],
+      "law_id": 13
+    },
+    {
+      "node": "estate/wheel-front-left/wheel-front-left/trim",
+      "source_material": "trim",
+      "triangles": 1980,
+      "component": "wheel-front-left-tyre",
+      "physical_role": "tyre_composite_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.914,
+          -1.763,
+          0.001
+        ],
+        [
+          -0.619,
+          -1.097,
+          0.667
+        ]
+      ],
+      "law_id": 14
+    },
+    {
+      "node": "estate/wheel-front-right/wheel-front-right/alloy",
+      "source_material": "alloy",
+      "triangles": 596,
+      "component": "wheel-front-right-rim",
+      "physical_role": "wheel_rim_alloy",
+      "centroid_bounds_authoring_m": [
+        [
+          0.643,
+          -1.646,
+          0.118
+        ],
+        [
+          0.896,
+          -1.214,
+          0.55
+        ]
+      ],
+      "law_id": 13
+    },
+    {
+      "node": "estate/wheel-front-right/wheel-front-right/trim",
+      "source_material": "trim",
+      "triangles": 1980,
+      "component": "wheel-front-right-tyre",
+      "physical_role": "tyre_composite_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          0.619,
+          -1.763,
+          0.001
+        ],
+        [
+          0.914,
+          -1.097,
+          0.667
+        ]
+      ],
+      "law_id": 14
+    },
+    {
+      "node": "estate/wheel-rear-left/wheel-rear-left/alloy",
+      "source_material": "alloy",
+      "triangles": 596,
+      "component": "wheel-rear-left-rim",
+      "physical_role": "wheel_rim_alloy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.896,
+          1.214,
+          0.118
+        ],
+        [
+          -0.643,
+          1.646,
+          0.55
+        ]
+      ],
+      "law_id": 13
+    },
+    {
+      "node": "estate/wheel-rear-left/wheel-rear-left/trim",
+      "source_material": "trim",
+      "triangles": 1980,
+      "component": "wheel-rear-left-tyre",
+      "physical_role": "tyre_composite_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          -0.914,
+          1.097,
+          0.001
+        ],
+        [
+          -0.619,
+          1.763,
+          0.667
+        ]
+      ],
+      "law_id": 14
+    },
+    {
+      "node": "estate/wheel-rear-right/wheel-rear-right/alloy",
+      "source_material": "alloy",
+      "triangles": 596,
+      "component": "wheel-rear-right-rim",
+      "physical_role": "wheel_rim_alloy",
+      "centroid_bounds_authoring_m": [
+        [
+          0.643,
+          1.214,
+          0.118
+        ],
+        [
+          0.896,
+          1.646,
+          0.55
+        ]
+      ],
+      "law_id": 13
+    },
+    {
+      "node": "estate/wheel-rear-right/wheel-rear-right/trim",
+      "source_material": "trim",
+      "triangles": 1980,
+      "component": "wheel-rear-right-tyre",
+      "physical_role": "tyre_composite_proxy",
+      "centroid_bounds_authoring_m": [
+        [
+          0.619,
+          1.097,
+          0.001
+        ],
+        [
+          0.914,
+          1.763,
+          0.667
+        ]
+      ],
+      "law_id": 14
+    }
+  ],
+  "contact_coupons": [
+    {
+      "id": 1,
+      "name": "bonnet_load_patch",
+      "role": "bonnet_sheet_steel",
+      "min_mm": [
+        -730,
+        722,
+        2122
+      ],
+      "max_mm": [
+        -145,
+        808,
+        2192
+      ],
+      "source": "local patch bounded by source bonnet"
+    },
+    {
+      "id": 2,
+      "name": "radiator_shroud",
+      "role": "radiator_shroud_proxy",
+      "min_mm": [
+        -745,
+        690,
+        2012
+      ],
+      "max_mm": [
+        -90,
+        826,
+        2062
+      ],
+      "source": "authored_proxy"
+    },
+    {
+      "id": 3,
+      "name": "front_carrier",
+      "role": "carrier_steel_proxy",
+      "min_mm": [
+        -770,
+        653,
+        1922
+      ],
+      "max_mm": [
+        -90,
+        829,
+        1962
+      ],
+      "source": "authored_proxy"
+    },
+    {
+      "id": 4,
+      "name": "engine_block_stop",
+      "role": "engine_block_cast_proxy",
+      "min_mm": [
+        -723,
+        662,
+        1842
+      ],
+      "max_mm": [
+        -125,
+        840,
+        1902
+      ],
+      "source": "authored_proxy"
+    },
+    {
+      "id": 5,
+      "name": "outboard_suspension_hub",
+      "role": "suspension_hub_proxy",
+      "min_mm": [
+        320,
+        370,
+        1897
+      ],
+      "max_mm": [
+        725,
+        833,
+        2094
+      ],
+      "source": "authored_proxy"
+    }
+  ],
+  "geometryless_references": [
+    {
+      "name": "rear_carrier",
+      "role": "carrier_steel_proxy",
+      "enabled_in_test": false
+    }
+  ],
+  "laws": [
+    {
+      "id": 0,
+      "name": "decorative_alloy",
+      "density_kg_m3": 2700,
+      "section_thickness_mm": 1.4,
+      "assembly_stiffness_n_per_mm": 190,
+      "assembly_yield_n": 1600,
+      "hardening_n_per_mm": 75,
+      "stroke_mm": 35
+    },
+    {
+      "id": 1,
+      "name": "side_or_rear_glazing_proxy",
+      "density_kg_m3": 2475,
+      "section_thickness_mm": 4,
+      "assembly_stiffness_n_per_mm": 2100,
+      "assembly_yield_n": 4600,
+      "hardening_n_per_mm": 200,
+      "stroke_mm": 16
+    },
+    {
+      "id": 2,
+      "name": "interior_trim_proxy",
+      "density_kg_m3": 720,
+      "section_thickness_mm": 14,
+      "assembly_stiffness_n_per_mm": 40,
+      "assembly_yield_n": 520,
+      "hardening_n_per_mm": 14,
+      "stroke_mm": 150
+    },
+    {
+      "id": 3,
+      "name": "lamp_lens_polymer",
+      "density_kg_m3": 1190,
+      "section_thickness_mm": 2.7,
+      "assembly_stiffness_n_per_mm": 155,
+      "assembly_yield_n": 910,
+      "hardening_n_per_mm": 58,
+      "stroke_mm": 32
+    },
+    {
+      "id": 4,
+      "name": "painted_shell_steel_proxy",
+      "density_kg_m3": 7850,
+      "section_thickness_mm": 0.92,
+      "assembly_stiffness_n_per_mm": 147,
+      "assembly_yield_n": 2250,
+      "hardening_n_per_mm": 39,
+      "stroke_mm": 230
+    },
+    {
+      "id": 5,
+      "name": "mixed_trim_proxy",
+      "density_kg_m3": 1070,
+      "section_thickness_mm": 2.9,
+      "assembly_stiffness_n_per_mm": 78,
+      "assembly_yield_n": 820,
+      "hardening_n_per_mm": 27,
+      "stroke_mm": 78
+    },
+    {
+      "id": 6,
+      "name": "bonnet_sheet_steel",
+      "density_kg_m3": 7850,
+      "section_thickness_mm": 0.83,
+      "assembly_stiffness_n_per_mm": 125,
+      "assembly_yield_n": 2400,
+      "hardening_n_per_mm": 48,
+      "stroke_mm": 244
+    },
+    {
+      "id": 7,
+      "name": "fender_sheet_steel",
+      "density_kg_m3": 7850,
+      "section_thickness_mm": 0.78,
+      "assembly_stiffness_n_per_mm": 106,
+      "assembly_yield_n": 1970,
+      "hardening_n_per_mm": 36,
+      "stroke_mm": 206
+    },
+    {
+      "id": 8,
+      "name": "closure_sheet_steel",
+      "density_kg_m3": 7850,
+      "section_thickness_mm": 0.86,
+      "assembly_stiffness_n_per_mm": 144,
+      "assembly_yield_n": 2650,
+      "hardening_n_per_mm": 58,
+      "stroke_mm": 220
+    },
+    {
+      "id": 9,
+      "name": "bumper_cover_polymer",
+      "density_kg_m3": 1050,
+      "section_thickness_mm": 3.1,
+      "assembly_stiffness_n_per_mm": 90,
+      "assembly_yield_n": 910,
+      "hardening_n_per_mm": 32,
+      "stroke_mm": 88
+    },
+    {
+      "id": 10,
+      "name": "bumper_reinforcement_alloy_proxy",
+      "density_kg_m3": 2650,
+      "section_thickness_mm": 2.3,
+      "assembly_stiffness_n_per_mm": 360,
+      "assembly_yield_n": 3850,
+      "hardening_n_per_mm": 190,
+      "stroke_mm": 95
+    },
+    {
+      "id": 11,
+      "name": "laminated_windscreen",
+      "density_kg_m3": 2490,
+      "section_thickness_mm": 5.2,
+      "assembly_stiffness_n_per_mm": 3500,
+      "assembly_yield_n": 5700,
+      "hardening_n_per_mm": 260,
+      "stroke_mm": 16
+    },
+    {
+      "id": 12,
+      "name": "rear_glazing_proxy",
+      "density_kg_m3": 2470,
+      "section_thickness_mm": 4.5,
+      "assembly_stiffness_n_per_mm": 2250,
+      "assembly_yield_n": 5200,
+      "hardening_n_per_mm": 210,
+      "stroke_mm": 18
+    },
+    {
+      "id": 13,
+      "name": "wheel_rim_alloy",
+      "density_kg_m3": 2680,
+      "section_thickness_mm": 5.5,
+      "assembly_stiffness_n_per_mm": 3200,
+      "assembly_yield_n": 16400,
+      "hardening_n_per_mm": 890,
+      "stroke_mm": 44
+    },
+    {
+      "id": 14,
+      "name": "tyre_composite_proxy",
+      "density_kg_m3": 1040,
+      "section_thickness_mm": 11.6,
+      "assembly_stiffness_n_per_mm": 315,
+      "assembly_yield_n": 1930,
+      "hardening_n_per_mm": 41,
+      "stroke_mm": 96
+    },
+    {
+      "id": 15,
+      "name": "door_sheet_steel",
+      "density_kg_m3": 7850,
+      "section_thickness_mm": 0.93,
+      "assembly_stiffness_n_per_mm": 155,
+      "assembly_yield_n": 2900,
+      "hardening_n_per_mm": 52,
+      "stroke_mm": 165
+    },
+    {
+      "id": 16,
+      "name": "steering_trim_proxy",
+      "density_kg_m3": 1130,
+      "section_thickness_mm": 4.2,
+      "assembly_stiffness_n_per_mm": 97,
+      "assembly_yield_n": 1100,
+      "hardening_n_per_mm": 36,
+      "stroke_mm": 35
+    },
+    {
+      "id": 17,
+      "name": "carrier_steel_proxy",
+      "density_kg_m3": 7850,
+      "section_thickness_mm": 2.8,
+      "assembly_stiffness_n_per_mm": 460,
+      "assembly_yield_n": 10400,
+      "hardening_n_per_mm": 148,
+      "stroke_mm": 109
+    },
+    {
+      "id": 18,
+      "name": "radiator_shroud_proxy",
+      "density_kg_m3": 1300,
+      "section_thickness_mm": 3.2,
+      "assembly_stiffness_n_per_mm": 260,
+      "assembly_yield_n": 6300,
+      "hardening_n_per_mm": 75,
+      "stroke_mm": 128
+    },
+    {
+      "id": 19,
+      "name": "engine_block_cast_proxy",
+      "density_kg_m3": 7200,
+      "section_thickness_mm": 10.4,
+      "assembly_stiffness_n_per_mm": 6500,
+      "assembly_yield_n": 51200,
+      "hardening_n_per_mm": 3400,
+      "stroke_mm": 0
+    },
+    {
+      "id": 20,
+      "name": "suspension_hub_proxy",
+      "density_kg_m3": 7750,
+      "section_thickness_mm": 8.1,
+      "assembly_stiffness_n_per_mm": 6600,
+      "assembly_yield_n": 40500,
+      "hardening_n_per_mm": 2800,
+      "stroke_mm": 0
+    }
+  ],
+  "mesh_crc32": 380847665,
+  "texmat_crc32": 2342683255,
+  "txmc_sha256": "fa4edf4c9f364a25240516bbfe43f1fd3cb7e8a380721e63aeecd5579100fd4b",
+  "experimental_not_as_built": true
+}

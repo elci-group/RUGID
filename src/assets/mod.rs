@@ -6,3 +6,6 @@
 pub mod registry;
 
 pub use registry::{Asset, AssetError, AssetHash, AssetRegistry};
+
+pub mod assembly;
+pub mod vault;

@@ -1,0 +1,13 @@
+[
+  {"id":"P0","state":"verified","profile":"linux-headless, static box doorway subset","evidence":"Locked native test suites and independent visual sample oracle in deliver-rugid-ai-001.toml"},
+  {"id":"P1","state":"partial","evidence":"Separate Gavi TXM raster companion and host mip builder verified; GY-GVA/0 remains unchanged","blocker":"RUGID bindings, GVI variation comparison and GPU upload are not qualified"},
+  {"id":"P2","state":"partial","evidence":"Typed SHA-256 staging, concurrent dedup, atomic root activation and rollback tested; dependency cache invalidation and retention policy remain"},
+  {"id":"P3","state":"open"},
+  {"id":"P4","state":"open"},
+  {"id":"P5","state":"partial","evidence":"Two deterministic static-box meshes; general simplification and streaming remain"},
+  {"id":"P6","state":"partial","evidence":"Native bounded sphere-versus-box queries; candidate ranking and adaptive collision remain"},
+  {"id":"P7","state":"partial","evidence":"Static component, off-centre pivot and removable panel; articulated joints and inheritance remain"},
+  {"id":"P8","state":"open"},
+  {"id":"P9","state":"open"},
+  {"id":"P10","state":"open"}
+]

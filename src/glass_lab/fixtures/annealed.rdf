@@ -1,0 +1,5 @@
+# GLASS-001 reduced test patch. Engineering values are provisional.
+glass_assembly:::schema[1]::units[SI]::id[fixture.annealed]::frame[fixed_edge_fixture]::normal[outward_pos_z]::width_m[0.66]::height_m[0.66]::cols[12]::rows[12]::wetness[0.55]::seed[7017]
+	outside:::medium[air.v1]
+	ply:::id[outer]::material[glass.soda_lime.annealed.v1]::thickness_m[0.006]
+	inside:::medium[air.v1]

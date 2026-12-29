@@ -1,0 +1,9 @@
+[package]
+name = "rugid-tough-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "RUGID Tough baseline mesh admission and ABI, without graphics dependencies"
+
+[lib]
+path = "src/lib.rs"

@@ -1,0 +1,20 @@
+[[file]]
+path = "docs/RUGID-AI-001-P0.md"
+required = true
+forbid_symlinks = true
+
+[[file]]
+path = "docs/rugid-ai-001-gates.json"
+required = true
+forbid_symlinks = true
+
+[[file]]
+path = "demos/assets/doorway.rugid-boxes"
+required = true
+forbid_symlinks = true
+
+[[command]]
+name = "Native static asset, Vault, geometry, collision and raster acceptance"
+cmd = ["sh", "tools/rugid-ai-001-qualify.sh"]
+expect_exit = 0
+timeout_secs = 600

@@ -1,0 +1,16 @@
+
+running 8 tests
+test tests::active_branches_conserve_force_and_work ... ok
+test tests::bad_geometry_and_no_output_capacity_fail_cleanly ... ok
+test tests::all_sequential_components_touch_and_stop ... ok
+test no_double_impulse_balanced_stop_kinetic_handoff ... ok
+test tests::lateral_miss_no_force_to_nonintersecting_part ... ok
+test tests::low_work_never_activates_receiver ... ok
+test tests::metal_stop_reduces_fold_with_same_work ... ok
+test tests::reversed_and_permuted_are_exact ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+{"travel_mm":130,"unobstructed_mm":218.11096132285266,"reaction_n":26651.092307692306,"spent_j":1118.8282801183432,"unresolved_j":331.1717198816568,"stop_id":4,"patches":[{"id":1,"parent":0,"displacement_mm":130,"residual_mm":68.25280000000001,"reaction_n":26651.092307692306,"transmitted_n":18932.692307692305,"support_n":7718.4,"work_j":583.59936,"touch_mm":0},{"id":2,"parent":1,"displacement_mm":70,"residual_mm":32.56656804733728,"reaction_n":18932.69230769231,"transmitted_n":9200,"support_n":9732.692307692309,"work_j":443.2289201183432,"touch_mm":60},{"id":3,"parent":2,"displacement_mm":20,"residual_mm":0,"reaction_n":9200,"transmitted_n":0,"support_n":9200,"work_j":92,"touch_mm":110},{"id":4,"parent":3,"displacement_mm":0,"residual_mm":0,"reaction_n":0,"transmitted_n":0,"support_n":0,"work_j":0,"touch_mm":130}]}
+{"travel_mm":130,"unobstructed_mm":218.11096132285266,"reaction_n":26651.092307692306,"spent_j":1118.8282801183432,"unresolved_j":331.1717198816568,"stop_id":4,"patches":[{"id":1,"parent":0,"displacement_mm":130,"residual_mm":68.25280000000001,"reaction_n":26651.092307692306,"transmitted_n":18932.692307692305,"support_n":7718.4,"work_j":583.59936,"touch_mm":0},{"id":2,"parent":1,"displacement_mm":70,"residual_mm":32.56656804733728,"reaction_n":18932.69230769231,"transmitted_n":9200,"support_n":9732.692307692309,"work_j":443.2289201183432,"touch_mm":60},{"id":3,"parent":2,"displacement_mm":20,"residual_mm":0,"reaction_n":9200,"transmitted_n":0,"support_n":9200,"work_j":92,"touch_mm":110},{"id":4,"parent":3,"displacement_mm":0,"residual_mm":0,"reaction_n":0,"transmitted_n":0,"support_n":0,"work_j":0,"touch_mm":130}]}
+native Rust/C++ contact bridge: stop=3 displacement=150.000 transfer_N=11232.692 residual_energy_J=49.550 balanced_stop_impulse_Ns=133.476

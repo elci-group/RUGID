@@ -1,0 +1,24 @@
+{
+ "schema":"rugid.texmat.vehicle-fragility/1",
+ "status":"illustrative_not_calibrated",
+ "units":{
+  "opening_limit":"N/mm of seam",
+  "shear_limit":"N/mm of seam",
+  "opening_stiffness":"N/mm², i.e. line-load per mm displacement",
+  "sliding_stiffness":"N/mm², i.e. line-load per mm displacement",
+  "opening_fracture_energy":"N/mm = mJ/mm² of newly fractured seam area",
+  "sliding_fracture_energy":"N/mm = mJ/mm² of newly fractured seam area",
+  "capture":"mm"
+ },
+ "bonds":[
+  {"name":"structural_flange","opening_limit":44,"shear_limit":76,"opening_stiffness":8,"sliding_stiffness":9,"opening_fracture_energy":0.46,"sliding_fracture_energy":1.2,"capture":45},
+  {"name":"polymer_trim_seam","opening_limit":15,"shear_limit":24,"opening_stiffness":4,"sliding_stiffness":5,"opening_fracture_energy":0.25,"sliding_fracture_energy":0.7,"capture":22},
+  {"name":"laminated_glass_adhesive","opening_limit":21,"shear_limit":31,"opening_stiffness":6,"sliding_stiffness":6,"opening_fracture_energy":0.36,"sliding_fracture_energy":0.75,"capture":26},
+  {"name":"panel_flange","opening_limit":28,"shear_limit":47,"opening_stiffness":6,"sliding_stiffness":7,"opening_fracture_energy":0.4,"sliding_fracture_energy":1,"capture":35}
+ ],
+ "surfaces":[
+  {"name":"laminated_windscreen","texmat_slots":["glass"],"part":8,"bond":2,"crack_line_load_n_per_mm":11,"band_fracture_energy_n_per_mm":0.45,"initial_band_area_mm2":4000,"response":"crack_retained"},
+  {"name":"polymer_bumper","texmat_slots":["trim"],"part":2,"bond":1,"crack_line_load_n_per_mm":20,"band_fracture_energy_n_per_mm":0.8,"initial_band_area_mm2":4000,"response":"split_mark"},
+  {"name":"ductile_paint_over_metal","texmat_slots":["paintB","paintD"],"response":"plastic_deformation_not_brittle"}
+ ]
+}

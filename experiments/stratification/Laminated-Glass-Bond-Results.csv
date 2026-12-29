@@ -1,0 +1,4 @@
+bond,bond_energy_N_mm,same_crack_edges,total_pane_cells,frame_supported_cells,cut_out_cells,cut_out_retained,cut_out_released,released_regions,interface_work_J
+Weak,0.085,384,988,848,140,0,140,129,4.75999999999999
+Medium,0.22,384,988,848,140,46,94,94,8.272000000000002
+Strong,0.48,384,988,848,140,140,0,0,0

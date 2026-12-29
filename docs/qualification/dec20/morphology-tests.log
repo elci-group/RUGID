@@ -1,0 +1,13 @@
+
+running 9 tests
+test tests::bad_parent_and_bad_coordinates_do_not_mutate ... ok
+test tests::budget_and_visit_caps ... ok
+test tests::deterministic_parent_and_event ... ok
+test tests::fracture_is_irreversible_and_unique ... ok
+test tests::location_changes_crack_path ... ok
+test tests::optics_can_keep_subpixel_fragment_visible ... ok
+test tests::laminate_holds_a_cracked_interior_region ... ok
+test compiled_sidecar_binds_optical_page_and_rejects_invalid_profile ... ok
+test tests::object_diff_and_candidates_are_hard_bounded ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s

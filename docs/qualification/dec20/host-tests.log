@@ -1,0 +1,14 @@
+world contact state hit=-1535.83 1963.04 actor=-1532.50 1962.57 control=-1535.81 1963.03 game_contacts=1 last=2186.975 tick=123
+live_zonal_crumple zones=1 depth_m=0.26317 updates=1
+ram_patch slots=1 payload_bytes=16 pristine_payload=0 actor_inline_bytes=40
+vehicle_mount_probe revision=1 broken=24575 detached=254 cracked=260 joint_peak_N_per_mm=1477.905 spent_J=47.018
+ram_mount_patch seams=15 payload_bytes=120
+live_vehicle_contact=pass model_cooked=1000 tick=123 impulse_Ns=2186.97 speed_before_control=12.280 speed_contact=1.007 npc_speed=1.498 token_preserved=847
+maximum_tick_step=1.1061 continuous_motion_ticks=13
+traffic_persistence=pass seam_continuation=1 stable_token=1 parked_visible=1 far_retired=1 fallback_latch=1 slots=128 max_swap=32
+EMERGENCY case=0 brake=1 evasion=0 speed=0.855 min_after=0.000 first=9.245 lateral=0.000 max_step=0.1887 travel=17.813 applied_s=1.350 profile_s=1.341
+EMERGENCY case=1 brake=1 evasion=1 speed=8.521 min_after=8.296 first=9.245 lateral=0.385 max_step=0.1887 travel=21.920 applied_s=1.350 profile_s=1.341
+EMERGENCY case=2 brake=1 evasion=0 speed=2.280 min_after=2.280 first=9.207 lateral=0.000 max_step=0.1565 travel=17.485 applied_s=1.350 profile_s=1.341
+EMERGENCY case=3 brake=1 evasion=0 speed=0.855 min_after=0.000 first=9.245 lateral=0.000 max_step=0.1887 travel=17.813 applied_s=1.350 profile_s=1.341
+EMERGENCY case=4 brake=0 evasion=0 speed=11.469 min_after=100.000 first=9.245 lateral=0.000 max_step=0.1912 travel=24.028 applied_s=-0.017 profile_s=1.341
+MARE_PAVING alignment_nodes=275 shared_miter_uv_tests=20 pasted_texture_bytes=0

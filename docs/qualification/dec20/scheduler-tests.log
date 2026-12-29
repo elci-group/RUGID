@@ -1,0 +1,10 @@
+test_dormant_input_memory_proportional_to_caps (test_observer_scheduler.SchedulerTests.test_dormant_input_memory_proportional_to_caps) ... ok
+test_gameplay_first_and_independent_subpixel_glint (test_observer_scheduler.SchedulerTests.test_gameplay_first_and_independent_subpixel_glint) ... ok
+test_physics_overflow_fails_closed (test_observer_scheduler.SchedulerTests.test_physics_overflow_fails_closed) ... ok
+test_tie_order_and_bounded_disjoint_spill (test_observer_scheduler.SchedulerTests.test_tie_order_and_bounded_disjoint_spill) ... ok
+test_zero_budget_holds_aggregate (test_observer_scheduler.SchedulerTests.test_zero_budget_holds_aggregate) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.694s
+
+OK

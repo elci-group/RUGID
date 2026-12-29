@@ -1,0 +1,16 @@
+[[file]]
+path = "docs/RUGID-MOVING-CONTACTS.md"
+required = true
+forbid_symlinks = true
+
+[[command]]
+name = "RUGID headless library and moving-body contact regressions"
+cmd = ["cargo", "test", "--locked", "--no-default-features", "--lib"]
+expect_exit = 0
+timeout_secs = 600
+
+[[command]]
+name = "Two-minute moving-body replay and collision workload"
+cmd = ["sh", "tools/rugid-moving-bench.sh"]
+expect_exit = 0
+timeout_secs = 120

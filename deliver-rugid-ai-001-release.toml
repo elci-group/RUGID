@@ -1,0 +1,7 @@
+extends = "deliver-rugid-ai-001.toml"
+
+[[command]]
+name = "All RUGID-AI-001 release gates have qualified evidence"
+cmd = ["python3", "tools/rugid-ai-001-release.py"]
+expect_exit = 0
+timeout_secs = 10

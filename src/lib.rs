@@ -8,6 +8,8 @@ pub mod diffuser;
 pub mod filters;
 pub mod geometry;
 pub mod geometry3d;
+#[path = "glass_lab/src/glass_rdf.rs"]
+pub mod spindle_glass_rdf;
 pub mod imbm;
 pub mod input;
 pub mod ironbeam;

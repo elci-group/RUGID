@@ -1,0 +1,14 @@
+{
+  "mesh_source_sha256": "af9e5ec3ddd7c24c1fe5fc68c6acff0b9f1f9549684f7a2548bd06bd630570ee",
+  "texmat_sha256": "306975e8c02fd65a382fe1c6c1b2131b822a0e6972d13c41ffe46465c104d19d",
+  "paint_material_id": 6,
+  "shell_input_faces": 4204,
+  "paint_faces_after_local_subdivision": 24304,
+  "total_drawn_triangles": 49988,
+  "changed_painted_face_count": 7943,
+  "changed_nonpaint_faces": 0,
+  "max_shell_rise_m": 0.26766602040098997,
+  "max_shell_compression_m": 0.4198602183574198,
+  "replay_depth_m": 0.4198602183574198,
+  "note": "Independent Python reference of renderer fold at final replay depth; normal regeneration is in native renderer."
+}

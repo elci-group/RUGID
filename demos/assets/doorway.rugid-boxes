@@ -1,0 +1,5 @@
+RUGID-BOXES-1 mm y-up
+left-jamb 1 fixed -650 0 -90 -500 2000 90 -575 0 0
+right-jamb 1 fixed 500 0 -90 650 2000 90 575 0 0
+lintel 1 fixed -500 1900 -90 500 2000 90 0 1950 0
+panel 2 removable -490 20 -25 490 1890 25 -470 35 0

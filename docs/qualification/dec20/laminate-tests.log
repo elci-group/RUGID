@@ -1,0 +1,16 @@
+
+running 12 tests
+test texmat_shatter::tests::budget_and_visit_caps ... ok
+test texmat_shatter::tests::bad_parent_and_bad_coordinates_do_not_mutate ... ok
+test texmat_shatter::tests::location_changes_crack_path ... ok
+test texmat_shatter::tests::laminate_holds_a_cracked_interior_region ... ok
+test texmat_shatter::tests::fracture_is_irreversible_and_unique ... ok
+test texmat_shatter::tests::optics_can_keep_subpixel_fragment_visible ... ok
+test texmat_shatter::tests::deterministic_parent_and_event ... ok
+test texmat_shatter::compiled_sidecar_binds_optical_page_and_rejects_invalid_profile ... ok
+test tests::controlled_pair ... ok
+test tests::zero_work_and_uncracked_no_release ... ok
+test tests::every_cell_uses_original_page_and_accounting_closes ... ok
+test texmat_shatter::tests::object_diff_and_candidates_are_hard_bounded ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

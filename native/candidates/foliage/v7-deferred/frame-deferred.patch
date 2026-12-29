@@ -1,0 +1,56 @@
+--- /tmp/foliage-v6/3/render-leaf.hpp	2026-12-26 09:58:48.000000000 +0000
++++ render-leaf.hpp	2026-12-27 00:54:06.836533426 +0000
+@@ -164,7 +164,7 @@
+  V cabinWeaveColour(float u,float v,float footprint)const{
+   int l=min(8,max(0,int(floorf(log2f(max(1.f,footprint*4.f))+.5f))));int n=256>>l;float x=(u-floorf(u))*n-.5f,y=(-v-floorf(-v))*n-.5f;int ix=int(floorf(x)),iy=int(floorf(y));float a=x-ix,b=y-iy;
+   const auto&vtx=cableWeave[l];return lerp(lerp(vtx[(iy&(n-1))*n+(ix&(n-1))],vtx[(iy&(n-1))*n+((ix+1)&(n-1))],a),lerp(vtx[((iy+1)&(n-1))*n+(ix&(n-1))],vtx[((iy+1)&(n-1))*n+((ix+1)&(n-1))],a),b);}
+- bool foliageOptics=false;OpticalField opticalField;std::array<uint64_t,256> shadowQueries{},shadowAttenuated{};
++ bool foliageOptics=false;bool foliageDeferredEmpty=false;uint64_t deferCandidates=0,deferEmpty=0,deferOffscreen=0,deferRows=0;OpticalField opticalField;std::array<uint64_t,256> shadowQueries{},shadowAttenuated{};
+  float foliageT(V world,int band){if(!foliageOptics||!useLuminar)return 1;float v=opticalField.query(world);shadowQueries[band]++;shadowAttenuated[band]+=v<.98f;return v;}
+  const texmat::Bank& texmatBank=texmat::Bank::shared();
+  std::array<uint64_t,1440> texmatShaded{};
+@@ -489,7 +489,36 @@
+    int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
++ // Exact scanline sample-coverage test, only on already y-sorted bin-accepted triangles.
++ // Probe up to four rows, preserving all raster ordering. No depth assumption.
++ bool foliageEmptyFootprint(const Point&a,const Point&b,const Point&c){
++   int y0=max(0,(int)ceilf(a.p.y-.5f)),y1=min(height,(int)ceilf(c.p.y-.5f));
++   if(y0>=y1)return true;if(y1-y0>4)return false;
++   for(int y=y0;y<y1;y++){
++     ++deferRows;float fy=y+.5f;Point l=a.interpolate(c,(fy-a.p.y)/(c.p.y-a.p.y));
++     Point r=fy<b.p.y?a.interpolate(b,(fy-a.p.y)/(b.p.y-a.p.y)):b.interpolate(c,(fy-b.p.y)/(c.p.y-b.p.y));
++     if(l.p.x>r.p.x)std::swap(l,r);
++     int begin=max(0,int(ceilf(l.p.x-.5f))),end=min(width,int(ceilf(r.p.x-.5f)));
++     if(begin<end)return false;
++   }return true;
++ }
+  void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0){
++   if(foliageDeferredEmpty&&a.p.z>=.148f&&b.p.z>=.148f&&c.p.z>=.148f){
++     ++deferCandidates;
++     Point p=project(a),q=project(b),r=project(c);
++     if(p.p.y>q.p.y)std::swap(p,q);if(p.p.y>r.p.y)std::swap(p,r);if(q.p.y>r.p.y)std::swap(q,r);
++     // Same bin bounds and y sort as baseline. All clipped-near paths fall back.
++     if(r.p.y<0||p.p.y>=height||r.p.y-p.p.y<.04f||max(p.p.x,max(q.p.x,r.p.x))<0||min(p.p.x,min(q.p.x,r.p.x))>width){++deferOffscreen;return;}
++     if(foliageEmptyFootprint(p,q,r)){
++       ++deferEmpty;TexMatTerms sentinel{};sentinel.direct=-1.f;
++       // Retain identical projected vertices, bin lists, native submissions and flush boundaries.
++       bin(p,q,r,tex,lod,sentinel,{});return;
++     }
++     // Nonempty preserves exact original terms, normal, bin order and floating arithmetic.
++     const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||(tex>=LEAF_FIRST&&tex<=LEAF_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
++     V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
++     bin(p,q,r,tex,lod,material,normal);return;
++   }
+    const auto material=(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||(tex>=LEAF_FIRST&&tex<=LEAF_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{};
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+@@ -527,6 +556,7 @@
+  }
+  // Perspective-correct texture and light interpolation over subspans.
+  void scan(const Tri&t,int lo,int hi){
++   if(foliageDeferredEmpty&&t.material.direct<0.f)return;
+    const Point &a=t.a,&b=t.b,&c=t.c;
+    float clayUy=0.f,clayVy=0.f,clayZy=0.f;
+    if((t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||(t.tex>=LEAF_FIRST&&t.tex<=LEAF_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);

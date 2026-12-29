@@ -1,0 +1,12 @@
+[package]
+name = "haute-tap"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Bounded visual material residency and geometry positioning companion"
+
+[dependencies]
+goya-gva = { path = "vendor/goya-gva" }
+goya-gvi = { path = "vendor/goya-gvi" }
+goya-graphics-ir = { path = "vendor/goya-graphics-ir" }

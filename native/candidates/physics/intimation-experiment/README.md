@@ -1,0 +1,9 @@
+# RUGID intimation experiment • A moving handhold
+
+Run python test.py in this directory to regenerate results.csv. Standard library only. The included CSV is one run. Timing is a single Python wall-clock average across all 10,000 reaches per controller, repeated in each subgroup row, unsuitable for engine comparisons.
+
+This is a one-dimensional thought experiment with executable mechanics, not RUGID or an animation engine. A jumper aims sideways at a moving handhold. All controllers share a 60 Hz acceleration-limited point hand (12 m/s²), at rest at zero. Accelerations follow a minimum squared acceleration plan recomputed each step then clipped, so optimality is not guaranteed. No anticipation. Primary success requires a final error at most 20 mm and hand speed at most 0.15 m/s. The handhold is then stationary. No grasp or load bearing is simulated.
+
+Equal groups of 2,500 synthetic reaches. Target starts within 20 cm either side and moves up to 14.5 cm over five frames, reversing the chosen direction if needed to stay within 30 cm of centre. See cases() for the seeded timing distribution. Results depend on that mix. The fixed controller knows the exact initial coordinate. Anchor controllers switch to the nearest of 7, 21 or 61 evenly spaced goals every tick, a proxy for retargeting, not actual clips. Continuous uses the latest exact coordinate. Retry allows a further nine ticks after a miss at tick 36. This assumes the handhold remains reachable. The 10 and 30 mm columns rescore final positions without changing the retry rule. Effort is integrated squared acceleration in m²/s³, not calories.
+
+A contact gate can prevent starting a pull-up after a miss by construction. This test measures reach success, not how well an engine detects real contact. Each controller could use the same gate. No body, gravity, joint limits, grip, art quality, player preference or production cost is evaluated.

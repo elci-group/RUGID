@@ -1,0 +1,116 @@
+--- Prior/native-grove.cpp
++++ Candidate/native-grove.cpp
+@@ -9,6 +9,9 @@
+ #include <numeric>
+ #include <chrono>
+ #include <cassert>
++#include "incremental-field.hpp"
++#include <thread>
++#include <atomic>
+ void Frame::lensBand(int lo,int hi){for(int y=lo;y<hi;y++)for(int x=0;x<width;x++)image[y*width+x]=lensPixel(image[y*width+x],x,y);}
+ #ifndef NATIVE_BATCH_LIMIT
+ #define NATIVE_BATCH_LIMIT 8192
+@@ -25,6 +28,17 @@
+  std::vector<Group> groups;const State* carrier=nullptr;bool groupCull=false;
+  uint64_t generation=0,fieldGeneration=0,fieldHash=0,fieldBuilds=0;uint32_t fieldTick=UINT32_MAX;
+  double groupMs=0,fieldMs=0;
++ bool incrementalMode=false,parallelGeometry=false,parallelQuant=false;
++ IncrementalField inc;
++ struct LeafInvariant {V p;float cy,sy,phase,pitch,area;};
++ struct WoodInvariant {V a,b;float radius;bool first;};
++ struct LeafEval {V p;float area;};
++ std::vector<LeafEval> evalBuffer;std::vector<IncrementalField::QuantEval> quantBuffer;
++ std::vector<LeafInvariant> leafInvariant;
++ std::vector<WoodInvariant> woodInvariant;
++ uint64_t woodVersion=0,cacheWoodVersion=UINT64_MAX,cacheGeneration=0,fieldResets=0;
++ double invariantMs=0,quantMs=0,prefixMs=0,hashMs=0;
++ uint64_t cacheBytes()const{return inc.bytes(f.opticalField)+leafInvariant.capacity()*sizeof(LeafInvariant)+woodInvariant.capacity()*sizeof(WoodInvariant)+evalBuffer.capacity()*sizeof(LeafEval)+quantBuffer.capacity()*sizeof(IncrementalField::QuantEval);}
+  static void extend(V& lo,V& hi,V p,float r){lo={std::min(lo.x,p.x-r),std::min(lo.y,p.y-r),std::min(lo.z,p.z-r)};hi={std::max(hi.x,p.x+r),std::max(hi.y,p.y+r),std::max(hi.z,p.z+r)};}
+  void buildGroups(const State&s){
+   auto begin=std::chrono::steady_clock::now();groups.clear();carrier=&s;generation++;
+@@ -53,9 +67,58 @@
+   for(unsigned j=0;j<n;j++){float r=std::abs(float(int(j)-int(n/2))/float(n/2));float jitter=.94f+.12f*float(T::mix(id^uint64_t(j+1)*9382317ull)&65535)/65535.f;float l=(1-.47f*r)*jitter;area+=outline*l*l*(.56f-.12f*r);}
+   return area;
+  }
++ void ensureIncremental(){
++  auto begin=std::chrono::steady_clock::now();const State&s=*carrier;auto& sh=f.opticalField;
++  invariantMs=0;quantMs=0;prefixMs=0;hashMs=0;
++  if(cacheGeneration!=generation){
++   V lo{1e30f,1e30f,1e30f},hi{-1e30f,-1e30f,-1e30f};for(auto&g:groups){extend(lo,hi,g.lo,0);extend(lo,hi,g.hi,0);}
++   for(auto&st:stemCache){auto&b=st.b;V anchor=vv(s.trees[st.ti].anchor);for(auto p:{b.start_um,b.p1_um,b.p2_um,b.end_um}){V v=anchor+vu(p);float y=std::abs(v.y);extend(lo,hi,v,3.f*b.radius_um0*1e-6f+.03f+(.002f*y+.0005f*y*y)*1.1f);}}
++   sh.init(sun,lo,hi);
++   leafInvariant.resize(s.n());
++   for(size_t i=0;i<s.n();i++){
++    float yaw=2*pi*s.yaw[i]/65536.f,phase=2*pi*s.phase[i]/65536.f,pitch=(float(s.pitch[i])/65535.f-.5f)*pi,sz=s.size[i]*.001f;
++    leafInvariant[i]={vv(s.pos(i)),cosf(yaw),sinf(yaw),phase,pitch,sz*sz*silhouetteArea(s.trees[s.tree[i]].species,s.id[i])};
++   }
++   if(cacheWoodVersion!=woodVersion){
++    woodInvariant.clear();
++    for(auto&st:stemCache){auto&b=st.b;V anchor=vv(s.trees[st.ti].anchor),a=anchor+vu(b.start_um);unsigned N=std::max(2u,unsigned(std::ceil((vu(b.end_um)-vu(b.start_um)).length()/.28f)));
++     for(unsigned j=1;j<=N;j++){V c=anchor+vu(C::point_um(b,j*65535/N));float r=C::radius_um(b,uint16_t((j-.5f)*65535/N))*1e-6f;woodInvariant.push_back({a,c,r,j==1});a=c;}
++    }cacheWoodVersion=woodVersion;
++   }
++   inc.reset(sh,s.n(),woodInvariant.size());fieldResets++;cacheGeneration=generation;
++   invariantMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
++  }
++  inc.begin(sh);auto qstart=std::chrono::steady_clock::now();V a{};
++  auto evaluate=[&](size_t i)->LeafEval{
++   const auto&v=leafInvariant[i];V p=sway(v.p,tick);float pitch=v.pitch,flutter=.014f*sinf(tick*.21f+v.phase);p.y+=flutter;p.x+=flutter*.45f;pitch+=.14f*sinf(tick*.14f+v.phase);
++   V a={v.cy*cosf(pitch),sinf(pitch),v.sy*cosf(pitch)},e=cross(a,Y).normal();if(e.dot(e)<.1f)e={1,0,0};V n=cross(e,a).normal();float area=v.area*std::abs(n.dot((sun-p).normal()));return {p,area};
++  };
++  std::atomic<size_t> ready{0};std::atomic<bool> failed{false};std::exception_ptr workerError;std::thread producer;struct Join{std::thread&t;~Join(){if(t.joinable())t.join();}}join{producer};
++  if(parallelGeometry){
++   if(parallelQuant)quantBuffer.resize(s.n());else evalBuffer.resize(s.n());
++   producer=std::thread([&](){try{constexpr size_t block=4096;for(size_t begin=0;begin<s.n();begin+=block){size_t end=std::min(begin+block,s.n());for(size_t i=begin;i<end;i++)if(s.flags[i]&1){auto v=evaluate(i);if(parallelQuant)quantBuffer[i]=inc.quantPure(sh,v.p,v.area,.83f);else evalBuffer[i]=v;}ready.store(end,std::memory_order_release);}}catch(...){workerError=std::current_exception();failed.store(true,std::memory_order_release);}});
++  }
++
++  for(size_t i=0;i<woodInvariant.size();i++){
++   const auto&w=woodInvariant[i];if(w.first)a=sway(w.a,tick);V c=sway(w.b,tick),axis=(c-a).normal(),p=(a+c)*.5f,ray=(sun-p).normal();float L=(c-a).length(),A=2*w.radius*L*sqrtf(std::max(0.f,1-sq(axis.dot(ray))));auto q=inc.quant(sh,p,A,5.f,false);inc.update(sh,inc.wood[i],q);a=c;
++  }
++  for(size_t i=0;i<s.n();i++){
++   if(parallelGeometry&&(i%4096)==0){size_t end=std::min(i+4096,s.n());while(ready.load(std::memory_order_acquire)<end){if(failed.load(std::memory_order_acquire))std::rethrow_exception(workerError);std::this_thread::yield();}}
++   if(!(s.flags[i]&1)){inc.update(sh,inc.leaf[i],{});continue;}
++   IncrementalField::Q q;if(parallelQuant)q=inc.account(sh,quantBuffer[i],true);else{auto v=parallelGeometry?evalBuffer[i]:evaluate(i);q=inc.quant(sh,v.p,v.area,.83f,true);}inc.update(sh,inc.leaf[i],q);
++  }
++  if(producer.joinable())producer.join();if(failed.load(std::memory_order_acquire))std::rethrow_exception(workerError);
++  quantMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-qstart).count();
++  auto pstart=std::chrono::steady_clock::now();inc.finish(sh);prefixMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-pstart).count();
++  uint64_t active=0;for(auto&g:groups)active+=g.active;
++  assert(sh.nLeaf==active&&sh.nWood==woodInvariant.size()&&sh.overflows==0&&sh.bytes()<=OpticalField::maxBytes&&cacheBytes()<128ull*1024*1024);
++  auto hstart=std::chrono::steady_clock::now();fieldHash=sh.hash();hashMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-hstart).count();
++  fieldGeneration=generation;fieldTick=tick;fieldBuilds++;fieldMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-begin).count();
++ }
+  void ensureField(){
+   fieldMs=0;if(!f.foliageOptics||!f.useLuminar)return;
+   assert(carrier);if(fieldGeneration==generation&&fieldTick==tick)return;
++  if(incrementalMode){ensureIncremental();return;}
+   auto begin=std::chrono::steady_clock::now();const State&s=*carrier;V lo{1e30f,1e30f,1e30f},hi{-1e30f,-1e30f,-1e30f};uint64_t active=0;
+   for(auto& g:groups){extend(lo,hi,g.lo,0);extend(lo,hi,g.hi,0);active+=g.active;}
+   for(auto&st:stemCache){auto&b=st.b;V anchor=vv(s.trees[st.ti].anchor);for(auto p:{b.start_um,b.p1_um,b.p2_um,b.end_um}){V v=anchor+vu(p);float y=std::abs(v.y);extend(lo,hi,v,3.f*b.radius_um0*1e-6f+.03f+(.002f*y+.0005f*y*y)*1.1f);}}
+@@ -123,7 +186,7 @@
+      prev=next;
+    }
+  }
+- void buildWood(const Grove&g){stemCache.clear();stemCache.reserve(g.leaf.branch.size());
++ void buildWood(const Grove&g){woodVersion++;stemCache.clear();stemCache.reserve(g.leaf.branch.size());
+  for(size_t ti=0;ti<g.canonical.size();ti++){const auto&t=g.canonical[ti];auto bs=C::branches(t);std::array<float,T::MAX_BRANCH+1> arcs{};
+    auto arc=[](const C::CubicBranch&b,uint16_t stop){V a=vu(b.start_um);float d=0;for(unsigned j=1;j<=12;j++){V q=vu(C::point_um(b,uint32_t(stop)*j/12));d+=(q-a).length();a=q;}return d;};
+    std::array<int,T::MAX_BRANCH+1> by{};by.fill(-1);
+@@ -176,7 +239,7 @@
+  }
+  uint64_t hash()const{uint64_t h=1469598103934665603ull;for(auto p:f.image)h=leaves::F(h,p);return h;}
+  void save(const std::string&name){std::ofstream o(name,std::ios::binary);o<<"P6\n"<<f.width<<" "<<f.height<<"\n255\n";for(auto q:f.image){char c[]={char(q),char(q>>8),char(q>>16)};o.write(c,3);}}
+- void report(const char* view,bool on,double ms){std::cout<<view<<" luminar="<<on<<" resident="<<k.resident<<" active="<<k.active<<" inside="<<k.inside<<" culled="<<k.culled<<" low="<<k.low<<" mid="<<k.mid<<" high="<<k.high<<" lowDepthWrites="<<k.pointWrites<<" woodPaths="<<k.woodyPaths<<" woodCulled="<<k.woodCull<<" woodRibbon="<<k.woodRibbon<<" woodTri="<<k.woodTri<<" leafTri="<<k.leafTri<<" compoundLeaves="<<k.compoundLeaves<<" compoundLeaflets="<<k.compoundLeaflets<<" compoundLamina="<<k.compoundLamina<<" compoundStem="<<k.compoundStem<<" compoundAttachM="<<k.compoundAttach<<" nativeSubmitted="<<k.submitted<<" batches="<<k.flushes<<" peakScratch="<<k.scratch<<" depthPixels="<<k.pixels<<" texmatSamples="<<k.tex<<" leafColourSamples="<<k.leafColour<<" transmittedSamples="<<k.leafTransmission<<" frameHash="<<hash()<<" evaluated="<<k.evaluated<<" coarseRejected="<<k.coarseRejected<<" groupsTested="<<k.groupsTested<<" groupsRejected="<<k.groupsRejected<<" groupBytes="<<groups.capacity()*sizeof(Group)<<" groupMs="<<groupMs<<" shadowQueries="<<std::accumulate(f.shadowQueries.begin(),f.shadowQueries.end(),uint64_t(0))<<" shadowAttenuated="<<std::accumulate(f.shadowAttenuated.begin(),f.shadowAttenuated.end(),uint64_t(0))<<" fieldHash="<<fieldHash<<" fieldBuilds="<<fieldBuilds<<" fieldMs="<<fieldMs<<" fieldBytes="<<f.opticalField.bytes()<<" fieldW="<<f.opticalField.W<<" fieldH="<<f.opticalField.H<<" fieldD="<<f.opticalField.D<<" fieldQ="<<f.opticalField.q<<" fieldDZ="<<f.opticalField.dz<<" fieldTiles="<<f.opticalField.occupied<<" fieldTotalTiles="<<uint64_t(f.opticalField.TW)*f.opticalField.TH<<" opticalLeaves="<<f.opticalField.nLeaf<<" opticalWood="<<f.opticalField.nWood<<" opticalOverflow="<<f.opticalField.overflows<<" opticalSaturation="<<f.opticalField.saturations<<" depositedQ="<<f.opticalField.depositQ<<" storedQ="<<f.opticalField.storedQ<<" ms="<<ms<<std::endl;}
++ void report(const char* view,bool on,double ms){std::cout<<view<<" luminar="<<on<<" resident="<<k.resident<<" active="<<k.active<<" inside="<<k.inside<<" culled="<<k.culled<<" low="<<k.low<<" mid="<<k.mid<<" high="<<k.high<<" lowDepthWrites="<<k.pointWrites<<" woodPaths="<<k.woodyPaths<<" woodCulled="<<k.woodCull<<" woodRibbon="<<k.woodRibbon<<" woodTri="<<k.woodTri<<" leafTri="<<k.leafTri<<" compoundLeaves="<<k.compoundLeaves<<" compoundLeaflets="<<k.compoundLeaflets<<" compoundLamina="<<k.compoundLamina<<" compoundStem="<<k.compoundStem<<" compoundAttachM="<<k.compoundAttach<<" nativeSubmitted="<<k.submitted<<" batches="<<k.flushes<<" peakScratch="<<k.scratch<<" depthPixels="<<k.pixels<<" texmatSamples="<<k.tex<<" leafColourSamples="<<k.leafColour<<" transmittedSamples="<<k.leafTransmission<<" frameHash="<<hash()<<" evaluated="<<k.evaluated<<" coarseRejected="<<k.coarseRejected<<" groupsTested="<<k.groupsTested<<" groupsRejected="<<k.groupsRejected<<" groupBytes="<<groups.capacity()*sizeof(Group)<<" groupMs="<<groupMs<<" shadowQueries="<<std::accumulate(f.shadowQueries.begin(),f.shadowQueries.end(),uint64_t(0))<<" shadowAttenuated="<<std::accumulate(f.shadowAttenuated.begin(),f.shadowAttenuated.end(),uint64_t(0))<<" fieldHash="<<fieldHash<<" fieldBuilds="<<fieldBuilds<<" fieldMs="<<fieldMs<<" fieldBytes="<<f.opticalField.bytes()<<" fieldW="<<f.opticalField.W<<" fieldH="<<f.opticalField.H<<" fieldD="<<f.opticalField.D<<" fieldQ="<<f.opticalField.q<<" fieldDZ="<<f.opticalField.dz<<" fieldTiles="<<f.opticalField.occupied<<" fieldTotalTiles="<<uint64_t(f.opticalField.TW)*f.opticalField.TH<<" opticalLeaves="<<f.opticalField.nLeaf<<" opticalWood="<<f.opticalField.nWood<<" opticalOverflow="<<f.opticalField.overflows<<" opticalSaturation="<<f.opticalField.saturations<<" depositedQ="<<f.opticalField.depositQ<<" storedQ="<<f.opticalField.storedQ<<" parallelQuant="<<parallelQuant<<" parallelGeometry="<<parallelGeometry<<" incremental="<<incrementalMode<<" cacheBytes="<<(incrementalMode?cacheBytes():0)<<" fieldResets="<<fieldResets<<" changedSplats="<<inc.changed<<" unchangedSplats="<<inc.unchanged<<" rawUpdates="<<inc.updates<<" touchedColumns="<<inc.touchedColumns<<" tileAllocated="<<inc.allocated<<" tileFreed="<<inc.freed<<" rawSaturatedCells="<<inc.saturatedCells<<" depositionSaturation="<<inc.depositSaturation<<" prefixSaturation="<<inc.prefixSaturation<<" invariantMs="<<invariantMs<<" quantMs="<<quantMs<<" prefixMs="<<prefixMs<<" hashMs="<<hashMs<<" ms="<<ms<<std::endl;}
+ };
+ // Rebuild only an affected tree's derived path list and living flags from the
+ // canonical persistent state. Leaf IDs/coordinates/cohort/phase are not compacted.
+@@ -195,7 +258,7 @@
+ int main(int argc,char**argv){try{
+  size_t n=argc>1?std::stoull(argv[1]):500000;if(n>LIMIT){try{State s(n);return 2;}catch(const std::length_error&){std::cout<<"over-cap rejected\n";return 0;}}
+  bool growthTest=argc>4&&std::string(argv[4])=="--growth";unsigned ageYears=growthTest?20:45;auto g=build(n,ageYears);auto&s=g.leaf;auto csum=s.checksum(),tsum=canonical_checksum(g);
+- auto p=std::make_unique<Park>();auto f=std::make_unique<Frame>(*p,Frame::DistrictProbeTag{});f->resolution(1);f->barkCouponMode=true;f->loadBarkAlbedo(argv[2]);assert(f->loadLeafAtlas(argv[3]));f->useLuminar=true;assert(f->texmatActive());f->useCharacterShadows=false;f->tris.clear();f->tris.shrink_to_fit();Stream z(*f);std::string mode=argc>5?argv[5]:"baseline";assert(mode=="baseline"||mode=="cull"||mode=="optics");z.groupCull=mode!="baseline";f->foliageOptics=mode=="optics";z.buildWood(g);
++ auto p=std::make_unique<Park>();auto f=std::make_unique<Frame>(*p,Frame::DistrictProbeTag{});f->resolution(1);f->barkCouponMode=true;f->loadBarkAlbedo(argv[2]);assert(f->loadLeafAtlas(argv[3]));f->useLuminar=true;assert(f->texmatActive());f->useCharacterShadows=false;f->tris.clear();f->tris.shrink_to_fit();Stream z(*f);std::string mode=argc>5?argv[5]:"baseline";assert(mode=="baseline"||mode=="cull"||mode=="optics"||mode=="incremental"||mode=="incremental2"||mode=="incremental3");z.groupCull=mode!="baseline";f->foliageOptics=mode=="optics"||mode=="incremental"||mode=="incremental2"||mode=="incremental3";z.incrementalMode=mode=="incremental"||mode=="incremental2"||mode=="incremental3";z.parallelGeometry=mode=="incremental2"||mode=="incremental3";z.parallelQuant=mode=="incremental3";z.buildWood(g);
+  auto run=[&](const char*label,V eye,V look,float focus,uint32_t t,bool on,bool save){auto start=std::chrono::steady_clock::now();z.reset(eye,look,focus,t,on);z.woodAll(g);z.leavesAll(s);auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();z.report(label,on,ms);if(save)z.save(std::string(label)+(on?"-on.ppm":"-off.ppm"));assert(s.checksum()==csum&&canonical_checksum(g)==tsum);return z.hash();};
+  std::cout<<"packed="<<s.capacity_bytes()<<" canonical_trees="<<g.canonical.size()<<" branch_cache="<<s.branch.size()<<" idsHash="<<csum<<" treeHash="<<tsum<<" texmatBankBytes="<<f->texmatBank.byteSize()<<" leafAtlasBytes="<<f->leafAtlasBytes()<<" cachedWoodBytes="<<z.stemCache.capacity()*sizeof(Stream::Stem)<<" substrateBytesBeforeFrame="<<z.substrateDepth.capacity()*sizeof(float)<<"\n";
+  // Independent model-to-frustum fit for all canonical positions and wood endpoints; margin includes blade widths.

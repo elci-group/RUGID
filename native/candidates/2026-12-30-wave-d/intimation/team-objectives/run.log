@@ -1,0 +1,22 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+team0 rig0 score4 credits0 refill1 spends4 finish1595 blocked0 emptyTicks210 plans5 latentRange1.24814 rejected0
+team0 rig1 score4 credits0 refill1 spends4 finish1589 blocked0 emptyTicks221 plans5 latentRange1.25114 rejected0
+team0 rig2 score4 credits0 refill1 spends4 finish1603 blocked0 emptyTicks184 plans5 latentRange1.25219 rejected0
+team0 rig3 score4 credits0 refill1 spends4 finish1610 blocked0 emptyTicks200 plans5 latentRange1.24980 rejected0
+team0 rig4 score4 credits0 refill1 spends4 finish1605 blocked0 emptyTicks183 plans5 latentRange1.25167 rejected0
+team0 rig5 score4 credits0 refill1 spends4 finish1589 blocked0 emptyTicks221 plans5 latentRange1.24968 rejected0
+team0 rig6 score4 credits0 refill1 spends4 finish1596 blocked0 emptyTicks193 plans5 latentRange1.25245 rejected0
+team0 rig7 score4 credits0 refill1 spends4 finish1589 blocked0 emptyTicks221 plans5 latentRange1.25206 rejected0
+team0 rig8 score4 credits0 refill1 spends4 finish1595 blocked0 emptyTicks194 plans5 latentRange1.25149 rejected0
+team0 rig9 score4 credits0 refill1 spends4 finish1582 blocked0 emptyTicks214 plans5 latentRange1.24297 rejected0
+team1 rig0 score4 credits0 refill1 spends4 finish1580 blocked0 emptyTicks210 plans5 latentRange1.25594 rejected0
+team1 rig1 score4 credits0 refill1 spends4 finish1600 blocked0 emptyTicks211 plans5 latentRange1.25063 rejected0
+team1 rig2 score4 credits0 refill1 spends4 finish1581 blocked0 emptyTicks208 plans5 latentRange1.25663 rejected0
+team1 rig3 score4 credits0 refill1 spends4 finish1599 blocked0 emptyTicks212 plans5 latentRange1.25175 rejected0
+team1 rig4 score4 credits0 refill1 spends4 finish1579 blocked0 emptyTicks212 plans5 latentRange1.25653 rejected0
+team1 rig5 score4 credits0 refill1 spends4 finish1595 blocked0 emptyTicks216 plans5 latentRange1.24911 rejected0
+team1 rig6 score4 credits0 refill1 spends4 finish1577 blocked0 emptyTicks212 plans5 latentRange1.25574 rejected0
+team1 rig7 score4 credits0 refill1 spends4 finish1598 blocked0 emptyTicks213 plans5 latentRange1.25104 rejected0
+team1 rig8 score4 credits0 refill1 spends4 finish1569 blocked0 emptyTicks223 plans5 latentRange1.25321 rejected0
+team1 rig9 score4 credits0 refill1 spends4 finish1567 blocked0 emptyTicks241 plans5 latentRange1.24988 rejected0
+ticks=1641 score_blue=40 score_amber=40 completed=20 blocked=0 spent=80 refill_events=20 rejected=0 steps=1114 actual_mesh_poses=6647 vertices=110456921 obstacle_overlaps=0 pair_overlaps=0 minimum_obstacle_clearance=0.23186854 minimum_interagent_AABB_clearance=0.94937450 planted_anchor_drift=0.000000000 max_tick_displacement=0.01281013 max_lateral_range=1.25663 digest=54429185336aa02a frames=0 native_submissions=0 texmat_samples=0 luminar_rays=0

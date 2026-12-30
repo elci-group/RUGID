@@ -1,0 +1,22 @@
+{
+  "collider_primitives": 1000000,
+  "actuation_points": 1000000,
+  "vertices": 502660,
+  "base_triangles": 67646,
+  "nonmanifold_edges": 0,
+  "bound_LOD0": 17807,
+  "held_LOD0": 0,
+  "bound_LOD1": 3501,
+  "held_LOD1": 3,
+  "bound_LOD2": 343,
+  "held_LOD2": 290,
+  "max_parent_area_error_m2": 3.3068166260807885e-18,
+  "max_evaluated_centroid_error_m": 3.5762786865234375e-07,
+  "max_BVH_centroid_query_error_m": 1.2867090504187217e-07,
+  "max_source_registration_m": 6.67794154972059e-08,
+  "source_master_count": 10,
+  "ordinary_expression_fixtures": 40,
+  "actual_BVH_query_count": 20000,
+  "single_actuator_edits": 10,
+  "live_title": "HOLD, dense collision modifier disabled by default"
+}

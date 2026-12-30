@@ -1,0 +1,16 @@
+{
+  "count": 19453,
+  "bytes": 1322804,
+  "crc": 715887046,
+  "mask_crc": 2622389405,
+  "paint_faces": 2348,
+  "dims_x_y_up_z": [
+    3.866220474243164,
+    1.8779359506443143,
+    1.9051964282989502
+  ],
+  "glass_faces": 28,
+  "seat_faces": 592,
+  "plain_wheel_tire_faces": 7152,
+  "spare_static_faces": 1918
+}

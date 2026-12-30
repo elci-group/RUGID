@@ -1,0 +1,20 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+mode=0 start=7 trigger=10 detect=-1 ready=-1 response=-1 landing=35 finalShift=0 maxShift=0 peak=0 conf=0.973096301 steps=7 observedTicks=159 unknown=81 regionKnown=3840 responses=0 plannedShifts=0 deferred=0 rejected=0
+mode=1 start=7 trigger=10 detect=8 ready=-1 response=-1 landing=35 finalShift=0 maxShift=0 peak=0.00340969358 conf=0.973096301 steps=7 observedTicks=159 unknown=81 regionKnown=3840 responses=0 plannedShifts=0 deferred=0 rejected=0
+mode=2 start=7 trigger=-1 detect=-1 ready=-1 response=-1 landing=33 finalShift=0 maxShift=0 peak=0 conf=0.971945677 steps=7 observedTicks=156 unknown=84 regionKnown=3840 responses=0 plannedShifts=1 deferred=0 rejected=0
+mode=3 start=7 trigger=10 detect=11 ready=21 response=25 landing=34 finalShift=0.0130412863 maxShift=0.0130412863 peak=0.0200325218 conf=0.971854614 steps=7 observedTicks=157 unknown=83 regionKnown=3840 responses=3 plannedShifts=0 deferred=0 rejected=0
+mode=4 start=7 trigger=24 detect=25 ready=-1 response=-1 landing=34 finalShift=0 maxShift=0 peak=0.0197571445 conf=0.973096301 steps=7 observedTicks=157 unknown=83 regionKnown=3840 responses=0 plannedShifts=0 deferred=1 rejected=0
+mode=5 start=7 trigger=10 detect=-1 ready=-1 response=-1 landing=34 finalShift=0 maxShift=0 peak=0 conf=0 steps=7 observedTicks=0 unknown=240 regionKnown=3840 responses=0 plannedShifts=0 deferred=0 rejected=0
+mode=6 start=7 trigger=10 detect=11 ready=22 response=25 landing=34 finalShift=0.0100479814 maxShift=0.0100479814 peak=0.0200325218 conf=0.765922912 steps=7 observedTicks=157 unknown=83 regionKnown=960 responses=3 plannedShifts=0 deferred=0 rejected=0
+mode=7 start=7 trigger=10 detect=11 ready=22 response=25 landing=34 finalShift=0.00972975849 maxShift=0.00972975849 peak=0.0200325218 conf=0.796502689 steps=7 observedTicks=157 unknown=83 regionKnown=3360 responses=3 plannedShifts=0 deferred=0 rejected=0
+mode=8 start=7 trigger=10 detect=-1 ready=-1 response=-1 landing=34 finalShift=0 maxShift=0 peak=0 conf=0 steps=7 observedTicks=0 unknown=240 regionKnown=3840 responses=0 plannedShifts=0 deferred=0 rejected=0
+mode=9 start=7 trigger=10 detect=11 ready=21 response=25 landing=34 finalShift=0.0120590721 maxShift=0.0120590721 peak=0.0200325218 conf=0.909818925 steps=7 observedTicks=157 unknown=83 regionKnown=3600 responses=3 plannedShifts=0 deferred=0 rejected=0

@@ -1,0 +1,1252 @@
+[
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v06/video-info.json",
+    "archive": "RUGID-Movement-Intimation-0.6-HOLD.zip",
+    "archive_sha256": "cde3dd8ea83e011641ef768cc44d8fd0a3e363ede98f3e4898163fab491ecdcb",
+    "member": "video-info.json",
+    "original_sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "size": 296,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/README.md",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "README.md",
+    "original_sha256": "1108a3f9773d999df9facd4399409f54e4eb5b6e750361bccd7d93f8d1130ea0",
+    "sha256": "1108a3f9773d999df9facd4399409f54e4eb5b6e750361bccd7d93f8d1130ea0",
+    "size": 4469,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/REPRODUCE.md",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "REPRODUCE.md",
+    "original_sha256": "a5bf00bfd1b78006bb8b1fb1b1ffbd93e0097f55ea4d8be5f22e80c51a3d6de8",
+    "sha256": "a5bf00bfd1b78006bb8b1fb1b1ffbd93e0097f55ea4d8be5f22e80c51a3d6de8",
+    "size": 1592,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/renderer-v06-v07.patch",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "renderer-v06-v07.patch",
+    "original_sha256": "fda553873b088c219572356df9e1b6993c25a5366627356bbdae592f7c776fd9",
+    "sha256": "fda553873b088c219572356df9e1b6993c25a5366627356bbdae592f7c776fd9",
+    "size": 4545,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/renderer-inputs-07.sha256",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "renderer-inputs-07.sha256",
+    "original_sha256": "15d3c7bc90dcb4bdb7fa9379b99f3de7035fa73235c59c3b531bb7ff23062cd4",
+    "sha256": "15d3c7bc90dcb4bdb7fa9379b99f3de7035fa73235c59c3b531bb7ff23062cd4",
+    "size": 180,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/renderer-outputs-07.sha256",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "renderer-outputs-07.sha256",
+    "original_sha256": "1cb7e29a22a445cc94724d5869a47422d8d9a021c782744d4517b5018bc6cf94",
+    "sha256": "1cb7e29a22a445cc94724d5869a47422d8d9a021c782744d4517b5018bc6cf94",
+    "size": 180,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/build07.sh",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "build07.sh",
+    "original_sha256": "9458934042272a54046ac9d875c46434a510a8b69283301a4ad0306b6e674870",
+    "sha256": "9458934042272a54046ac9d875c46434a510a8b69283301a4ad0306b6e674870",
+    "size": 448,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/patched/walk-knee.hpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "patched/walk-knee.hpp",
+    "original_sha256": "4a93e0ab59c8c8c51ecb78433df4c099df16ba483549237dc937e585de58e055",
+    "sha256": "4a93e0ab59c8c8c51ecb78433df4c099df16ba483549237dc937e585de58e055",
+    "size": 2880,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/native-adapter.hpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "native-adapter.hpp",
+    "original_sha256": "a4911ae504dfa7d1f4247a47323d966d39e9d933b0da6384430cee1c27708428",
+    "sha256": "a4911ae504dfa7d1f4247a47323d966d39e9d933b0da6384430cee1c27708428",
+    "size": 7847,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/knee-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "knee-check.cpp",
+    "original_sha256": "2a6bd440edde22ec3356605b0e7ec2c57cb14364e0b19c9d7033c0119d844cf9",
+    "sha256": "2a6bd440edde22ec3356605b0e7ec2c57cb14364e0b19c9d7033c0119d844cf9",
+    "size": 5949,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/hinge-guard.cpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "hinge-guard.cpp",
+    "original_sha256": "082d9bc8c3f40671c6e526d3d75cf7a2cecc9785644c6eeaac45864575286ec5",
+    "sha256": "082d9bc8c3f40671c6e526d3d75cf7a2cecc9785644c6eeaac45864575286ec5",
+    "size": 2280,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/previous-ground-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "previous-ground-check.cpp",
+    "original_sha256": "e308954aa23b62036beefd001bf9006c088ce6880b9c7f3f52d410689812cc0f",
+    "sha256": "e308954aa23b62036beefd001bf9006c088ce6880b9c7f3f52d410689812cc0f",
+    "size": 6451,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/capture07.cpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "capture07.cpp",
+    "original_sha256": "bc8147876c2e000394bafb05921f49244d66ad7a036c2bfc6fb2bd353459a2cb",
+    "sha256": "bc8147876c2e000394bafb05921f49244d66ad7a036c2bfc6fb2bd353459a2cb",
+    "size": 5206,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/probe.cpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "probe.cpp",
+    "original_sha256": "1e8cf658dc2cf0f24f36b1d8ec08a37677b81718c495e28c347a5e99aed6e19e",
+    "sha256": "1e8cf658dc2cf0f24f36b1d8ec08a37677b81718c495e28c347a5e99aed6e19e",
+    "size": 4948,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/legacy-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "legacy-check.cpp",
+    "original_sha256": "aa996296aab685f40fe2bb7ffb239debf9310e50b00abe0dbd75f06a49c144be",
+    "sha256": "aa996296aab685f40fe2bb7ffb239debf9310e50b00abe0dbd75f06a49c144be",
+    "size": 1875,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/qualification.json",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "qualification.json",
+    "original_sha256": "d1014a3abbe6798fd00c4bb6d787681ed33c6a515ea16ea629228e44e91534f3",
+    "sha256": "d1014a3abbe6798fd00c4bb6d787681ed33c6a515ea16ea629228e44e91534f3",
+    "size": 12245,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/knee-baseline.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "knee-baseline.log",
+    "original_sha256": "013aaad92ac5bee82b0cc8c0de012e1d54782ca5cee12324d479a9d186e535aa",
+    "sha256": "013aaad92ac5bee82b0cc8c0de012e1d54782ca5cee12324d479a9d186e535aa",
+    "size": 763,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/knee-near.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "knee-near.log",
+    "original_sha256": "850261b750d608e89e6ea62f9144187dff9f377f742c865ccf59a1ef0d5fa279",
+    "sha256": "850261b750d608e89e6ea62f9144187dff9f377f742c865ccf59a1ef0d5fa279",
+    "size": 2997,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/knee-mid.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "knee-mid.log",
+    "original_sha256": "5882264b53c472b40df77c664ef378f375ea4c254d21f2617ae378e255f6a5ea",
+    "sha256": "5882264b53c472b40df77c664ef378f375ea4c254d21f2617ae378e255f6a5ea",
+    "size": 2996,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/knee-far.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "knee-far.log",
+    "original_sha256": "45169c10d3b546c355f45b26eeb7c674c997b9f9289cbb1fd49576a7623408f1",
+    "sha256": "45169c10d3b546c355f45b26eeb7c674c997b9f9289cbb1fd49576a7623408f1",
+    "size": 2994,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/hinge-guard.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "hinge-guard.log",
+    "original_sha256": "d3c60dd24726dc23995c29dc5a4304db15bd2ae27271770be989cf7d527c85f4",
+    "sha256": "d3c60dd24726dc23995c29dc5a4304db15bd2ae27271770be989cf7d527c85f4",
+    "size": 699,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/ground-off.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "ground-off.log",
+    "original_sha256": "0b1b47a2bf0bae6a61ad2612f479d887a98844ae1433e5c1d274e5baac3efd0c",
+    "sha256": "0b1b47a2bf0bae6a61ad2612f479d887a98844ae1433e5c1d274e5baac3efd0c",
+    "size": 1610,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/legacy.sha256",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "legacy.sha256",
+    "original_sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "size": 68,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/headless.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "headless.log",
+    "original_sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "size": 5935,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/capture07.log",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "capture07.log",
+    "original_sha256": "374399686d52721338890b4aa305a09008e93f6109b8ddb23be7af885b01e6fc",
+    "sha256": "374399686d52721338890b4aa305a09008e93f6109b8ddb23be7af885b01e6fc",
+    "size": 742,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v07/video-info.json",
+    "archive": "RUGID-Movement-Intimation-0.7-HOLD.zip",
+    "archive_sha256": "9832b6e69bf7559477b589bd5007a6e78307f16f2a7ce31d4557879452d2cfc5",
+    "member": "video-info.json",
+    "original_sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "size": 296,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/README.md",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "README.md",
+    "original_sha256": "485b464707d3a741760441bb794e37d1421e0b47cec3b394f8c765b82559ac53",
+    "sha256": "485b464707d3a741760441bb794e37d1421e0b47cec3b394f8c765b82559ac53",
+    "size": 4711,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/REPRODUCE.md",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "REPRODUCE.md",
+    "original_sha256": "6c41a03b44c764a403433c47d971f4b0e18524c2127f73a8475755f5cc7830be",
+    "sha256": "6c41a03b44c764a403433c47d971f4b0e18524c2127f73a8475755f5cc7830be",
+    "size": 1413,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/REFERENCES-08.md",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "REFERENCES-08.md",
+    "original_sha256": "f8fefedf3f3652253d33236c552d1c56604e415930c74e60f68cfcdf0e960874",
+    "sha256": "f8fefedf3f3652253d33236c552d1c56604e415930c74e60f68cfcdf0e960874",
+    "size": 2065,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/build08.sh",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "build08.sh",
+    "original_sha256": "104c8ce39bb1acbfc3d8915a34e3fc2236d61c568fd6d1f3cc47a1730c694db6",
+    "sha256": "104c8ce39bb1acbfc3d8915a34e3fc2236d61c568fd6d1f3cc47a1730c694db6",
+    "size": 470,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/sensorimotor.hpp",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "sensorimotor.hpp",
+    "original_sha256": "3e5324fd99b16daf602f26a71ecfb3668ce77e8cc24ed75f417327b676c0c0e1",
+    "sha256": "3e5324fd99b16daf602f26a71ecfb3668ce77e8cc24ed75f417327b676c0c0e1",
+    "size": 4902,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/native-sensory.hpp",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "native-sensory.hpp",
+    "original_sha256": "a6c0075c604551d738b4dd6228450fbb9a0fa766a74ed6b7cdaaa2c754e32806",
+    "sha256": "a6c0075c604551d738b4dd6228450fbb9a0fa766a74ed6b7cdaaa2c754e32806",
+    "size": 13402,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/gait.hpp",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "gait.hpp",
+    "original_sha256": "f7611ce1b870e6514c1e5efa6feec6ced179fd6f0822e00d49aee63d6ca1e999",
+    "sha256": "f7611ce1b870e6514c1e5efa6feec6ced179fd6f0822e00d49aee63d6ca1e999",
+    "size": 18008,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/channel-binding.json",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "channel-binding.json",
+    "original_sha256": "5e23eea8bc1e83ccd013804be5e9b6924a9f68e1a94c773d30bf326e7473e183",
+    "sha256": "5e23eea8bc1e83ccd013804be5e9b6924a9f68e1a94c773d30bf326e7473e183",
+    "size": 2192,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/sensory-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "sensory-check.cpp",
+    "original_sha256": "10c63521f9ec828bf99ea9722d798e7c8502dd6ae1e735910176ed0d5a6f35c6",
+    "sha256": "10c63521f9ec828bf99ea9722d798e7c8502dd6ae1e735910176ed0d5a6f35c6",
+    "size": 4083,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/native-sensor-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "native-sensor-check.cpp",
+    "original_sha256": "809ee51bdd242597c53662633994e2547e368a13a8e10ec47a4775892b806e6e",
+    "sha256": "809ee51bdd242597c53662633994e2547e368a13a8e10ec47a4775892b806e6e",
+    "size": 4279,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/sensory-guard.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "sensory-guard.cpp",
+    "original_sha256": "8293235c6abc1b71d2a2b1c4c0c366a518655fc2b28597fc572f0de153e65a66",
+    "sha256": "8293235c6abc1b71d2a2b1c4c0c366a518655fc2b28597fc572f0de153e65a66",
+    "size": 2308,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/capture08.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "capture08.cpp",
+    "original_sha256": "71db544e529e9f419c9ae3cc434f8f0bcb81c16a35c20a0d9b780f7eed2b3a3c",
+    "sha256": "71db544e529e9f419c9ae3cc434f8f0bcb81c16a35c20a0d9b780f7eed2b3a3c",
+    "size": 7376,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/qualification.json",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "qualification.json",
+    "original_sha256": "02b2ce5076f18db42cfb777c59fa63ea8e283b62f5dace82decce066d2f381d4",
+    "sha256": "02b2ce5076f18db42cfb777c59fa63ea8e283b62f5dace82decce066d2f381d4",
+    "size": 13069,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/sensory-check.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "sensory-check.log",
+    "original_sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "size": 2825,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/sensory-ubsan.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "sensory-ubsan.log",
+    "original_sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "size": 2825,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/native-near.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "native-near.log",
+    "original_sha256": "25a0eb2b17baf16ea5f9a49287aaefba5b37f9a7e4e17f34e789d5019f12ff82",
+    "sha256": "25a0eb2b17baf16ea5f9a49287aaefba5b37f9a7e4e17f34e789d5019f12ff82",
+    "size": 2252,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/native-mid.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "native-mid.log",
+    "original_sha256": "36546cc260fdb0cf05565a7e9e5329e9c8efcbc8585920c6c53a4f4f12089d0f",
+    "sha256": "36546cc260fdb0cf05565a7e9e5329e9c8efcbc8585920c6c53a4f4f12089d0f",
+    "size": 2196,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/native-far.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "native-far.log",
+    "original_sha256": "138e8965e9d98cbc59782f1accf97e3a21d89b2fd4dbc6fa10d409dce11b2a47",
+    "sha256": "138e8965e9d98cbc59782f1accf97e3a21d89b2fd4dbc6fa10d409dce11b2a47",
+    "size": 2200,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/sensory-guard.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "sensory-guard.log",
+    "original_sha256": "fb1773ef702cd5b90ca7f13ad45d8f16ef0a64711881382e8b295e44bc5c7493",
+    "sha256": "fb1773ef702cd5b90ca7f13ad45d8f16ef0a64711881382e8b295e44bc5c7493",
+    "size": 670,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/legacy.sha256",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "legacy.sha256",
+    "original_sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "size": 68,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/headless.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "headless.log",
+    "original_sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "size": 5935,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/controller-off.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "controller-off.log",
+    "original_sha256": "785df2ff64bfbaeeb47aa477e6b5dc6e40ae287f3c8a4451570415e11c041762",
+    "sha256": "785df2ff64bfbaeeb47aa477e6b5dc6e40ae287f3c8a4451570415e11c041762",
+    "size": 2038,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/knee-off.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "knee-off.log",
+    "original_sha256": "850261b750d608e89e6ea62f9144187dff9f377f742c865ccf59a1ef0d5fa279",
+    "sha256": "850261b750d608e89e6ea62f9144187dff9f377f742c865ccf59a1ef0d5fa279",
+    "size": 2997,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/capture08.log",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "capture08.log",
+    "original_sha256": "68b50efc03bac74d7e2a8f8fe3e3a922a21305012d7c34567ca398d2e104fb0e",
+    "sha256": "68b50efc03bac74d7e2a8f8fe3e3a922a21305012d7c34567ca398d2e104fb0e",
+    "size": 805,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v08/video-info.json",
+    "archive": "RUGID-Movement-Intimation-0.8-HOLD.zip",
+    "archive_sha256": "9c2e19f82e2442cf7250455ce866652521604d1a004ee2f23066f301d0e43f38",
+    "member": "video-info.json",
+    "original_sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "size": 296,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/README.md",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "README.md",
+    "original_sha256": "b662030a7434938a0c8d0875804ffa2bf6ae9fe614d541213914f1de7060808c",
+    "sha256": "b662030a7434938a0c8d0875804ffa2bf6ae9fe614d541213914f1de7060808c",
+    "size": 4831,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/REFERENCES-08.md",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "REFERENCES-08.md",
+    "original_sha256": "f8fefedf3f3652253d33236c552d1c56604e415930c74e60f68cfcdf0e960874",
+    "sha256": "f8fefedf3f3652253d33236c552d1c56604e415930c74e60f68cfcdf0e960874",
+    "size": 2065,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/REPRODUCE.md",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "REPRODUCE.md",
+    "original_sha256": "409130a762e919c988a504a5605bc1c1aa000de9c385abe9ac5b6cb36cb7869e",
+    "sha256": "409130a762e919c988a504a5605bc1c1aa000de9c385abe9ac5b6cb36cb7869e",
+    "size": 1500,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/SIDE-BINDING-08-1.md",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "SIDE-BINDING-08-1.md",
+    "original_sha256": "28fc3e72a8813ffe11d197c5aa99cadaf51fe46f16cdbb6426916a2d580363ea",
+    "sha256": "28fc3e72a8813ffe11d197c5aa99cadaf51fe46f16cdbb6426916a2d580363ea",
+    "size": 1237,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/build08.sh",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "build08.sh",
+    "original_sha256": "104c8ce39bb1acbfc3d8915a34e3fc2236d61c568fd6d1f3cc47a1730c694db6",
+    "sha256": "104c8ce39bb1acbfc3d8915a34e3fc2236d61c568fd6d1f3cc47a1730c694db6",
+    "size": 470,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/capture08.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "capture08.cpp",
+    "original_sha256": "71db544e529e9f419c9ae3cc434f8f0bcb81c16a35c20a0d9b780f7eed2b3a3c",
+    "sha256": "71db544e529e9f419c9ae3cc434f8f0bcb81c16a35c20a0d9b780f7eed2b3a3c",
+    "size": 7376,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/capture08.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "capture08.log",
+    "original_sha256": "68b50efc03bac74d7e2a8f8fe3e3a922a21305012d7c34567ca398d2e104fb0e",
+    "sha256": "68b50efc03bac74d7e2a8f8fe3e3a922a21305012d7c34567ca398d2e104fb0e",
+    "size": 805,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/channel-binding.json",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "channel-binding.json",
+    "original_sha256": "aaa08ebb4d06493a941ac4c59afbb86a4a4e38974829045366e5ebc120912de4",
+    "sha256": "aaa08ebb4d06493a941ac4c59afbb86a4a4e38974829045366e5ebc120912de4",
+    "size": 2374,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/controller-off.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "controller-off.log",
+    "original_sha256": "785df2ff64bfbaeeb47aa477e6b5dc6e40ae287f3c8a4451570415e11c041762",
+    "sha256": "785df2ff64bfbaeeb47aa477e6b5dc6e40ae287f3c8a4451570415e11c041762",
+    "size": 2038,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/gait.hpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "gait.hpp",
+    "original_sha256": "f7611ce1b870e6514c1e5efa6feec6ced179fd6f0822e00d49aee63d6ca1e999",
+    "sha256": "f7611ce1b870e6514c1e5efa6feec6ced179fd6f0822e00d49aee63d6ca1e999",
+    "size": 18008,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/headless.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "headless.log",
+    "original_sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "size": 5935,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/knee-off.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "knee-off.log",
+    "original_sha256": "850261b750d608e89e6ea62f9144187dff9f377f742c865ccf59a1ef0d5fa279",
+    "sha256": "850261b750d608e89e6ea62f9144187dff9f377f742c865ccf59a1ef0d5fa279",
+    "size": 2997,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/legacy.sha256",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "legacy.sha256",
+    "original_sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "size": 68,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/native-far.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "native-far.log",
+    "original_sha256": "138e8965e9d98cbc59782f1accf97e3a21d89b2fd4dbc6fa10d409dce11b2a47",
+    "sha256": "138e8965e9d98cbc59782f1accf97e3a21d89b2fd4dbc6fa10d409dce11b2a47",
+    "size": 2200,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/native-mid.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "native-mid.log",
+    "original_sha256": "36546cc260fdb0cf05565a7e9e5329e9c8efcbc8585920c6c53a4f4f12089d0f",
+    "sha256": "36546cc260fdb0cf05565a7e9e5329e9c8efcbc8585920c6c53a4f4f12089d0f",
+    "size": 2196,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/native-near.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "native-near.log",
+    "original_sha256": "25a0eb2b17baf16ea5f9a49287aaefba5b37f9a7e4e17f34e789d5019f12ff82",
+    "sha256": "25a0eb2b17baf16ea5f9a49287aaefba5b37f9a7e4e17f34e789d5019f12ff82",
+    "size": 2252,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/native-sensor-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "native-sensor-check.cpp",
+    "original_sha256": "809ee51bdd242597c53662633994e2547e368a13a8e10ec47a4775892b806e6e",
+    "sha256": "809ee51bdd242597c53662633994e2547e368a13a8e10ec47a4775892b806e6e",
+    "size": 4279,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/native-sensory.hpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "native-sensory.hpp",
+    "original_sha256": "8cecace95f66bef6e5ed48ab1748ab92f4ecb2ed2ac221428583bf15babc6978",
+    "sha256": "8cecace95f66bef6e5ed48ab1748ab92f4ecb2ed2ac221428583bf15babc6978",
+    "size": 13402,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/qualification.json",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "qualification.json",
+    "original_sha256": "02b2ce5076f18db42cfb777c59fa63ea8e283b62f5dace82decce066d2f381d4",
+    "sha256": "02b2ce5076f18db42cfb777c59fa63ea8e283b62f5dace82decce066d2f381d4",
+    "size": 13069,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/sensorimotor.hpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "sensorimotor.hpp",
+    "original_sha256": "3e5324fd99b16daf602f26a71ecfb3668ce77e8cc24ed75f417327b676c0c0e1",
+    "sha256": "3e5324fd99b16daf602f26a71ecfb3668ce77e8cc24ed75f417327b676c0c0e1",
+    "size": 4902,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/sensory-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "sensory-check.cpp",
+    "original_sha256": "10c63521f9ec828bf99ea9722d798e7c8502dd6ae1e735910176ed0d5a6f35c6",
+    "sha256": "10c63521f9ec828bf99ea9722d798e7c8502dd6ae1e735910176ed0d5a6f35c6",
+    "size": 4083,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/sensory-check.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "sensory-check.log",
+    "original_sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "size": 2825,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/sensory-guard.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "sensory-guard.cpp",
+    "original_sha256": "8293235c6abc1b71d2a2b1c4c0c366a518655fc2b28597fc572f0de153e65a66",
+    "sha256": "8293235c6abc1b71d2a2b1c4c0c366a518655fc2b28597fc572f0de153e65a66",
+    "size": 2308,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/sensory-guard.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "sensory-guard.log",
+    "original_sha256": "fb1773ef702cd5b90ca7f13ad45d8f16ef0a64711881382e8b295e44bc5c7493",
+    "sha256": "fb1773ef702cd5b90ca7f13ad45d8f16ef0a64711881382e8b295e44bc5c7493",
+    "size": 670,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/sensory-ubsan.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "sensory-ubsan.log",
+    "original_sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "size": 2825,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/side-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "side-check.cpp",
+    "original_sha256": "3910ec7c8357d79c0e562aa89d81a05eb761ddbdd3d639148b77473dd60c8313",
+    "sha256": "3910ec7c8357d79c0e562aa89d81a05eb761ddbdd3d639148b77473dd60c8313",
+    "size": 2795,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/side-proof-corrected.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "side-proof-corrected.log",
+    "original_sha256": "bfcc3e77ae849d008527675988f0dca0f785b0bc5a8133c8d77fd309e2450514",
+    "sha256": "bfcc3e77ae849d008527675988f0dca0f785b0bc5a8133c8d77fd309e2450514",
+    "size": 184,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/side-proof-original.log",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "side-proof-original.log",
+    "original_sha256": "bfcc3e77ae849d008527675988f0dca0f785b0bc5a8133c8d77fd309e2450514",
+    "sha256": "bfcc3e77ae849d008527675988f0dca0f785b0bc5a8133c8d77fd309e2450514",
+    "size": 184,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v081/video-info.json",
+    "archive": "RUGID-Movement-Intimation-0.8.1-HOLD.zip",
+    "archive_sha256": "b31db9a02fdeee4a1028466b04e14e4c511fc5617b0aaaaf0699bdd6368d08f5",
+    "member": "video-info.json",
+    "original_sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "size": 296,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/README.md",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "README.md",
+    "original_sha256": "1ab4706079be3583eb4d0ade60611188c20dbb32c0bf2ecf90546eda878fad15",
+    "sha256": "1ab4706079be3583eb4d0ade60611188c20dbb32c0bf2ecf90546eda878fad15",
+    "size": 6501,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/REPRODUCE.md",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "REPRODUCE.md",
+    "original_sha256": "9a25e01cebd04d387a7792829e3fa7a4e7e545a998d8bc4ba103ba2988ae8fab",
+    "sha256": "9a25e01cebd04d387a7792829e3fa7a4e7e545a998d8bc4ba103ba2988ae8fab",
+    "size": 1759,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/TURN-SIDECAR-REFERENCE.md",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "TURN-SIDECAR-REFERENCE.md",
+    "original_sha256": "dad57650fd161ce2a67f8ae6f0f9f02d3f7e3f69aeab77104629c22022889099",
+    "sha256": "dad57650fd161ce2a67f8ae6f0f9f02d3f7e3f69aeab77104629c22022889099",
+    "size": 7181,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/ORIENTATION-REFERENCE.md",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "ORIENTATION-REFERENCE.md",
+    "original_sha256": "58c9befe67d872dcf2e62c9ffed3796e682b860a7e921f85820b67357b1bd921",
+    "sha256": "58c9befe67d872dcf2e62c9ffed3796e682b860a7e921f85820b67357b1bd921",
+    "size": 5080,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/renderer-v08-v09.patch",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "renderer-v08-v09.patch",
+    "original_sha256": "27f714f941d87045ba06d8437e0a41b7df056a7c12b4ca86939c10f110bfec69",
+    "sha256": "27f714f941d87045ba06d8437e0a41b7df056a7c12b4ca86939c10f110bfec69",
+    "size": 2365,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/renderer-inputs-09.sha256",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "renderer-inputs-09.sha256",
+    "original_sha256": "1cb7e29a22a445cc94724d5869a47422d8d9a021c782744d4517b5018bc6cf94",
+    "sha256": "1cb7e29a22a445cc94724d5869a47422d8d9a021c782744d4517b5018bc6cf94",
+    "size": 180,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/renderer-outputs-09.sha256",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "renderer-outputs-09.sha256",
+    "original_sha256": "38ac04856ac19843961ddfacc1d4ab4dd4010a61e2164cdbbd15538e48050b53",
+    "sha256": "38ac04856ac19843961ddfacc1d4ab4dd4010a61e2164cdbbd15538e48050b53",
+    "size": 180,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/build09.sh",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "build09.sh",
+    "original_sha256": "8f1841d5f77e2a1d3601d0f478bc779a641f863c5edb842a10ecf9e850a58e33",
+    "sha256": "8f1841d5f77e2a1d3601d0f478bc779a641f863c5edb842a10ecf9e850a58e33",
+    "size": 444,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/gait.hpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "gait.hpp",
+    "original_sha256": "eed15504a3cef29983e0ebb93194b1c67cca44b79db95e8318a7c45eed59e05d",
+    "sha256": "eed15504a3cef29983e0ebb93194b1c67cca44b79db95e8318a7c45eed59e05d",
+    "size": 19202,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/native-adapter.hpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "native-adapter.hpp",
+    "original_sha256": "bebd9ab34d842ab5f84a2b1ef3608bd16406bb7419783ff247697ac336fc81b0",
+    "sha256": "bebd9ab34d842ab5f84a2b1ef3608bd16406bb7419783ff247697ac336fc81b0",
+    "size": 9526,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/native-sensory.hpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "native-sensory.hpp",
+    "original_sha256": "de1d58adf1e81d74e2a66ccb7696621a5ba852ee5ec3aee329b120447d8e6611",
+    "sha256": "de1d58adf1e81d74e2a66ccb7696621a5ba852ee5ec3aee329b120447d8e6611",
+    "size": 14111,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/native-turn.hpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "native-turn.hpp",
+    "original_sha256": "7f1764649bb43aea518ebd2e5e884f40f6e4e26713720737bdd8323d75407062",
+    "sha256": "7f1764649bb43aea518ebd2e5e884f40f6e4e26713720737bdd8323d75407062",
+    "size": 4079,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/normal_turn.hpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "normal_turn.hpp",
+    "original_sha256": "026b4f4318c346b8e1ff9fe0315edde84fa310eaa39b0dd2b99fd15082d22c20",
+    "sha256": "026b4f4318c346b8e1ff9fe0315edde84fa310eaa39b0dd2b99fd15082d22c20",
+    "size": 4767,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/patched/orientation-native.hpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "patched/orientation-native.hpp",
+    "original_sha256": "5cca7140c15d209421977987618e10ece085bbc4be5f46a8b265ed769a4d7ba1",
+    "sha256": "5cca7140c15d209421977987618e10ece085bbc4be5f46a8b265ed769a4d7ba1",
+    "size": 95753,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/joint-catalogue.json",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "joint-catalogue.json",
+    "original_sha256": "dd4b95994ca2d9137714611f7f6c82070a8d676ad26595af8fff64cd082f6946",
+    "sha256": "dd4b95994ca2d9137714611f7f6c82070a8d676ad26595af8fff64cd082f6946",
+    "size": 126965,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/joint_gate.py",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "joint_gate.py",
+    "original_sha256": "62671b2cae148bd8f614863b0b186590a113e4e993d3fc78cb8bbf09315bdacc",
+    "sha256": "62671b2cae148bd8f614863b0b186590a113e4e993d3fc78cb8bbf09315bdacc",
+    "size": 2782,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/orientation.py",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "orientation.py",
+    "original_sha256": "25a8a4ebf34f8a72ee89fa606c024ef123772e44bd1f4d3d500afc686ec1e14f",
+    "sha256": "25a8a4ebf34f8a72ee89fa606c024ef123772e44bd1f4d3d500afc686ec1e14f",
+    "size": 3474,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/orientation-verify.py",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "orientation-verify.py",
+    "original_sha256": "c72ae642b9509613647d5891044763cbdc4536c84088363625955ac44da1ea39",
+    "sha256": "c72ae642b9509613647d5891044763cbdc4536c84088363625955ac44da1ea39",
+    "size": 3239,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/verification.json",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "verification.json",
+    "original_sha256": "86f1c6ba94d1713795900bd0fcc3aface20860e5c21aeeda10310c7dad9640a7",
+    "sha256": "86f1c6ba94d1713795900bd0fcc3aface20860e5c21aeeda10310c7dad9640a7",
+    "size": 193,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/generate-orientation.py",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "generate-orientation.py",
+    "original_sha256": "8f737d88b4d8fcd879899821478d18255659860cf471248fd56095c7c06b8d04",
+    "sha256": "8f737d88b4d8fcd879899821478d18255659860cf471248fd56095c7c06b8d04",
+    "size": 1177,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/channel-binding.json",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "channel-binding.json",
+    "original_sha256": "aaa08ebb4d06493a941ac4c59afbb86a4a4e38974829045366e5ebc120912de4",
+    "sha256": "aaa08ebb4d06493a941ac4c59afbb86a4a4e38974829045366e5ebc120912de4",
+    "size": 2374,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/native-turn-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "native-turn-check.cpp",
+    "original_sha256": "2dc1b166ccf2b3d5955436446275e4c754769672471ee48876499eaa41509173",
+    "sha256": "2dc1b166ccf2b3d5955436446275e4c754769672471ee48876499eaa41509173",
+    "size": 8063,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/turn-guard.cpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "turn-guard.cpp",
+    "original_sha256": "2d3902ea01325cefa30df208cf2c2447dd1ba60b65f3482898bb913ae458a67c",
+    "sha256": "2d3902ea01325cefa30df208cf2c2447dd1ba60b65f3482898bb913ae458a67c",
+    "size": 3343,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/turn-probe.cpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "turn-probe.cpp",
+    "original_sha256": "d54adb3e13a0d40be199d4016d45c5df62226d3f34eda8283f4f802b0b4c0e1c",
+    "sha256": "d54adb3e13a0d40be199d4016d45c5df62226d3f34eda8283f4f802b0b4c0e1c",
+    "size": 2337,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/sensory-check.cpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "sensory-check.cpp",
+    "original_sha256": "a87f93f3150cb2741f7c626b98b6f2f8f79ff9631e2e2003248163da1ae66081",
+    "sha256": "a87f93f3150cb2741f7c626b98b6f2f8f79ff9631e2e2003248163da1ae66081",
+    "size": 4083,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/capture09.cpp",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "capture09.cpp",
+    "original_sha256": "0609f5ccaa02a2237c65cebcaef078f43e41fd9221d27487c4159f605a6a99a2",
+    "sha256": "0609f5ccaa02a2237c65cebcaef078f43e41fd9221d27487c4159f605a6a99a2",
+    "size": 7088,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/qualification.json",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "qualification.json",
+    "original_sha256": "3b898bb21b1e9dd5455f1dccead8973d92f87528df6dbbdfff21ac9d228eaeeb",
+    "sha256": "3b898bb21b1e9dd5455f1dccead8973d92f87528df6dbbdfff21ac9d228eaeeb",
+    "size": 21740,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/native-near.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "native-near.log",
+    "original_sha256": "64c89284f6d604da9246a91add424433cfd6e66abeec0d7213f6c236a82e0957",
+    "sha256": "64c89284f6d604da9246a91add424433cfd6e66abeec0d7213f6c236a82e0957",
+    "size": 6770,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/native-mid.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "native-mid.log",
+    "original_sha256": "eea35e6b1d9575686aadec2a9c97b5d25458e40924602ad56518be28775f54f3",
+    "sha256": "eea35e6b1d9575686aadec2a9c97b5d25458e40924602ad56518be28775f54f3",
+    "size": 3878,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/native-far.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "native-far.log",
+    "original_sha256": "9cd292f3d1dbc8a0c854a8a170723183908d4a8973ae6440d86a9b5256ce3758",
+    "sha256": "9cd292f3d1dbc8a0c854a8a170723183908d4a8973ae6440d86a9b5256ce3758",
+    "size": 3874,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/turn-guard.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "turn-guard.log",
+    "original_sha256": "cdd4d7c1b3b38aea6f73bd682cf06ace6200d4b0eb23a0ad1b5447a8b6696ffb",
+    "sha256": "cdd4d7c1b3b38aea6f73bd682cf06ace6200d4b0eb23a0ad1b5447a8b6696ffb",
+    "size": 813,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/turn-probe-final.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "turn-probe-final.log",
+    "original_sha256": "da528c7bb8b5b115395e3b05abf0a8ae58afb5fa2f77d69da5c1f1d5c515143d",
+    "sha256": "da528c7bb8b5b115395e3b05abf0a8ae58afb5fa2f77d69da5c1f1d5c515143d",
+    "size": 1606,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/sidecar-proof.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "sidecar-proof.log",
+    "original_sha256": "4d09de72af4e547d0729b71c2a34db569ee2d483b483030d6cc0cc8ead35dc97",
+    "sha256": "4d09de72af4e547d0729b71c2a34db569ee2d483b483030d6cc0cc8ead35dc97",
+    "size": 794,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/sensory-off.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "sensory-off.log",
+    "original_sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "sha256": "7f34a95c61e2148407af7be80fbbd35abfc66b137b3aaa5a0680fa1094f09c66",
+    "size": 2825,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/headless.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "headless.log",
+    "original_sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "sha256": "c00e37127b4bb0e262766e1ce52ec77e55b88027c28731e849ad3c2e58c03e86",
+    "size": 5935,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/legacy.sha256",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "legacy.sha256",
+    "original_sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "sha256": "4be7726fc1ce614be4c7394bb6c1896c48edb6e5a2d756e7bba71eea4fdc3c22",
+    "size": 68,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/capture09.log",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "capture09.log",
+    "original_sha256": "088d2adee18ccfa54fdd4e5d6dc187a7ba687783dcde703149841e9ff0975d17",
+    "sha256": "088d2adee18ccfa54fdd4e5d6dc187a7ba687783dcde703149841e9ff0975d17",
+    "size": 846,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v09/video-info.json",
+    "archive": "RUGID-Movement-Intimation-0.9-HOLD.zip",
+    "archive_sha256": "c3bbcbb22034278af269386f40fdd2f0d977bcef20a4315d226917ab2e2493ff",
+    "member": "video-info.json",
+    "original_sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "sha256": "fefff80d7a8b3c0740da38612ff7bb002595244915a90007512933950827cf77",
+    "size": 296,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v010/README.md",
+    "archive": "RUGID-Movement-Intimation-0.10-HOLD.zip",
+    "archive_sha256": "8bfd9ee1b28c23a2439e3f1e9a51f87dbcb3b227357e663495b113c6652bc54e",
+    "member": "README.md",
+    "original_sha256": "bd65a8531caf26ee4950a455e256ec83fbb7f170e1693997efd3e18aee76a6b2",
+    "sha256": "bd65a8531caf26ee4950a455e256ec83fbb7f170e1693997efd3e18aee76a6b2",
+    "size": 7123,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v010/REFERENCES-010.md",
+    "archive": "RUGID-Movement-Intimation-0.10-HOLD.zip",
+    "archive_sha256": "8bfd9ee1b28c23a2439e3f1e9a51f87dbcb3b227357e663495b113c6652bc54e",
+    "member": "REFERENCES-010.md",
+    "original_sha256": "40198b1c657d241768bcc12f56770409834ff0c3da35a2edb374265bc36e950c",
+    "sha256": "40198b1c657d241768bcc12f56770409834ff0c3da35a2edb374265bc36e950c",
+    "size": 1865,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v010/REPRODUCE.md",
+    "archive": "RUGID-Movement-Intimation-0.10-HOLD.zip",
+    "archive_sha256": "8bfd9ee1b28c23a2439e3f1e9a51f87dbcb3b227357e663495b113c6652bc54e",
+    "member": "REPRODUCE.md",
+    "original_sha256": "7fa87c8a73256a7f3c70ca60cbb39919158b2712c1fb2a34fba72a383c9e4b3b",
+    "sha256": "7fa87c8a73256a7f3c70ca60cbb39919158b2712c1fb2a34fba72a383c9e4b3b",
+    "size": 1594,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v010/renderer-v09-v010.patch",
+    "archive": "RUGID-Movement-Intimation-0.10-HOLD.zip",
+    "archive_sha256": "8bfd9ee1b28c23a2439e3f1e9a51f87dbcb3b227357e663495b113c6652bc54e",
+    "member": "renderer-v09-v010.patch",
+    "original_sha256": "aff0a00248675a885c333375fd09ef4f4829fd8a7f7598c1f3e4eb06d7b7247a",
+    "sha256": "aff0a00248675a885c333375fd09ef4f4829fd8a7f7598c1f3e4eb06d7b7247a",
+    "size": 3698,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v010/renderer-inputs-010.sha256",
+    "archive": "RUGID-Movement-Intimation-0.10-HOLD.zip",
+    "archive_sha256": "8bfd9ee1b28c23a2439e3f1e9a51f87dbcb3b227357e663495b113c6652bc54e",
+    "member": "renderer-inputs-010.sha256",
+    "original_sha256": "4e1f01e01ec7ed896ea6005bcc6b9f99eef67b00be6c554f6dc2450f274a3fee",
+    "sha256": "4e1f01e01ec7ed896ea6005bcc6b9f99eef67b00be6c554f6dc2450f274a3fee",
+    "size": 358,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v010/renderer-outputs-010.sha256",
+    "archive": "RUGID-Movement-Intimation-0.10-HOLD.zip",
+    "archive_sha256": "8bfd9ee1b28c23a2439e3f1e9a51f87dbcb3b227357e663495b113c6652bc54e",
+    "member": "renderer-outputs-010.sha256",
+    "original_sha256": "edae81721adc17796775f2d2ffd4198f02f051b73ebf609f6262ffbe9df7bfe2",
+    "sha256": "edae81721adc17796775f2d2ffd4198f02f051b73ebf609f6262ffbe9df7bfe2",
+    "size": 358,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/v010/build010.sh",
+    "archive": "RUGID-Movement-Intimation-0.10-HOLD.zip",
+    "archive_sha256": "8bfd9ee1b28c23a2439e3f1e9a51f87dbcb3b227357e663495b113c6652bc54e",
+    "member": "build010.sh",
+    "original_sha256": "3aff19593b944b9cf43d4ee1ab18de9e1362d363124087e04709be8f6849acd5",
+    "sha256": "3aff19593b944b9cf43d4ee1ab18de9e1362d363124087e04709be8f6849acd5",
+    "size": 467,
+    "private_reference_redactions": 0
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "normal": {
+    "wrist_samples": 2620,
+    "old_wrist_rmse_m": 0.21018468767189497,
+    "point_fit_wrist_rmse_m": 0.0364956070229788,
+    "head_phase_direction_rmse": 0.03813736864163591,
+    "head_fixed_direction_rmse": 0.05739563899966949
+  },
+  "slow": {
+    "wrist_samples": 3460,
+    "old_wrist_rmse_m": 0.1474635006970468,
+    "point_fit_wrist_rmse_m": 0.04237267863638857,
+    "head_phase_direction_rmse": 0.016305659640371607,
+    "head_fixed_direction_rmse": 0.026295539076924574
+  },
+  "prior_runtime": {
+    "flat_mean_mps": 1.1062492165421949,
+    "flat_stance_fraction": 0.5214285714285714,
+    "flat_double_support_fraction": 0.04285714285714286,
+    "flat_step_rate_hz": 2.5787965616045847,
+    "max_planar_accel": 2.800000060998517,
+    "end_speed": 0.0
+  },
+  "refined_runtime": {
+    "flat_mean_mps": 0.9154728646943381,
+    "flat_stance_fraction": 0.5942857142857143,
+    "flat_double_support_fraction": 0.18857142857142858,
+    "flat_step_rate_hz": 1.8911174785100286,
+    "max_planar_accel": 2.800000060999439,
+    "end_speed": 0.0,
+    "stance_checks": 34046
+  }
+}

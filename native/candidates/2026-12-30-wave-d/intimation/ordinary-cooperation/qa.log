@@ -1,0 +1,88 @@
+{
+  "cases": 9,
+  "native_simulation_ticks": 3972,
+  "native_body_poses": 7944,
+  "near_source_vertices": 128339292,
+  "min_sampled_body_AABB_clearance_m": 1.3085922,
+  "max_root_tick_m": 0.013030419,
+  "max_arm_step_deg": 2.47371,
+  "rejected": 0,
+  "overlap": 0,
+  "planted_anchor_drift": 0,
+  "all_utility_decisions_recomputed": true,
+  "cooperation_negative_verified": true,
+  "outcomes": {
+    "0": {
+      "winner": "1",
+      "ticks": "435",
+      "arrivals": "247/248",
+      "rounds": "5",
+      "held": "0",
+      "survival": "0/1"
+    },
+    "1": {
+      "winner": "0",
+      "ticks": "435",
+      "arrivals": "247/248",
+      "rounds": "5",
+      "held": "0",
+      "survival": "1/0"
+    },
+    "2": {
+      "winner": "0",
+      "ticks": "402",
+      "arrivals": "335/-1",
+      "rounds": "0",
+      "held": "0",
+      "survival": "1/0"
+    },
+    "3": {
+      "winner": "1",
+      "ticks": "403",
+      "arrivals": "-1/336",
+      "rounds": "0",
+      "held": "0",
+      "survival": "0/1"
+    },
+    "4": {
+      "winner": "-2",
+      "ticks": "550",
+      "arrivals": "392/394",
+      "rounds": "0",
+      "held": "90",
+      "survival": "1/1"
+    },
+    "5": {
+      "winner": "-1",
+      "ticks": "622",
+      "arrivals": "392/394",
+      "rounds": "0",
+      "held": "0",
+      "survival": "0/0"
+    },
+    "6": {
+      "winner": "0",
+      "ticks": "291",
+      "arrivals": "224/225",
+      "rounds": "0",
+      "held": "0",
+      "survival": "1/0"
+    },
+    "7": {
+      "winner": "-2",
+      "ticks": "542",
+      "arrivals": "384/386",
+      "rounds": "0",
+      "held": "90",
+      "survival": "1/1"
+    },
+    "8": {
+      "winner": "1",
+      "ticks": "292",
+      "arrivals": "-1/225",
+      "rounds": "0",
+      "held": "0",
+      "survival": "0/1"
+    }
+  }
+}

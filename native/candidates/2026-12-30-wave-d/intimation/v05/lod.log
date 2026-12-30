@@ -1,0 +1,3 @@
+lod 0 tests 2400 empty 0 supportHeightDifference 0 0 m
+lod 1 tests 2400 empty 0 supportHeightDifference -0.00234165788 0.00191861391 m
+lod 2 tests 2400 empty 0 supportHeightDifference -0.00784100592 0.015178591 m

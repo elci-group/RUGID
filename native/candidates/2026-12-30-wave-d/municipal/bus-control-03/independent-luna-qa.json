@@ -1,0 +1,15 @@
+{
+ "wave02_route428_raw_timing_crosscheck":{
+ "template_count":75,"dated_instances":520,"pattern":3188,"contract":"428","operator":"MN","stop_in_pattern_pair":[39882,39983],
+ "timing_counts":{"13":27,"15":28,"16":20},"source_route_arc_m":387.380,"source_stop_straight_m":380.320917,
+ "exact_xml_records_matching":75,"interpretation":"All exceed 50mph on direct source-stop distance as well as shape. This is a published timing/location conflict or road-class uncertainty, not evidence of actual driving."
+ },
+ "wave01_absolute_speed_review":{"records":965,"dated_instances":6173,"offset_aware_straight_lower_bound_over_70mph":1,"source_stop_straight_only_over_70mph":139,"route_arc_only_over_70mph":825},
+ "raw_source_xml_sample_matches": [
+ {"operator":"ML","journey":611001,"stop_pair":[74046,74042],"seconds":9,"member":"Journey_Drive_Time_ML_20261223_0004.xml"},
+ {"operator":"LU","journey":282039,"stop_pair":[66940,66941],"seconds":5,"member":"Journey_Drive_Time_LU_20261223_0008.xml"},
+ {"operator":"TE","journey":464903,"stop_pair":[91058,91059],"seconds":11,"member":"Journey_Drive_Time_TE_20261223_0004.xml"},
+ {"operator":"TE","journey":894352,"stop_pair":[94576,94581],"seconds":11,"member":"Journey_Drive_Time_TE_20261223_0006.xml"}
+ ],
+ "scope":"Independent Luna exact source cross-check; route arc speed conflict does not prove driver violation, and lower bounds depend on published coordinate accuracy."
+}

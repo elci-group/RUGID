@@ -1,0 +1,65 @@
+EXIT GOAL supplied; semantic belief initially unknown; variant 2
+SELECT visible uninspected silhouette 0 range 2.00998
+SELECT visible uninspected silhouette 1 range 2.40886
+OBSERVE station 0 tick 256 native supported pad
+  FACT chip 2 0
+  FACT mixer_operator 3 5
+  FACT optical_cue 0 0
+SEARCH deferred: rule or clue unknown
+SELECT visible uninspected silhouette 2 range 2.41559
+OBSERVE station 1 tick 529 native supported pad
+  FACT stone 4 0
+  FACT portal_cue 2 0
+  FACT stone 2 0
+SEARCH deferred: rule or clue unknown
+SELECT visible uninspected silhouette 3 range 2.42006
+OBSERVE station 2 tick 828 native supported pad
+  FACT inert_decoy 9 9
+  FACT chip 4 0
+  FACT relay_operator 2 7
+SEARCH deferred: rule or clue unknown
+SELECT visible uninspected silhouette 4 range 2.42
+OBSERVE station 3 tick 1128 native supported pad
+  FACT weight_cue 6 0
+  FACT stone 5 0
+  FACT stone 1 0
+SEARCH deferred: rule or clue unknown
+SELECT work console from known exit approach
+OBSERVE station 4 tick 1429 native supported pad
+  FACT chip 1 0
+  FACT inert_decoy 6 0
+  FACT balancer_operator 2 0
+CANDIDATE MIX 1,2 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 2 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 5 REJECT optical cue excludes output
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE MIX 1,2 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 2 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 5 REJECT optical cue excludes output
+CANDIDATE MIX 1,2 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 2 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 5 REJECT optical cue excludes output
+SEARCH no reachable observed-state solution
+DOCK tick 1748 discovered 5 stations
+CANDIDATE MIX 1,2 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 2 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 5 REJECT optical cue excludes output
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE MIX 1,2 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 2 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 5 REJECT optical cue excludes output
+CANDIDATE MIX 1,2 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 2 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 5 REJECT optical cue excludes output
+SEARCH no reachable observed-state solution
+HOLD: no observed-state plan, portal remains closed

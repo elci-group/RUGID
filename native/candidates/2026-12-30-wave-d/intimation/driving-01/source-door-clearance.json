@@ -1,0 +1,425 @@
+{
+  "method": "Each body leaf, complete evaluated meshes including glass thickness, vs all other donor components with others closed; Blender BVHTree overlap at 0/7/14/21/28/35/42\u00b0. Source seam contact kept as rest baseline. Counts broad collision flags for intersecting triangle pairs, not penetration depths, admissible clearance, continuous collision or measured vehicle data.",
+  "doors": {
+    "Door.FL": [
+      {
+        "degrees": 0,
+        "all_surface_pairs": 316,
+        "new_vs_rest_pairs": 0,
+        "most_common_new_pairs": []
+      },
+      {
+        "degrees": 7,
+        "all_surface_pairs": 183,
+        "new_vs_rest_pairs": 77,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Hinge.Hardware.Fixed__03.4",
+            "pairs": 24
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 20
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 8
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.HardtopCanvas__13.9",
+            "pairs": 7
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 4
+          }
+        ]
+      },
+      {
+        "degrees": 14,
+        "all_surface_pairs": 177,
+        "new_vs_rest_pairs": 103,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Hinge.Hardware.Fixed__03.4",
+            "pairs": 42
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 23
+          },
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 19
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 11
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 4
+          },
+          {
+            "moving": "Mirror.Housing__03.5",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 2
+          }
+        ]
+      },
+      {
+        "degrees": 21,
+        "all_surface_pairs": 165,
+        "new_vs_rest_pairs": 115,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Hinge.Hardware.Fixed__03.4",
+            "pairs": 46
+          },
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 28
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 21
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 6
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 4
+          }
+        ]
+      },
+      {
+        "degrees": 28,
+        "all_surface_pairs": 135,
+        "new_vs_rest_pairs": 107,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Hinge.Hardware.Fixed__03.4",
+            "pairs": 42
+          },
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 25
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 16
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 4
+          }
+        ]
+      },
+      {
+        "degrees": 35,
+        "all_surface_pairs": 63,
+        "new_vs_rest_pairs": 55,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0L",
+            "fixed": "Hinge.Hardware.Fixed__03.4",
+            "pairs": 21
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 16
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 8
+          }
+        ]
+      },
+      {
+        "degrees": 42,
+        "all_surface_pairs": 40,
+        "new_vs_rest_pairs": 32,
+        "most_common_new_pairs": [
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 16
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.1",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 6
+          }
+        ]
+      }
+    ],
+    "Door.FR": [
+      {
+        "degrees": 0,
+        "all_surface_pairs": 325,
+        "new_vs_rest_pairs": 0,
+        "most_common_new_pairs": []
+      },
+      {
+        "degrees": 7,
+        "all_surface_pairs": 181,
+        "new_vs_rest_pairs": 74,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Hinge.Hardware.Fixed__03.3",
+            "pairs": 23
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 21
+          },
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.HardtopCanvas__13.9",
+            "pairs": 7
+          },
+          {
+            "moving": "Mirror.Housing__03.6",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 2
+          }
+        ]
+      },
+      {
+        "degrees": 14,
+        "all_surface_pairs": 180,
+        "new_vs_rest_pairs": 96,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Hinge.Hardware.Fixed__03.3",
+            "pairs": 42
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 24
+          },
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 15
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 11
+          },
+          {
+            "moving": "Mirror.Housing__03.6",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 2
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 1
+          }
+        ]
+      },
+      {
+        "degrees": 21,
+        "all_surface_pairs": 167,
+        "new_vs_rest_pairs": 110,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Hinge.Hardware.Fixed__03.3",
+            "pairs": 46
+          },
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 25
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 23
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 3
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 3
+          }
+        ]
+      },
+      {
+        "degrees": 28,
+        "all_surface_pairs": 155,
+        "new_vs_rest_pairs": 116,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Hinge.Hardware.Fixed__03.3",
+            "pairs": 53
+          },
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 28
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 16
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 5
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 4
+          }
+        ]
+      },
+      {
+        "degrees": 35,
+        "all_surface_pairs": 82,
+        "new_vs_rest_pairs": 69,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Hinge.Hardware.Fixed__03.3",
+            "pairs": 21
+          },
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 17
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 16
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Cabin.FloorConsole__11.4",
+            "pairs": 5
+          }
+        ]
+      },
+      {
+        "degrees": 42,
+        "all_surface_pairs": 64,
+        "new_vs_rest_pairs": 56,
+        "most_common_new_pairs": [
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Hinge.Hardware.Fixed__03.3",
+            "pairs": 18
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Body.CoatedShell__12.0fixed",
+            "pairs": 16
+          },
+          {
+            "moving": "Door.LowerSkin__12.0R",
+            "fixed": "Body.CoatedShell__12.1",
+            "pairs": 12
+          },
+          {
+            "moving": "Glass.FrontDoor__05.3",
+            "fixed": "Roof.FixedSeals__07.0",
+            "pairs": 10
+          }
+        ]
+      }
+    ]
+  }
+}

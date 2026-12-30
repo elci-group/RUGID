@@ -1,0 +1,15 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+payload=0 grade=0 lod=0 poses=4800 sourceVertices=5457600 stancePairs=6367 boneChecks=38400 sourceLengthError=3.57627869e-07 sourceCOMError=9.70293286e-07 minKnee=0.0237591192 minClear=-2.98023224e-08 loadError=6.93239599e-09 gripError=0 wristError=4.95113341e-07 speedMean=0.877141969 speedStd=0.0721511783 speedMin=0.548951953 speedMax=0.941206098 belowPoint4=0 meanPath=2.16682651 maxAccel=2.08024415 jerkRMS=8.82025729 jerkPeak=15 COMcaptureError=0.142389513 COMdemandError=0.0944067719 staticCOMCOP=0.0879131297 rejected=0
+payload=0 grade=1 lod=0 poses=4800 sourceVertices=5457600 stancePairs=6429 boneChecks=38400 sourceLengthError=4.02331352e-07 sourceCOMError=1.43051147e-06 minKnee=0.0237630736 minClear=-4.47034836e-08 loadError=9.75364856e-09 gripError=0 wristError=4.95113341e-07 speedMean=0.889449617 speedStd=0.0452073981 speedMin=0.735185868 speedMax=0.942517121 belowPoint4=0 meanPath=2.1893958 maxAccel=1.75359996 jerkRMS=8.15316607 jerkPeak=15 COMcaptureError=0.130151337 COMdemandError=0.0907220944 staticCOMCOP=0.0931143496 rejected=0
+payload=8 grade=0 lod=0 poses=4800 sourceVertices=5457600 stancePairs=6387 boneChecks=38400 sourceLengthError=2.38418579e-07 sourceCOMError=9.53674316e-07 minKnee=0.0237585101 minClear=-4.47034836e-08 loadError=3.24166649e-09 gripError=5.05762159e-07 wristError=4.9151248e-07 speedMean=0.829162316 speedStd=0.0839397168 speedMin=0.541671585 speedMax=0.897792749 belowPoint4=0 meanPath=2.06706613 maxAccel=1.87134902 jerkRMS=8.29747184 jerkPeak=15 COMcaptureError=0.143337319 COMdemandError=0.0963375183 staticCOMCOP=0.05914048 rejected=0
+payload=8 grade=1 lod=0 poses=4800 sourceVertices=5457600 stancePairs=6416 boneChecks=38400 sourceLengthError=2.5331974e-07 sourceCOMError=9.61096021e-07 minKnee=0.0237578116 minClear=-4.47034836e-08 loadError=5.71333203e-09 gripError=4.95113341e-07 wristError=4.9151248e-07 speedMean=0.859079419 speedStd=0.0296723058 speedMin=0.755255564 speedMax=0.898688661 belowPoint4=0 meanPath=2.12433245 maxAccel=1.66453106 jerkRMS=7.2157922 jerkPeak=15 COMcaptureError=0.12495806 COMdemandError=0.0905494817 staticCOMCOP=0.0704773985 rejected=0

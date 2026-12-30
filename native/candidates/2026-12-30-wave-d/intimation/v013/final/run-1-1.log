@@ -1,0 +1,20 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+tick 0 root 0.000 0.000 steps 0 rejected 0 clear 2.389 blocked 0
+event tick 130 root 0.280 1.106 new route 14.131
+tick 300 root 0.656 3.127 steps 10 rejected 0 clear 0.571 blocked 0
+tick 600 root -0.657 6.498 steps 21 rejected 0 clear 0.493 blocked 0
+tick 900 root -0.794 10.181 steps 32 rejected 0 clear 1.316 blocked 0
+tick 1200 root -0.476 13.825 steps 42 rejected 0 clear 1.767 blocked 0
+finish 1319 root -0.100 14.540
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+variant=1 actor=1 finish=1319 gate=130 root=(-0.09636,14.54578) goal_error=0.141943 paths=2 steps=48 rejected=0 blocked=0 valid=1411 actual_vertices=23484684 obstacle_clearance=0.443507420 AABB_overlap=0 distance=15.09680 max_tick_root_delta=0.01305 terrain_height=0.05217 min_sole_gap=0.000000000 planted_slip=0.000000000 frames=0 samples=0 shadow_rays=0 shadow_hits=0
+arm_rotation_max_tick_deg=2.7874161 max_hinge_residual_deg=0.0000928 maximum_knee_flex_deg=56.1355657 head_displacement_max_tick_m=0.01640718 left_arm_reach_range_m=[-0.06735,0.16032] right_arm_reach_range_m=[-0.06723,0.16134] segment_length_error_m=3.27825546e-07 skin_nonfinite=0

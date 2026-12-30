@@ -1,0 +1,5 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+blocked native_pixel_depth_probes=3313 all_matches_2mm=3313 missing_bvh=0 missing_raster=0 differing_depth=0 max_matched_surface_depth_difference_m=8.7157934e-07 stable_surface_probes=1445 stable_matches=1445 stable_max_error_m=8.223175e-07
+revealed native_pixel_depth_probes=3313 all_matches_2mm=3313 missing_bvh=0 missing_raster=0 differing_depth=0 max_matched_surface_depth_difference_m=1.2983281e-06 stable_surface_probes=1357 stable_matches=1357 stable_max_error_m=8.223175e-07
+source_opaque_triangles=5080 moving_panel_triangles=108 stage_floor_triangles=2 raster_submissions_before=4065 after=4023 target_source_face_samples_before=0 after=63 native_rgb_changed_pixels=129282 texmat_samples_before=287099 after=270510 luminar_rays_before=13663 blocked=350 after=13663 blocked=352 replay_rgb_depth_exact=1
+native_rgb_input_exact_bytes=5529600 delta_bytes=607717 exact=1

@@ -1,0 +1,3630 @@
+{
+ "catalogue_sha256": "dd4b95994ca2d9137714611f7f6c82070a8d676ad26595af8fff64cd082f6946",
+ "channels": {
+  "arm.drive.L": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "left arm",
+   "role": "Permit bounded natural arm swing/reaching or relaxation dependent on central intent.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "arm.drive.R": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "right arm",
+   "role": "Permit bounded natural arm swing/reaching or relaxation dependent on central intent.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "arm.pose.L": {
+   "adapter": "JointPoseVelocity",
+   "evidence": [
+    "arm"
+   ],
+   "kind": "afferent",
+   "pathway": "upper-limb somatic proprioceptive pathways",
+   "phase": "all gait phases",
+   "region": "left upper limb",
+   "role": "Monitor ordinary shoulder/arm motion coordinated with torso.",
+   "status": "source_informed_proxy",
+   "value": "joint pose and rate estimates"
+  },
+  "arm.pose.R": {
+   "adapter": "JointPoseVelocity",
+   "evidence": [
+    "arm"
+   ],
+   "kind": "afferent",
+   "pathway": "upper-limb somatic proprioceptive pathways",
+   "phase": "all gait phases",
+   "region": "right upper limb",
+   "role": "Monitor ordinary shoulder/arm motion coordinated with torso.",
+   "status": "source_informed_proxy",
+   "value": "joint pose and rate estimates"
+  },
+  "cns.phase_and_intent": {
+   "adapter": "MotorIntent",
+   "evidence": [
+    "proprio",
+    "phase_contact"
+   ],
+   "kind": "context",
+   "pathway": "central phase and voluntary intention abstraction",
+   "phase": "all gait phases",
+   "region": "whole body",
+   "role": "Blend feed-forward intent with available observed state. Not a real neural circuit.",
+   "status": "authored_proxy",
+   "value": "gait phase, walking intent, expected contact"
+  },
+  "foot.contact.L": {
+   "adapter": "PlantarLoadContact",
+   "evidence": [
+    "sole",
+    "phase_contact"
+   ],
+   "kind": "afferent",
+   "pathway": "plantar somatic cutaneous pathway",
+   "phase": "only when actually observed",
+   "region": "left sole and foot",
+   "role": "Estimate heel-to-toe roll, surface contact and ordinary support adjustment.",
+   "status": "source_informed_proxy",
+   "value": "contact confidence and distribution on current supporting sole"
+  },
+  "foot.contact.R": {
+   "adapter": "PlantarLoadContact",
+   "evidence": [
+    "sole",
+    "phase_contact"
+   ],
+   "kind": "afferent",
+   "pathway": "plantar somatic cutaneous pathway",
+   "phase": "only when actually observed",
+   "region": "right sole and foot",
+   "role": "Estimate heel-to-toe roll, surface contact and ordinary support adjustment.",
+   "status": "source_informed_proxy",
+   "value": "contact confidence and distribution on current supporting sole"
+  },
+  "hand.contact.L": {
+   "adapter": "ObservedTerrain",
+   "evidence": [
+    "hand"
+   ],
+   "kind": "afferent",
+   "pathway": "upper-limb somatic touch abstraction",
+   "phase": "only when actually observed",
+   "region": "left hand/digits",
+   "role": "Coordinate ordinary touching and contact; not used for balance unless caller has verified support.",
+   "status": "authored_proxy",
+   "value": "observed object contact in game; not neural measurements"
+  },
+  "hand.contact.R": {
+   "adapter": "ObservedTerrain",
+   "evidence": [
+    "hand"
+   ],
+   "kind": "afferent",
+   "pathway": "upper-limb somatic touch abstraction",
+   "phase": "only when actually observed",
+   "region": "right hand/digits",
+   "role": "Coordinate ordinary touching and contact; not used for balance unless caller has verified support.",
+   "status": "authored_proxy",
+   "value": "observed object contact in game; not neural measurements"
+  },
+  "hand.drive.L": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "left hand/digits",
+   "role": "Permit bounded natural finger pose; no fictitious independent tissue actuation.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "hand.drive.R": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "right hand/digits",
+   "role": "Permit bounded natural finger pose; no fictitious independent tissue actuation.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "hand.pose.L": {
+   "adapter": "JointPoseVelocity",
+   "evidence": [
+    "hand"
+   ],
+   "kind": "afferent",
+   "pathway": "upper-limb finger proprioceptive abstraction",
+   "phase": "optional hand movement",
+   "region": "left hand/digits",
+   "role": "Permit natural relaxed finger posture and ordinary manipulative actions.",
+   "status": "source_informed_proxy",
+   "value": "joint angle/rate estimates"
+  },
+  "hand.pose.R": {
+   "adapter": "JointPoseVelocity",
+   "evidence": [
+    "hand"
+   ],
+   "kind": "afferent",
+   "pathway": "upper-limb finger proprioceptive abstraction",
+   "phase": "optional hand movement",
+   "region": "right hand/digits",
+   "role": "Permit natural relaxed finger posture and ordinary manipulative actions.",
+   "status": "source_informed_proxy",
+   "value": "joint angle/rate estimates"
+  },
+  "jaw.motion": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "jaw",
+   "role": "Optional normal mouth movement only, independent of walking.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "jaw.proprio": {
+   "adapter": "JointPoseVelocity",
+   "evidence": [],
+   "kind": "afferent",
+   "pathway": "cranial somatic sensory abstraction",
+   "phase": "independent of gait",
+   "region": "jaw",
+   "role": "Optional ordinary mouth movement channel; no independently calibrated TMJ channels.",
+   "status": "authored_proxy",
+   "value": "incisal-gap position estimate"
+  },
+  "leg.drive.L": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "left hip, knee, ankle and foot",
+   "role": "Ordinary signed motion command and target correction as permitted by joints.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "leg.drive.R": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "right hip, knee, ankle and foot",
+   "role": "Ordinary signed motion command and target correction as permitted by joints.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "leg.load.L": {
+   "adapter": "PlantarLoadContact",
+   "evidence": [
+    "phase_contact"
+   ],
+   "kind": "afferent",
+   "pathway": "somatic load/proprioceptive feedback abstraction",
+   "phase": "stance/transfer",
+   "region": "left lower limb",
+   "role": "Reconcile load sharing and current support; do not fabricate contact in swing.",
+   "status": "source_informed_proxy",
+   "value": "caller-provided stance load and support estimate; not direct neural reading"
+  },
+  "leg.load.R": {
+   "adapter": "PlantarLoadContact",
+   "evidence": [
+    "phase_contact"
+   ],
+   "kind": "afferent",
+   "pathway": "somatic load/proprioceptive feedback abstraction",
+   "phase": "stance/transfer",
+   "region": "right lower limb",
+   "role": "Reconcile load sharing and current support; do not fabricate contact in swing.",
+   "status": "source_informed_proxy",
+   "value": "caller-provided stance load and support estimate; not direct neural reading"
+  },
+  "leg.pose.L": {
+   "adapter": "JointPoseVelocity",
+   "evidence": [
+    "proprio"
+   ],
+   "kind": "afferent",
+   "pathway": "lumbosacral somatic sensory / proprioceptive pathways",
+   "phase": "all gait phases",
+   "region": "left lower limb",
+   "role": "Monitor local pose plausibility and phase to guide ordinary stride.",
+   "status": "source_informed_proxy",
+   "value": "anatomical joint angle/rate estimates in SI"
+  },
+  "leg.pose.R": {
+   "adapter": "JointPoseVelocity",
+   "evidence": [
+    "proprio"
+   ],
+   "kind": "afferent",
+   "pathway": "lumbosacral somatic sensory / proprioceptive pathways",
+   "phase": "all gait phases",
+   "region": "right lower limb",
+   "role": "Monitor local pose plausibility and phase to guide ordinary stride.",
+   "status": "source_informed_proxy",
+   "value": "anatomical joint angle/rate estimates in SI"
+  },
+  "neck.drive": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "neck/head",
+   "role": "Command natural bounded head pose without claiming individual vertebral actuation.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "neck.proprio": {
+   "adapter": "HeadOrientation",
+   "evidence": [
+    "head_gaze"
+   ],
+   "kind": "afferent",
+   "pathway": "cervical somatic sensory pathway",
+   "phase": "all gait phases",
+   "region": "neck/head",
+   "role": "Coordinate head motion and gaze relative to torso.",
+   "status": "source_informed_proxy",
+   "value": "caller-supplied relative pose and velocity"
+  },
+  "trunk.drive": {
+   "adapter": "MotorIntent",
+   "evidence": [],
+   "kind": "efferent",
+   "pathway": "supraspinal and spinal motor-command abstraction",
+   "phase": "phase appropriate",
+   "region": "trunk",
+   "role": "Command bounded torso posture; no individual vertebral controller.",
+   "status": "authored_proxy",
+   "value": "bounded caller-authorized local pose target"
+  },
+  "trunk.proprio": {
+   "adapter": "TorsoOrientation",
+   "evidence": [
+    "head_gaze",
+    "arm"
+   ],
+   "kind": "afferent",
+   "pathway": "trunk somatic sensory pathways",
+   "phase": "all gait phases",
+   "region": "torso/pelvis",
+   "role": "Provide frame for natural posture and leg/arm coordination.",
+   "status": "source_informed_proxy",
+   "value": "caller-supplied trunk orientation and angular motion"
+  },
+  "vestibular.orientation": {
+   "adapter": "HeadOrientation",
+   "evidence": [
+    "vest",
+    "head_gaze"
+   ],
+   "kind": "afferent",
+   "pathway": "vestibular pathway and central head orientation estimate",
+   "phase": "all gait phases",
+   "region": "head",
+   "role": "Estimate head and balance orientation; stabilize gaze and normal walking.",
+   "status": "source_informed_proxy",
+   "value": "orientation and angular motion in a named frame"
+  },
+  "vision.terrain": {
+   "adapter": "ForecastVision",
+   "evidence": [
+    "vision"
+   ],
+   "kind": "afferent",
+   "pathway": "visual (optic) pathway and central scene interpretation",
+   "phase": "forecast or swing",
+   "region": "eyes/head",
+   "role": "Estimate intended ordinary foot placement from visible environment.",
+   "status": "source_informed_proxy",
+   "value": "visible sampled terrain geometry; confidence and timestamp"
+  }
+ },
+ "purpose": "Functional mapping for normal animation, posture, natural stride and healthy ordinary coordination. No geometric nerve mesh, nerve localization, real neural current/impulses or diagnostic model. Direct denotes API mapping, not implemented driver or individually measured peripheral innervation. Derived owners share a single command; hold has no independent control.",
+ "quality_contract": "Optional signals carry known:boolean, confidence:[0,1], age_seconds>=0 and a typed value in the agreed locomotor frame. Unknown or stale data is not upgraded to truth. No fabricated sensory sample, no universal neural thresholds. Callers gate actual observations by contact/visibility and known state. Keep forecast distinct from actual support. Ordinary body mechanics and joint policy remain authoritative.",
+ "records": {
+  "ac.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "ac.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "ankle.L": {
+   "motor": [
+    "leg.drive.L"
+   ],
+   "native_slot": 27,
+   "owner": null,
+   "sense": [
+    "leg.pose.L",
+    "leg.load.L",
+    "foot.contact.L",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "ankle.R": {
+   "motor": [
+    "leg.drive.R"
+   ],
+   "native_slot": 6,
+   "owner": null,
+   "sense": [
+    "leg.pose.R",
+    "leg.load.R",
+    "foot.contact.R",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "atlas_axis_lateral.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "atlas_axis_lateral.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "atlas_axis_median": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "calcaneocuboid.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "calcaneocuboid.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.10.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.10.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.11.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.11.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.12.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.12.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.8.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.8.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.9.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costochondral.9.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.10.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.10.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.8.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.8.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.9.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costotransverse.9.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.10.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.10.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.11.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.11.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.12.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.12.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.8.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.8.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.9.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "costovertebral.9.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cricoarytenoid.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cricoarytenoid.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cricothyroid.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cricothyroid.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cuboideonavicular_variable.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cuboideonavicular_variable.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cuneocuboid.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cuneocuboid.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cuneonavicular.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "cuneonavicular.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "disc.C2_C3": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.C3_C4": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.C4_C5": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.C5_C6": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.C6_C7": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.C7_T1": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.L1_L2": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.L2_L3": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.L3_L4": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.L4_L5": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.L5_S1": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T10_T11": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T11_T12": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T12_L1": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T1_T2": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T2_T3": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T3_T4": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T4_T5": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T5_T6": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T6_T7": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T7_T8": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T8_T9": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "disc.T9_T10": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "distal_radioulnar.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "forearm.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "distal_radioulnar.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "forearm.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "elbow.L": {
+   "motor": [
+    "arm.drive.L"
+   ],
+   "native_slot": 23,
+   "owner": null,
+   "sense": [
+    "arm.pose.L",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "elbow.R": {
+   "motor": [
+    "arm.drive.R"
+   ],
+   "native_slot": 2,
+   "owner": null,
+   "sense": [
+    "arm.pose.R",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "facet.C2_C3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C2_C3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C3_C4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C3_C4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C4_C5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C4_C5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C5_C6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C5_C6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C6_C7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C6_C7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C7_T1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.C7_T1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L1_L2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L1_L2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L2_L3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L2_L3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L3_L4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L3_L4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L4_L5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L4_L5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L5_S1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.L5_S1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T10_T11.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T10_T11.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T11_T12.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T11_T12.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T12_L1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T12_L1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T1_T2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T1_T2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T2_T3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T2_T3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T3_T4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T3_T4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T4_T5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T4_T5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T5_T6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T5_T6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T6_T7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T6_T7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T7_T8.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T7_T8.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T8_T9.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T8_T9.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T9_T10.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "facet.T9_T10.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "trunk",
+   "sense": [],
+   "status": "derived"
+  },
+  "forearm.L": {
+   "motor": [
+    "arm.drive.L"
+   ],
+   "native_slot": null,
+   "owner": null,
+   "sense": [
+    "arm.pose.L",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "forearm.R": {
+   "motor": [
+    "arm.drive.R"
+   ],
+   "native_slot": null,
+   "owner": null,
+   "sense": [
+    "arm.pose.R",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "glenohumeral.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "glenohumeral.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "hip.L": {
+   "motor": [
+    "leg.drive.L"
+   ],
+   "native_slot": 25,
+   "owner": null,
+   "sense": [
+    "leg.pose.L",
+    "leg.load.L",
+    "foot.contact.L",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "hip.R": {
+   "motor": [
+    "leg.drive.R"
+   ],
+   "native_slot": 4,
+   "owner": null,
+   "sense": [
+    "leg.pose.R",
+    "leg.load.R",
+    "foot.contact.R",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "humeroradial.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "elbow.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "humeroradial.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "elbow.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "humeroulnar.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "elbow.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "humeroulnar.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "elbow.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "incudomallear.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "incudomallear.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "incudostapedial.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "incudostapedial.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "index.cmc.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "index.cmc.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "index.dip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 33,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "index.dip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 12,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "index.mcp.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 31,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "index.mcp.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 10,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "index.pip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 32,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "index.pip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 11,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "intercarpal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "intercarpal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "interchondral.6_7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interchondral.6_7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interchondral.7_8.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interchondral.7_8.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interchondral.8_9.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interchondral.8_9.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interchondral.9_10.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interchondral.9_10.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intercoccygeal.group": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intercuneiform.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intercuneiform.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetacarpal.2_3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetacarpal.2_3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetacarpal.3_4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetacarpal.3_4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetacarpal.4_5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetacarpal.4_5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.1_2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.1_2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.2_3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.2_3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.3_4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.3_4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.4_5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "intermetatarsal.4_5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interosseous.forearm.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interosseous.forearm.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interosseous.leg.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "interosseous.leg.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "jaw": {
+   "motor": [
+    "jaw.motion"
+   ],
+   "native_slot": null,
+   "owner": null,
+   "sense": [
+    "jaw.proprio"
+   ],
+   "status": "direct"
+  },
+  "knee.L": {
+   "motor": [
+    "leg.drive.L"
+   ],
+   "native_slot": 26,
+   "owner": null,
+   "sense": [
+    "leg.pose.L",
+    "leg.load.L",
+    "foot.contact.L",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "knee.R": {
+   "motor": [
+    "leg.drive.R"
+   ],
+   "native_slot": 5,
+   "owner": null,
+   "sense": [
+    "leg.pose.R",
+    "leg.load.R",
+    "foot.contact.R",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "little.cmc.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "little.cmc.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "little.dip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 42,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "little.dip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 21,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "little.mcp.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 40,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "little.mcp.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 19,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "little.pip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 41,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "little.pip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 20,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "manubriosternal": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "midcarpal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "midcarpal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "middle.cmc.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "middle.cmc.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "middle.dip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 36,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "middle.dip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 15,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "middle.mcp.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 34,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "middle.mcp.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 13,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "middle.pip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 35,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "middle.pip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 14,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "neck": {
+   "motor": [
+    "neck.drive"
+   ],
+   "native_slot": null,
+   "owner": null,
+   "sense": [
+    "vision.terrain",
+    "vestibular.orientation",
+    "neck.proprio"
+   ],
+   "status": "direct"
+  },
+  "occiput_atlas.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "occiput_atlas.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "neck",
+   "sense": [],
+   "status": "derived"
+  },
+  "patellofemoral.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "knee.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "patellofemoral.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "knee.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "pisotriquetral.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "pisotriquetral.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "proximal_radioulnar.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "forearm.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "proximal_radioulnar.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "forearm.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "pubic_symphysis": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "radiocarpal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "radiocarpal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "wrist.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "ring.cmc.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "ring.cmc.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "ring.dip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 39,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "ring.dip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 18,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "ring.mcp.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 37,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "ring.mcp.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 16,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "ring.pip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 38,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "ring.pip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 17,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "sacral.S1_S2": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sacral.S2_S3": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sacral.S3_S4": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sacral.S4_S5": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sacrococcygeal": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sacroiliac.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sacroiliac.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sc.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "sc.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "scapulothoracic.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "scapulothoracic.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "shoulder.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "shoulder.L": {
+   "motor": [
+    "arm.drive.L"
+   ],
+   "native_slot": 22,
+   "owner": null,
+   "sense": [
+    "arm.pose.L",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "shoulder.R": {
+   "motor": [
+    "arm.drive.R"
+   ],
+   "native_slot": 1,
+   "owner": null,
+   "sense": [
+    "arm.pose.R",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "stapes_oval_window.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "stapes_oval_window.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "sternocostal.7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "subtalar.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "subtalar.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.conchomaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.conchomaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.coronal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.coronal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.ethmoidomaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.ethmoidomaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.frontomaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.frontomaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.frontozygomatic.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.frontozygomatic.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.intermaxillary": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.internasal": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.lacrimomaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.lacrimomaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.lambdoid.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.lambdoid.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.median_palatal": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.nasomaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.nasomaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.palatomaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.palatomaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sagittal": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenofrontal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenofrontal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenoparietal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenoparietal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenosquamous.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenosquamous.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenozygomatic.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.sphenozygomatic.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.squamous.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.squamous.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.vomeromaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.vomeromaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.zygomaticomaxillary.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "suture.zygomaticomaxillary.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "talocrural.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "ankle.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "talocrural.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "ankle.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "talonavicular.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "talonavicular.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tarsometatarsal.5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "thumb.cmc.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 28,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "thumb.cmc.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 7,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "thumb.ip.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 30,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "thumb.ip.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 9,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "thumb.mcp.L": {
+   "motor": [
+    "hand.drive.L"
+   ],
+   "native_slot": 29,
+   "owner": null,
+   "sense": [
+    "hand.pose.L",
+    "hand.contact.L",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "thumb.mcp.R": {
+   "motor": [
+    "hand.drive.R"
+   ],
+   "native_slot": 8,
+   "owner": null,
+   "sense": [
+    "hand.pose.R",
+    "hand.contact.R",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "tibiofemoral.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "knee.L",
+   "sense": [],
+   "status": "derived"
+  },
+  "tibiofemoral.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "knee.R",
+   "sense": [],
+   "status": "derived"
+  },
+  "tibiofibular_distal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tibiofibular_distal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tibiofibular_proximal.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tibiofibular_proximal.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tmj.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "jaw",
+   "sense": [],
+   "status": "derived"
+  },
+  "tmj.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": "jaw",
+   "sense": [],
+   "status": "derived"
+  },
+  "toe1.ip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe1.ip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe1.mtp.L": {
+   "motor": [
+    "leg.drive.L"
+   ],
+   "native_slot": null,
+   "owner": null,
+   "sense": [
+    "leg.pose.L",
+    "leg.load.L",
+    "foot.contact.L",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "toe1.mtp.R": {
+   "motor": [
+    "leg.drive.R"
+   ],
+   "native_slot": null,
+   "owner": null,
+   "sense": [
+    "leg.pose.R",
+    "leg.load.R",
+    "foot.contact.R",
+    "vision.terrain",
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "toe1.sesamoid.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe1.sesamoid.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe2.dip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe2.dip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe2.mtp.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe2.mtp.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe2.pip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe2.pip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe3.dip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe3.dip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe3.mtp.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe3.mtp.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe3.pip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe3.pip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe4.dip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe4.dip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe4.mtp.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe4.mtp.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe4.pip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe4.pip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe5.dip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe5.dip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe5.mtp.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe5.mtp.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe5.pip.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "toe5.pip.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.8.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.mandibular.8.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.1.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.1.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.2.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.2.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.3.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.3.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.4.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.4.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.5.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.5.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.6.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.6.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.7.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.7.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.8.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "tooth.maxillary.8.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "trunk": {
+   "motor": [
+    "trunk.drive"
+   ],
+   "native_slot": null,
+   "owner": null,
+   "sense": [
+    "vestibular.orientation",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "uncovertebral.group.L": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "uncovertebral.group.R": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  },
+  "wrist.L": {
+   "motor": [
+    "arm.drive.L"
+   ],
+   "native_slot": 24,
+   "owner": null,
+   "sense": [
+    "arm.pose.L",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "wrist.R": {
+   "motor": [
+    "arm.drive.R"
+   ],
+   "native_slot": 3,
+   "owner": null,
+   "sense": [
+    "arm.pose.R",
+    "trunk.proprio",
+    "cns.phase_and_intent"
+   ],
+   "status": "direct"
+  },
+  "xiphisternal": {
+   "motor": [],
+   "native_slot": null,
+   "owner": null,
+   "sense": [],
+   "status": "hold"
+  }
+ },
+ "schema": "rugid.ordinary-sensory-map/0.1",
+ "sources": {
+  "arm": {
+   "finding": "Arm swing contributes to upper-body rotational dynamics; motion is mechanically coupled to trunk and lower-body activity, not independently driven as a fixed pose.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19181900/"
+  },
+  "hand": {
+   "finding": "Healthy subjects perceive finger movement and posture; passive measurements distinguish proprioceptive sensing from active command.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35020504/"
+  },
+  "head_gaze": {
+   "finding": "During ordinary walking and turning, gaze and head orientation are coordinated with body trajectory.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11710455/"
+  },
+  "phase_contact": {
+   "finding": "Functional foot feedback depends on movement phase and can affect normal limb loading and foot placement.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/25202452/"
+  },
+  "proprio": {
+   "finding": "Muscle-spindle-related information contributes to phase-dependent coordination of moving limbs.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11880899/"
+  },
+  "sole": {
+   "finding": "Plantar mechanoreceptors distributed across the sole respond to contact; unloaded observations are not contact force measurements.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11826182/"
+  },
+  "vest": {
+   "finding": "Healthy walking path estimates depend on vestibular input, alongside visual and other information. No neural stimulation model used.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/10358131/"
+  },
+  "vision": {
+   "finding": "Contemporaneous visual information contributes to foot trajectory correction during swing in a targeted step. Not a guarantee of reaction to invisible terrain.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16179363/"
+  }
+ }
+}

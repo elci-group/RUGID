@@ -1,0 +1,122 @@
+{
+  "011": {
+    "native_arm_poses": 5760,
+    "metrics": {
+      "elbow_flex_deg": {
+        "min": 7.909738952,
+        "max": 127.682585,
+        "p99_absolute": 126.332686041
+      },
+      "wrist_bend_deg": {
+        "min": 0.0,
+        "max": 131.1877248,
+        "p99_absolute": 99.96511510899995
+      },
+      "wrist_twist_deg": {
+        "min": -178.8655344,
+        "max": 166.272448,
+        "p99_absolute": 66.3813673558
+      },
+      "upper_hinge_alignment_deg": {
+        "min": 0.02797645595,
+        "max": 179.5450049,
+        "p99_absolute": 169.920791406
+      },
+      "fore_hinge_alignment_deg": {
+        "min": 0.0,
+        "max": 179.0326745,
+        "p99_absolute": 160.818039154
+      },
+      "forearm_vs_upper_transform_delta_deg": {
+        "min": 32.57389482,
+        "max": 167.9604655,
+        "p99_absolute": 155.319160149
+      },
+      "palm_vs_forearm_transform_delta_deg": {
+        "min": 4.962246818,
+        "max": 124.0748784,
+        "p99_absolute": 98.22266421019991
+      },
+      "elbow_plane_step_deg": {
+        "min": 0.0,
+        "max": 95.45838578,
+        "p99_absolute": 21.031204442199982
+      },
+      "upper_rotation_step_deg": {
+        "min": 0.0,
+        "max": 78.06193699,
+        "p99_absolute": 15.6675252763
+      },
+      "forearm_rotation_step_deg": {
+        "min": 0.0,
+        "max": 113.8164409,
+        "p99_absolute": 25.4098151148
+      },
+      "palm_rotation_step_deg": {
+        "min": 0.0,
+        "max": 35.73090971,
+        "p99_absolute": 12.413595712099982
+      }
+    }
+  },
+  "012": {
+    "native_arm_poses": 5760,
+    "metrics": {
+      "elbow_flex_deg": {
+        "min": 7.909763296,
+        "max": 126.3097935,
+        "p99_absolute": 125.068025677
+      },
+      "wrist_bend_deg": {
+        "min": 1.792750461,
+        "max": 45.22273332,
+        "p99_absolute": 44.03282197499998
+      },
+      "wrist_twist_deg": {
+        "min": -18.27272534,
+        "max": 18.46161003,
+        "p99_absolute": 18.1211364339
+      },
+      "upper_hinge_alignment_deg": {
+        "min": 0.0,
+        "max": 0.02797645512,
+        "p99_absolute": 0.01978234162
+      },
+      "fore_hinge_alignment_deg": {
+        "min": 0.0,
+        "max": 37.71737865,
+        "p99_absolute": 36.632742553599996
+      },
+      "forearm_vs_upper_transform_delta_deg": {
+        "min": 1.007155616,
+        "max": 87.92616525,
+        "p99_absolute": 84.4866291481
+      },
+      "palm_vs_forearm_transform_delta_deg": {
+        "min": 0.0,
+        "max": 52.40638073,
+        "p99_absolute": 51.18672917939999
+      },
+      "elbow_plane_step_deg": {
+        "min": 0.0,
+        "max": 2.510298293,
+        "p99_absolute": 1.9117189262199998
+      },
+      "upper_rotation_step_deg": {
+        "min": 0.0,
+        "max": 4.242159227,
+        "p99_absolute": 3.8969427427599994
+      },
+      "forearm_rotation_step_deg": {
+        "min": 0.0,
+        "max": 3.562722855,
+        "p99_absolute": 3.2726174807199997
+      },
+      "palm_rotation_step_deg": {
+        "min": 0.0,
+        "max": 4.008557736,
+        "p99_absolute": 3.69123058434
+      }
+    }
+  }
+}

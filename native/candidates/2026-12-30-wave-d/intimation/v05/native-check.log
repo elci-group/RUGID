@@ -1,0 +1,12 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+actual native frames 120 material reads 8917851 lengthChecks 960 lengthError 2.98023e-07 feet 240 ankleError 9.71437e-08 wrists 240 wristError 4.81471e-07 shoulderError 4.76837e-07 vertices 1994160 nonfinite 0 headVertices 654324 headMaxRadians 0.0340452 0.0670015 0.0373848 armForwardRange 0.285191 0.237455 0.258852 0.259443 0.285389 0.231475 0.276496 0.256696 0.265783 0.26551 

@@ -1,0 +1,55 @@
+{
+  "variant0": {
+    "observed_facts": 15,
+    "enumerated_solutions": [
+      {
+        "chips": [
+          4,
+          6
+        ],
+        "stones": [
+          2,
+          4
+        ],
+        "tone": 0,
+        "seal": 2
+      }
+    ],
+    "committed_actions": 3,
+    "gate_first_motion": 2847,
+    "poses": 3331,
+    "max_root_tick_m": 0.01303076729894552,
+    "final_z": 15.4705861
+  },
+  "variant1": {
+    "observed_facts": 15,
+    "enumerated_solutions": [
+      {
+        "chips": [
+          1,
+          4
+        ],
+        "stones": [
+          1,
+          5
+        ],
+        "tone": 3,
+        "seal": 0
+      }
+    ],
+    "committed_actions": 3,
+    "gate_first_motion": 2848,
+    "poses": 3332,
+    "max_root_tick_m": 0.013029970613157632,
+    "final_z": 15.4705933
+  },
+  "missing": {
+    "observed_facts": 15,
+    "enumerated_solutions": [],
+    "committed_actions": 0,
+    "gate_first_motion": null,
+    "poses": 1810,
+    "max_root_tick_m": 0.012911927779624471,
+    "final_z": 12.5692258
+  }
+}

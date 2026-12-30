@@ -1,0 +1,1 @@
+Native Boing harness O2 and O1 UBSan (-fsanitize=undefined -fno-sanitize-recover=all): successful execution; cmp track.log vs track-ubsan.log exit 0; all four aero.csv,dry.csv,wet.csv,track.obj outputs byte exact. Existing prior six season assets not changed. This is the isolated 2014 path only, not full-engine/PS4 regression.

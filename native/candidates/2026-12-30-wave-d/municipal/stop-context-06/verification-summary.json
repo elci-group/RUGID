@@ -1,0 +1,15 @@
+{
+  "stops": 7,
+  "exact_ibus_aliases": 9,
+  "grid_pairs": 6300,
+  "independent_disk_rows": 560,
+  "height_anomalies": 3,
+  "native_y_admitted": 0,
+  "kerb_admitted": 0,
+  "paint_admitted": 0,
+  "source_pins": {
+    "hackney-stop-anchors.csv": "1b3e76341619d22ae524321c7d6ffbdc5e661cd09d9db6995aaa3d76c7dc2cdb",
+    "placements.ndjson.gz": "eeb0d8c44e5f13260dd551b51f42da70e2b63d129f08b1d5ef6e0684fe29a3f2",
+    "stops.ndjson.gz": "899cfdd775c490fe559b887cf27712ee4f09d8f1db89dc0548ffd4274ef430c6"
+  }
+}

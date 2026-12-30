@@ -1,0 +1,7 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+case=0 REFERENCE / CHANNELS AVAILABLE exterior=HOLD_SOURCE_CLEARANCE mech=REACHED approach_tick=293 driving_ticks=426 distance=8.401259 final=(2.018668,7.052700) error=0.055909 peak=1.649980 source_vertices=11221920 endpoint_max=0.000000042/0.000000030 segment=0.000000209 rejected=0
+case=1 LOWER DRIVE STROKE LIMIT exterior=HOLD_SOURCE_CLEARANCE mech=REACHED approach_tick=407 driving_ticks=748 distance=8.348827 final=(1.994098,7.006737) error=0.008957 peak=0.825000 source_vertices=18017416 endpoint_max=0.000000042/0.000000030 segment=0.000000268 rejected=0
+case=2 STEERING CHANNEL UNAVAILABLE exterior=HOLD_SOURCE_CLEARANCE mech=CONTROL_INTERLOCK approach_tick=293 driving_ticks=100 distance=0.000000 final=(0.000000,-1.016660) error=8.262375 peak=0.000000 source_vertices=6140884 endpoint_max=0.000000030/0.000000000 segment=0.000000089 rejected=0
+case=3 BRAKE CHANNEL UNAVAILABLE exterior=HOLD_SOURCE_CLEARANCE mech=CONTROL_INTERLOCK approach_tick=368 driving_ticks=100 distance=0.000000 final=(0.000000,-1.016660) error=8.262375 peak=0.000000 source_vertices=7309834 endpoint_max=0.000000030/0.000000000 segment=0.000000089 rejected=0
+case=4 DOOR CHANNEL UNAVAILABLE exterior=HOLD_CHANNEL_UNAVAILABLE mech=REACHED approach_tick=293 driving_ticks=426 distance=8.401259 final=(2.018668,7.052700) error=0.055909 peak=1.649980 source_vertices=11221920 endpoint_max=0.000000042/0.000000030 segment=0.000000209 rejected=0
+native_frames=0 texmat_samples=0 luminar_rays=0 blocked=0 verified_all=1

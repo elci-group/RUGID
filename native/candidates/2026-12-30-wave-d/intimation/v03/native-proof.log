@@ -1,0 +1,20 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+frame 0 tick 55 roleSamples 34120
+frame 1 tick 90 roleSamples 34116
+frame 2 tick 115 roleSamples 33138
+frame 3 tick 165 roleSamples 33775
+frame 4 tick 210 roleSamples 33752
+frame 5 tick 280 roleSamples 34284
+frame 6 tick 365 roleSamples 31469
+frame 7 tick 550 roleSamples 30239
+Native IK checks 48000 max residual m 2.68221e-07 controlled comparison stance checks 15203 new max m 4.80548e-07 old max m 0.0217296 new total m 0.000345704 old total m 143.102

@@ -1,0 +1,2 @@
+Initial headless / final rendered event trace byte identical
+All nine result rows identical

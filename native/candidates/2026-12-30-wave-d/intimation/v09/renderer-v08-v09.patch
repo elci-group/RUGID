@@ -1,0 +1,39 @@
+--- a/patched/human-pose.hpp
++++ b/patched/human-pose.hpp
+@@ -10,5 +10,5 @@
+  bool naturalWalk=false;
+  float torsoYaw=0,torsoPitch=0,torsoRoll=0,headYaw=0,headPitch=0,headRoll=0,headPivotY=0;
+- float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false,walkingHinge=false;V shoeUp[2]{},shoeForward[2]{};
++ float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false,walkingHinge=false,turningWalk=false;float thighTwist[2]{},turningEffort[2]{.5f,.5f};V shoeUp[2]{},shoeForward[2]{};
+  // Opt-in local height-field ordinary walking, caller-owned synchronous query.
+  const std::function<float(V)>* floorQuery=nullptr;
+--- a/patched/human-render.hpp
++++ b/patched/human-render.hpp
+@@ -33,4 +33,5 @@
+ #include "walk-ground.hpp"
+ #include "walk-knee.hpp"
++#include "orientation-native.hpp"
+ // Render-only interval: true link lengths, fixed baseline wrist points and
+ // connected feasible interval containing zero. No authored motion changes.
+@@ -138,5 +139,5 @@
+ struct NaturalWalkAudit {double maxLengthError=0,maxFootError=0,maxWristError=0,maxShoulderError=0,minSole=1e9;uint64_t lengthChecks=0,feet=0,wrists=0,vertices=0,nonfinite=0,headVertices=0;V headPoint{};};
+ inline NaturalWalkAudit walkAudit;
+-struct KneePoint {V a,m,e;};inline std::array<KneePoint,2> kneeActual{};
++struct KneePoint {V a,m,e;};inline std::array<KneePoint,2> kneeActual{};inline std::array<Link,43> turnActualLinks{};
+ // Test bypass is after actual native skinning, before raster. Indexed source shoe vertices only.
+ inline bool contactAuditOnly=false;inline GroundReport groundAudit;inline std::array<std::vector<V>,2> emittedShoe;
+@@ -282,4 +283,8 @@
+    V mid=leg&&hinge?WalkHinge::solve(a,end,hint,(restElbow-restA).length(),(wrist-restElbow).length()):ik(a,end,hint,(restElbow-restA).length(),(wrist-restElbow).length());
+    links[b]=attach(restA,restElbow,a,mid); links[b+1]=attach(restElbow,wrist,mid,end);
++   if(leg&&hinge&&pose.turningWalk){ // single bounded thigh-axis twist; no new knee/ankle axial owner
++    auto q=links[b].q.then(Quat::spin(mid-a,clamp(pose.thighTwist[k],-.12f,.12f)));
++    links[b]={q,a-q.apply(restA)};
++   }
+    V restDir=S[b+2].b-wrist;
+    if(leg){Quat q{};
+@@ -461,4 +466,5 @@
+ #ifdef RUGID_WALK_QA
+  if(natural){
++  turnActualLinks=links;
+   for(int si=0;si<2;si++){int j=1+si*21,k=S[j].a.x<0?0:1;
+    for(int leg=0;leg<2;leg++){int b=j+leg*3;

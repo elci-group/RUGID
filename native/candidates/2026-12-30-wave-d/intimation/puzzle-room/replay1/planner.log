@@ -1,0 +1,129 @@
+EXIT GOAL supplied; semantic belief initially unknown; variant 1
+SELECT visible uninspected silhouette 0 range 2.00998
+SELECT visible uninspected silhouette 1 range 2.40684
+OBSERVE station 0 tick 257 native supported pad
+  FACT balancer_operator 2 0
+  FACT chip 6 0
+  FACT stone 1 0
+SEARCH deferred: rule or clue unknown
+SELECT visible uninspected silhouette 2 range 2.4121
+OBSERVE station 1 tick 556 native supported pad
+  FACT mixer_operator 3 5
+  FACT stone 5 0
+  FACT stone 4 0
+SEARCH deferred: rule or clue unknown
+SELECT visible uninspected silhouette 3 range 2.41295
+OBSERVE station 2 tick 830 native supported pad
+  FACT portal_cue 0 0
+  FACT stone 2 0
+  FACT chip 1 0
+SEARCH deferred: rule or clue unknown
+SELECT visible uninspected silhouette 4 range 2.42084
+OBSERVE station 3 tick 1129 native supported pad
+  FACT optical_cue 1 2
+  FACT chip 2 0
+  FACT chip 4 0
+SEARCH deferred: rule or clue unknown
+SELECT work console from known exit approach
+OBSERVE station 4 tick 1430 native supported pad
+  FACT inert_decoy 9 9
+  FACT relay_operator 2 7
+  FACT weight_cue 6 0
+CANDIDATE MIX 1,2 -> 0 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 3 ACCEPT observed constraints
+CANDIDATE MIX 1,6 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,6 -> 2 ACCEPT observed constraints
+CANDIDATE MIX 4,6 -> 1 REJECT optical cue excludes output
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE MIX 1,2 -> 0 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 3 ACCEPT observed constraints
+CANDIDATE MIX 1,6 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,6 -> 2 ACCEPT observed constraints
+CANDIDATE MIX 4,6 -> 1 REJECT optical cue excludes output
+CANDIDATE MIX 1,2 -> 0 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 3 ACCEPT observed constraints
+CANDIDATE MIX 1,6 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,6 -> 2 ACCEPT observed constraints
+CANDIDATE MIX 4,6 -> 1 REJECT optical cue excludes output
+CANDIDATE RELAY 3,5 -> 0 ACCEPT observed constraints
+CANDIDATE RELAY 3,8 -> 6 REJECT portal glyph mismatch
+CANDIDATE RELAY 2,5 -> 6 REJECT portal glyph mismatch
+CANDIDATE RELAY 2,8 -> 5 REJECT portal glyph mismatch
+PLAN MIX 1,4 => 3
+PLAN BALANCE 1,5 => 6
+PLAN RELAY 3,5 => 0
+DOCK tick 1749 discovered 5 stations
+CANDIDATE MIX 1,2 -> 0 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 3 ACCEPT observed constraints
+CANDIDATE MIX 1,6 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,6 -> 2 ACCEPT observed constraints
+CANDIDATE MIX 4,6 -> 1 REJECT optical cue excludes output
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,2 -> 3 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,4 -> 5 REJECT weight cue excludes sum
+CANDIDATE BALANCE 1,5 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,4 -> 6 ACCEPT observed constraints
+CANDIDATE BALANCE 2,5 -> 7 REJECT weight cue excludes sum
+CANDIDATE BALANCE 4,5 -> 9 REJECT weight cue excludes sum
+CANDIDATE MIX 1,2 -> 0 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 3 ACCEPT observed constraints
+CANDIDATE MIX 1,6 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,6 -> 2 ACCEPT observed constraints
+CANDIDATE MIX 4,6 -> 1 REJECT optical cue excludes output
+CANDIDATE MIX 1,2 -> 0 REJECT optical cue excludes output
+CANDIDATE MIX 1,4 -> 3 ACCEPT observed constraints
+CANDIDATE MIX 1,6 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,4 -> 6 REJECT optical cue excludes output
+CANDIDATE MIX 2,6 -> 2 ACCEPT observed constraints
+CANDIDATE MIX 4,6 -> 1 REJECT optical cue excludes output
+CANDIDATE RELAY 3,5 -> 0 ACCEPT observed constraints
+CANDIDATE RELAY 3,8 -> 6 REJECT portal glyph mismatch
+CANDIDATE RELAY 2,5 -> 6 REJECT portal glyph mismatch
+CANDIDATE RELAY 2,8 -> 5 REJECT portal glyph mismatch
+PLAN MIX 1,4 => 3
+PLAN BALANCE 1,5 => 6
+PLAN RELAY 3,5 => 0
+EXECUTE first planned action by actual confirmation-block transfer
+PHYSICAL confirm transfer admitted at 1909 both sources acquired
+COMMIT symbolic action 0 type 0 args 1,4 out 3 tick 2115 physical transfer and release verified
+EXECUTE next planned action, reverse same physical confirmation block without reset or teleport
+PHYSICAL confirm transfer admitted at 2275 both sources acquired
+COMMIT symbolic action 1 type 1 args 1,5 out 6 tick 2481 physical transfer and release verified
+EXECUTE next planned action, reverse same physical confirmation block without reset or teleport
+PHYSICAL confirm transfer admitted at 2641 both sources acquired
+COMMIT symbolic action 2 type 2 args 3,5 out 0 tick 2847 physical transfer and release verified
+INTERLOCK enabled observed target glyph 0
+PORTAL open after three confirmed observed-state actions tick 2974

@@ -1,0 +1,1252 @@
+[
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/qualification.json",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "qualification.json",
+    "original_sha256": "8924131c93960ac379f49bc0500fdd274e6db21b4b83f588df2e9a4f9b79437f",
+    "sha256": "8924131c93960ac379f49bc0500fdd274e6db21b4b83f588df2e9a4f9b79437f",
+    "size": 3793,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/replay.sha256",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "replay.sha256",
+    "original_sha256": "158b0a0c19fc2e016aa8afa3615207adcb325e17f96c4b95f0b0a7857111b3d8",
+    "sha256": "158b0a0c19fc2e016aa8afa3615207adcb325e17f96c4b95f0b0a7857111b3d8",
+    "size": 513,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/replay1/planner.log",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "replay1/planner.log",
+    "original_sha256": "10695cc3e84a2023e50963b2f834879c7f51bc12c8fd245595b9794589e4f602",
+    "sha256": "10695cc3e84a2023e50963b2f834879c7f51bc12c8fd245595b9794589e4f602",
+    "size": 6570,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/replay1/run.log",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "replay1/run.log",
+    "original_sha256": "907e4ce061522dcba673d5291ddb617bb581b2d4575147eb5fa741be1f107bbf",
+    "sha256": "907e4ce061522dcba673d5291ddb617bb581b2d4575147eb5fa741be1f107bbf",
+    "size": 609,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/replay-missing/planner.log",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "replay-missing/planner.log",
+    "original_sha256": "a97f1010bcaea5b8f4fda1cc8319ed91428dc7fce4e49a366de107bf0ce08bf3",
+    "sha256": "a97f1010bcaea5b8f4fda1cc8319ed91428dc7fce4e49a366de107bf0ce08bf3",
+    "size": 2986,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/replay-missing/run.log",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "replay-missing/run.log",
+    "original_sha256": "aaa2b8cac3a292a5ce83a40bb8834ccb342441301cda6c0ea23db392a31d6ac1",
+    "sha256": "aaa2b8cac3a292a5ce83a40bb8834ccb342441301cda6c0ea23db392a31d6ac1",
+    "size": 598,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/variant0/run.log",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "variant0/run.log",
+    "original_sha256": "7bc8af1050aaab1a51549a5cc770f980ac02dc5ea9395719879550e4dc4ac1f0",
+    "sha256": "7bc8af1050aaab1a51549a5cc770f980ac02dc5ea9395719879550e4dc4ac1f0",
+    "size": 608,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/variant1/run.log",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "variant1/run.log",
+    "original_sha256": "907e4ce061522dcba673d5291ddb617bb581b2d4575147eb5fa741be1f107bbf",
+    "sha256": "907e4ce061522dcba673d5291ddb617bb581b2d4575147eb5fa741be1f107bbf",
+    "size": 609,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/intimation/puzzle-room/missing/run.log",
+    "archive": "RUGID-Symbolic-Escape-Room-Source-QA.zip",
+    "archive_sha256": "dd7b2593cfc07b4f67051c1186d36ff6db434b8cb0d8955cf6436462fa8bb1f4",
+    "member": "missing/run.log",
+    "original_sha256": "aaa2b8cac3a292a5ce83a40bb8834ccb342441301cda6c0ea23db392a31d6ac1",
+    "sha256": "aaa2b8cac3a292a5ce83a40bb8834ccb342441301cda6c0ea23db392a31d6ac1",
+    "size": 598,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/README.md",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "README.md",
+    "original_sha256": "2467a8de40236883956ddd29a543e78456e38e8494bc00b44cd624f7b5d68d49",
+    "sha256": "2467a8de40236883956ddd29a543e78456e38e8494bc00b44cd624f7b5d68d49",
+    "size": 9773,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/SHA256SUMS",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "SHA256SUMS",
+    "original_sha256": "0115b2494341bd8f333f6adffeb0982227753494b8bb68cbfe39f78f93ef9d59",
+    "sha256": "0115b2494341bd8f333f6adffeb0982227753494b8bb68cbfe39f78f93ef9d59",
+    "size": 3012,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/build.sh",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "build.sh",
+    "original_sha256": "33c3d5e488ba28878033e9b7fa6657c4b29112b302b93a1f14fa80b1a1fc6286",
+    "sha256": "33c3d5e488ba28878033e9b7fa6657c4b29112b302b93a1f14fa80b1a1fc6286",
+    "size": 355,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/capture.log",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "capture.log",
+    "original_sha256": "2ecf3a8b9b103d45f9f98c7055d48237cece1bb663ca99b3a97a75d4c6bfc16f",
+    "sha256": "2ecf3a8b9b103d45f9f98c7055d48237cece1bb663ca99b3a97a75d4c6bfc16f",
+    "size": 621,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/dependency-pins.sha256",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "dependency-pins.sha256",
+    "original_sha256": "d64af8b39af348997a77102fb07e3fc46065294ca23b61fb293a643eb5b518d8",
+    "sha256": "d64af8b39af348997a77102fb07e3fc46065294ca23b61fb293a643eb5b518d8",
+    "size": 6807,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/first-traces.sha256",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "first-traces.sha256",
+    "original_sha256": "24f1ef74bbb1d4a2fad3c545e406bfb001393e056760cc7d3ab6b1a420708c24",
+    "sha256": "24f1ef74bbb1d4a2fad3c545e406bfb001393e056760cc7d3ab6b1a420708c24",
+    "size": 234,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/headless-final.log",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "headless-final.log",
+    "original_sha256": "31940d235beff7b8ba39330881bb5821168637fdabe8501fe8e13311df880d6b",
+    "sha256": "31940d235beff7b8ba39330881bb5821168637fdabe8501fe8e13311df880d6b",
+    "size": 1003,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/hidden-mutation.log",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "hidden-mutation.log",
+    "original_sha256": "702fb75f3b7e4cad638cb7b98ff7312715b4dee2a75e285f08060cea86e9c96e",
+    "sha256": "702fb75f3b7e4cad638cb7b98ff7312715b4dee2a75e285f08060cea86e9c96e",
+    "size": 556,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/inf-clear.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "inf-clear.json",
+    "original_sha256": "ead929691354f7dbb2675f883f04f160d10bdce6154290b7378120814755f5e8",
+    "sha256": "ead929691354f7dbb2675f883f04f160d10bdce6154290b7378120814755f5e8",
+    "size": 683,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/inf-glass.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "inf-glass.json",
+    "original_sha256": "2a04ad2d3239ccc72cc342fefd3c9dae24c92d011000791aee6a56f23457b06c",
+    "sha256": "2a04ad2d3239ccc72cc342fefd3c9dae24c92d011000791aee6a56f23457b06c",
+    "size": 358,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/inf-opaque.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "inf-opaque.json",
+    "original_sha256": "6ebf48dd55aaa6808262c8b92f90f0a90a41669e4c90a07c52f1e625bb98950c",
+    "sha256": "6ebf48dd55aaa6808262c8b92f90f0a90a41669e4c90a07c52f1e625bb98950c",
+    "size": 522,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/media.sha256",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "media.sha256",
+    "original_sha256": "b8da9c24e9d181c5110f941caeeeeeaab5ba5a1707b4ae04f19750deb404588a",
+    "sha256": "b8da9c24e9d181c5110f941caeeeeeaab5ba5a1707b4ae04f19750deb404588a",
+    "size": 349,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/native-inf-116.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "native-inf-116.json",
+    "original_sha256": "329fc7fd52971222eeb957d39b11350b22e03cfea98d45fa275c6d91b32361e0",
+    "sha256": "329fc7fd52971222eeb957d39b11350b22e03cfea98d45fa275c6d91b32361e0",
+    "size": 527,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/native-inf-120.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "native-inf-120.json",
+    "original_sha256": "efa1638cfd92ccdb10060dea4245b29c4899c3825f8bb6f1fecc5ddbf5c50a8a",
+    "sha256": "efa1638cfd92ccdb10060dea4245b29c4899c3825f8bb6f1fecc5ddbf5c50a8a",
+    "size": 844,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/native-inf-360.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "native-inf-360.json",
+    "original_sha256": "6a3d551f04996b739addc6bd13287041c7ea3ec131b278b4f68af34d7a4f4777",
+    "sha256": "6a3d551f04996b739addc6bd13287041c7ea3ec131b278b4f68af34d7a4f4777",
+    "size": 682,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/native.cpp",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "native.cpp",
+    "original_sha256": "791821501ecf51a66f7dd43df131127ea78ba6f95bbe459f485b3ddf88d3aa23",
+    "sha256": "791821501ecf51a66f7dd43df131127ea78ba6f95bbe459f485b3ddf88d3aa23",
+    "size": 12322,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/opaque.log",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "opaque.log",
+    "original_sha256": "cd52c783b7e2c498ae9994c0b1652177b1be60a1e674ac1dcc615eb78c775ec6",
+    "sha256": "cd52c783b7e2c498ae9994c0b1652177b1be60a1e674ac1dcc615eb78c775ec6",
+    "size": 556,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/overlay.sh",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "overlay.sh",
+    "original_sha256": "b989219ccec3bda248bb4bec6ed92965e8e242b8ef545b9e1711f921434c9dae",
+    "sha256": "b989219ccec3bda248bb4bec6ed92965e8e242b8ef545b9e1711f921434c9dae",
+    "size": 1617,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/qualification.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "qualification.json",
+    "original_sha256": "4cafe7669c351a24f031f6df8ee881946b1c7cad0e568003d71e07fec484a75d",
+    "sha256": "4cafe7669c351a24f031f6df8ee881946b1c7cad0e568003d71e07fec484a75d",
+    "size": 4598,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/replay.log",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "replay.log",
+    "original_sha256": "d8c0641e9ce3451e34a9d1b97b43a295877ea93290d2f17c2f9cbf9e8e8f0727",
+    "sha256": "d8c0641e9ce3451e34a9d1b97b43a295877ea93290d2f17c2f9cbf9e8e8f0727",
+    "size": 48,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/retina.hpp",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "retina.hpp",
+    "original_sha256": "a48bf9b0a3f4f66f2d776c49e2706e182546efebf939697dbd7aa1bbe3f4c396",
+    "sha256": "a48bf9b0a3f4f66f2d776c49e2706e182546efebf939697dbd7aa1bbe3f4c396",
+    "size": 16453,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/reveal.log",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "reveal.log",
+    "original_sha256": "70e60b2e7e417300eb328b7ad1f6eac902ddeb02179b22498c60b3fe6c377ee8",
+    "sha256": "70e60b2e7e417300eb328b7ad1f6eac902ddeb02179b22498c60b3fe6c377ee8",
+    "size": 561,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/test.cpp",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "test.cpp",
+    "original_sha256": "d3a5ec921ec135e1739782e62bc563c6bba9e793fc51d40b6ea37bf1099e4cde",
+    "sha256": "d3a5ec921ec135e1739782e62bc563c6bba9e793fc51d40b6ea37bf1099e4cde",
+    "size": 9174,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/verify.py",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "verify.py",
+    "original_sha256": "5cdc7b45af73898b16603fe5b77226cb6d7be18abce5b4317a0a577448c06f5f",
+    "sha256": "5cdc7b45af73898b16603fe5b77226cb6d7be18abce5b4317a0a577448c06f5f",
+    "size": 3174,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-01/video-info.json",
+    "archive": "RUGID-Retina-0.1-Source-QA.zip",
+    "archive_sha256": "6ac7ebc2a2afd4f839e9c8f9d6906c879cdad835a117bf70dcd788c6c7a49db0",
+    "member": "video-info.json",
+    "original_sha256": "4c8b1cf5e628f3b41c1a65db3ebe70be1d10d0698741768454715f649d068924",
+    "sha256": "4c8b1cf5e628f3b41c1a65db3ebe70be1d10d0698741768454715f649d068924",
+    "size": 314,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/README.md",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "README.md",
+    "original_sha256": "d26992d62b4b88088ebbf01e44bb8720d16453d206abba213cef6d6ff608b5ff",
+    "sha256": "d26992d62b4b88088ebbf01e44bb8720d16453d206abba213cef6d6ff608b5ff",
+    "size": 7815,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/SHA256SUMS",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "SHA256SUMS",
+    "original_sha256": "e067b23ee06f4969c56a5bccdd76af9b1dbe76c4cd96067873ea1396a42706e2",
+    "sha256": "e067b23ee06f4969c56a5bccdd76af9b1dbe76c4cd96067873ea1396a42706e2",
+    "size": 1553,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/build-native.sh",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "build-native.sh",
+    "original_sha256": "54abc823d7612824902a7b969252f29ba8027ee6e0e831134df8a3d47d9773ed",
+    "sha256": "54abc823d7612824902a7b969252f29ba8027ee6e0e831134df8a3d47d9773ed",
+    "size": 281,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/historical-headers.sha256",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "historical-headers.sha256",
+    "original_sha256": "510e027df2d61d471b17dae5b6527d9246bbf3d97b2a0cc0366985dc10b6fb0c",
+    "sha256": "510e027df2d61d471b17dae5b6527d9246bbf3d97b2a0cc0366985dc10b6fb0c",
+    "size": 2371,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/media.sha256",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "media.sha256",
+    "original_sha256": "9010dfa048b025a306d40fbfb5811351e960c89b75778236d014b490e3c1066f",
+    "sha256": "9010dfa048b025a306d40fbfb5811351e960c89b75778236d014b490e3c1066f",
+    "size": 95,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/mesh-blocked.json",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "mesh-blocked.json",
+    "original_sha256": "33cca1a14986e68cce82b7213c6f169d3154fd3442d4fedfa44b76617e395b40",
+    "sha256": "33cca1a14986e68cce82b7213c6f169d3154fd3442d4fedfa44b76617e395b40",
+    "size": 2013,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/mesh-final.log",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "mesh-final.log",
+    "original_sha256": "e05a86037acf9895cc47b675d3152df567b9936b72c589724ffb89dabc1ee562",
+    "sha256": "e05a86037acf9895cc47b675d3152df567b9936b72c589724ffb89dabc1ee562",
+    "size": 2099,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/mesh-retina.hpp",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "mesh-retina.hpp",
+    "original_sha256": "c9e7ea1d367ffcff53a333ff20492506c1616fd276e220f68bcc0d981eee3ff7",
+    "sha256": "c9e7ea1d367ffcff53a333ff20492506c1616fd276e220f68bcc0d981eee3ff7",
+    "size": 13024,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/mesh-revealed.json",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "mesh-revealed.json",
+    "original_sha256": "fa9f1f01c07c1e4982fec6726af9803a61b5e26504236ec4a5fa8eb5d8a18906",
+    "sha256": "fa9f1f01c07c1e4982fec6726af9803a61b5e26504236ec4a5fa8eb5d8a18906",
+    "size": 2672,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/native-final.log",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "native-final.log",
+    "original_sha256": "65a09a9d457ded24eacf627bd653d02e8586dca4e005808e9cc728ec290c6815",
+    "sha256": "65a09a9d457ded24eacf627bd653d02e8586dca4e005808e9cc728ec290c6815",
+    "size": 937,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/native.cpp",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "native.cpp",
+    "original_sha256": "e634a5d0ce84d10701e9444089e37f67f3fcaf2fd4afacead20f843a37e82e5b",
+    "sha256": "e634a5d0ce84d10701e9444089e37f67f3fcaf2fd4afacead20f843a37e82e5b",
+    "size": 8823,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/qualification.json",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "qualification.json",
+    "original_sha256": "8da63d4da6b221534666ca3af94f175e2f38835d82e7678314dff49a38d22cc9",
+    "sha256": "8da63d4da6b221534666ca3af94f175e2f38835d82e7678314dff49a38d22cc9",
+    "size": 5212,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/retina.hpp",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "retina.hpp",
+    "original_sha256": "a48bf9b0a3f4f66f2d776c49e2706e182546efebf939697dbd7aa1bbe3f4c396",
+    "sha256": "a48bf9b0a3f4f66f2d776c49e2706e182546efebf939697dbd7aa1bbe3f4c396",
+    "size": 16453,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/source-archives.sha256",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "source-archives.sha256",
+    "original_sha256": "37490ad1f841ea37352c82952a3047305c414ee738325f8631ff5ba97ebc03e2",
+    "sha256": "37490ad1f841ea37352c82952a3047305c414ee738325f8631ff5ba97ebc03e2",
+    "size": 420,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/source-pins.sha256",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "source-pins.sha256",
+    "original_sha256": "8f1a21e7a5f0c4d1d30d32440f4f847eb7d3c0cad7a429d54fe1475e56e1f660",
+    "sha256": "8f1a21e7a5f0c4d1d30d32440f4f847eb7d3c0cad7a429d54fe1475e56e1f660",
+    "size": 751,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/test.cpp",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "test.cpp",
+    "original_sha256": "bcf0b1222f1d42b28ba34a2b9f4458a2e17b75edc45cac570fedf9c1c7a2eba2",
+    "sha256": "bcf0b1222f1d42b28ba34a2b9f4458a2e17b75edc45cac570fedf9c1c7a2eba2",
+    "size": 14378,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/verify.py",
+    "archive": "RUGID-Retina-0.2-Mesh-Source-QA.zip",
+    "archive_sha256": "e328ce5f5b6bf4618a45df08fd094f8182b99e1da1a7573e2cea397e794e976b",
+    "member": "verify.py",
+    "original_sha256": "61078f08c7f21fdc13aa66ebe959da4ee6ec5d2c5d07076ddd2519a8c411bd89",
+    "sha256": "61078f08c7f21fdc13aa66ebe959da4ee6ec5d2c5d07076ddd2519a8c411bd89",
+    "size": 2259,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/independent/README.md",
+    "archive": "RUGID-Retina-0.2-Independent-QA.zip",
+    "archive_sha256": "260e3cdaab6de8a89fccaebd91fc64c1b353f15cd3a95bd8aa85d0599b2595bc",
+    "member": "README.md",
+    "original_sha256": "cbaf89d80d71af0ec777c8985c8e371f6296913aa763532f2dfd5009f18ca537",
+    "sha256": "cbaf89d80d71af0ec777c8985c8e371f6296913aa763532f2dfd5009f18ca537",
+    "size": 943,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/independent/parent.cpp",
+    "archive": "RUGID-Retina-0.2-Independent-QA.zip",
+    "archive_sha256": "260e3cdaab6de8a89fccaebd91fc64c1b353f15cd3a95bd8aa85d0599b2595bc",
+    "member": "parent.cpp",
+    "original_sha256": "43a4110ea5898c70275db2b17286991c21b3f77d4f3408bc2eae4ffa938e9151",
+    "sha256": "43a4110ea5898c70275db2b17286991c21b3f77d4f3408bc2eae4ffa938e9151",
+    "size": 1338,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/perception/retina-02/independent/parent.log",
+    "archive": "RUGID-Retina-0.2-Independent-QA.zip",
+    "archive_sha256": "260e3cdaab6de8a89fccaebd91fc64c1b353f15cd3a95bd8aa85d0599b2595bc",
+    "member": "parent.log",
+    "original_sha256": "cc79544098f95fa3872959771fda7ad75f1c440d7025e326d106d982adb2dce5",
+    "sha256": "cc79544098f95fa3872959771fda7ad75f1c440d7025e326d106d982adb2dce5",
+    "size": 84,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/reaction.hpp",
+    "archive": "RUGID-Reaction-Lab-Source-QA.zip",
+    "archive_sha256": "0284ce26ae2db89ae4b2e89a93fe58febd6d83f445a7c227713a6e5ad2ef78a5",
+    "member": "reaction.hpp",
+    "original_sha256": "4b556fdf9233a49b487313d65eb873c6bbff4f47905c3a9de2ddc04b3e837972",
+    "sha256": "4b556fdf9233a49b487313d65eb873c6bbff4f47905c3a9de2ddc04b3e837972",
+    "size": 4259,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/core-test.cpp",
+    "archive": "RUGID-Reaction-Lab-Source-QA.zip",
+    "archive_sha256": "0284ce26ae2db89ae4b2e89a93fe58febd6d83f445a7c227713a6e5ad2ef78a5",
+    "member": "core-test.cpp",
+    "original_sha256": "ce7b9d05ad1da3d83639b57751f08894c8327786bd9af9a86d72e7d4dc9e5287",
+    "sha256": "ce7b9d05ad1da3d83639b57751f08894c8327786bd9af9a86d72e7d4dc9e5287",
+    "size": 2286,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/core.log",
+    "archive": "RUGID-Reaction-Lab-Source-QA.zip",
+    "archive_sha256": "0284ce26ae2db89ae4b2e89a93fe58febd6d83f445a7c227713a6e5ad2ef78a5",
+    "member": "core.log",
+    "original_sha256": "1f30a109a8c5b9eebab3208bb296d0f29dc4df795996eb71a5c8eea59bc36121",
+    "sha256": "1f30a109a8c5b9eebab3208bb296d0f29dc4df795996eb71a5c8eea59bc36121",
+    "size": 312,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/README.md",
+    "archive": "RUGID-Reaction-Lab-Source-QA.zip",
+    "archive_sha256": "0284ce26ae2db89ae4b2e89a93fe58febd6d83f445a7c227713a6e5ad2ef78a5",
+    "member": "README.md",
+    "original_sha256": "cd2115f20b2b0063267af6b455d28bbfbc93b3a3ae6335fe5c5d8c3bd653416c",
+    "sha256": "cd2115f20b2b0063267af6b455d28bbfbc93b3a3ae6335fe5c5d8c3bd653416c",
+    "size": 5212,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/inputs.sha256",
+    "archive": "RUGID-Reaction-Lab-Source-QA.zip",
+    "archive_sha256": "0284ce26ae2db89ae4b2e89a93fe58febd6d83f445a7c227713a6e5ad2ef78a5",
+    "member": "inputs.sha256",
+    "original_sha256": "85647333c7abee031c7f05b386ceb7304859f2631072608fd68a6c478b0b343a",
+    "sha256": "85647333c7abee031c7f05b386ceb7304859f2631072608fd68a6c478b0b343a",
+    "size": 7069,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/qualification.json",
+    "archive": "RUGID-Reaction-Lab-Source-QA.zip",
+    "archive_sha256": "0284ce26ae2db89ae4b2e89a93fe58febd6d83f445a7c227713a6e5ad2ef78a5",
+    "member": "qualification.json",
+    "original_sha256": "859faa03b348836085374d91eeb0c5319d02bc753f4eff94245fdec5b7201d9c",
+    "sha256": "859faa03b348836085374d91eeb0c5319d02bc753f4eff94245fdec5b7201d9c",
+    "size": 15972,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/independent/verify.py",
+    "archive": "RUGID-Reaction-Independent-QA.zip",
+    "archive_sha256": "72272466482de64ab1bd2a07e620351a458268e9d1e1e598d7c61fcbada56010",
+    "member": "verify.py",
+    "original_sha256": "6a134187cf0040c722dce77f93af302e2204c0fce92cdc11d745286da3c80459",
+    "sha256": "6a134187cf0040c722dce77f93af302e2204c0fce92cdc11d745286da3c80459",
+    "size": 2000,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/reaction/core-01/independent/parent.json",
+    "archive": "RUGID-Reaction-Independent-QA.zip",
+    "archive_sha256": "72272466482de64ab1bd2a07e620351a458268e9d1e1e598d7c61fcbada56010",
+    "member": "parent.json",
+    "original_sha256": "829eddd1773b804d7272cfb6481408793316b394a08fada3825de74cc538e15f",
+    "sha256": "829eddd1773b804d7272cfb6481408793316b394a08fada3825de74cc538e15f",
+    "size": 1449,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/README.md",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "README.md",
+    "original_sha256": "be91ff7239dcf2f1fb161f4fff2052cc2cfaba5c7c149542c368eaba5adfff9c",
+    "sha256": "be91ff7239dcf2f1fb161f4fff2052cc2cfaba5c7c149542c368eaba5adfff9c",
+    "size": 6109,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/catalogue.py",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "catalogue.py",
+    "original_sha256": "486375997c2530ee2f11be4080d7319204c76542d11b5bc8db12cde5708a4f9a",
+    "sha256": "486375997c2530ee2f11be4080d7319204c76542d11b5bc8db12cde5708a4f9a",
+    "size": 13552,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/joint-catalogue.json",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "joint-catalogue.json",
+    "original_sha256": "dd4b95994ca2d9137714611f7f6c82070a8d676ad26595af8fff64cd082f6946",
+    "sha256": "dd4b95994ca2d9137714611f7f6c82070a8d676ad26595af8fff64cd082f6946",
+    "size": 126965,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/joint-catalogue.schema.json",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "joint-catalogue.schema.json",
+    "original_sha256": "99fec5349fe52a604d2cbe8c5088e1ae7017583dbc3e7297f7dbe80fbe82bf6a",
+    "sha256": "99fec5349fe52a604d2cbe8c5088e1ae7017583dbc3e7297f7dbe80fbe82bf6a",
+    "size": 1890,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/joint_gate.py",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "joint_gate.py",
+    "original_sha256": "62671b2cae148bd8f614863b0b186590a113e4e993d3fc78cb8bbf09315bdacc",
+    "sha256": "62671b2cae148bd8f614863b0b186590a113e4e993d3fc78cb8bbf09315bdacc",
+    "size": 2782,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/bind_skeleton.py",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "bind_skeleton.py",
+    "original_sha256": "8a2f4fe4c7854456040f6400606372a3383cbfde5e5ee58a73e282168cf59827",
+    "sha256": "8a2f4fe4c7854456040f6400606372a3383cbfde5e5ee58a73e282168cf59827",
+    "size": 8295,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/skeleton-bindings.json",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "skeleton-bindings.json",
+    "original_sha256": "52f4a498a530b7d4039a42fdf5057d7f0d56844e648795ee7625a57a20a5a70c",
+    "sha256": "52f4a498a530b7d4039a42fdf5057d7f0d56844e648795ee7625a57a20a5a70c",
+    "size": 34588,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/verify.py",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "verify.py",
+    "original_sha256": "a3549af097948e48d2fde3057a214086ad25d2ce6486b042168a87277b1f7ff4",
+    "sha256": "a3549af097948e48d2fde3057a214086ad25d2ce6486b042168a87277b1f7ff4",
+    "size": 3812,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/verification.json",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "verification.json",
+    "original_sha256": "2733296865e64d408e24be54b225103f3c75958d780de93d2e265a9a247ee86b",
+    "sha256": "2733296865e64d408e24be54b225103f3c75958d780de93d2e265a9a247ee86b",
+    "size": 350,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-catalogue/SHA256SUMS",
+    "archive": "RUGID-Joint-Catalogue-0.1.zip",
+    "archive_sha256": "2ed04c154fb8f91af164d8e021b53f36b9ed0abc8303d1a17bf43e24c7b6543d",
+    "member": "SHA256SUMS",
+    "original_sha256": "079ab6f2166b6619dc62a99ea28196a5b7b46a87dc10e4a3e6d1439862d47e1d",
+    "sha256": "079ab6f2166b6619dc62a99ea28196a5b7b46a87dc10e4a3e6d1439862d47e1d",
+    "size": 748,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-exercise/README.md",
+    "archive": "Joint-Exercise-0.1.zip",
+    "archive_sha256": "e824bb65d0a8138659626a7918ce0d421e43f1c349c976e1c85176fa779b85fc",
+    "member": "README.md",
+    "original_sha256": "3fa78209e44828322d83b9bed1a29ec179acb586c3225aade655d3477def2a1d",
+    "sha256": "3fa78209e44828322d83b9bed1a29ec179acb586c3225aade655d3477def2a1d",
+    "size": 6465,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-exercise/include/rugid/submacro_pool.hpp",
+    "archive": "Joint-Exercise-0.1.zip",
+    "archive_sha256": "e824bb65d0a8138659626a7918ce0d421e43f1c349c976e1c85176fa779b85fc",
+    "member": "include/rugid/submacro_pool.hpp",
+    "original_sha256": "d49c04b0ca4406af54cc2e30ce53f645a6d616056aec5e938b6e0bb5bb91e2bd",
+    "sha256": "d49c04b0ca4406af54cc2e30ce53f645a6d616056aec5e938b6e0bb5bb91e2bd",
+    "size": 2795,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-exercise/verify.sh",
+    "archive": "Joint-Exercise-0.1.zip",
+    "archive_sha256": "e824bb65d0a8138659626a7918ce0d421e43f1c349c976e1c85176fa779b85fc",
+    "member": "verify.sh",
+    "original_sha256": "8e6a19d4d54ac6e6e51afb92555cf66cde94e74a73ba4552dcfd496f4fa2812c",
+    "sha256": "8e6a19d4d54ac6e6e51afb92555cf66cde94e74a73ba4552dcfd496f4fa2812c",
+    "size": 633,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/README.md",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "README.md",
+    "original_sha256": "58c9befe67d872dcf2e62c9ffed3796e682b860a7e921f85820b67357b1bd921",
+    "sha256": "58c9befe67d872dcf2e62c9ffed3796e682b860a7e921f85820b67357b1bd921",
+    "size": 5080,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/joint-catalogue.json",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "joint-catalogue.json",
+    "original_sha256": "dd4b95994ca2d9137714611f7f6c82070a8d676ad26595af8fff64cd082f6946",
+    "sha256": "dd4b95994ca2d9137714611f7f6c82070a8d676ad26595af8fff64cd082f6946",
+    "size": 126965,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/joint_gate.py",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "joint_gate.py",
+    "original_sha256": "62671b2cae148bd8f614863b0b186590a113e4e993d3fc78cb8bbf09315bdacc",
+    "sha256": "62671b2cae148bd8f614863b0b186590a113e4e993d3fc78cb8bbf09315bdacc",
+    "size": 2782,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/build.py",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "build.py",
+    "original_sha256": "9c29a19c5a9b2bbdf4cdc0f0c226ff2db9d6753e084fade50e8569410a97d9ec",
+    "sha256": "9c29a19c5a9b2bbdf4cdc0f0c226ff2db9d6753e084fade50e8569410a97d9ec",
+    "size": 6837,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/orientation.py",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "orientation.py",
+    "original_sha256": "25a8a4ebf34f8a72ee89fa606c024ef123772e44bd1f4d3d500afc686ec1e14f",
+    "sha256": "25a8a4ebf34f8a72ee89fa606c024ef123772e44bd1f4d3d500afc686ec1e14f",
+    "size": 3474,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/verify.py",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "verify.py",
+    "original_sha256": "c72ae642b9509613647d5891044763cbdc4536c84088363625955ac44da1ea39",
+    "sha256": "c72ae642b9509613647d5891044763cbdc4536c84088363625955ac44da1ea39",
+    "size": 3239,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/verification.json",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "verification.json",
+    "original_sha256": "86f1c6ba94d1713795900bd0fcc3aface20860e5c21aeeda10310c7dad9640a7",
+    "sha256": "86f1c6ba94d1713795900bd0fcc3aface20860e5c21aeeda10310c7dad9640a7",
+    "size": 193,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/joint-orientation/SHA256SUMS",
+    "archive": "RUGID-Joint-Orientation-0.2.zip",
+    "archive_sha256": "16b4e03f0ce7df11d0d7b5edfd6c95bcdf2d0a795b06e491ac71c68c8d93f7fb",
+    "member": "SHA256SUMS",
+    "original_sha256": "d165d8c216118d97247c14ad6eb1e66e1f857c6c0a7c7aa686f3a709fb492ecc",
+    "sha256": "d165d8c216118d97247c14ad6eb1e66e1f857c6c0a7c7aa686f3a709fb492ecc",
+    "size": 648,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/normal-turn/README.md",
+    "archive": "RUGID-Normal-Turn-0.1.zip",
+    "archive_sha256": "dbffad47cca4259e20d2243cee3e53dd64a0384399796f4d40702c1f3361b5c9",
+    "member": "README.md",
+    "original_sha256": "dad57650fd161ce2a67f8ae6f0f9f02d3f7e3f69aeab77104629c22022889099",
+    "sha256": "dad57650fd161ce2a67f8ae6f0f9f02d3f7e3f69aeab77104629c22022889099",
+    "size": 7181,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/normal-turn/include/rugid/normal_turn.hpp",
+    "archive": "RUGID-Normal-Turn-0.1.zip",
+    "archive_sha256": "dbffad47cca4259e20d2243cee3e53dd64a0384399796f4d40702c1f3361b5c9",
+    "member": "include/rugid/normal_turn.hpp",
+    "original_sha256": "026b4f4318c346b8e1ff9fe0315edde84fa310eaa39b0dd2b99fd15082d22c20",
+    "sha256": "026b4f4318c346b8e1ff9fe0315edde84fa310eaa39b0dd2b99fd15082d22c20",
+    "size": 4767,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/normal-turn/tests/test.cpp",
+    "archive": "RUGID-Normal-Turn-0.1.zip",
+    "archive_sha256": "dbffad47cca4259e20d2243cee3e53dd64a0384399796f4d40702c1f3361b5c9",
+    "member": "tests/test.cpp",
+    "original_sha256": "4b3f6f35dba6b0bb7bb1c58c3ee1bc5f9b32880abcf3e47c755cb5b2eb4b761a",
+    "sha256": "4b3f6f35dba6b0bb7bb1c58c3ee1bc5f9b32880abcf3e47c755cb5b2eb4b761a",
+    "size": 5510,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/normal-turn/proof/test.log",
+    "archive": "RUGID-Normal-Turn-0.1.zip",
+    "archive_sha256": "dbffad47cca4259e20d2243cee3e53dd64a0384399796f4d40702c1f3361b5c9",
+    "member": "proof/test.log",
+    "original_sha256": "4d09de72af4e547d0729b71c2a34db569ee2d483b483030d6cc0cc8ead35dc97",
+    "sha256": "4d09de72af4e547d0729b71c2a34db569ee2d483b483030d6cc0cc8ead35dc97",
+    "size": 794,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/normal-turn/verify.sh",
+    "archive": "RUGID-Normal-Turn-0.1.zip",
+    "archive_sha256": "dbffad47cca4259e20d2243cee3e53dd64a0384399796f4d40702c1f3361b5c9",
+    "member": "verify.sh",
+    "original_sha256": "373c2685f77683e8f44ad1223033ba3c2839324daaf269b1e026a990c01e6b93",
+    "sha256": "373c2685f77683e8f44ad1223033ba3c2839324daaf269b1e026a990c01e6b93",
+    "size": 377,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/normal-turn/SHA256SUMS",
+    "archive": "RUGID-Normal-Turn-0.1.zip",
+    "archive_sha256": "dbffad47cca4259e20d2243cee3e53dd64a0384399796f4d40702c1f3361b5c9",
+    "member": "SHA256SUMS",
+    "original_sha256": "fc426aede7dea3fa1d2edad2e8603c282141e41fa101259e3b11d0d2f8ba2f65",
+    "sha256": "fc426aede7dea3fa1d2edad2e8603c282141e41fa101259e3b11d0d2f8ba2f65",
+    "size": 410,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/ordinary-sensory/README.md",
+    "archive": "RUGID-Ordinary-Sensory-Map-0.1.zip",
+    "archive_sha256": "ee08ca6c3186be493b190dd008bd351e9be1d12f78a8e37f222d78ea7b2e364f",
+    "member": "README.md",
+    "original_sha256": "641594560c6e49f09a9772f09390cfffdd58a613bbc51e08a75b042f11ab51e4",
+    "sha256": "641594560c6e49f09a9772f09390cfffdd58a613bbc51e08a75b042f11ab51e4",
+    "size": 4165,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/ordinary-sensory/build.py",
+    "archive": "RUGID-Ordinary-Sensory-Map-0.1.zip",
+    "archive_sha256": "ee08ca6c3186be493b190dd008bd351e9be1d12f78a8e37f222d78ea7b2e364f",
+    "member": "build.py",
+    "original_sha256": "d696505a1353b7935929b1e10e51dc8f763663064b5eed1844adb6098b769700",
+    "sha256": "d696505a1353b7935929b1e10e51dc8f763663064b5eed1844adb6098b769700",
+    "size": 8537,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/ordinary-sensory/sensory-map.json",
+    "archive": "RUGID-Ordinary-Sensory-Map-0.1.zip",
+    "archive_sha256": "ee08ca6c3186be493b190dd008bd351e9be1d12f78a8e37f222d78ea7b2e364f",
+    "member": "sensory-map.json",
+    "original_sha256": "9cb3d02ce646c9a4db0f5c7ec8adbe6ee4106333af723999290382cf0b5275bd",
+    "sha256": "9cb3d02ce646c9a4db0f5c7ec8adbe6ee4106333af723999290382cf0b5275bd",
+    "size": 71439,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/ordinary-sensory/sensory-map.schema.json",
+    "archive": "RUGID-Ordinary-Sensory-Map-0.1.zip",
+    "archive_sha256": "ee08ca6c3186be493b190dd008bd351e9be1d12f78a8e37f222d78ea7b2e364f",
+    "member": "sensory-map.schema.json",
+    "original_sha256": "cebe96be49b72f109e5bcabe658689c58cf3559faddc2a836672a409fa6be75f",
+    "sha256": "cebe96be49b72f109e5bcabe658689c58cf3559faddc2a836672a409fa6be75f",
+    "size": 1642,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/ordinary-sensory/verify.py",
+    "archive": "RUGID-Ordinary-Sensory-Map-0.1.zip",
+    "archive_sha256": "ee08ca6c3186be493b190dd008bd351e9be1d12f78a8e37f222d78ea7b2e364f",
+    "member": "verify.py",
+    "original_sha256": "9f3c379bd6f951cbc5c360a285e41bd0fb208524014ab279fb2ff4b1c4296488",
+    "sha256": "9f3c379bd6f951cbc5c360a285e41bd0fb208524014ab279fb2ff4b1c4296488",
+    "size": 2438,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/ordinary-sensory/verification.json",
+    "archive": "RUGID-Ordinary-Sensory-Map-0.1.zip",
+    "archive_sha256": "ee08ca6c3186be493b190dd008bd351e9be1d12f78a8e37f222d78ea7b2e364f",
+    "member": "verification.json",
+    "original_sha256": "0b24f5d5b97bb0041f4bfdfc41c550af26e72282719bf389b6a8ce40321fafc0",
+    "sha256": "0b24f5d5b97bb0041f4bfdfc41c550af26e72282719bf389b6a8ce40321fafc0",
+    "size": 218,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/biomechanics/ordinary-sensory/SHA256SUMS",
+    "archive": "RUGID-Ordinary-Sensory-Map-0.1.zip",
+    "archive_sha256": "ee08ca6c3186be493b190dd008bd351e9be1d12f78a8e37f222d78ea7b2e364f",
+    "member": "SHA256SUMS",
+    "original_sha256": "7e408e87b4545da3b4d85bc64bfe76eba1b60a9fcd9e959b968986a8ee70e80b",
+    "sha256": "7e408e87b4545da3b4d85bc64bfe76eba1b60a9fcd9e959b968986a8ee70e80b",
+    "size": 484,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/README.md",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "README.md",
+    "original_sha256": "956b627ca5960db2cad64786e058f976891aad78a342c579200576d562dc83ea",
+    "sha256": "956b627ca5960db2cad64786e058f976891aad78a342c579200576d562dc83ea",
+    "size": 6911,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/controlled_playback.py",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "controlled_playback.py",
+    "original_sha256": "c6fd8276ad82a6f4086fd96e9952e1d6ee71079dea950225907e49fd48e6098c",
+    "sha256": "c6fd8276ad82a6f4086fd96e9952e1d6ee71079dea950225907e49fd48e6098c",
+    "size": 5381,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/data/controlled-proof.json",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "data/controlled-proof.json",
+    "original_sha256": "376d9a342d1b0fe04e96696ade8cf9e06191c4daf6dd6f9a2cf8bd26508f9660",
+    "sha256": "376d9a342d1b0fe04e96696ade8cf9e06191c4daf6dd6f9a2cf8bd26508f9660",
+    "size": 3105,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/data/offset-bound-receipt.json",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "data/offset-bound-receipt.json",
+    "original_sha256": "8a10f8d134047f3cd39a546338315e2b209083ec5005138d35ced3a1923ab35d",
+    "sha256": "8a10f8d134047f3cd39a546338315e2b209083ec5005138d35ced3a1923ab35d",
+    "size": 1016,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/data/speed-audit-receipt.json",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "data/speed-audit-receipt.json",
+    "original_sha256": "e4e9fa903b83a640c34ae99767e7f68f0351140fd081220ab331de744329a40a",
+    "sha256": "e4e9fa903b83a640c34ae99767e7f68f0351140fd081220ab331de744329a40a",
+    "size": 20461,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/direct_bounds.py",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "direct_bounds.py",
+    "original_sha256": "962da9e1dd2810d0bd8fb7c3221ed9f019193b148e5862ad71e0555078a94c1c",
+    "sha256": "962da9e1dd2810d0bd8fb7c3221ed9f019193b148e5862ad71e0555078a94c1c",
+    "size": 1818,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/independent-luna-qa.json",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "independent-luna-qa.json",
+    "original_sha256": "26bd01991ff2baf7c765d29ca2f5fa00b94bb4ece408b5384e4b77b901f4e762",
+    "sha256": "26bd01991ff2baf7c765d29ca2f5fa00b94bb4ece408b5384e4b77b901f4e762",
+    "size": 1422,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/speed_audit.py",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "speed_audit.py",
+    "original_sha256": "5a1d11c22edb969ebd38b6706ccbcfd34c02c097beba492ca14a5c8af8037be0",
+    "sha256": "5a1d11c22edb969ebd38b6706ccbcfd34c02c097beba492ca14a5c8af8037be0",
+    "size": 6318,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/test_controlled.py",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "test_controlled.py",
+    "original_sha256": "c3ed4daac5e62a8682d4dfc59c39aeab5a4dbdf2e750ce006c711dc0895ac281",
+    "sha256": "c3ed4daac5e62a8682d4dfc59c39aeab5a4dbdf2e750ce006c711dc0895ac281",
+    "size": 3101,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/bus-control-03/verify_wave03.py",
+    "archive": "TEEF-London-Bus-Wave03-Control-Overlay.zip",
+    "archive_sha256": "1659f4b2e3f514cca558ec530e4d9af1adaa070c4bb0a50fff6572f8842d3cfb",
+    "member": "verify_wave03.py",
+    "original_sha256": "741d58e6c87d27500e2b60f15bca49cabf030cee115111ddc5ce8356817e9419",
+    "sha256": "741d58e6c87d27500e2b60f15bca49cabf030cee115111ddc5ce8356817e9419",
+    "size": 1968,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/README.md",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "README.md",
+    "original_sha256": "c7cdfb50570ae96f4823beec6ddde72505fa0cbcfd31447a8ccf25289431cd47",
+    "sha256": "c7cdfb50570ae96f4823beec6ddde72505fa0cbcfd31447a8ccf25289431cd47",
+    "size": 8522,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/dated.py",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "dated.py",
+    "original_sha256": "eece4eb6d9d16064093dce549c3a8bb4ab41c5681d372d25db3290a263e35f51",
+    "sha256": "eece4eb6d9d16064093dce549c3a8bb4ab41c5681d372d25db3290a263e35f51",
+    "size": 11690,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/display.py",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "display.py",
+    "original_sha256": "3b6a2fce585d1183867a5574834bbb8f044ac2a6c2cdbe393ed488a5a03b9ff8",
+    "sha256": "3b6a2fce585d1183867a5574834bbb8f044ac2a6c2cdbe393ed488a5a03b9ff8",
+    "size": 13099,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/native-run.sh",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "native-run.sh",
+    "original_sha256": "e5a09dc05efdd4fc295bb29fec1369406bc6b714e8bc7c3b74f4460eb2ce8f74",
+    "sha256": "e5a09dc05efdd4fc295bb29fec1369406bc6b714e8bc7c3b74f4460eb2ce8f74",
+    "size": 1368,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/native05.cpp",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "native05.cpp",
+    "original_sha256": "f3684f02ec6197182698bcc3b81a81e1d6abecb67e3eeb921d0887e533a58905",
+    "sha256": "f3684f02ec6197182698bcc3b81a81e1d6abecb67e3eeb921d0887e533a58905",
+    "size": 8744,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/reproduce.sh",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "reproduce.sh",
+    "original_sha256": "84c42108aafa85b08395530adc405215b06f97e91e2390449fc587e79d8453ca",
+    "sha256": "84c42108aafa85b08395530adc405215b06f97e91e2390449fc587e79d8453ca",
+    "size": 1276,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/review.py",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "review.py",
+    "original_sha256": "7a066436a497051d9c012d91439b4a0c46a63ce6dfbaa74f3c7dae38cdc07f79",
+    "sha256": "7a066436a497051d9c012d91439b4a0c46a63ce6dfbaa74f3c7dae38cdc07f79",
+    "size": 2284,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/source-pins.json",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "source-pins.json",
+    "original_sha256": "3a33682a2602e4f7a7cda0fe0ed17b05f60c10098ef616c44e4726e55cdfdf86",
+    "sha256": "3a33682a2602e4f7a7cda0fe0ed17b05f60c10098ef616c44e4726e55cdfdf86",
+    "size": 4316,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/verify_art.py",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "verify_art.py",
+    "original_sha256": "8135110e618b23694638c66bb4e5f1d5ce9ba358b8ead7fba199abf7486619e4",
+    "sha256": "8135110e618b23694638c66bb4e5f1d5ce9ba358b8ead7fba199abf7486619e4",
+    "size": 2328,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/walk-proof.json",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "walk-proof.json",
+    "original_sha256": "d1ccd28ace67fb5c4e37c7258ee39b72d44c81cfeccd001ddd0bec9a92cf2f6f",
+    "sha256": "d1ccd28ace67fb5c4e37c7258ee39b72d44c81cfeccd001ddd0bec9a92cf2f6f",
+    "size": 2013,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/shelter-panels-05/walk_test.py",
+    "archive": "TEEF-Municipal-Shelter-Dated-Panels-Wave05-HOLD.zip",
+    "archive_sha256": "bcbe1de087bdf47aa90316cf0a0121e3a1f3c793a9753fe7b65144b5699860e7",
+    "member": "walk_test.py",
+    "original_sha256": "fefe31a2e1ec291bb775f820b9c4f82027c70d28c90f3f945f0d6fdb7c0a65b9",
+    "sha256": "fefe31a2e1ec291bb775f820b9c4f82027c70d28c90f3f945f0d6fdb7c0a65b9",
+    "size": 2735,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/README.md",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "README.md",
+    "original_sha256": "b15b4d52bfe8da8b5a9fbf12009bf44a52c9df73e826862fabe0373d14390dcd",
+    "sha256": "b15b4d52bfe8da8b5a9fbf12009bf44a52c9df73e826862fabe0373d14390dcd",
+    "size": 2448,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/fetch.py",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "fetch.py",
+    "original_sha256": "fe90b9807ad539c31c88b60e540fb906c1526ea67142d564fe8eeb0613992834",
+    "sha256": "fe90b9807ad539c31c88b60e540fb906c1526ea67142d564fe8eeb0613992834",
+    "size": 2048,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/analyze.py",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "analyze.py",
+    "original_sha256": "d633c628265c5de50b41f93f64edd4e0e1da8a04303797ca24f2fd379e791aec",
+    "sha256": "d633c628265c5de50b41f93f64edd4e0e1da8a04303797ca24f2fd379e791aec",
+    "size": 5780,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/verify.py",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "verify.py",
+    "original_sha256": "135c3f471fd66e84f2aaef0bc3ff67f410b7f3db599894c72eede0b40e9108cc",
+    "sha256": "135c3f471fd66e84f2aaef0bc3ff67f410b7f3db599894c72eede0b40e9108cc",
+    "size": 1982,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/schedules.py",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "schedules.py",
+    "original_sha256": "038906f0d2d1c675d1c6cf7a13aabbcc1a4359a15fe1cb03604fccb6488abc26",
+    "sha256": "038906f0d2d1c675d1c6cf7a13aabbcc1a4359a15fe1cb03604fccb6488abc26",
+    "size": 1207,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/plot.py",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "plot.py",
+    "original_sha256": "462429efafda7c1ef93880059462f842d3a8106ed46084cd6c8b0b2cba8de5ca",
+    "sha256": "462429efafda7c1ef93880059462f842d3a8106ed46084cd6c8b0b2cba8de5ca",
+    "size": 1818,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/verification-summary.json",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "verification-summary.json",
+    "original_sha256": "4dbb0481757ee20e30e713266cf4116fa575670e2e72f0a59927a5e6d535bea0",
+    "sha256": "4dbb0481757ee20e30e713266cf4116fa575670e2e72f0a59927a5e6d535bea0",
+    "size": 504,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/municipal/stop-context-06/independent-proof.json",
+    "archive": "TEEF-Municipal-Stop-Height-Context-Wave06-HOLD.zip",
+    "archive_sha256": "495dce6f93f4f26e58bb79d0a177d07b31e61412551e44a3a3fa3c62b0020d3c",
+    "member": "independent-proof.json",
+    "original_sha256": "c74b8f68afadff9ad2669e2e405e8a2417ab78649df11efa138ed80dbec5c790",
+    "sha256": "c74b8f68afadff9ad2669e2e405e8a2417ab78649df11efa138ed80dbec5c790",
+    "size": 245,
+    "private_reference_redactions": 0
+  }
+]

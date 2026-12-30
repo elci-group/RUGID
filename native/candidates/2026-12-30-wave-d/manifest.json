@@ -1,0 +1,109 @@
+{
+  "base_commit": "c53ab7044d466ed88e559b38fc409dbb7daac220",
+  "groups": {
+    "intimation/v03": 27,
+    "intimation/v04": 30,
+    "intimation/v05": 32,
+    "intimation/v06": 37,
+    "intimation/v07": 25,
+    "intimation/v08": 25,
+    "intimation/v081": 29,
+    "intimation/v09": 38,
+    "intimation/v010": 29,
+    "intimation/v011": 33,
+    "intimation/v012": 40,
+    "intimation/v013": 29,
+    "intimation/head-balance": 3,
+    "intimation/mixed-014": 25,
+    "intimation/ladder-01": 28,
+    "intimation/risk-01": 23,
+    "intimation/ordinary-cooperation": 14,
+    "intimation/team-objectives": 9,
+    "intimation/driving-01": 18,
+    "intimation/puzzle-room": 15,
+    "perception/retina-01": 25,
+    "perception/retina-02": 17,
+    "perception/retina-02/independent": 3,
+    "reaction/core-01": 6,
+    "reaction/core-01/independent": 2,
+    "biomechanics/joint-catalogue": 10,
+    "biomechanics/joint-exercise": 3,
+    "biomechanics/joint-orientation": 8,
+    "biomechanics/normal-turn": 6,
+    "biomechanics/ordinary-sensory": 7,
+    "municipal/bus-control-03": 10,
+    "municipal/shelter-panels-05": 11,
+    "municipal/stop-context-06": 8,
+    "f1/2014": 23,
+    "f1/2017": 23,
+    "vehicle/jeep-material-door-qa": 34,
+    "character/face-density": 9,
+    "character/native-02": 18,
+    "character/collar-fit": 10,
+    "character/collar-band": 9,
+    "intimation/mixed-014/independent": 3,
+    "intimation/ladder-01/independent": 6,
+    "intimation/risk-01/independent": 4,
+    "intimation/ordinary-cooperation/independent": 3,
+    "intimation/team-objectives/independent": 3,
+    "intimation/driving-01/independent": 3,
+    "intimation/puzzle-room/independent": 3,
+    "perception/retina-01/independent": 5,
+    "intimation/v012/independent": 5
+  },
+  "file_count": 786,
+  "omitted": [
+    [
+      "biomechanics/joint-exercise",
+      "include/rugid/joint_exercise.hpp",
+      "external dependency held; no partial broken dependency"
+    ],
+    [
+      "biomechanics/joint-exercise",
+      "tests/joint_exercise_test.cpp",
+      "external dependency held; no partial broken dependency"
+    ],
+    [
+      "character/face-density",
+      "summarize.py",
+      "private refs in code"
+    ]
+  ],
+  "manifest_parts": [
+    {
+      "path": "manifest-part-01.json",
+      "sha256": "c349232d7015d634727d75868d829321de5a4acadbf569eaddf7825d8b3bf7f3",
+      "files": 125
+    },
+    {
+      "path": "manifest-part-02.json",
+      "sha256": "0c4d79b4a8c2a813204242ce47d8681c12dc03fce2c9bf1908de40388ed07b29",
+      "files": 125
+    },
+    {
+      "path": "manifest-part-03.json",
+      "sha256": "09b0e503203f32e588e4446a92c668deec8c404c6e77ed18bd7145ddaeb9656f",
+      "files": 125
+    },
+    {
+      "path": "manifest-part-04.json",
+      "sha256": "c6fc5acf59a58d365148899d11547bb79365b48c434d486e1548ff1476b0a52e",
+      "files": 125
+    },
+    {
+      "path": "manifest-part-05.json",
+      "sha256": "942c04a95c0aee62d2583ceb0b75e32cb42be50e1285c3aaa17a9d5af83278dd",
+      "files": 125
+    },
+    {
+      "path": "manifest-part-06.json",
+      "sha256": "c1e8429b18cfd5a9aedc72f039d4c02bb97ad7a4c0b7a1dc291cb0a2a1dac32a",
+      "files": 125
+    },
+    {
+      "path": "manifest-part-07.json",
+      "sha256": "92b7a8326d6f48c723d5dcace2eb94a4d45e7239bea176007d10e78ec73a6a9f",
+      "files": 36
+    }
+  ]
+}

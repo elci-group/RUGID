@@ -1,0 +1,77 @@
+--- a/patched/human-pose.hpp
++++ b/patched/human-pose.hpp
+@@ -10,5 +10,5 @@
+  bool naturalWalk=false;
+  float torsoYaw=0,torsoPitch=0,torsoRoll=0,headYaw=0,headPitch=0,headRoll=0,headPivotY=0;
+- float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false;V shoeUp[2]{},shoeForward[2]{};
++ float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false,walkingHinge=false;V shoeUp[2]{},shoeForward[2]{};
+  // Opt-in local height-field ordinary walking, caller-owned synchronous query.
+  const std::function<float(V)>* floorQuery=nullptr;
+--- a/patched/human-render.hpp
++++ b/patched/human-render.hpp
+@@ -32,4 +32,5 @@
+ #include "walk-sole.hpp"
+ #include "walk-ground.hpp"
++#include "walk-knee.hpp"
+ // Render-only interval: true link lengths, fixed baseline wrist points and
+ // connected feasible interval containing zero. No authored motion changes.
+@@ -137,4 +138,5 @@
+ struct NaturalWalkAudit {double maxLengthError=0,maxFootError=0,maxWristError=0,maxShoulderError=0,minSole=1e9;uint64_t lengthChecks=0,feet=0,wrists=0,vertices=0,nonfinite=0,headVertices=0;V headPoint{};};
+ inline NaturalWalkAudit walkAudit;
++struct KneePoint {V a,m,e;};inline std::array<KneePoint,2> kneeActual{};
+ // Test bypass is after actual native skinning, before raster. Indexed source shoe vertices only.
+ inline bool contactAuditOnly=false;inline GroundReport groundAudit;inline std::array<std::vector<V>,2> emittedShoe;
+@@ -161,5 +163,11 @@
+ #endif
+  }
+- const auto&pose=(farShoe||groundFit)?farPose:input;Lod&m=p.lod[lod];std::array<Link,43> links{};
++ const bool hinge=input.naturalWalk&&input.walkingHinge&&input.rollingShoe&&!input.tissue;
++ if(hinge){if(!farShoe&&!groundFit)farPose=input;if(!WalkHinge::fit(farPose,who)){
++#ifdef RUGID_WALK_QA
++  groundAudit.valid=false;groundAudit.invalid=9;emittedShoe[0].clear();emittedShoe[1].clear();
++#endif
++  return;}}
++ const auto&pose=(farShoe||groundFit||hinge)?farPose:input;Lod&m=p.lod[lod];std::array<Link,43> links{};
+  V r=pose.right.normal(),up=pose.up.normal(),fw=pose.forward.normal();r=(r-up*up.dot(r)).normal();fw=(fw-r*r.dot(fw)-up*up.dot(fw)).normal();
+  auto axis=[&](V v){return r*v.x+up*v.y+fw*v.z;};
+@@ -168,5 +176,5 @@
+  V pitch=pose.pelvis-pose.root;float py=pitch.dot(up);
+  V origin=pose.pelvis-up*hipY;
+- if(!flatFeet&&py>.60f&&py<1.15f){float delta=(hipY-.89f);origin=origin+up*delta;}
++ if(!hinge&&!flatFeet&&py>.60f&&py<1.15f){float delta=(hipY-.89f);origin=origin+up*delta;}
+  // Isolated visual pelvis calibration from each approved master, not a
+  // simulation/collider change. Downward correction only for planted feet
+@@ -176,5 +184,5 @@
+  bool calibrated=false;
+  float pelvisDown=0, requestedDown=0;
+- if(soleMode && pose.visualPelvisValid && getenv("TEEF_MOTION_CONTINUOUS")){
++ if(!hinge && soleMode && pose.visualPelvisValid && getenv("TEEF_MOTION_CONTINUOUS")){
+    requestedDown=pose.visualPelvisRequested;pelvisDown=pose.visualPelvisDown;
+    if(pelvisDown>.0001f){
+@@ -186,5 +194,5 @@
+       calibrated=true;
+    }
+- } else if(soleMode && !flatFeet && auditFloor && py>.60f&&py<1.15f &&
++ } else if(!hinge && soleMode && !flatFeet && auditFloor && py>.60f&&py<1.15f &&
+     getenv("TEEF_MOTION_PELVIS")){
+    auditBuildShoe();
+@@ -272,5 +280,5 @@
+    if(!leg&&calibrated)end=anchorLocal[k];
+    V hint=a+V{(target[1]-target[0]).dot(r),(target[1]-target[0]).dot(up),(target[1]-target[0]).dot(fw)};
+-   V mid=ik(a,end,hint,(restElbow-restA).length(),(wrist-restElbow).length());
++   V mid=leg&&hinge?WalkHinge::solve(a,end,hint,(restElbow-restA).length(),(wrist-restElbow).length()):ik(a,end,hint,(restElbow-restA).length(),(wrist-restElbow).length());
+    links[b]=attach(restA,restElbow,a,mid); links[b+1]=attach(restElbow,wrist,mid,end);
+    V restDir=S[b+2].b-wrist;
+@@ -315,5 +323,5 @@
+  // Isolated renderer-only correction. Evaluate actual skinned shoe
+  // vertices before rasterization. No hit/collider/root/upper-body changes.
+- if(soleMode && !flatFeet && auditFloor){
++ if(!hinge && soleMode && !flatFeet && auditFloor){
+    auditBuildShoe();
+    auto shoeMin=[&](int k){
+@@ -456,4 +464,5 @@
+    for(int leg=0;leg<2;leg++){int b=j+leg*3;
+     V a=links[b].at(S[b].a),m=links[b].at(S[b+1].a),e=links[b+1].at(S[b+2].a);
++    if(leg)kneeActual[k]={origin+axis(a),origin+axis(m),origin+axis(e)};
+     walkAudit.maxLengthError=std::max(walkAudit.maxLengthError,double(fabsf((m-a).length()-(S[b+1].a-S[b].a).length())));
+     walkAudit.maxLengthError=std::max(walkAudit.maxLengthError,double(fabsf((e-m).length()-(S[b+2].a-S[b+1].a).length())));walkAudit.lengthChecks+=2;

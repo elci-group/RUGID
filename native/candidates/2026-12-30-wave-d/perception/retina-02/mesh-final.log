@@ -1,0 +1,12 @@
+variant=0 source_triangles=5944 opaque=5080 unresolved=864 nodes=2047 oracle_rays=2811 matched_hits=2024 primitive_tests=75104 naive_tests=16708584 max_depth_error_m=4.61852778e-14 visible_glyph_surface_samples=3
+variant=1 source_triangles=4648 opaque=4432 unresolved=216 nodes=2047 oracle_rays=2811 matched_hits=1700 primitive_tests=51316 naive_tests=13065528 max_depth_error_m=2.13162821e-14 visible_glyph_surface_samples=3
+variant=2 source_triangles=7728 opaque=6540 unresolved=1188 nodes=2047 oracle_rays=2811 matched_hits=2197 primitive_tests=99091 naive_tests=21723408 max_depth_error_m=1.33226763e-14 visible_glyph_surface_samples=3
+variant=3 source_triangles=14779 opaque=7759 unresolved=7020 nodes=4095 oracle_rays=2811 matched_hits=2205 primitive_tests=112100 naive_tests=41543769 max_depth_error_m=7.99360578e-14 visible_glyph_surface_samples=3
+variant=4 source_triangles=1348 opaque=1348 unresolved=0 nodes=511 oracle_rays=2811 matched_hits=915 primitive_tests=37679 naive_tests=3789228 max_depth_error_m=8.8817842e-15 visible_glyph_surface_samples=3
+all_source_triangles=34447 opaque=25159 unresolved=9288 matched_oracle_rays=14055 hits=9041 bvh_triangle_tests=375290 exhaustive_triangle_tests=96830517 max_depth_error_m=7.9936057773e-14 unresolved_actual_samples=840 actual_glyph_geometry_samples=15
+reverse_source_record_order_exact_variants=5
+fixture_before_samples=0 after_samples=63 panel_before=169 panel_after=3 hidden_packet_equal=1
+query_blocked=occluded query_revealed=visible immutable_prior_replay_exact=1 stale_rejected=2
+dynamic_frames=120 rays=37320 oracle_dynamic_rays=6220 1_4_workers_exact=1 delta_and_context_exact=1 canonical_bytes=983040 delta_bytes=26627 median_observe_ms=0.512308 p95_ms=0.798120 local_BLAS_reused=1 world_bounds_refit=1 median_publication_us=0.621000 p95_publication_us=2.163000 dynamic_oracle_max_residual_m=7.9936057773e-14
+near_equal_chain_order_exact=1 unresolved_source_boundary_hidden_insertion_exact=1 concurrent_publications=60 concurrent_snapshot_observations=320
+guard_checks=12 valid_range_overlap_fallback=1 coplanar_tie_lowest_id=1

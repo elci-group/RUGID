@@ -1,0 +1,72 @@
+{
+  "normal": {
+    "metrics": {
+      "ticks": 1641.0,
+      "score_blue": 40.0,
+      "score_amber": 40.0,
+      "completed": 20.0,
+      "blocked": 0.0,
+      "spent": 80.0,
+      "refill_events": 20.0,
+      "rejected": 0.0,
+      "steps": 1114.0,
+      "actual_mesh_poses": 6647.0,
+      "vertices": 110456921.0,
+      "obstacle_overlaps": 0.0,
+      "pair_overlaps": 0.0,
+      "minimum_obstacle_clearance": 0.23186854,
+      "minimum_interagent_AABB_clearance": 0.9493745,
+      "planted_anchor_drift": 0.0,
+      "max_tick_displacement": 0.01281013,
+      "max_lateral_range": 1.25663,
+      "digest": "54429185336aa02a",
+      "frames": 206.0,
+      "native_submissions": 4120.0,
+      "texmat_samples": 1017145.0,
+      "luminar_rays": 3375104.0
+    },
+    "event_counts": {
+      "1": 80,
+      "2": 20
+    },
+    "events": 100,
+    "max_shoe_gap": 1.30385e-08,
+    "station_samples": 200
+  },
+  "negative": {
+    "metrics": {
+      "ticks": 1641.0,
+      "score_blue": 38.0,
+      "score_amber": 40.0,
+      "completed": 19.0,
+      "blocked": 1.0,
+      "spent": 78.0,
+      "refill_events": 19.0,
+      "rejected": 0.0,
+      "steps": 1091.0,
+      "actual_mesh_poses": 6646.0,
+      "vertices": 110439359.0,
+      "obstacle_overlaps": 0.0,
+      "pair_overlaps": 0.0,
+      "minimum_obstacle_clearance": 0.23201007,
+      "minimum_interagent_AABB_clearance": 0.9493745,
+      "planted_anchor_drift": 0.0,
+      "max_tick_displacement": 0.01281013,
+      "max_lateral_range": 1.25663,
+      "digest": "2dcaa937d09a4792",
+      "frames": 0.0,
+      "native_submissions": 0.0,
+      "texmat_samples": 0.0,
+      "luminar_rays": 0.0
+    },
+    "event_counts": {
+      "1": 78,
+      "2": 19,
+      "3": 1
+    },
+    "events": 98,
+    "max_shoe_gap": 1.30385e-08,
+    "station_samples": 196
+  },
+  "replay_exact_root_trace": true
+}

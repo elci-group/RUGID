@@ -1,0 +1,1 @@
+{"actor_files": 10, "assertions": 4764, "atlas_records_with_semantic_ids": 323, "drivable_axes": 73, "independent_calibrated_anatomical_frames": 0, "observations": 24, "records": 418, "semantic_ids_used": 205, "sources": 8, "state_counts": {"aggregate": 15, "authored": 34, "derived": 106, "hold": 191, "locked_for_animation": 72}, "status": "PASS"}

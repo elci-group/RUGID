@@ -1,0 +1,1812 @@
+{
+ "asset_semantics": "Source atlas identity membership; family aggregates list bones involved, not pairwise contact surfaces. Typical variants, especially rib 10 and midfoot, require per donor review. Missing teeth/cartilages etc are not faked. Hyoid is deliberately not attached by fictitious joint.",
+ "atlas_members": {
+  "ac.L": [
+   "FMA13323",
+   "FMA13396"
+  ],
+  "ac.R": [
+   "FMA13322",
+   "FMA13395"
+  ],
+  "ankle.L": [
+   "FMA24478",
+   "FMA24481",
+   "FMA24483"
+  ],
+  "ankle.R": [
+   "FMA24477",
+   "FMA24480",
+   "FMA24482"
+  ],
+  "atlas_axis_lateral.L": [
+   "FMA12519",
+   "FMA12520"
+  ],
+  "atlas_axis_lateral.R": [
+   "FMA12519",
+   "FMA12520"
+  ],
+  "atlas_axis_median": [
+   "FMA12519",
+   "FMA12520"
+  ],
+  "calcaneocuboid.L": [
+   "FMA24498",
+   "FMA24529"
+  ],
+  "calcaneocuboid.R": [
+   "FMA24497",
+   "FMA24528"
+  ],
+  "costotransverse.1.L": [
+   "FMA7987",
+   "FMA9165"
+  ],
+  "costotransverse.1.R": [
+   "FMA7857",
+   "FMA9165"
+  ],
+  "costotransverse.10.L": [
+   "FMA8472",
+   "FMA10037"
+  ],
+  "costotransverse.10.R": [
+   "FMA8445",
+   "FMA10037"
+  ],
+  "costotransverse.2.L": [
+   "FMA8012",
+   "FMA9187"
+  ],
+  "costotransverse.2.R": [
+   "FMA7882",
+   "FMA9187"
+  ],
+  "costotransverse.3.L": [
+   "FMA8039",
+   "FMA9209"
+  ],
+  "costotransverse.3.R": [
+   "FMA7909",
+   "FMA9209"
+  ],
+  "costotransverse.4.L": [
+   "FMA8148",
+   "FMA9248"
+  ],
+  "costotransverse.4.R": [
+   "FMA7957",
+   "FMA9248"
+  ],
+  "costotransverse.5.L": [
+   "FMA8093",
+   "FMA9922"
+  ],
+  "costotransverse.5.R": [
+   "FMA8066",
+   "FMA9922"
+  ],
+  "costotransverse.6.L": [
+   "FMA8202",
+   "FMA9945"
+  ],
+  "costotransverse.6.R": [
+   "FMA8175",
+   "FMA9945"
+  ],
+  "costotransverse.7.L": [
+   "FMA8256",
+   "FMA9968"
+  ],
+  "costotransverse.7.R": [
+   "FMA8229",
+   "FMA9968"
+  ],
+  "costotransverse.8.L": [
+   "FMA8310",
+   "FMA9991"
+  ],
+  "costotransverse.8.R": [
+   "FMA8283",
+   "FMA9991"
+  ],
+  "costotransverse.9.L": [
+   "FMA8391",
+   "FMA10014"
+  ],
+  "costotransverse.9.R": [
+   "FMA8364",
+   "FMA10014"
+  ],
+  "costovertebral.1.L": [
+   "FMA7987",
+   "FMA9165"
+  ],
+  "costovertebral.1.R": [
+   "FMA7857",
+   "FMA9165"
+  ],
+  "costovertebral.10.L": [
+   "FMA8472",
+   "FMA10037"
+  ],
+  "costovertebral.10.R": [
+   "FMA8445",
+   "FMA10037"
+  ],
+  "costovertebral.11.L": [
+   "FMA8532",
+   "FMA10059"
+  ],
+  "costovertebral.11.R": [
+   "FMA8531",
+   "FMA10059"
+  ],
+  "costovertebral.12.L": [
+   "FMA8534",
+   "FMA10081"
+  ],
+  "costovertebral.12.R": [
+   "FMA8533",
+   "FMA10081"
+  ],
+  "costovertebral.2.L": [
+   "FMA8012",
+   "FMA9187",
+   "FMA9165"
+  ],
+  "costovertebral.2.R": [
+   "FMA7882",
+   "FMA9187",
+   "FMA9165"
+  ],
+  "costovertebral.3.L": [
+   "FMA8039",
+   "FMA9209",
+   "FMA9187"
+  ],
+  "costovertebral.3.R": [
+   "FMA7909",
+   "FMA9209",
+   "FMA9187"
+  ],
+  "costovertebral.4.L": [
+   "FMA8148",
+   "FMA9248",
+   "FMA9209"
+  ],
+  "costovertebral.4.R": [
+   "FMA7957",
+   "FMA9248",
+   "FMA9209"
+  ],
+  "costovertebral.5.L": [
+   "FMA8093",
+   "FMA9922",
+   "FMA9248"
+  ],
+  "costovertebral.5.R": [
+   "FMA8066",
+   "FMA9922",
+   "FMA9248"
+  ],
+  "costovertebral.6.L": [
+   "FMA8202",
+   "FMA9945",
+   "FMA9922"
+  ],
+  "costovertebral.6.R": [
+   "FMA8175",
+   "FMA9945",
+   "FMA9922"
+  ],
+  "costovertebral.7.L": [
+   "FMA8256",
+   "FMA9968",
+   "FMA9945"
+  ],
+  "costovertebral.7.R": [
+   "FMA8229",
+   "FMA9968",
+   "FMA9945"
+  ],
+  "costovertebral.8.L": [
+   "FMA8310",
+   "FMA9991",
+   "FMA9968"
+  ],
+  "costovertebral.8.R": [
+   "FMA8283",
+   "FMA9991",
+   "FMA9968"
+  ],
+  "costovertebral.9.L": [
+   "FMA8391",
+   "FMA10014",
+   "FMA9991"
+  ],
+  "costovertebral.9.R": [
+   "FMA8364",
+   "FMA10014",
+   "FMA9991"
+  ],
+  "cuboideonavicular_variable.L": [
+   "FMA24529",
+   "FMA24501"
+  ],
+  "cuboideonavicular_variable.R": [
+   "FMA24528",
+   "FMA24500"
+  ],
+  "cuneocuboid.L": [
+   "FMA24526",
+   "FMA24529"
+  ],
+  "cuneocuboid.R": [
+   "FMA24525",
+   "FMA24528"
+  ],
+  "cuneonavicular.L": [
+   "FMA24501",
+   "FMA24522",
+   "FMA24524",
+   "FMA24526"
+  ],
+  "cuneonavicular.R": [
+   "FMA24500",
+   "FMA24521",
+   "FMA24523",
+   "FMA24525"
+  ],
+  "disc.C2_C3": [
+   "FMA12520",
+   "FMA12521"
+  ],
+  "disc.C3_C4": [
+   "FMA12521",
+   "FMA12522"
+  ],
+  "disc.C4_C5": [
+   "FMA12522",
+   "FMA12523"
+  ],
+  "disc.C5_C6": [
+   "FMA12523",
+   "FMA12524"
+  ],
+  "disc.C6_C7": [
+   "FMA12524",
+   "FMA12525"
+  ],
+  "disc.C7_T1": [
+   "FMA12525",
+   "FMA9165"
+  ],
+  "disc.L1_L2": [
+   "FMA13072",
+   "FMA13073"
+  ],
+  "disc.L2_L3": [
+   "FMA13073",
+   "FMA13074"
+  ],
+  "disc.L3_L4": [
+   "FMA13074",
+   "FMA13075"
+  ],
+  "disc.L4_L5": [
+   "FMA13075",
+   "FMA13076"
+  ],
+  "disc.L5_S1": [
+   "FMA13076",
+   "FMA16202"
+  ],
+  "disc.T10_T11": [
+   "FMA10037",
+   "FMA10059"
+  ],
+  "disc.T11_T12": [
+   "FMA10059",
+   "FMA10081"
+  ],
+  "disc.T12_L1": [
+   "FMA10081",
+   "FMA13072"
+  ],
+  "disc.T1_T2": [
+   "FMA9165",
+   "FMA9187"
+  ],
+  "disc.T2_T3": [
+   "FMA9187",
+   "FMA9209"
+  ],
+  "disc.T3_T4": [
+   "FMA9209",
+   "FMA9248"
+  ],
+  "disc.T4_T5": [
+   "FMA9248",
+   "FMA9922"
+  ],
+  "disc.T5_T6": [
+   "FMA9922",
+   "FMA9945"
+  ],
+  "disc.T6_T7": [
+   "FMA9945",
+   "FMA9968"
+  ],
+  "disc.T7_T8": [
+   "FMA9968",
+   "FMA9991"
+  ],
+  "disc.T8_T9": [
+   "FMA9991",
+   "FMA10014"
+  ],
+  "disc.T9_T10": [
+   "FMA10014",
+   "FMA10037"
+  ],
+  "distal_radioulnar.L": [
+   "FMA23465",
+   "FMA23468"
+  ],
+  "distal_radioulnar.R": [
+   "FMA23464",
+   "FMA23467"
+  ],
+  "elbow.L": [
+   "FMA23131",
+   "FMA23468",
+   "FMA23465"
+  ],
+  "elbow.R": [
+   "FMA23130",
+   "FMA23467",
+   "FMA23464"
+  ],
+  "facet.C2_C3.L": [
+   "FMA12520",
+   "FMA12521"
+  ],
+  "facet.C2_C3.R": [
+   "FMA12520",
+   "FMA12521"
+  ],
+  "facet.C3_C4.L": [
+   "FMA12521",
+   "FMA12522"
+  ],
+  "facet.C3_C4.R": [
+   "FMA12521",
+   "FMA12522"
+  ],
+  "facet.C4_C5.L": [
+   "FMA12522",
+   "FMA12523"
+  ],
+  "facet.C4_C5.R": [
+   "FMA12522",
+   "FMA12523"
+  ],
+  "facet.C5_C6.L": [
+   "FMA12523",
+   "FMA12524"
+  ],
+  "facet.C5_C6.R": [
+   "FMA12523",
+   "FMA12524"
+  ],
+  "facet.C6_C7.L": [
+   "FMA12524",
+   "FMA12525"
+  ],
+  "facet.C6_C7.R": [
+   "FMA12524",
+   "FMA12525"
+  ],
+  "facet.C7_T1.L": [
+   "FMA12525",
+   "FMA9165"
+  ],
+  "facet.C7_T1.R": [
+   "FMA12525",
+   "FMA9165"
+  ],
+  "facet.L1_L2.L": [
+   "FMA13072",
+   "FMA13073"
+  ],
+  "facet.L1_L2.R": [
+   "FMA13072",
+   "FMA13073"
+  ],
+  "facet.L2_L3.L": [
+   "FMA13073",
+   "FMA13074"
+  ],
+  "facet.L2_L3.R": [
+   "FMA13073",
+   "FMA13074"
+  ],
+  "facet.L3_L4.L": [
+   "FMA13074",
+   "FMA13075"
+  ],
+  "facet.L3_L4.R": [
+   "FMA13074",
+   "FMA13075"
+  ],
+  "facet.L4_L5.L": [
+   "FMA13075",
+   "FMA13076"
+  ],
+  "facet.L4_L5.R": [
+   "FMA13075",
+   "FMA13076"
+  ],
+  "facet.L5_S1.L": [
+   "FMA13076",
+   "FMA16202"
+  ],
+  "facet.L5_S1.R": [
+   "FMA13076",
+   "FMA16202"
+  ],
+  "facet.T10_T11.L": [
+   "FMA10037",
+   "FMA10059"
+  ],
+  "facet.T10_T11.R": [
+   "FMA10037",
+   "FMA10059"
+  ],
+  "facet.T11_T12.L": [
+   "FMA10059",
+   "FMA10081"
+  ],
+  "facet.T11_T12.R": [
+   "FMA10059",
+   "FMA10081"
+  ],
+  "facet.T12_L1.L": [
+   "FMA10081",
+   "FMA13072"
+  ],
+  "facet.T12_L1.R": [
+   "FMA10081",
+   "FMA13072"
+  ],
+  "facet.T1_T2.L": [
+   "FMA9165",
+   "FMA9187"
+  ],
+  "facet.T1_T2.R": [
+   "FMA9165",
+   "FMA9187"
+  ],
+  "facet.T2_T3.L": [
+   "FMA9187",
+   "FMA9209"
+  ],
+  "facet.T2_T3.R": [
+   "FMA9187",
+   "FMA9209"
+  ],
+  "facet.T3_T4.L": [
+   "FMA9209",
+   "FMA9248"
+  ],
+  "facet.T3_T4.R": [
+   "FMA9209",
+   "FMA9248"
+  ],
+  "facet.T4_T5.L": [
+   "FMA9248",
+   "FMA9922"
+  ],
+  "facet.T4_T5.R": [
+   "FMA9248",
+   "FMA9922"
+  ],
+  "facet.T5_T6.L": [
+   "FMA9922",
+   "FMA9945"
+  ],
+  "facet.T5_T6.R": [
+   "FMA9922",
+   "FMA9945"
+  ],
+  "facet.T6_T7.L": [
+   "FMA9945",
+   "FMA9968"
+  ],
+  "facet.T6_T7.R": [
+   "FMA9945",
+   "FMA9968"
+  ],
+  "facet.T7_T8.L": [
+   "FMA9968",
+   "FMA9991"
+  ],
+  "facet.T7_T8.R": [
+   "FMA9968",
+   "FMA9991"
+  ],
+  "facet.T8_T9.L": [
+   "FMA9991",
+   "FMA10014"
+  ],
+  "facet.T8_T9.R": [
+   "FMA9991",
+   "FMA10014"
+  ],
+  "facet.T9_T10.L": [
+   "FMA10014",
+   "FMA10037"
+  ],
+  "facet.T9_T10.R": [
+   "FMA10014",
+   "FMA10037"
+  ],
+  "forearm.L": [
+   "FMA23465",
+   "FMA23468"
+  ],
+  "forearm.R": [
+   "FMA23464",
+   "FMA23467"
+  ],
+  "glenohumeral.L": [
+   "FMA13396",
+   "FMA23131"
+  ],
+  "glenohumeral.R": [
+   "FMA13395",
+   "FMA23130"
+  ],
+  "hip.L": [
+   "FMA16587",
+   "FMA24475"
+  ],
+  "hip.R": [
+   "FMA16586",
+   "FMA24474"
+  ],
+  "humeroradial.L": [
+   "FMA23131",
+   "FMA23465"
+  ],
+  "humeroradial.R": [
+   "FMA23130",
+   "FMA23464"
+  ],
+  "humeroulnar.L": [
+   "FMA23131",
+   "FMA23468"
+  ],
+  "humeroulnar.R": [
+   "FMA23130",
+   "FMA23467"
+  ],
+  "incudomallear.L": [
+   "LEFT-MALLEUS",
+   "LEFT-INCUS"
+  ],
+  "incudomallear.R": [
+   "RIGHT-MALLEUS",
+   "RIGHT-INCUS"
+  ],
+  "incudostapedial.L": [
+   "LEFT-INCUS",
+   "LEFT-STAPES"
+  ],
+  "incudostapedial.R": [
+   "RIGHT-INCUS",
+   "RIGHT-STAPES"
+  ],
+  "index.cmc.L": [
+   "FMA24444",
+   "FMA24445",
+   "FMA24447",
+   "FMA24467"
+  ],
+  "index.cmc.R": [
+   "FMA24443",
+   "FMA23725",
+   "FMA24446",
+   "FMA24466"
+  ],
+  "index.dip.L": [
+   "FMA23938",
+   "FMA23953"
+  ],
+  "index.dip.R": [
+   "FMA24455",
+   "FMA24460"
+  ],
+  "index.mcp.L": [
+   "FMA24467",
+   "FMA71915"
+  ],
+  "index.mcp.R": [
+   "FMA24466",
+   "FMA24451"
+  ],
+  "index.pip.L": [
+   "FMA71915",
+   "FMA23938"
+  ],
+  "index.pip.R": [
+   "FMA24451",
+   "FMA24455"
+  ],
+  "intercarpal.L": [
+   "FMA24436",
+   "FMA24438",
+   "FMA24440",
+   "FMA24442",
+   "FMA24444",
+   "FMA24445",
+   "FMA24447",
+   "FMA24449"
+  ],
+  "intercarpal.R": [
+   "FMA24435",
+   "FMA24437",
+   "FMA24439",
+   "FMA24441",
+   "FMA24443",
+   "FMA23725",
+   "FMA24446",
+   "FMA24448"
+  ],
+  "intercuneiform.L": [
+   "FMA24522",
+   "FMA24524",
+   "FMA24526"
+  ],
+  "intercuneiform.R": [
+   "FMA24521",
+   "FMA24523",
+   "FMA24525"
+  ],
+  "intermetacarpal.2_3.L": [
+   "FMA24467",
+   "FMA24469"
+  ],
+  "intermetacarpal.2_3.R": [
+   "FMA24466",
+   "FMA24468"
+  ],
+  "intermetacarpal.3_4.L": [
+   "FMA24469",
+   "FMA24471"
+  ],
+  "intermetacarpal.3_4.R": [
+   "FMA24468",
+   "FMA24470"
+  ],
+  "intermetacarpal.4_5.L": [
+   "FMA24471",
+   "FMA24473"
+  ],
+  "intermetacarpal.4_5.R": [
+   "FMA24470",
+   "FMA24472"
+  ],
+  "intermetatarsal.1_2.L": [
+   "FMA24510",
+   "FMA24508"
+  ],
+  "intermetatarsal.1_2.R": [
+   "FMA24509",
+   "FMA24507"
+  ],
+  "intermetatarsal.2_3.L": [
+   "FMA24512",
+   "FMA24510"
+  ],
+  "intermetatarsal.2_3.R": [
+   "FMA24511",
+   "FMA24509"
+  ],
+  "intermetatarsal.3_4.L": [
+   "FMA24514",
+   "FMA24512"
+  ],
+  "intermetatarsal.3_4.R": [
+   "FMA24513",
+   "FMA24511"
+  ],
+  "intermetatarsal.4_5.L": [
+   "FMA24516",
+   "FMA24514"
+  ],
+  "intermetatarsal.4_5.R": [
+   "FMA24515",
+   "FMA24513"
+  ],
+  "interosseous.forearm.L": [
+   "FMA23465",
+   "FMA23468"
+  ],
+  "interosseous.forearm.R": [
+   "FMA23464",
+   "FMA23467"
+  ],
+  "interosseous.leg.L": [
+   "FMA24478",
+   "FMA24481"
+  ],
+  "interosseous.leg.R": [
+   "FMA24477",
+   "FMA24480"
+  ],
+  "jaw": [
+   "FMA52748",
+   "FMA52739",
+   "FMA52738"
+  ],
+  "knee.L": [
+   "FMA24475",
+   "FMA24478",
+   "FMA24487"
+  ],
+  "knee.R": [
+   "FMA24474",
+   "FMA24477",
+   "FMA24486"
+  ],
+  "little.cmc.L": [
+   "FMA24449",
+   "FMA24473"
+  ],
+  "little.cmc.R": [
+   "FMA24448",
+   "FMA24472"
+  ],
+  "little.dip.L": [
+   "FMA23944",
+   "FMA23959"
+  ],
+  "little.dip.R": [
+   "FMA24458",
+   "FMA24463"
+  ],
+  "little.mcp.L": [
+   "FMA24473",
+   "FMA66791"
+  ],
+  "little.mcp.R": [
+   "FMA24472",
+   "FMA24454"
+  ],
+  "little.pip.L": [
+   "FMA66791",
+   "FMA23944"
+  ],
+  "little.pip.R": [
+   "FMA24454",
+   "FMA24458"
+  ],
+  "midcarpal.L": [
+   "FMA24436",
+   "FMA24438",
+   "FMA24440",
+   "FMA24444",
+   "FMA24445",
+   "FMA24447",
+   "FMA24449"
+  ],
+  "midcarpal.R": [
+   "FMA24435",
+   "FMA24437",
+   "FMA24439",
+   "FMA24443",
+   "FMA23725",
+   "FMA24446",
+   "FMA24448"
+  ],
+  "middle.cmc.L": [
+   "FMA24447",
+   "FMA24469"
+  ],
+  "middle.cmc.R": [
+   "FMA24446",
+   "FMA24468"
+  ],
+  "middle.dip.L": [
+   "FMA23940",
+   "FMA23955"
+  ],
+  "middle.dip.R": [
+   "FMA24456",
+   "FMA24461"
+  ],
+  "middle.mcp.L": [
+   "FMA24469",
+   "FMA71908"
+  ],
+  "middle.mcp.R": [
+   "FMA24468",
+   "FMA24452"
+  ],
+  "middle.pip.L": [
+   "FMA71908",
+   "FMA23940"
+  ],
+  "middle.pip.R": [
+   "FMA24452",
+   "FMA24456"
+  ],
+  "neck": [
+   "FMA52735",
+   "FMA12519",
+   "FMA12520",
+   "FMA12521",
+   "FMA12522",
+   "FMA12523",
+   "FMA12524",
+   "FMA12525"
+  ],
+  "occiput_atlas.L": [
+   "FMA52735",
+   "FMA12519"
+  ],
+  "occiput_atlas.R": [
+   "FMA52735",
+   "FMA12519"
+  ],
+  "patellofemoral.L": [
+   "FMA24487",
+   "FMA24475"
+  ],
+  "patellofemoral.R": [
+   "FMA24486",
+   "FMA24474"
+  ],
+  "pisotriquetral.L": [
+   "FMA24442",
+   "FMA24440"
+  ],
+  "pisotriquetral.R": [
+   "FMA24441",
+   "FMA24439"
+  ],
+  "proximal_radioulnar.L": [
+   "FMA23465",
+   "FMA23468"
+  ],
+  "proximal_radioulnar.R": [
+   "FMA23464",
+   "FMA23467"
+  ],
+  "pubic_symphysis": [
+   "FMA16587",
+   "FMA16586"
+  ],
+  "radiocarpal.L": [
+   "FMA23465",
+   "FMA24436",
+   "FMA24438",
+   "FMA24440"
+  ],
+  "radiocarpal.R": [
+   "FMA23464",
+   "FMA24435",
+   "FMA24437",
+   "FMA24439"
+  ],
+  "ring.cmc.L": [
+   "FMA24447",
+   "FMA24449",
+   "FMA24471"
+  ],
+  "ring.cmc.R": [
+   "FMA24446",
+   "FMA24448",
+   "FMA24470"
+  ],
+  "ring.dip.L": [
+   "FMA23942",
+   "FMA23957"
+  ],
+  "ring.dip.R": [
+   "FMA24457",
+   "FMA24462"
+  ],
+  "ring.mcp.L": [
+   "FMA24471",
+   "FMA71916"
+  ],
+  "ring.mcp.R": [
+   "FMA24470",
+   "FMA24453"
+  ],
+  "ring.pip.L": [
+   "FMA71916",
+   "FMA23942"
+  ],
+  "ring.pip.R": [
+   "FMA24453",
+   "FMA24457"
+  ],
+  "sacrococcygeal": [
+   "FMA16202",
+   "COCCYX"
+  ],
+  "sacroiliac.L": [
+   "FMA16202",
+   "FMA16587"
+  ],
+  "sacroiliac.R": [
+   "FMA16202",
+   "FMA16586"
+  ],
+  "sc.L": [
+   "STERNUM",
+   "FMA13323"
+  ],
+  "sc.R": [
+   "STERNUM",
+   "FMA13322"
+  ],
+  "shoulder.L": [
+   "FMA23131",
+   "FMA13396",
+   "FMA13323",
+   "STERNUM"
+  ],
+  "shoulder.R": [
+   "FMA23130",
+   "FMA13395",
+   "FMA13322",
+   "STERNUM"
+  ],
+  "stapes_oval_window.L": [
+   "LEFT-STAPES",
+   "FMA52739"
+  ],
+  "stapes_oval_window.R": [
+   "RIGHT-STAPES",
+   "FMA52738"
+  ],
+  "subtalar.L": [
+   "FMA24498",
+   "FMA24483"
+  ],
+  "subtalar.R": [
+   "FMA24497",
+   "FMA24482"
+  ],
+  "suture.conchomaxillary.L": [
+   "FMA54738",
+   "FMA53650"
+  ],
+  "suture.conchomaxillary.R": [
+   "FMA54737",
+   "FMA53649"
+  ],
+  "suture.coronal.L": [
+   "FMA52734",
+   "FMA52789"
+  ],
+  "suture.coronal.R": [
+   "FMA52734",
+   "FMA52788"
+  ],
+  "suture.ethmoidomaxillary.L": [
+   "FMA52740",
+   "FMA53650"
+  ],
+  "suture.ethmoidomaxillary.R": [
+   "FMA52740",
+   "FMA53649"
+  ],
+  "suture.frontomaxillary.L": [
+   "FMA52734",
+   "FMA53650"
+  ],
+  "suture.frontomaxillary.R": [
+   "FMA52734",
+   "FMA53649"
+  ],
+  "suture.frontozygomatic.L": [
+   "FMA52734",
+   "FMA52893"
+  ],
+  "suture.frontozygomatic.R": [
+   "FMA52734",
+   "FMA52892"
+  ],
+  "suture.intermaxillary": [
+   "FMA53650",
+   "FMA53649"
+  ],
+  "suture.internasal": [
+   "FMA53648",
+   "FMA53647"
+  ],
+  "suture.lacrimomaxillary.L": [
+   "FMA53646",
+   "FMA53650"
+  ],
+  "suture.lacrimomaxillary.R": [
+   "FMA53645",
+   "FMA53649"
+  ],
+  "suture.lambdoid.L": [
+   "FMA52735",
+   "FMA52789"
+  ],
+  "suture.lambdoid.R": [
+   "FMA52735",
+   "FMA52788"
+  ],
+  "suture.median_palatal": [
+   "FMA53656",
+   "FMA53655",
+   "FMA53650",
+   "FMA53649"
+  ],
+  "suture.nasomaxillary.L": [
+   "FMA53648",
+   "FMA53650"
+  ],
+  "suture.nasomaxillary.R": [
+   "FMA53647",
+   "FMA53649"
+  ],
+  "suture.palatomaxillary.L": [
+   "FMA53656",
+   "FMA53650"
+  ],
+  "suture.palatomaxillary.R": [
+   "FMA53655",
+   "FMA53649"
+  ],
+  "suture.sagittal": [
+   "FMA52789",
+   "FMA52788"
+  ],
+  "suture.sphenofrontal.L": [
+   "FMA52736",
+   "FMA52734"
+  ],
+  "suture.sphenofrontal.R": [
+   "FMA52736",
+   "FMA52734"
+  ],
+  "suture.sphenoparietal.L": [
+   "FMA52736",
+   "FMA52789"
+  ],
+  "suture.sphenoparietal.R": [
+   "FMA52736",
+   "FMA52788"
+  ],
+  "suture.sphenosquamous.L": [
+   "FMA52736",
+   "FMA52739"
+  ],
+  "suture.sphenosquamous.R": [
+   "FMA52736",
+   "FMA52738"
+  ],
+  "suture.sphenozygomatic.L": [
+   "FMA52736",
+   "FMA52893"
+  ],
+  "suture.sphenozygomatic.R": [
+   "FMA52736",
+   "FMA52892"
+  ],
+  "suture.squamous.L": [
+   "FMA52739",
+   "FMA52789"
+  ],
+  "suture.squamous.R": [
+   "FMA52738",
+   "FMA52788"
+  ],
+  "suture.vomeromaxillary.L": [
+   "FMA9710",
+   "FMA53650"
+  ],
+  "suture.vomeromaxillary.R": [
+   "FMA9710",
+   "FMA53649"
+  ],
+  "suture.zygomaticomaxillary.L": [
+   "FMA52893",
+   "FMA53650"
+  ],
+  "suture.zygomaticomaxillary.R": [
+   "FMA52892",
+   "FMA53649"
+  ],
+  "talocrural.L": [
+   "FMA24478",
+   "FMA24481",
+   "FMA24483"
+  ],
+  "talocrural.R": [
+   "FMA24477",
+   "FMA24480",
+   "FMA24482"
+  ],
+  "talonavicular.L": [
+   "FMA24483",
+   "FMA24501"
+  ],
+  "talonavicular.R": [
+   "FMA24482",
+   "FMA24500"
+  ],
+  "tarsometatarsal.1.L": [
+   "FMA24508",
+   "FMA24522"
+  ],
+  "tarsometatarsal.1.R": [
+   "FMA24507",
+   "FMA24521"
+  ],
+  "tarsometatarsal.2.L": [
+   "FMA24510",
+   "FMA24524"
+  ],
+  "tarsometatarsal.2.R": [
+   "FMA24509",
+   "FMA24523"
+  ],
+  "tarsometatarsal.3.L": [
+   "FMA24512",
+   "FMA24526"
+  ],
+  "tarsometatarsal.3.R": [
+   "FMA24511",
+   "FMA24525"
+  ],
+  "tarsometatarsal.4.L": [
+   "FMA24514",
+   "FMA24529"
+  ],
+  "tarsometatarsal.4.R": [
+   "FMA24513",
+   "FMA24528"
+  ],
+  "tarsometatarsal.5.L": [
+   "FMA24516",
+   "FMA24529"
+  ],
+  "tarsometatarsal.5.R": [
+   "FMA24515",
+   "FMA24528"
+  ],
+  "thumb.cmc.L": [
+   "FMA24444",
+   "FMA24465"
+  ],
+  "thumb.cmc.R": [
+   "FMA24443",
+   "FMA24464"
+  ],
+  "thumb.ip.L": [
+   "FMA65470",
+   "FMA23951"
+  ],
+  "thumb.ip.R": [
+   "FMA24450",
+   "FMA24459"
+  ],
+  "thumb.mcp.L": [
+   "FMA24465",
+   "FMA65470"
+  ],
+  "thumb.mcp.R": [
+   "FMA24464",
+   "FMA24450"
+  ],
+  "tibiofemoral.L": [
+   "FMA24475",
+   "FMA24478"
+  ],
+  "tibiofemoral.R": [
+   "FMA24474",
+   "FMA24477"
+  ],
+  "tibiofibular_distal.L": [
+   "FMA24478",
+   "FMA24481"
+  ],
+  "tibiofibular_distal.R": [
+   "FMA24477",
+   "FMA24480"
+  ],
+  "tibiofibular_proximal.L": [
+   "FMA24478",
+   "FMA24481"
+  ],
+  "tibiofibular_proximal.R": [
+   "FMA24477",
+   "FMA24480"
+  ],
+  "tmj.L": [
+   "FMA52739",
+   "FMA52748"
+  ],
+  "tmj.R": [
+   "FMA52738",
+   "FMA52748"
+  ],
+  "toe1.ip.L": [
+   "FMA43254",
+   "FMA32651"
+  ],
+  "toe1.ip.R": [
+   "FMA43253",
+   "FMA32650"
+  ],
+  "toe1.mtp.L": [
+   "FMA24508",
+   "FMA43254"
+  ],
+  "toe1.mtp.R": [
+   "FMA24507",
+   "FMA43253"
+  ],
+  "toe2.dip.L": [
+   "FMA32643",
+   "FMA32653"
+  ],
+  "toe2.dip.R": [
+   "FMA32642",
+   "FMA32652"
+  ],
+  "toe2.mtp.L": [
+   "FMA24510",
+   "FMA32635"
+  ],
+  "toe2.mtp.R": [
+   "FMA24509",
+   "FMA32634"
+  ],
+  "toe2.pip.L": [
+   "FMA32635",
+   "FMA32643"
+  ],
+  "toe2.pip.R": [
+   "FMA32634",
+   "FMA32642"
+  ],
+  "toe3.dip.L": [
+   "FMA32645",
+   "FMA32655"
+  ],
+  "toe3.dip.R": [
+   "FMA32644",
+   "FMA32654"
+  ],
+  "toe3.mtp.L": [
+   "FMA24512",
+   "FMA32637"
+  ],
+  "toe3.mtp.R": [
+   "FMA24511",
+   "FMA32636"
+  ],
+  "toe3.pip.L": [
+   "FMA32637",
+   "FMA32645"
+  ],
+  "toe3.pip.R": [
+   "FMA32636",
+   "FMA32644"
+  ],
+  "toe4.dip.L": [
+   "FMA32647",
+   "FMA32657"
+  ],
+  "toe4.dip.R": [
+   "FMA32646",
+   "FMA32656"
+  ],
+  "toe4.mtp.L": [
+   "FMA24514",
+   "FMA32639"
+  ],
+  "toe4.mtp.R": [
+   "FMA24513",
+   "FMA32638"
+  ],
+  "toe4.pip.L": [
+   "FMA32639",
+   "FMA32647"
+  ],
+  "toe4.pip.R": [
+   "FMA32638",
+   "FMA32646"
+  ],
+  "toe5.dip.L": [
+   "FMA230988",
+   "FMA32659"
+  ],
+  "toe5.dip.R": [
+   "FMA230986",
+   "FMA32658"
+  ],
+  "toe5.mtp.L": [
+   "FMA24516",
+   "FMA32641"
+  ],
+  "toe5.mtp.R": [
+   "FMA24515",
+   "FMA32640"
+  ],
+  "toe5.pip.L": [
+   "FMA32641",
+   "FMA230988"
+  ],
+  "toe5.pip.R": [
+   "FMA32640",
+   "FMA230986"
+  ],
+  "trunk": [
+   "FMA9165",
+   "FMA9187",
+   "FMA9209",
+   "FMA9248",
+   "FMA9922",
+   "FMA9945",
+   "FMA9968",
+   "FMA9991",
+   "FMA10014",
+   "FMA10037",
+   "FMA10059",
+   "FMA10081",
+   "FMA13072",
+   "FMA13073",
+   "FMA13074",
+   "FMA13075",
+   "FMA13076",
+   "FMA16202"
+  ],
+  "wrist.L": [
+   "FMA23465",
+   "FMA24436",
+   "FMA24438",
+   "FMA24440",
+   "FMA24442",
+   "FMA24444",
+   "FMA24445",
+   "FMA24447",
+   "FMA24449"
+  ],
+  "wrist.R": [
+   "FMA23464",
+   "FMA24435",
+   "FMA24437",
+   "FMA24439",
+   "FMA24441",
+   "FMA24443",
+   "FMA23725",
+   "FMA24446",
+   "FMA24448"
+  ]
+ },
+ "atlas_name_by_id": {
+  "COCCYX": "Coccyx",
+  "FMA10014": "Ninth thoracic vertebra (T9)",
+  "FMA10037": "Tenth thoracic vertebra (T10)",
+  "FMA10059": "Eleventh thoracic vertebra (T11)",
+  "FMA10081": "Twelfth thoracic vertebra (T12)",
+  "FMA12519": "Atlas (C1)",
+  "FMA12520": "Axis (C2)",
+  "FMA12521": "Third cervical vertebra (C3)",
+  "FMA12522": "Fourth cervical vertebra (C4)",
+  "FMA12523": "Fifth cervical vertebra (C5)",
+  "FMA12524": "Sixth cervical vertebra (C6)",
+  "FMA12525": "Seventh cervical vertebra (C7)",
+  "FMA13072": "First lumbar vertebra (L1)",
+  "FMA13073": "Second lumbar vertebra (L2)",
+  "FMA13074": "Third lumbar vertebra (L3)",
+  "FMA13075": "Fourth lumbar vertebra (L4)",
+  "FMA13076": "Fifth lumbar vertebra (L5)",
+  "FMA13322": "Right clavicle",
+  "FMA13323": "Left clavicle",
+  "FMA13395": "Right scapula",
+  "FMA13396": "Left scapula",
+  "FMA16202": "Sacrum",
+  "FMA16586": "Right hip bone",
+  "FMA16587": "Left hip bone",
+  "FMA230986": "Right little toe, middle phalanx",
+  "FMA230988": "Left little toe, middle phalanx",
+  "FMA23130": "Right humerus",
+  "FMA23131": "Left humerus",
+  "FMA23464": "Right radius",
+  "FMA23465": "Left radius",
+  "FMA23467": "Right ulna",
+  "FMA23468": "Left ulna",
+  "FMA23725": "Right trapezoid",
+  "FMA23938": "Left index finger, middle phalanx",
+  "FMA23940": "Left middle finger, middle phalanx",
+  "FMA23942": "Left ring finger, middle phalanx",
+  "FMA23944": "Left little finger, middle phalanx",
+  "FMA23951": "Left thumb, distal phalanx",
+  "FMA23953": "Left index finger, distal phalanx",
+  "FMA23955": "Left middle finger, distal phalanx",
+  "FMA23957": "Left ring finger, distal phalanx",
+  "FMA23959": "Left little finger, distal phalanx",
+  "FMA24435": "Right scaphoid",
+  "FMA24436": "Left scaphoid",
+  "FMA24437": "Right lunate",
+  "FMA24438": "Left lunate",
+  "FMA24439": "Right triquetral",
+  "FMA24440": "Left triquetral",
+  "FMA24441": "Right pisiform",
+  "FMA24442": "Left pisiform",
+  "FMA24443": "Right trapezium",
+  "FMA24444": "Left trapezium",
+  "FMA24445": "Left trapezoid",
+  "FMA24446": "Right capitate",
+  "FMA24447": "Left capitate",
+  "FMA24448": "Right hamate",
+  "FMA24449": "Left hamate",
+  "FMA24450": "Right thumb, proximal phalanx",
+  "FMA24451": "Right index finger, proximal phalanx",
+  "FMA24452": "Right middle finger, proximal phalanx",
+  "FMA24453": "Right ring finger, proximal phalanx",
+  "FMA24454": "Right little finger, proximal phalanx",
+  "FMA24455": "Right index finger, middle phalanx",
+  "FMA24456": "Right middle finger, middle phalanx",
+  "FMA24457": "Right ring finger, middle phalanx",
+  "FMA24458": "Right little finger, middle phalanx",
+  "FMA24459": "Right thumb, distal phalanx",
+  "FMA24460": "Right index finger, distal phalanx",
+  "FMA24461": "Right middle finger, distal phalanx",
+  "FMA24462": "Right ring finger, distal phalanx",
+  "FMA24463": "Right little finger, distal phalanx",
+  "FMA24464": "Right first metacarpal bone",
+  "FMA24465": "Left first metacarpal bone",
+  "FMA24466": "Right second metacarpal bone",
+  "FMA24467": "Left second metacarpal bone",
+  "FMA24468": "Right third metacarpal bone",
+  "FMA24469": "Left third metacarpal bone",
+  "FMA24470": "Right fourth metacarpal bone",
+  "FMA24471": "Left fourth metacarpal bone",
+  "FMA24472": "Right fifth metacarpal bone",
+  "FMA24473": "Left fifth metacarpal bone",
+  "FMA24474": "Right femur",
+  "FMA24475": "Left femur",
+  "FMA24477": "Right tibia",
+  "FMA24478": "Left tibia",
+  "FMA24480": "Right fibula",
+  "FMA24481": "Left fibula",
+  "FMA24482": "Right talus",
+  "FMA24483": "Left talus",
+  "FMA24486": "Right patella",
+  "FMA24487": "Left patella",
+  "FMA24497": "Right calcaneus",
+  "FMA24498": "Left calcaneus",
+  "FMA24500": "Right navicular",
+  "FMA24501": "Left navicular",
+  "FMA24507": "Right first metatarsal bone",
+  "FMA24508": "Left first metatarsal bone",
+  "FMA24509": "Right second metatarsal bone",
+  "FMA24510": "Left second metatarsal bone",
+  "FMA24511": "Right third metatarsal bone",
+  "FMA24512": "Left third metatarsal bone",
+  "FMA24513": "Right fourth metatarsal bone",
+  "FMA24514": "Left fourth metatarsal bone",
+  "FMA24515": "Right fifth metatarsal bone",
+  "FMA24516": "Left fifth metatarsal bone",
+  "FMA24521": "Right medial cuneiform",
+  "FMA24522": "Left medial cuneiform",
+  "FMA24523": "Right intermediate cuneiform",
+  "FMA24524": "Left intermediate cuneiform",
+  "FMA24525": "Right lateral cuneiform",
+  "FMA24526": "Left lateral cuneiform",
+  "FMA24528": "Right cuboid",
+  "FMA24529": "Left cuboid",
+  "FMA32634": "Right second toe, proximal phalanx",
+  "FMA32635": "Left second toe, proximal phalanx",
+  "FMA32636": "Right third toe, proximal phalanx",
+  "FMA32637": "Left third toe, proximal phalanx",
+  "FMA32638": "Right fourth toe, proximal phalanx",
+  "FMA32639": "Left fourth toe, proximal phalanx",
+  "FMA32640": "Right little toe, proximal phalanx",
+  "FMA32641": "Left little toe, proximal phalanx",
+  "FMA32642": "Right second toe, middle phalanx",
+  "FMA32643": "Left second toe, middle phalanx",
+  "FMA32644": "Right third toe, middle phalanx",
+  "FMA32645": "Left third toe, middle phalanx",
+  "FMA32646": "Right fourth toe, middle phalanx",
+  "FMA32647": "Left fourth toe, middle phalanx",
+  "FMA32650": "Right big toe, distal phalanx",
+  "FMA32651": "Left big toe, distal phalanx",
+  "FMA32652": "Right second toe, distal phalanx",
+  "FMA32653": "Left second toe, distal phalanx",
+  "FMA32654": "Right third toe, distal phalanx",
+  "FMA32655": "Left third toe, distal phalanx",
+  "FMA32656": "Right fourth toe, distal phalanx",
+  "FMA32657": "Left fourth toe, distal phalanx",
+  "FMA32658": "Right little toe, distal phalanx",
+  "FMA32659": "Left little toe, distal phalanx",
+  "FMA43253": "Right big toe, proximal phalanx",
+  "FMA43254": "Left big toe, proximal phalanx",
+  "FMA52734": "Frontal bone",
+  "FMA52735": "Occipital bone",
+  "FMA52736": "Sphenoid bone",
+  "FMA52738": "Right temporal bone",
+  "FMA52739": "Left temporal bone",
+  "FMA52740": "Ethmoid bone",
+  "FMA52748": "Mandible",
+  "FMA52749": "Hyoid bone",
+  "FMA52788": "Right parietal bone",
+  "FMA52789": "Left parietal bone",
+  "FMA52892": "Right zygomatic bone",
+  "FMA52893": "Left zygomatic bone",
+  "FMA53645": "Right lacrimal bone",
+  "FMA53646": "Left lacrimal bone",
+  "FMA53647": "Right nasal bone",
+  "FMA53648": "Left nasal bone",
+  "FMA53649": "Right maxilla",
+  "FMA53650": "Left maxilla",
+  "FMA53655": "Right palatine bone",
+  "FMA53656": "Left palatine bone",
+  "FMA54737": "Right inferior nasal concha",
+  "FMA54738": "Left inferior nasal concha",
+  "FMA65470": "Left thumb, proximal phalanx",
+  "FMA66791": "Left little finger, proximal phalanx",
+  "FMA71908": "Left middle finger, proximal phalanx",
+  "FMA71915": "Left index finger, proximal phalanx",
+  "FMA71916": "Left ring finger, proximal phalanx",
+  "FMA7857": "Right first rib",
+  "FMA7882": "Right second rib",
+  "FMA7909": "Right third rib",
+  "FMA7957": "Right fourth rib",
+  "FMA7987": "Left first rib",
+  "FMA8012": "Left second rib",
+  "FMA8039": "Left third rib",
+  "FMA8066": "Right fifth rib",
+  "FMA8093": "Left fifth rib",
+  "FMA8148": "Left fourth rib",
+  "FMA8175": "Right sixth rib",
+  "FMA8202": "Left sixth rib",
+  "FMA8229": "Right seventh rib",
+  "FMA8256": "Left seventh rib",
+  "FMA8283": "Right eighth rib",
+  "FMA8310": "Left eighth rib",
+  "FMA8364": "Right ninth rib",
+  "FMA8391": "Left ninth rib",
+  "FMA8445": "Right tenth rib",
+  "FMA8472": "Left tenth rib",
+  "FMA8531": "Right eleventh rib",
+  "FMA8532": "Left eleventh rib",
+  "FMA8533": "Right twelfth rib",
+  "FMA8534": "Left twelfth rib",
+  "FMA9165": "First thoracic vertebra (T1)",
+  "FMA9187": "Second thoracic vertebra (T2)",
+  "FMA9209": "Third thoracic vertebra (T3)",
+  "FMA9248": "Fourth thoracic vertebra (T4)",
+  "FMA9710": "Vomer",
+  "FMA9922": "Fifth thoracic vertebra (T5)",
+  "FMA9945": "Sixth thoracic vertebra (T6)",
+  "FMA9968": "Seventh thoracic vertebra (T7)",
+  "FMA9991": "Eighth thoracic vertebra (T8)",
+  "LEFT-INCUS": "Left incus",
+  "LEFT-MALLEUS": "Left malleus",
+  "LEFT-STAPES": "Left stapes",
+  "RIGHT-INCUS": "Right incus",
+  "RIGHT-MALLEUS": "Right malleus",
+  "RIGHT-STAPES": "Right stapes",
+  "STERNUM": "Sternum"
+ },
+ "atlas_unmapped_records": [
+  "costochondral.1.L",
+  "costochondral.1.R",
+  "costochondral.10.L",
+  "costochondral.10.R",
+  "costochondral.11.L",
+  "costochondral.11.R",
+  "costochondral.12.L",
+  "costochondral.12.R",
+  "costochondral.2.L",
+  "costochondral.2.R",
+  "costochondral.3.L",
+  "costochondral.3.R",
+  "costochondral.4.L",
+  "costochondral.4.R",
+  "costochondral.5.L",
+  "costochondral.5.R",
+  "costochondral.6.L",
+  "costochondral.6.R",
+  "costochondral.7.L",
+  "costochondral.7.R",
+  "costochondral.8.L",
+  "costochondral.8.R",
+  "costochondral.9.L",
+  "costochondral.9.R",
+  "cricoarytenoid.L",
+  "cricoarytenoid.R",
+  "cricothyroid.L",
+  "cricothyroid.R",
+  "interchondral.6_7.L",
+  "interchondral.6_7.R",
+  "interchondral.7_8.L",
+  "interchondral.7_8.R",
+  "interchondral.8_9.L",
+  "interchondral.8_9.R",
+  "interchondral.9_10.L",
+  "interchondral.9_10.R",
+  "intercoccygeal.group",
+  "manubriosternal",
+  "sacral.S1_S2",
+  "sacral.S2_S3",
+  "sacral.S3_S4",
+  "sacral.S4_S5",
+  "scapulothoracic.L",
+  "scapulothoracic.R",
+  "sternocostal.1.L",
+  "sternocostal.1.R",
+  "sternocostal.2.L",
+  "sternocostal.2.R",
+  "sternocostal.3.L",
+  "sternocostal.3.R",
+  "sternocostal.4.L",
+  "sternocostal.4.R",
+  "sternocostal.5.L",
+  "sternocostal.5.R",
+  "sternocostal.6.L",
+  "sternocostal.6.R",
+  "sternocostal.7.L",
+  "sternocostal.7.R",
+  "toe1.sesamoid.L",
+  "toe1.sesamoid.R",
+  "tooth.mandibular.1.L",
+  "tooth.mandibular.1.R",
+  "tooth.mandibular.2.L",
+  "tooth.mandibular.2.R",
+  "tooth.mandibular.3.L",
+  "tooth.mandibular.3.R",
+  "tooth.mandibular.4.L",
+  "tooth.mandibular.4.R",
+  "tooth.mandibular.5.L",
+  "tooth.mandibular.5.R",
+  "tooth.mandibular.6.L",
+  "tooth.mandibular.6.R",
+  "tooth.mandibular.7.L",
+  "tooth.mandibular.7.R",
+  "tooth.mandibular.8.L",
+  "tooth.mandibular.8.R",
+  "tooth.maxillary.1.L",
+  "tooth.maxillary.1.R",
+  "tooth.maxillary.2.L",
+  "tooth.maxillary.2.R",
+  "tooth.maxillary.3.L",
+  "tooth.maxillary.3.R",
+  "tooth.maxillary.4.L",
+  "tooth.maxillary.4.R",
+  "tooth.maxillary.5.L",
+  "tooth.maxillary.5.R",
+  "tooth.maxillary.6.L",
+  "tooth.maxillary.6.R",
+  "tooth.maxillary.7.L",
+  "tooth.maxillary.7.R",
+  "tooth.maxillary.8.L",
+  "tooth.maxillary.8.R",
+  "uncovertebral.group.L",
+  "uncovertebral.group.R",
+  "xiphisternal"
+ ],
+ "native_actors": {
+  "human-01.thm": {
+   "header_sha256": "b0c72e6b7c49d0f987f2c64a3240469441d0436ceabc3b33c339f9fd0b5a5531",
+   "negative_x_shoulder_m": -0.19299396872520447,
+   "positive_x_shoulder_m": 0.19299396872520447
+  },
+  "human-02.thm": {
+   "header_sha256": "ecef66ed562f715cdf881bfa39254bb6293dbede98c015aed80c64e93bf6d22c",
+   "negative_x_shoulder_m": -0.15908607840538025,
+   "positive_x_shoulder_m": 0.15908607840538025
+  },
+  "human-03.thm": {
+   "header_sha256": "ea1e92756c06ac4a5a201869a1ced4a68d7e5b215716f20e2acc7c3a1b45067d",
+   "negative_x_shoulder_m": -0.18408459424972534,
+   "positive_x_shoulder_m": 0.18408459424972534
+  },
+  "human-04.thm": {
+   "header_sha256": "6405eb27a3dc8c2094a547158c7d90a66d99d7198ecb55e32d25b4a461426086",
+   "negative_x_shoulder_m": -0.16814933717250824,
+   "positive_x_shoulder_m": 0.16814933717250824
+  },
+  "human-05.thm": {
+   "header_sha256": "bfe2e419a7e24c3b518f6c5eda4f22143afa90421f3050690396ab5cb6a654f1",
+   "negative_x_shoulder_m": -0.203263521194458,
+   "positive_x_shoulder_m": 0.203263521194458
+  },
+  "human-06.thm": {
+   "header_sha256": "bcf0f7001bd07d94d3ce171bfeafc6c5b7de3422b91ab4b84d126ae9f690c97b",
+   "negative_x_shoulder_m": -0.15462732315063477,
+   "positive_x_shoulder_m": 0.15462732315063477
+  },
+  "human-07.thm": {
+   "header_sha256": "e36558a39e63c588d6dfe7a7e30b6be150572212f32dfb98e5d2f881063f9ade",
+   "negative_x_shoulder_m": -0.1939294934272766,
+   "positive_x_shoulder_m": 0.1939294934272766
+  },
+  "human-08.thm": {
+   "header_sha256": "99509a11922db748597cce3b79925160b0ff8ebb876430918b777aac27189b5b",
+   "negative_x_shoulder_m": -0.16224373877048492,
+   "positive_x_shoulder_m": 0.16224373877048492
+  },
+  "human-09.thm": {
+   "header_sha256": "9fa8131ee931a00192dfbeb94f282dfddbaea7f388ee7a2745b9cd78b4539002",
+   "negative_x_shoulder_m": -0.1875811070203781,
+   "positive_x_shoulder_m": 0.1875811070203781
+  },
+  "human-10.thm": {
+   "header_sha256": "7ba8b528b75d11c6b3f9fe700ad08cfbfef908b41deb63d6f1caa72a560afa5f",
+   "negative_x_shoulder_m": -0.18265293538570404,
+   "positive_x_shoulder_m": 0.18265293538570404
+  }
+ },
+ "native_slot_by_joint": {
+  "ankle.L": 27,
+  "ankle.R": 6,
+  "elbow.L": 23,
+  "elbow.R": 2,
+  "hip.L": 25,
+  "hip.R": 4,
+  "index.dip.L": 33,
+  "index.dip.R": 12,
+  "index.mcp.L": 31,
+  "index.mcp.R": 10,
+  "index.pip.L": 32,
+  "index.pip.R": 11,
+  "knee.L": 26,
+  "knee.R": 5,
+  "little.dip.L": 42,
+  "little.dip.R": 21,
+  "little.mcp.L": 40,
+  "little.mcp.R": 19,
+  "little.pip.L": 41,
+  "little.pip.R": 20,
+  "middle.dip.L": 36,
+  "middle.dip.R": 15,
+  "middle.mcp.L": 34,
+  "middle.mcp.R": 13,
+  "middle.pip.L": 35,
+  "middle.pip.R": 14,
+  "ring.dip.L": 39,
+  "ring.dip.R": 18,
+  "ring.mcp.L": 37,
+  "ring.mcp.R": 16,
+  "ring.pip.L": 38,
+  "ring.pip.R": 17,
+  "shoulder.L": 22,
+  "shoulder.R": 1,
+  "thumb.cmc.L": 28,
+  "thumb.cmc.R": 7,
+  "thumb.ip.L": 30,
+  "thumb.ip.R": 9,
+  "thumb.mcp.L": 29,
+  "thumb.mcp.R": 8,
+  "wrist.L": 24,
+  "wrist.R": 3
+ },
+ "registry_csv_sha256": "17d6821fa193d18de0b34bcba6a841df37f4ef436f754cfb98e213d38481cd71",
+ "registry_identity_count": 206,
+ "rig_note": "Actor 43 slots (0 shared body and 21 per side). Mapping names a compatible local link, NOT a demonstrated per-DOF controller or anatomical attachment. Thumb three authoring channels are proxies. Actor positive X performer-left, negative X performer-right in checked CMU gait files, not anatomical labels embedded in THUMV003.",
+ "schema": "rugid.joint-semantic-binding/0.1",
+ "source_note": "BodyParts3D/DBCLS original (CC BY-SA 2.1 Japan), Z-Anatomy/BodyParts3D supplement (CC BY-SA 4.0), see original separately licensed packages. Identity only, NO mesh redistribution; zero subject-specific calibrated pivots/axes and zero anatomical joint contact calibrations.",
+ "source_zip_sha256": "552530f9537fe7f132c3b2f659013946517c5f2361863cf6dbf3dcd251486cd1",
+ "unreferenced_atlas_names": [
+  "Hyoid bone"
+ ]
+}

@@ -1,0 +1,27 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+lod 0 rigs 10 mirror+gentleGrade 2 ticks/1 poses 9600 lowerEndpointsBitwise 57600 shoePointsBitwise 10915200 armLengthError 2.38418579e-07 skinVerticesChecked 19377600 contactSamples 9700 contactWithin4mm 9700 maxAbsContactGap 9.35792923e-06 maxBoxInside 8.41915607e-07 boxOverlapVerts 0 maxTableInside 0 tableOverlapVerts 0 minSole -5.12227416e-09 loadError 7.99360578e-13 maxWristSpeed 1.25333321 displayAimDelta 0.253074 thoraxIndependentRad 0.131476 shoulderAdvanceDiff 0.015186
+all mesh vertices 159532800 boxN 0 tableN 0 apronDepth 0 benchLegDepth 0
+triangle SAT parcel total 252969600 narrow 0 interiorHit 0 at 0.000020000 m inward margin; max inscribed crossing depth 0.000000000
+triangle SAT top total 252969600 narrow 0 interiorHit 0 at 0.000020000 m inward margin; max inscribed crossing depth 0.000000000
+triangle SAT apron total 252969600 narrow 0 interiorHit 0 at 0.000020000 m inward margin; max inscribed crossing depth 0.000000000
+triangle SAT four legs total 1011878400 narrow 0 interiorHit 0 at 0.000020000 m inward margin; max inscribed crossing depth 0.000000000
+geometryStage 0 parcel 0.00000000 table 0.00000000
+geometryStage 1 parcel 0.00000060 table 0.00000000
+geometryStage 2 parcel 0.00000073 table 0.00000000
+geometryStage 3 parcel 0.00000065 table 0.00000000
+geometryStage 4 parcel 0.00000065 table 0.00000000
+geometryStage 5 parcel 0.00000071 table 0.00000000
+geometryStage 6 parcel 0.00000067 table 0.00000000
+geometryStage 7 parcel 0.00000084 table 0.00000000
+geometryStage 8 parcel 0.00000059 table 0.00000000
+geometryStage 9 parcel 0.00000000 table 0.00000000
+stage REST tableN0 0.0000000 boxN0 0.0000000 ; rig0 worstFaceGap 0.0000087
+stage REACH tableN0 0.0000000 boxN0 0.0000000 ; rig1 worstFaceGap 0.0000018
+stage SECURE tableN0 0.0000000 boxN0 0.0000000 ; rig2 worstFaceGap 0.0000087
+stage LIFT tableN0 0.0000000 boxN0 0.0000000 ; rig3 worstFaceGap 0.0000094
+stage HOLD tableN0 0.0000000 boxN0 0.0000000 ; rig4 worstFaceGap 0.0000076
+stage TRANSFER tableN0 0.0000000 boxN0 0.0000000 ; rig5 worstFaceGap 0.0000015
+stage LOWER tableN0 0.0000000 boxN0 0.0000000 ; rig6 worstFaceGap 0.0000059
+stage RELEASE tableN0 0.0000000 boxN0 0.0000000 ; rig7 worstFaceGap 0.0000041
+stage WITHDRAW tableN0 0.0000000 boxN0 0.0000000 ; rig8 worstFaceGap 0.0000018
+stage DONE tableN0 0.0000000 boxN0 0.0000000 ; rig9 worstFaceGap 0.0000048

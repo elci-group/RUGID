@@ -1,0 +1,167 @@
+{
+  "0": {
+    "outcome": "RESOLVED",
+    "winner": 1,
+    "survival": [
+      0,
+      1
+    ],
+    "contacts": {
+      "0": 247,
+      "1": 248
+    },
+    "decisions": {
+      "0": {
+        "score": 3,
+        "reserve": 0.27
+      },
+      "1": {
+        "score": 4,
+        "reserve": 0.28000000000000014
+      }
+    }
+  },
+  "1": {
+    "outcome": "RESOLVED",
+    "winner": 0,
+    "survival": [
+      1,
+      0
+    ],
+    "contacts": {
+      "0": 247,
+      "1": 248
+    },
+    "decisions": {
+      "0": {
+        "score": 4,
+        "reserve": 0.28000000000000014
+      },
+      "1": {
+        "score": 3,
+        "reserve": 0.27
+      }
+    }
+  },
+  "2": {
+    "outcome": "RESOLVED",
+    "winner": 0,
+    "survival": [
+      1,
+      0
+    ],
+    "contacts": {
+      "0": 335
+    },
+    "decisions": {}
+  },
+  "3": {
+    "outcome": "RESOLVED",
+    "winner": 1,
+    "survival": [
+      0,
+      1
+    ],
+    "contacts": {
+      "1": 336
+    },
+    "decisions": {}
+  },
+  "4": {
+    "outcome": "RESOLVED",
+    "winner": -2,
+    "survival": [
+      1,
+      1
+    ],
+    "contacts": {
+      "0": 392,
+      "1": 394
+    },
+    "decisions": {}
+  },
+  "5": {
+    "outcome": "HELD",
+    "winner": -1,
+    "survival": [
+      0,
+      0
+    ],
+    "contacts": {
+      "0": 392,
+      "1": 394
+    },
+    "decisions": {}
+  },
+  "6": {
+    "outcome": "RESOLVED",
+    "winner": 0,
+    "survival": [
+      1,
+      0
+    ],
+    "contacts": {
+      "0": 224,
+      "1": 225
+    },
+    "decisions": {
+      "0": {
+        "solo_utility": 97.08333333333333,
+        "cooperative_utility": 92.94444444444444,
+        "choice": "SOLO"
+      },
+      "1": {
+        "solo_utility": 97.08333333333333,
+        "cooperative_utility": 92.94444444444444,
+        "choice": "SOLO"
+      }
+    }
+  },
+  "7": {
+    "outcome": "RESOLVED",
+    "winner": -2,
+    "survival": [
+      1,
+      1
+    ],
+    "contacts": {
+      "0": 384,
+      "1": 386
+    },
+    "decisions": {
+      "0": {
+        "solo_utility": 77.08333333333333,
+        "cooperative_utility": 95.94444444444444,
+        "choice": "COOP"
+      },
+      "1": {
+        "solo_utility": 77.08333333333333,
+        "cooperative_utility": 95.94444444444444,
+        "choice": "COOP"
+      }
+    }
+  },
+  "8": {
+    "outcome": "RESOLVED",
+    "winner": 1,
+    "survival": [
+      0,
+      1
+    ],
+    "contacts": {
+      "1": 225
+    },
+    "decisions": {
+      "0": {
+        "solo_utility": 77.08333333333333,
+        "cooperative_utility": 95.94444444444444,
+        "choice": "COOP"
+      },
+      "1": {
+        "solo_utility": 97.08333333333333,
+        "cooperative_utility": 92.94444444444444,
+        "choice": "SOLO"
+      }
+    }
+  }
+}

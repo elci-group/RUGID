@@ -1,0 +1,22 @@
+# RUGID Movement Intimation 0.7 — Forward knee hinge
+Native ordinary-walking host candidate, not live title or PS4 qualification.
+
+## The reported backwards flex was real
+The previous generic inverse-kinematics solver chose a knee position from a projected thigh hint. When the separately constrained ankle moved, that hint was sometimes on the wrong side of the hip-to-ankle line. The unconstrained two-link solution could therefore mirror the entire knee backwards. This appeared both in the stance leg and the airborne leg. Real source meshes, not a diagram, exhibited the fault.
+
+0.7 explicitly defines an ordinary-walking knee hinge in the positive projected travel-forward half-plane. The measured source thigh direction can influence lateral bend only inside a 12° cone; even a wholly posterior hint cannot select the mirrored branch. The solver accepts a bounded extension interval (6°–120° flexion, illustrative game limits) and intersects the feasible common pelvis-height intervals of both original-length legs before solving their endpoints. Infeasible cases reject rather than stretch a link or move a planted ankle. The new hinge is selected by default in GroundWalker; an explicit final constructor argument false retains 0.6. Nonwalking and directly used legacy poses remain default-off.
+
+This is a visual kinematic mobility constraint, not a calibrated ligament, tissue, medical or force-limit model. It does not implement the full joint mobility catalogue.
+
+## Native A/B measurements
+10 original source characters × 4 ordinary terrains × 3 actual mesh LOD × 240 ticks:
+- **57,600 native knee observations, 3,605 previous posterior inversions → zero.** Of 35,400 stance knees, 1,973 previously folded posteriorly. Worst previous perpendicular posterior knee offset 25.86 cm. Revised minimum positive forward offset 2.324 cm; actual measured flex 6.586°–93.494°, out-of-plane magnitude <=12.0002° (float tolerance). Posterior defined as >1 mm behind hip-to-ankle line for old path; new path also checked strictly positive (not just 1 mm threshold).
+- 230,400 original segment-length checks, maximum error 0.358 micrometres. 14,549,760 actual source shoe vertex observations: largest per-vertex A/B shift 0.282 micrometres. 34,680 consecutive headless stance-pair anchors invariant; no sampled shoe-floor penetration beyond 10 µm. The bodyweight allocation from 0.6 remains intact (735 N total; max residual under 1e-8 N; airborne support still zero). New tests alternate both flatFeet render-entry modes while baseline uses its qualified flatFeet mode. Existing native 0.6 full trajectory and contact baseline unaffected.
+- 2,993 independent analytical two-link solutions, including posterior hints, retained original lengths within 0.12 µm. A deliberately near-extension test resolved the shared pelvis downward 12.0803 mm without changing either ankle endpoint. A laterally unreachable and a folded configuration rejected. Native normal fixtures needed no material pelvis displacement due to existing 0.6 reach reservations. The headless walk state and ordinary gait timing remain unchanged. No rejected ordinary fixture ticks.
+- Exact preceding ripple contact report with hinge disabled, exact 24,000 previous headless trajectory states and 20 native nonwalking RGB/depth frames byte-identical.
+
+## Actual video
+12 seconds, native 1280x720 at 24 fps, two original character rigs. Both panels use the same source meshes, camera, accepted step trajectories and ankle targets. Left is original 0.6; right is the revised hinge. Thin lines are the actual native solved hip, knee and ankle endpoints projected over the source clothing. Orange marks the wrong posterior knee; teal marks the corrected forward solution. 61 visible old posterior knee observations versus zero revised in 288 frames. 57,635,666 native human TexMat material samples, 9,437,184 mesh-to-floor visibility rays with 2,873,981 blocked. The image review is a decoded frame of this video.
+
+## Remaining scope
+These are bounded artistic game limits, not measured adult joint distributions. The source character outfits and skinning remain the original models; independent cloth-cuff behavior, other joints, complex stairs, deep terrain, slipping, dynamic movement beyond ordinary walking, whole-title gameplay, GPU/PS4 and performance budgets remain unqualified. No actual ligament mechanics, injury or anatomy simulation. See source patches and qualification.json.

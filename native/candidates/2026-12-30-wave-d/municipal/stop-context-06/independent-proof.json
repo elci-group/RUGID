@@ -1,0 +1,11 @@
+{
+  "independent_pairs": 6300,
+  "independent_disk_samples": 560,
+  "max_roundoff_m": 4.970092773437778e-07,
+  "negative_anomalies": 3,
+  "high_surface_at_four_nearest": [
+    "490012462N",
+    "490014373LC"
+  ],
+  "no_native_y_written": true
+}

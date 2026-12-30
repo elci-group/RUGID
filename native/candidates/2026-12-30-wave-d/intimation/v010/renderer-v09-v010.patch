@@ -1,0 +1,60 @@
+--- a/patched/human-pose.hpp
++++ b/patched/human-pose.hpp
+@@ -10,5 +10,5 @@
+  bool naturalWalk=false;
+  float torsoYaw=0,torsoPitch=0,torsoRoll=0,headYaw=0,headPitch=0,headRoll=0,headPivotY=0;
+- float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false,walkingHinge=false,turningWalk=false;float thighTwist[2]{},turningEffort[2]{.5f,.5f};V shoeUp[2]{},shoeForward[2]{};
++ float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false,walkingHinge=false,turningWalk=false;float thighTwist[2]{},turningEffort[2]{.5f,.5f};float payloadMass=0;V carryCentre{},carryHalf{.17f,.115f,.12f};V carryHandle[2]{};V shoeUp[2]{},shoeForward[2]{};
+  // Opt-in local height-field ordinary walking, caller-owned synchronous query.
+  const std::function<float(V)>* floorQuery=nullptr;
+--- a/patched/human-render.hpp
++++ b/patched/human-render.hpp
+@@ -139,5 +139,5 @@
+ struct NaturalWalkAudit {double maxLengthError=0,maxFootError=0,maxWristError=0,maxShoulderError=0,minSole=1e9;uint64_t lengthChecks=0,feet=0,wrists=0,vertices=0,nonfinite=0,headVertices=0;V headPoint{};};
+ inline NaturalWalkAudit walkAudit;
+-struct KneePoint {V a,m,e;};inline std::array<KneePoint,2> kneeActual{};inline std::array<Link,43> turnActualLinks{};
++struct KneePoint {V a,m,e;};inline std::array<KneePoint,2> kneeActual{};inline std::array<Link,43> turnActualLinks{};inline teef_char::BodyPose resolvedNativePose;
+ // Test bypass is after actual native skinning, before raster. Indexed source shoe vertices only.
+ inline bool contactAuditOnly=false;inline GroundReport groundAudit;inline std::array<std::vector<V>,2> emittedShoe;
+@@ -466,5 +466,5 @@
+ #ifdef RUGID_WALK_QA
+  if(natural){
+-  turnActualLinks=links;
++  turnActualLinks=links;resolvedNativePose=pose;
+   for(int si=0;si<2;si++){int j=1+si*21,k=S[j].a.x<0?0:1;
+    for(int leg=0;leg<2;leg++){int b=j+leg*3;
+@@ -593,4 +593,16 @@
+  }
+  ++submissions[who];drawnTris[who]+=m.f.size();for(unsigned j=0;j<activeSeams;j++)drawnTris[who]+=patches[j].plan->count;
++ if(natural&&pose.payloadMass>0){
++  // Rigid illustrative parcel carried with the common two-handle pose.
++  // Not an inventory/grasp, contact-force or material-qualification claim.
++  V c=pose.carryCentre,x=pose.right*pose.carryHalf.x,y=Y*pose.carryHalf.y,z=pose.forward*pose.carryHalf.z;
++  f.box(c,x,y,z,{164,119,73});
++  V top=c+y+Y*.0008f,t=pose.right*.023f;
++  f.face(top-t-z,top+t-z,top+t+z,top-t+z,{193,166,116});
++  // A small neutral paper shipping label, without fake brand or text.
++  V q=c+z+pose.forward*.0008f+Y*.025f,dx=pose.right*.060f,dy=Y*.038f;
++  f.face(q-dx-dy,q+dx-dy,q+dx+dy,q-dx+dy,{226,221,204});
++ }
++
+ }
+ }
+--- a/patched/walk-sole.hpp
++++ b/patched/walk-sole.hpp
+@@ -44,5 +44,5 @@
+   float r=(S[j+4].a-S[j+3].a).length()+(S[j+5].a-S[j+4].a).length()-.00151f;
+   auto d=pose.legs[k][0]-foot;dy=std::min(dy,sqrtf(max(.000001f,r*r-d.x*d.x-d.z*d.z))-d.y);}
+- V d=Y*dy;pose.pelvis=pose.pelvis+d;pose.chest=pose.chest+d;pose.neck=pose.neck+d;
++ V d=Y*dy;pose.pelvis=pose.pelvis+d;pose.chest=pose.chest+d;pose.neck=pose.neck+d;if(pose.payloadMass>0){pose.carryCentre=pose.carryCentre+d;for(auto&h:pose.carryHandle)h=h+d;}
+  for(int k=0;k<2;k++){for(int a=0;a<3;a++)pose.arms[k][a]=pose.arms[k][a]+d;for(int a=0;a<2;a++)pose.legs[k][a]=pose.legs[k][a]+d;}
+ }
+--- a/patched/walk-ground.hpp
++++ b/patched/walk-ground.hpp
+@@ -36,5 +36,5 @@
+ }
+ inline void shiftRootForReach(teef_char::BodyPose&p,V d){
+- p.pelvis=p.pelvis+d;p.chest=p.chest+d;p.neck=p.neck+d;
++ p.pelvis=p.pelvis+d;p.chest=p.chest+d;p.neck=p.neck+d;if(p.payloadMass>0){p.carryCentre=p.carryCentre+d;for(auto&h:p.carryHandle)h=h+d;}
+  for(int k=0;k<2;k++){for(auto &a:p.arms[k])a=a+d;for(int j=0;j<2;j++)p.legs[k][j]=p.legs[k][j]+d;}
+ }

@@ -1,0 +1,29 @@
+{
+  "normal": {
+    "agents": 20,
+    "spends": 80,
+    "refills": 20,
+    "blocked": [],
+    "scores": [
+      40,
+      40
+    ],
+    "events": 100
+  },
+  "no_refill": {
+    "agents": 20,
+    "spends": 78,
+    "refills": 19,
+    "blocked": [
+      [
+        0,
+        0
+      ]
+    ],
+    "scores": [
+      38,
+      40
+    ],
+    "events": 98
+  }
+}

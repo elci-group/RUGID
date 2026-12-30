@@ -1,0 +1,1252 @@
+[
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/README.md",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "README.md",
+    "original_sha256": "691aeddef7351a1fe4d2a20db9a91982415b257e312f1612ee7d36efd3933e4b",
+    "sha256": "691aeddef7351a1fe4d2a20db9a91982415b257e312f1612ee7d36efd3933e4b",
+    "size": 3735,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/audit.py",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "audit.py",
+    "original_sha256": "a3c28856c55183f592ca3f893a467b8ce141580aed8dd2fe5ec525a669ee3729",
+    "sha256": "a3c28856c55183f592ca3f893a467b8ce141580aed8dd2fe5ec525a669ee3729",
+    "size": 2938,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/audit.json",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "audit.json",
+    "original_sha256": "90d31d40b5983bc7f3cd861f256e9c0aaf6cdec1da9b5768d0a07dfce9a1ffb5",
+    "sha256": "90d31d40b5983bc7f3cd861f256e9c0aaf6cdec1da9b5768d0a07dfce9a1ffb5",
+    "size": 2638,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/cook.py",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "cook.py",
+    "original_sha256": "46adff923f3bbd1c833f0db32e5c44e6ddefc1488641e25fa8abda21a4899d6e",
+    "sha256": "46adff923f3bbd1c833f0db32e5c44e6ddefc1488641e25fa8abda21a4899d6e",
+    "size": 1490,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/bank-qa.json",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "bank-qa.json",
+    "original_sha256": "d16f3610a70abe0d502de022f9998378744f658a716cf6b931052bb324c376e9",
+    "sha256": "d16f3610a70abe0d502de022f9998378744f658a716cf6b931052bb324c376e9",
+    "size": 904,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/run-native.py",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "run-native.py",
+    "original_sha256": "844b0318b782a206c6b736aa331a156c694e44fb42f9da6ddf7a594807ae9de9",
+    "sha256": "844b0318b782a206c6b736aa331a156c694e44fb42f9da6ddf7a594807ae9de9",
+    "size": 1824,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/probe.cpp",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "probe.cpp",
+    "original_sha256": "cb01c953d0b5fbf8975c222aab765333fb23e858ea894806f8d9676239e3d4fd",
+    "sha256": "cb01c953d0b5fbf8975c222aab765333fb23e858ea894806f8d9676239e3d4fd",
+    "size": 3804,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/native-dependency-pins.sha256",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "native-dependency-pins.sha256",
+    "original_sha256": "e0e6ec123b2304af4d72e5062ad1c29e13a466fcccea79ba1ab0be308ae30dd1",
+    "sha256": "e0e6ec123b2304af4d72e5062ad1c29e13a466fcccea79ba1ab0be308ae30dd1",
+    "size": 717,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/native-raw-hashes.json",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "native-raw-hashes.json",
+    "original_sha256": "fed4ede34b87d882d3d65ded76ca9942a5bd09efcd1d49fc2e19a11a821e9791",
+    "sha256": "fed4ede34b87d882d3d65ded76ca9942a5bd09efcd1d49fc2e19a11a821e9791",
+    "size": 316,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/native-0-0.log",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "native-0-0.log",
+    "original_sha256": "5437d897e7fef7eb428a250bf7ed06bc8cb7ee7d73f8e33485a1f930c9f78e73",
+    "sha256": "5437d897e7fef7eb428a250bf7ed06bc8cb7ee7d73f8e33485a1f930c9f78e73",
+    "size": 423,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/native-0-1.log",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "native-0-1.log",
+    "original_sha256": "9719bd2104fc1c7ac1b85e658194e41033c40225e67aa3ece4708aa8a17a788c",
+    "sha256": "9719bd2104fc1c7ac1b85e658194e41033c40225e67aa3ece4708aa8a17a788c",
+    "size": 423,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/native-1-0.log",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "native-1-0.log",
+    "original_sha256": "75d008a567b3effc1df6cd0794d8285d48c88bac61477355eb3cede04d243f03",
+    "sha256": "75d008a567b3effc1df6cd0794d8285d48c88bac61477355eb3cede04d243f03",
+    "size": 430,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/native-1-1.log",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "native-1-1.log",
+    "original_sha256": "85a8bc72db5828b19f91f045cf2c3f026d9f111261ca84aa5ffcc8b5be27131c",
+    "sha256": "85a8bc72db5828b19f91f045cf2c3f026d9f111261ca84aa5ffcc8b5be27131c",
+    "size": 430,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/bad.log",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "bad.log",
+    "original_sha256": "540f15d1fecdea04d6fcdfde071f79089560282d9b3cfbeef1bde9e3efc93939",
+    "sha256": "540f15d1fecdea04d6fcdfde071f79089560282d9b3cfbeef1bde9e3efc93939",
+    "size": 106,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/f1sim.cpp",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "f1sim.cpp",
+    "original_sha256": "a690063b4203115df7e2c078a85894367c8b38c29b69e8749103f3605271273b",
+    "sha256": "a690063b4203115df7e2c078a85894367c8b38c29b69e8749103f3605271273b",
+    "size": 27925,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/boing.cpp",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "boing.cpp",
+    "original_sha256": "660c512a3f7f63ce61980813218db369eea8931f919e06d8f4c1b52d4f2045f7",
+    "sha256": "660c512a3f7f63ce61980813218db369eea8931f919e06d8f4c1b52d4f2045f7",
+    "size": 9615,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/boing.h",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "boing.h",
+    "original_sha256": "0d717181aaf4d2f6485cf93ffdeb2b87f38cb9a33dec7722520edc11af02b453",
+    "sha256": "0d717181aaf4d2f6485cf93ffdeb2b87f38cb9a33dec7722520edc11af02b453",
+    "size": 1399,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/geometry-2014-model.txt",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "geometry-2014-model.txt",
+    "original_sha256": "c333d7d734d24f380fe86d3ecf5e55712c40260346083b7d4c821dcd116208b6",
+    "sha256": "c333d7d734d24f380fe86d3ecf5e55712c40260346083b7d4c821dcd116208b6",
+    "size": 251,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/track.log",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "track.log",
+    "original_sha256": "b1c663acb908046abacf1268775f6f3283a0c44200ea1c1bf18480c142434096",
+    "sha256": "b1c663acb908046abacf1268775f6f3283a0c44200ea1c1bf18480c142434096",
+    "size": 1706,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/track-ubsan.log",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "track-ubsan.log",
+    "original_sha256": "b1c663acb908046abacf1268775f6f3283a0c44200ea1c1bf18480c142434096",
+    "sha256": "b1c663acb908046abacf1268775f6f3283a0c44200ea1c1bf18480c142434096",
+    "size": 1706,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/track-replay-receipt.txt",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "track-replay-receipt.txt",
+    "original_sha256": "bed53c571d6e0c4accbd6e41506fb924b817a38e92fad6beb491d032d6c4df4c",
+    "sha256": "bed53c571d6e0c4accbd6e41506fb924b817a38e92fad6beb491d032d6c4df4c",
+    "size": 329,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/rules-2014-receipt.json",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "rules-2014-receipt.json",
+    "original_sha256": "4917a53428ae960d4554bd0bbb8d738603fd87a8f70bad706b65451654620fa8",
+    "sha256": "4917a53428ae960d4554bd0bbb8d738603fd87a8f70bad706b65451654620fa8",
+    "size": 3156,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2014/SHA256SUMS",
+    "archive": "TEEF-F1-2014-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "68993ccbf53a40e9b737f93563af6deff20bec45bfe6c0d1d6bf0087c0c9d5d5",
+    "member": "SHA256SUMS",
+    "original_sha256": "0c310859b0c6d0c3a6d915a9beba4e26cfeb63575368f21bd9a8b7c847a07972",
+    "sha256": "0c310859b0c6d0c3a6d915a9beba4e26cfeb63575368f21bd9a8b7c847a07972",
+    "size": 2272,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/NATIVE.md",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "NATIVE.md",
+    "original_sha256": "08833c3ef3946b1783a4576848a9af8273e0a6493cb8c842c4571db543f861ef",
+    "sha256": "08833c3ef3946b1783a4576848a9af8273e0a6493cb8c842c4571db543f861ef",
+    "size": 2192,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/SHA256SUMS",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "SHA256SUMS",
+    "original_sha256": "0f6edac2d87dbb034173c76b1f528e9919f4824475f66be66a2e096350d73d7a",
+    "sha256": "0f6edac2d87dbb034173c76b1f528e9919f4824475f66be66a2e096350d73d7a",
+    "size": 2251,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/audit.json",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "audit.json",
+    "original_sha256": "b4be049aee1400b21caf7e8614c1f4af66779bff2adc1c82c6dd53e936d464fd",
+    "sha256": "b4be049aee1400b21caf7e8614c1f4af66779bff2adc1c82c6dd53e936d464fd",
+    "size": 2639,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/audit.py",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "audit.py",
+    "original_sha256": "4210f08d8922e6ad8180cc378dc36b56c748cb15a05577b87affa0d5ddb71cc7",
+    "sha256": "4210f08d8922e6ad8180cc378dc36b56c748cb15a05577b87affa0d5ddb71cc7",
+    "size": 2937,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/bad.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "bad.log",
+    "original_sha256": "540f15d1fecdea04d6fcdfde071f79089560282d9b3cfbeef1bde9e3efc93939",
+    "sha256": "540f15d1fecdea04d6fcdfde071f79089560282d9b3cfbeef1bde9e3efc93939",
+    "size": 106,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/bank-qa.json",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "bank-qa.json",
+    "original_sha256": "d16f3610a70abe0d502de022f9998378744f658a716cf6b931052bb324c376e9",
+    "sha256": "d16f3610a70abe0d502de022f9998378744f658a716cf6b931052bb324c376e9",
+    "size": 904,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/boing.cpp",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "boing.cpp",
+    "original_sha256": "660c512a3f7f63ce61980813218db369eea8931f919e06d8f4c1b52d4f2045f7",
+    "sha256": "660c512a3f7f63ce61980813218db369eea8931f919e06d8f4c1b52d4f2045f7",
+    "size": 9615,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/boing.h",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "boing.h",
+    "original_sha256": "0d717181aaf4d2f6485cf93ffdeb2b87f38cb9a33dec7722520edc11af02b453",
+    "sha256": "0d717181aaf4d2f6485cf93ffdeb2b87f38cb9a33dec7722520edc11af02b453",
+    "size": 1399,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/cook.py",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "cook.py",
+    "original_sha256": "46adff923f3bbd1c833f0db32e5c44e6ddefc1488641e25fa8abda21a4899d6e",
+    "sha256": "46adff923f3bbd1c833f0db32e5c44e6ddefc1488641e25fa8abda21a4899d6e",
+    "size": 1490,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/f1sim.cpp",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "f1sim.cpp",
+    "original_sha256": "8874111644b5a2b7d728ce7441aa55215c42b7123c64daba54b5404915fcd88b",
+    "sha256": "8874111644b5a2b7d728ce7441aa55215c42b7123c64daba54b5404915fcd88b",
+    "size": 28926,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/geometry-2017-model.txt",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "geometry-2017-model.txt",
+    "original_sha256": "15c8d8a8fc7840882d7bc10597d2118e611d1a66f3029a77176a7984eb2cc214",
+    "sha256": "15c8d8a8fc7840882d7bc10597d2118e611d1a66f3029a77176a7984eb2cc214",
+    "size": 251,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/native-0-0.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "native-0-0.log",
+    "original_sha256": "b190ec935f454ac199467e62f23c04d8b85da8273d41d788d7b08dc0275ec466",
+    "sha256": "b190ec935f454ac199467e62f23c04d8b85da8273d41d788d7b08dc0275ec466",
+    "size": 423,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/native-0-1.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "native-0-1.log",
+    "original_sha256": "07088c0ddd9ddcd691dff6050b5b5f843003bea443a9c58bfb82debbba538122",
+    "sha256": "07088c0ddd9ddcd691dff6050b5b5f843003bea443a9c58bfb82debbba538122",
+    "size": 423,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/native-1-0.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "native-1-0.log",
+    "original_sha256": "b0fa167a86e62160e76ab4949d3bed22b31c505276cc7b2e3669e6567e36cec1",
+    "sha256": "b0fa167a86e62160e76ab4949d3bed22b31c505276cc7b2e3669e6567e36cec1",
+    "size": 429,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/native-1-1.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "native-1-1.log",
+    "original_sha256": "cd55d525677f5889d1088c2ca09808549598f77f7d3ccb62620250ed80f2a0be",
+    "sha256": "cd55d525677f5889d1088c2ca09808549598f77f7d3ccb62620250ed80f2a0be",
+    "size": 429,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/native-dependency-pins.sha256",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "native-dependency-pins.sha256",
+    "original_sha256": "e0e6ec123b2304af4d72e5062ad1c29e13a466fcccea79ba1ab0be308ae30dd1",
+    "sha256": "e0e6ec123b2304af4d72e5062ad1c29e13a466fcccea79ba1ab0be308ae30dd1",
+    "size": 717,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/native-raw-hashes.json",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "native-raw-hashes.json",
+    "original_sha256": "9a071f77a3f1f0b979b5a44e365df789bfca07d625405c2c3a8592df5199bab5",
+    "sha256": "9a071f77a3f1f0b979b5a44e365df789bfca07d625405c2c3a8592df5199bab5",
+    "size": 316,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/probe.cpp",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "probe.cpp",
+    "original_sha256": "7cf6fc78e87b5fb71c580e7358999a41b1b128dff6ff40b7920610e8315a3e2f",
+    "sha256": "7cf6fc78e87b5fb71c580e7358999a41b1b128dff6ff40b7920610e8315a3e2f",
+    "size": 3804,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/run-native.py",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "run-native.py",
+    "original_sha256": "844b0318b782a206c6b736aa331a156c694e44fb42f9da6ddf7a594807ae9de9",
+    "sha256": "844b0318b782a206c6b736aa331a156c694e44fb42f9da6ddf7a594807ae9de9",
+    "size": 1824,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/track-equivalence.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "track-equivalence.log",
+    "original_sha256": "620241cddfa46ac291fbfbadd61363d0e071ca5f800862a963e1a4d482eeedb8",
+    "sha256": "620241cddfa46ac291fbfbadd61363d0e071ca5f800862a963e1a4d482eeedb8",
+    "size": 36,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/track-ubsan.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "track-ubsan.log",
+    "original_sha256": "ecdb2ffce214e378bb273e0e0969ab49aec04be6ba8321fd09bed00f7de41200",
+    "sha256": "ecdb2ffce214e378bb273e0e0969ab49aec04be6ba8321fd09bed00f7de41200",
+    "size": 1711,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/track.log",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "track.log",
+    "original_sha256": "ecdb2ffce214e378bb273e0e0969ab49aec04be6ba8321fd09bed00f7de41200",
+    "sha256": "ecdb2ffce214e378bb273e0e0969ab49aec04be6ba8321fd09bed00f7de41200",
+    "size": 1711,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/f1/2017/verification.json",
+    "archive": "TEEF-F1-2017-Model-Bound-Native-HOLD.zip",
+    "archive_sha256": "8c8a1a43c5aacee1e67e7ebc991be17fafd4f9b98c3f05fe28915e4c6c975f78",
+    "member": "verification.json",
+    "original_sha256": "5d124611af55f662592fdf447f4ffe2b3f309d4e9c1726fe644e717017f45518",
+    "sha256": "5d124611af55f662592fdf447f4ffe2b3f309d4e9c1726fe644e717017f45518",
+    "size": 20553,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/NOTICE.md",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "NOTICE.md",
+    "original_sha256": "dd923013fbe843eaaeefefb9458db84c6f38ad07569c4e209a7a989f49278c95",
+    "sha256": "dd923013fbe843eaaeefefb9458db84c6f38ad07569c4e209a7a989f49278c95",
+    "size": 1691,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/QA/75kg-static.json",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "QA/75kg-static.json",
+    "original_sha256": "a5b497596ece5176f86ddc9c77992d2f74e80bd5a943d50d19a52823778528eb",
+    "sha256": "a5b497596ece5176f86ddc9c77992d2f74e80bd5a943d50d19a52823778528eb",
+    "size": 2058,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/QA/door-clearance.json",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "QA/door-clearance.json",
+    "original_sha256": "2d01f6b6eb38ee8d8f2731fdc42652b2d73ede66da0876d09af2447939155bbb",
+    "sha256": "2d01f6b6eb38ee8d8f2731fdc42652b2d73ede66da0876d09af2447939155bbb",
+    "size": 11802,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/QA/native-meta.json",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "QA/native-meta.json",
+    "original_sha256": "83487cee29742abd2c0620a78882677fd312f6609fd3ff117a2a0b38c47868b0",
+    "sha256": "83487cee29742abd2c0620a78882677fd312f6609fd3ff117a2a0b38c47868b0",
+    "size": 311,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/README.md",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "README.md",
+    "original_sha256": "1ee696486889248065833f8f150f8175532b0d401a6eaf7e3b506571dfc785eb",
+    "sha256": "1ee696486889248065833f8f150f8175532b0d401a6eaf7e3b506571dfc785eb",
+    "size": 6985,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/apply_glass.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/apply_glass.py",
+    "original_sha256": "613d80a036cd87a98e6296b9a1eb0572cd55d55bbf040e986c399544db39e936",
+    "sha256": "613d80a036cd87a98e6296b9a1eb0572cd55d55bbf040e986c399544db39e936",
+    "size": 7247,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/axis-test.cpp",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/axis-test.cpp",
+    "original_sha256": "e5f551841209be1c9e2bf58c437ea3a1f416a4d45841d362126ae8c039f6dccb",
+    "sha256": "e5f551841209be1c9e2bf58c437ea3a1f416a4d45841d362126ae8c039f6dccb",
+    "size": 2459,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/axis_optic_patch.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/axis_optic_patch.py",
+    "original_sha256": "6088e514938990c37892c50eafe66330443b09e6ff7d49305869bb2a66de259f",
+    "sha256": "6088e514938990c37892c50eafe66330443b09e6ff7d49305869bb2a66de259f",
+    "size": 594,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/axis_patch.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/axis_patch.py",
+    "original_sha256": "8c798247a217ba290b50f629fc9ceff0bc6f4125678e8a82869115dbf098a5be",
+    "sha256": "8c798247a217ba290b50f629fc9ceff0bc6f4125678e8a82869115dbf098a5be",
+    "size": 1642,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/dependency-pins.sha256",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/dependency-pins.sha256",
+    "original_sha256": "46ff657115d64e17e0008c540c292c0f9938067f06265b7c1aa77a61fe8834a4",
+    "sha256": "46ff657115d64e17e0008c540c292c0f9938067f06265b7c1aa77a61fe8834a4",
+    "size": 683,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/make_axis_audit.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/make_axis_audit.py",
+    "original_sha256": "3771de73fd38168f11e4a5762e1670ec100a2fd86582c0f5f63c79db76701e55",
+    "sha256": "3771de73fd38168f11e4a5762e1670ec100a2fd86582c0f5f63c79db76701e55",
+    "size": 331,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/make_optic_test.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/make_optic_test.py",
+    "original_sha256": "e74b1ae22fbaef93d84e37f7c291138374758c549afa6a954eda275924bb9ec6",
+    "sha256": "e74b1ae22fbaef93d84e37f7c291138374758c549afa6a954eda275924bb9ec6",
+    "size": 2704,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/native-test.cpp",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/native-test.cpp",
+    "original_sha256": "80204c4be3a652ae7e2030fa6d7daa8254435f16eb0806d964fef2f80dd02566",
+    "sha256": "80204c4be3a652ae7e2030fa6d7daa8254435f16eb0806d964fef2f80dd02566",
+    "size": 3773,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/optic-test.cpp",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/optic-test.cpp",
+    "original_sha256": "6e360173d4b4ae2c0408953636a707d7a161e1fdb0a9827d6ddfdd35a445e27e",
+    "sha256": "6e360173d4b4ae2c0408953636a707d7a161e1fdb0a9827d6ddfdd35a445e27e",
+    "size": 3560,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/native/rebuild.sh",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "native/rebuild.sh",
+    "original_sha256": "bd2ed477b1a2674ca12a53aa60be740015fed4b34dbc88ebfd244bb30c5b7b73",
+    "sha256": "bd2ed477b1a2674ca12a53aa60be740015fed4b34dbc88ebfd244bb30c5b7b73",
+    "size": 2178,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/axis-witness.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/axis-witness.py",
+    "original_sha256": "9dd70881c7a0aa01c0dcf18a3f40250139019330ac9e89cfda5ea288d9b12111",
+    "sha256": "9dd70881c7a0aa01c0dcf18a3f40250139019330ac9e89cfda5ea288d9b12111",
+    "size": 696,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/build.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/build.py",
+    "original_sha256": "cb9fb3849ec2191f8e517cb4527fd146cdeb58e343fdd531ef3aad164912323b",
+    "sha256": "cb9fb3849ec2191f8e517cb4527fd146cdeb58e343fdd531ef3aad164912323b",
+    "size": 11134,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/cook_optic.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/cook_optic.py",
+    "original_sha256": "a1c8c81be1e73f535db492292a1ae0f79dbb5d6fe2bb99fadc684607ac5b9f6a",
+    "sha256": "a1c8c81be1e73f535db492292a1ae0f79dbb5d6fe2bb99fadc684607ac5b9f6a",
+    "size": 1385,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/door_clearance.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/door_clearance.py",
+    "original_sha256": "fbb4de8c8fe16a91350fef5a695abe50fd0978b38da0a2870f57a0ba560a0356",
+    "sha256": "fbb4de8c8fe16a91350fef5a695abe50fd0978b38da0a2870f57a0ba560a0356",
+    "size": 2074,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/door_source_restore.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/door_source_restore.py",
+    "original_sha256": "4182f943678b889ddf2933d126293113b444ec62d9431049bd9614bfd58b4fc1",
+    "sha256": "4182f943678b889ddf2933d126293113b444ec62d9431049bd9614bfd58b4fc1",
+    "size": 1224,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/guard-test.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/guard-test.py",
+    "original_sha256": "8175513a1117aba0f0edc8ccc429d55899a2d3afdcd245bd58d4c48c7093ec51",
+    "sha256": "8175513a1117aba0f0edc8ccc429d55899a2d3afdcd245bd58d4c48c7093ec51",
+    "size": 1421,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/lamp_insert.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/lamp_insert.py",
+    "original_sha256": "30bb5e57721c1904ea51cbad083b9f1913f65f4caa59c1a4d4f1c8a683bb40ac",
+    "sha256": "30bb5e57721c1904ea51cbad083b9f1913f65f4caa59c1a4d4f1c8a683bb40ac",
+    "size": 3563,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/native-cook.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/native-cook.py",
+    "original_sha256": "45647951ae7235eba11bd61f21486ed79c448b3f6a6ff8dc945187120c33090e",
+    "sha256": "45647951ae7235eba11bd61f21486ed79c448b3f6a6ff8dc945187120c33090e",
+    "size": 2447,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/occupancy.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/occupancy.py",
+    "original_sha256": "8ac772205955d0ba7fe6d2f75da12a1c2c7b4398e50783c3f2220becb5af1cda",
+    "sha256": "8ac772205955d0ba7fe6d2f75da12a1c2c7b4398e50783c3f2220becb5af1cda",
+    "size": 2668,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/optic_gate.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/optic_gate.py",
+    "original_sha256": "2bfce82cfc99f775bf895f7c3565363aa1f146a3a711bf88d31ae205940621e6",
+    "sha256": "2bfce82cfc99f775bf895f7c3565363aa1f146a3a711bf88d31ae205940621e6",
+    "size": 793,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/package.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/package.py",
+    "original_sha256": "d585540ad93f4d7ed76876a1331270fcc487d5385e7d68649b99f4fb148e5777",
+    "sha256": "d585540ad93f4d7ed76876a1331270fcc487d5385e7d68649b99f4fb148e5777",
+    "size": 1187,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/parts.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/parts.py",
+    "original_sha256": "53e71a2d61768ce52af6b9224f13d1bdd348ffc3494f2b50fb2ede2e875379c5",
+    "sha256": "53e71a2d61768ce52af6b9224f13d1bdd348ffc3494f2b50fb2ede2e875379c5",
+    "size": 1680,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/prepare.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/prepare.py",
+    "original_sha256": "c16dcd7ceaa7f83f09baf2b8715d3974c3d5beb70377cc89205bedc88086604f",
+    "sha256": "c16dcd7ceaa7f83f09baf2b8715d3974c3d5beb70377cc89205bedc88086604f",
+    "size": 4092,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/render.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/render.py",
+    "original_sha256": "ec3771bfe50623e48d1388233e3ea92812cac0a3eef15e6e28e227dfe679e5ef",
+    "sha256": "ec3771bfe50623e48d1388233e3ea92812cac0a3eef15e6e28e227dfe679e5ef",
+    "size": 2343,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/sheet.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/sheet.py",
+    "original_sha256": "1d00c9056df0b8632283dea1ddada87972605f8a9e656d104095bd6bfd8361db",
+    "sha256": "1d00c9056df0b8632283dea1ddada87972605f8a9e656d104095bd6bfd8361db",
+    "size": 2808,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/uv_identity.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/uv_identity.py",
+    "original_sha256": "200ccf6405b4c5c36a9202be7cd3f177aa3dd03785ffc5a1be67d005326333f3",
+    "sha256": "200ccf6405b4c5c36a9202be7cd3f177aa3dd03785ffc5a1be67d005326333f3",
+    "size": 1265,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/scripts/verify.py",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "scripts/verify.py",
+    "original_sha256": "a18716503856a018ed11fde0df354f51681f7b437ea21ee5dd0c929e94608013",
+    "sha256": "a18716503856a018ed11fde0df354f51681f7b437ea21ee5dd0c929e94608013",
+    "size": 5279,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/source/CARLA-0.9.16-README.md",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "source/CARLA-0.9.16-README.md",
+    "original_sha256": "476b7f7a4f3c32c682f7351b8e79af895b2e3fad8c41f9991ffa4b5bffaa002a",
+    "sha256": "476b7f7a4f3c32c682f7351b8e79af895b2e3fad8c41f9991ffa4b5bffaa002a",
+    "size": 8350,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/vehicle/jeep-material-door-qa/source/dependencies.md",
+    "archive": "TEEF-C0389-Jeep-Wrangler-Wave05-HOLD.zip",
+    "archive_sha256": "5eaf63cf211806fc023c384729e038f5601db774494e7f8985c2faa58a97b037",
+    "member": "source/dependencies.md",
+    "original_sha256": "b4aaeffc5428bbeb2bf6bcbfc0d99d63256c7501b4da1e49819fbbab857da7e9",
+    "sha256": "d03de2396e84652047b40b1201c8586a44cf793ae90e5c19a57a9d3f532d0592",
+    "size": 412,
+    "private_reference_redactions": 3
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/INDEX.md",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "INDEX.md",
+    "original_sha256": "f8b5d45292dc57a038a6887c4e6f08962c50ae896d0389e4bfcb89aabb81646b",
+    "sha256": "79cd87e2eece3744cd2e7ed58f0c0d0d42598c2f926dd4b6b559736019689c0c",
+    "size": 1404,
+    "private_reference_redactions": 10
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/README.md",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "README.md",
+    "original_sha256": "5e1617050df7535babebc3dfc892580846a590e80c66a57c931faeed4c09e387",
+    "sha256": "5e1617050df7535babebc3dfc892580846a590e80c66a57c931faeed4c09e387",
+    "size": 4835,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/SUMMARY.json",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "SUMMARY.json",
+    "original_sha256": "02391af2f3a6b71578cd2034b58ceeba6a7823013117a7b588bfefe914162972",
+    "sha256": "02391af2f3a6b71578cd2034b58ceeba6a7823013117a7b588bfefe914162972",
+    "size": 695,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/apply_blender.py",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "apply_blender.py",
+    "original_sha256": "95c1865ff0d7eadbdd734085f465eb1f9bb7236008eed230e112659aaf53b823",
+    "sha256": "95c1865ff0d7eadbdd734085f465eb1f9bb7236008eed230e112659aaf53b823",
+    "size": 9102,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/dense.py",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "dense.py",
+    "original_sha256": "cc08e3d55636530131361959ee62eb9a9dc3e20ea0e3c14e9caab7f096cb57ed",
+    "sha256": "cc08e3d55636530131361959ee62eb9a9dc3e20ea0e3c14e9caab7f096cb57ed",
+    "size": 8409,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/extract.py",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "extract.py",
+    "original_sha256": "bfa6d56ecd1f973f0f53a6cd2644f9924e3869e3eedcda19e6431505bdc9b4af",
+    "sha256": "bfa6d56ecd1f973f0f53a6cd2644f9924e3869e3eedcda19e6431505bdc9b4af",
+    "size": 2437,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/extract_full.py",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "extract_full.py",
+    "original_sha256": "a29650824ed6179ce29a61aa4705127c86bac242e1c098c1acd9abab546583c9",
+    "sha256": "a29650824ed6179ce29a61aa4705127c86bac242e1c098c1acd9abab546583c9",
+    "size": 4519,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/render_face.py",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "render_face.py",
+    "original_sha256": "e7e9da9ebfa74eb001af51ea9e4d8b20cd63593ff33d4767b50c78f8960c64bf",
+    "sha256": "e7e9da9ebfa74eb001af51ea9e4d8b20cd63593ff33d4767b50c78f8960c64bf",
+    "size": 2729,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/face-density/verify_applied.py",
+    "archive": "TEEF-FacialDense-0.1-Source-and-QA.zip",
+    "archive_sha256": "97999831a1f3024d40e2e811dfb2431c42434a0621280e8531eeb659bbd95582",
+    "member": "verify_applied.py",
+    "original_sha256": "c6a57e497e1b5cfe5a36e1f6cb0aa71b8275e30e7265795cd4937e77cc5223fd",
+    "sha256": "c6a57e497e1b5cfe5a36e1f6cb0aa71b8275e30e7265795cd4937e77cc5223fd",
+    "size": 3191,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/QA-SUMMARY.json",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "QA-SUMMARY.json",
+    "original_sha256": "27ca9eaf2c1e7608c6d085e4f7372f4f1d913ca8147855dbd6391d5481018550",
+    "sha256": "27ca9eaf2c1e7608c6d085e4f7372f4f1d913ca8147855dbd6391d5481018550",
+    "size": 1154,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/README.md",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "README.md",
+    "original_sha256": "189c7a232f8b89efc4ba8f3ee84faa07698f16796762db1f3057278bc1376213",
+    "sha256": "cb0df850de775579fb7c6d3fb76fa171733c2909e0278907fd343ed86de8abdb",
+    "size": 7282,
+    "private_reference_redactions": 2
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/atlas-receipt.json",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "atlas-receipt.json",
+    "original_sha256": "1f3246490ac5980168d5f4bdd7e9b41e40a4e15edfac5f4b079d9c4d56652c2e",
+    "sha256": "1f3246490ac5980168d5f4bdd7e9b41e40a4e15edfac5f4b079d9c4d56652c2e",
+    "size": 38342,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/atlas_match.py",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "atlas_match.py",
+    "original_sha256": "d83cf6db4be55e86124dee517d15dbdf34f011cc1b034ce85f3f866d5e0e26e5",
+    "sha256": "d83cf6db4be55e86124dee517d15dbdf34f011cc1b034ce85f3f866d5e0e26e5",
+    "size": 1656,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/build.py",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "build.py",
+    "original_sha256": "74b9c6913940187dd9bcaeda896921e6f290b76ccf41e39c8907d77f5837802e",
+    "sha256": "74b9c6913940187dd9bcaeda896921e6f290b76ccf41e39c8907d77f5837802e",
+    "size": 14820,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/credits/CREDITS.md",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "credits/CREDITS.md",
+    "original_sha256": "892788cd22e94d8e35e0d3aae96de2edc0c788b80330eab3fa5f6ed67d255669",
+    "sha256": "892788cd22e94d8e35e0d3aae96de2edc0c788b80330eab3fa5f6ed67d255669",
+    "size": 492,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/credits/LICENSE.ASSETS.md",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "credits/LICENSE.ASSETS.md",
+    "original_sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+    "sha256": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c",
+    "size": 6962,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/credits/PROVENANCE.json",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "credits/PROVENANCE.json",
+    "original_sha256": "4bb56af33e64d52f7b81e40d36eb67456a4b63613e6a07442f4799363be80c11",
+    "sha256": "4bb56af33e64d52f7b81e40d36eb67456a4b63613e6a07442f4799363be80c11",
+    "size": 48430,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/credits/README-models.md",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "credits/README-models.md",
+    "original_sha256": "1a383e75f86468306da80faae406da43e5190f6c029c89819762330e57937a0d",
+    "sha256": "1a383e75f86468306da80faae406da43e5190f6c029c89819762330e57937a0d",
+    "size": 5041,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/credits/README-street.md",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "credits/README-street.md",
+    "original_sha256": "4a5e27e4b4a21379b6c221cf128a0efd98415914e457d4d77408721bf02e15c5",
+    "sha256": "4a5e27e4b4a21379b6c221cf128a0efd98415914e457d4d77408721bf02e15c5",
+    "size": 1627,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/native/export.py",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "native/export.py",
+    "original_sha256": "bd4cfa1bf63ff2f8855c534f73c50146a15d9366785e73e1069195a528cd582b",
+    "sha256": "bd4cfa1bf63ff2f8855c534f73c50146a15d9366785e73e1069195a528cd582b",
+    "size": 2103,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/native/host-pins.sha256",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "native/host-pins.sha256",
+    "original_sha256": "5abad0cc6acd0981fd2f87854e36e8254037717c4e005de27c2c1118d33a2f46",
+    "sha256": "5abad0cc6acd0981fd2f87854e36e8254037717c4e005de27c2c1118d33a2f46",
+    "size": 330,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/native/independent-optical-uv.patch",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "native/independent-optical-uv.patch",
+    "original_sha256": "97b0af2374a00320f8bdd469028258b89dd5265131c7496c56eab62652c3b161",
+    "sha256": "97b0af2374a00320f8bdd469028258b89dd5265131c7496c56eab62652c3b161",
+    "size": 5626,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/native/patch-render.py",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "native/patch-render.py",
+    "original_sha256": "56e4092cd170f66b61a878242cadbf7495f799f79db919ec51e40ad872883d26",
+    "sha256": "56e4092cd170f66b61a878242cadbf7495f799f79db919ec51e40ad872883d26",
+    "size": 2963,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/native/probe.cpp",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "native/probe.cpp",
+    "original_sha256": "bea9f049b007cf94837e437b643601fb6293bb40cd8f8c98d4d7b2f84dcc9948",
+    "sha256": "bea9f049b007cf94837e437b643601fb6293bb40cd8f8c98d4d7b2f84dcc9948",
+    "size": 5102,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/native-stacks.json",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "native-stacks.json",
+    "original_sha256": "7449268fdbd080774a9d3c19d077400e55c6d67422420399b1a3a0b934085c33",
+    "sha256": "7449268fdbd080774a9d3c19d077400e55c6d67422420399b1a3a0b934085c33",
+    "size": 862,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/packread.py",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "packread.py",
+    "original_sha256": "37d46952d8f0309e85722aa40879055b3e35ab96bc4555fa612bb83223d21f5c",
+    "sha256": "37d46952d8f0309e85722aa40879055b3e35ab96bc4555fa612bb83223d21f5c",
+    "size": 6555,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/native-02/qa_and_render.py",
+    "archive": "TEEF-Character-0.2-Native-Qualification-HOLD.zip",
+    "archive_sha256": "e05d5d7f6e5262c70515cf1f5fcfa09b1eb7f72fedd8a5e7471e6930eebe2ba0",
+    "member": "qa_and_render.py",
+    "original_sha256": "b2afeab53634e5f2b4c8269de05f59502fa3af9948d3e92f25111d2051748ad7",
+    "sha256": "b2afeab53634e5f2b4c8269de05f59502fa3af9948d3e92f25111d2051748ad7",
+    "size": 11830,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/README.md",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "README.md",
+    "original_sha256": "c6db3ecd2cb3433026ef65179214e358e6f8da2c643b2985181e9ac87d53ece2",
+    "sha256": "c6db3ecd2cb3433026ef65179214e358e6f8da2c643b2985181e9ac87d53ece2",
+    "size": 3305,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/fit.py",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "fit.py",
+    "original_sha256": "060b76a02a95ca8d0d470919b72d17a306c516cda5ab612dfd214904b40a0b74",
+    "sha256": "060b76a02a95ca8d0d470919b72d17a306c516cda5ab612dfd214904b40a0b74",
+    "size": 2888,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/fit.json",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "fit.json",
+    "original_sha256": "f9fcca9b261e382b3930f5f9fb928ebb067dc426854130a5e015938c0d5aa486",
+    "sha256": "f9fcca9b261e382b3930f5f9fb928ebb067dc426854130a5e015938c0d5aa486",
+    "size": 6673,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/qa.py",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "qa.py",
+    "original_sha256": "8401d115405b140afc91c81775f3eecdc22a97134d24c4f3208ac22f01200fbf",
+    "sha256": "8401d115405b140afc91c81775f3eecdc22a97134d24c4f3208ac22f01200fbf",
+    "size": 5700,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/qa.json",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "qa.json",
+    "original_sha256": "df4dfe97ee6b4fea83fb42a2d94fd84288529d8d5641202e23edbd52dff4bdb1",
+    "sha256": "df4dfe97ee6b4fea83fb42a2d94fd84288529d8d5641202e23edbd52dff4bdb1",
+    "size": 31401,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/qa.log",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "qa.log",
+    "original_sha256": "4542ab42bbef99b514c75a30425edb699d95f454c20645522af4d2ae20e05631",
+    "sha256": "4542ab42bbef99b514c75a30425edb699d95f454c20645522af4d2ae20e05631",
+    "size": 806,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/render.py",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "render.py",
+    "original_sha256": "ffcf59103e9d1da46cff7e6b722080e37fa9cdc0edc8af2d584e2588c2312b38",
+    "sha256": "ffcf59103e9d1da46cff7e6b722080e37fa9cdc0edc8af2d584e2588c2312b38",
+    "size": 1918,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/render.log",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "render.log",
+    "original_sha256": "5072ae772f8c6c85c6220a777ad9ca4b5c68878479086ba75755cb31f665bff1",
+    "sha256": "5072ae772f8c6c85c6220a777ad9ca4b5c68878479086ba75755cb31f665bff1",
+    "size": 62339,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/review.py",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "review.py",
+    "original_sha256": "1679d8df1c6395b28e5d3d428a547849ecdd8fce46737325c446c2ff158ba051",
+    "sha256": "1679d8df1c6395b28e5d3d428a547849ecdd8fce46737325c446c2ff158ba051",
+    "size": 1884,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-fit/SHA256SUMS",
+    "archive": "TEEF-H03-Collar-Fit-Proof.zip",
+    "archive_sha256": "d8af83076dbedc9cdf6a6b8c6b7c8b65c155734a65380267b93da2226b438d38",
+    "member": "SHA256SUMS",
+    "original_sha256": "e228c26e51b380156d82856482e2c027fbfdf3040a0612a315721b8b973bcb30",
+    "sha256": "e228c26e51b380156d82856482e2c027fbfdf3040a0612a315721b8b973bcb30",
+    "size": 1359,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/BAND-README.md",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "BAND-README.md",
+    "original_sha256": "6be24da96c1d00633b77186ee17125777e9514739d279e1262e782f408ba8ecc",
+    "sha256": "6be24da96c1d00633b77186ee17125777e9514739d279e1262e782f408ba8ecc",
+    "size": 3220,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/band.py",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "band.py",
+    "original_sha256": "49a509c82711f396d93dd46654d50d4a253d682a82d6602062c4422b6511d33a",
+    "sha256": "49a509c82711f396d93dd46654d50d4a253d682a82d6602062c4422b6511d33a",
+    "size": 4907,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/band-fit.json",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "band-fit.json",
+    "original_sha256": "27f682938b5163fa7eadb54e56fe64d2c77f1686733b20d9a03d5134cd0740fa",
+    "sha256": "27f682938b5163fa7eadb54e56fe64d2c77f1686733b20d9a03d5134cd0740fa",
+    "size": 486,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/bandqa.py",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "bandqa.py",
+    "original_sha256": "18bcfe16989f5f1966805e847857ce1b0fab1900c9f74205352c2831371af726",
+    "sha256": "18bcfe16989f5f1966805e847857ce1b0fab1900c9f74205352c2831371af726",
+    "size": 3330,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/band-qa.json",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "band-qa.json",
+    "original_sha256": "c67f57fec603c50986a7cc66f9b8dac1f9c9703bcb0cbafaa4e3247a2937d1cd",
+    "sha256": "c67f57fec603c50986a7cc66f9b8dac1f9c9703bcb0cbafaa4e3247a2937d1cd",
+    "size": 523,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/band-qa.log",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "band-qa.log",
+    "original_sha256": "a5f4b781c43ea131488cb8dcee4d262dfcad2f0bfba7438ded37d03d3e6f59ab",
+    "sha256": "a5f4b781c43ea131488cb8dcee4d262dfcad2f0bfba7438ded37d03d3e6f59ab",
+    "size": 343,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/render-band.py",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "render-band.py",
+    "original_sha256": "571011133442f971c527f44e1bd37ec4d0cc87541f44e55e6650ca8413a68b22",
+    "sha256": "571011133442f971c527f44e1bd37ec4d0cc87541f44e55e6650ca8413a68b22",
+    "size": 1837,
+    "private_reference_redactions": 0
+  },
+  {
+    "path": "native/candidates/2026-12-30-wave-d/character/collar-band/band-render.log",
+    "archive": "TEEF-H03-Collar-Band-Proof.zip",
+    "archive_sha256": "881d8751646afca3b821114ea33cf7678aa39772d770704dd4235ebe0b1cb3f8",
+    "member": "band-render.log",
+    "original_sha256": "a1f97b58310fa015ee6304acf923d5035fc269fad297db5200243f07d2853fd6",
+    "sha256": "a1f97b58310fa015ee6304acf923d5035fc269fad297db5200243f07d2853fd6",
+    "size": 31688,
+    "private_reference_redactions": 0
+  }
+]

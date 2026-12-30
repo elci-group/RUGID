@@ -1,0 +1,59 @@
+{
+  "asof_cases": {
+    "2026-12-25T08:00:00Z": {
+      "deterministic_trace_sha256": "128e010634fb8ed0bb84278776600154bf58f3767f4809d06aabc233af8028ca",
+      "max_active_groups": 2,
+      "max_builds_per_update": 2,
+      "max_native_slots": 6,
+      "max_svg_cache_groups": 64,
+      "positions_tested": 380,
+      "query_counts": {
+        "NO_INDEXED_DEPARTURES_IN_WINDOW": 380
+      },
+      "total_returnable_events_before_limit": 0
+    },
+    "2026-12-28T08:00:00Z": {
+      "deterministic_trace_sha256": "66fae2e2f5a43a4b639961bf5fb6461a9a087a02d3b98290479846bf21646bed",
+      "max_active_groups": 2,
+      "max_builds_per_update": 2,
+      "max_native_slots": 6,
+      "max_svg_cache_groups": 64,
+      "positions_tested": 380,
+      "query_counts": {
+        "DATED_SCHEDULE": 368,
+        "NO_INDEXED_DEPARTURES_IN_WINDOW": 12
+      },
+      "total_returnable_events_before_limit": 5969
+    },
+    "2026-12-30T00:20:00+00:00": {
+      "deterministic_trace_sha256": "28fc8c1076d52a3a5a70feb69eb4e5ee5319865d72746e623b0b099701e50666",
+      "max_active_groups": 2,
+      "max_builds_per_update": 2,
+      "max_native_slots": 6,
+      "max_svg_cache_groups": 64,
+      "positions_tested": 380,
+      "query_counts": {
+        "DATED_SCHEDULE": 341,
+        "NO_INDEXED_DEPARTURES_IN_WINDOW": 39
+      },
+      "total_returnable_events_before_limit": 3706
+    },
+    "2027-01-01T08:00:00Z": {
+      "deterministic_trace_sha256": "bb5883949cd9a8aeeeb7011eb6b1baa4a7b7867cb9773845f9a0f8ddf9c0b60b",
+      "max_active_groups": 2,
+      "max_builds_per_update": 2,
+      "max_native_slots": 6,
+      "max_svg_cache_groups": 64,
+      "positions_tested": 380,
+      "query_counts": {
+        "DATED_SCHEDULE": 368,
+        "NO_INDEXED_DEPARTURES_IN_WINDOW": 12
+      },
+      "total_returnable_events_before_limit": 5969
+    }
+  },
+  "excluded_cross_registry_scope": [
+    "490003114S"
+  ],
+  "scope": "Actual source points, task-specific 3-surface budget; no validated world height/kerb/shelter placement"
+}

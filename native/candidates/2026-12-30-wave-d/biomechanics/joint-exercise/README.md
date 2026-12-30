@@ -1,0 +1,32 @@
+# RUGID Trauma | voluntary joint exercise adapter 0.1
+
+This opt-in CPU adapter turns an **already accepted character pose** and ordinary authored movement intent into an effort command for the existing Trauma Exertion 0.5 update. It calls the actual exercise state transition, not a mock. Its inputs are routine standing, walking, reaching, sitting or gentle exercise. It changes exercise resource/recovery state only. It neither corrects the pose nor constrains a physical body by itself.
+
+## Using it
+Include `rugid/joint_exercise.hpp`. At the 0.1 s voluntary-exercise boundary (24 ticks of a 240 Hz host), call:
+
+```cpp
+auto next = normal_motion::tick(enabled, normal_motion::Activity::Walking,
+                               oldState, originalCommand, context, acceptedAxes);
+oldState = next.result.state;                 // actual Trauma Exertion 0.5 state
+auto exerciseCommand = next.applied;          // normalized integer 0..1,000,000
+```
+
+Caller advances the voluntary exercise state **once**: do not also run the previous updater or call this every render frame. The host supplies valid accepted poses from the joint limiter and context at its sampling barrier; this library does not sample raw physics events. Existing 0.5 `checkpoint` and `restore` are unchanged. Commit only the returned state after success. `enabled=false` calls 0.5 `advance` with the original exercise command, without inspecting the supplemental pose inputs. A stock title, graphics rig and console are not included or qualified.
+
+## Axis contract
+- `AxisPose{jointId,axisId,lowerRad,upperRad,neutralRad,previousRad,acceptedRad,demand,coactivation,weight}`. Stable joint and anatomical-coordinate strings (e.g. `knee.L`, `flexion`). Positive/negative directions mean increasing/decreasing **local** coordinate, not a global Euler sign. Degrees must be converted to radians first. Locked or translational axes are not inputs. Catalogue binding and feature selection are caller responsibilities.
+- The position envelope must be nonzero; neutral may lie at an end, as for the positive-flexion knee. A sample outside the accepted window is rejected, not clamped here. The bounds are not a target for walking. Do not map photographs or unsupported anatomical measurements into these arguments.
+- Demand is a small signed **authored movement effort** (absolute value no greater than 0.35). Coactivation is a nonnegative shared baseline up to 0.08. Relative weights in [0,1] form an actor-level weighted mean with nonzero total. None are in newtons, pascals or joules. They are not subject-derived parameters. Domain bounds are software input limits, not thresholds for a human.
+- One to 256 unique axes per exercise update, sorted deterministically by (jointId, axisId); duplicate keys, NaNs, zero total weight and invalid enums reject the transaction. Positive and negative effort channels are nonnegative. Opposing effort can cost exercise credits at a standstill even though mechanical work is zero. In a sleep context the newly applied command is rest; the optionally returned axis ledger still describes the supplied artist pose.
+
+## What the proxy balances
+For a given side of neutral, `s` is the available angular span and `e = max(0,(abs(q-neutral)/s-.30)/.70)` is **dimensionless pose excursion beyond an authored slack window**, not engineering strain in a ligament. The stored virtual pose-support energy is `0.5 * 0.12 * 0.70 * s * e²`. An opposing support effort is the negative secant slope of this energy across the accepted step (analytically stable midpoint for a single quadratic piece). At a fixed pose it is the negative local derivative. Thus virtual support work is the negative change in storage, and lowering and raising through the same pose does not create virtual energy.
+ 
+Net active effort is authored demand minus passive support. Add the same coactivation to both opposing active channels; their difference is net active effort. Positive minus negative plus passive therefore equals the signed requested effort. The two active channels have separate signed virtual work; their sum plus passive work equals requested work. This is a **scalar normalized generalized-effort balance**, not 3-D force equilibrium, inverse dynamics, muscle recruitment optimization, tendon modelling, or localized clinical strain. No physical tissue capacities, injuries or failure mechanics are modeled. Work signs are collapsed to one whole-avatar shortening/lengthening/hold command; simultaneous actions can cancel in that readout. Independent scalar axes do not resolve force transfer across multiple joints.
+
+## Evidence and limits
+The distinction between an observed joint motion, a net generalized moment and an estimate of individual actuator forces is central to the [OpenSim static optimization documentation](https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53085189/Working%2Bwith%2BStatic%2BOptimization). [Rajagopal et al. (2016), Full-body musculoskeletal model for muscle-driven simulation of human gait](https://pmc.ncbi.nlm.nih.gov/articles/PMC5507211/) tested experimentally grounded simulations against inverse dynamics and EMG. This source motivates separately checking moment balance and recruitment; **no physiological coefficients, muscle geometry, force measurements, participant data or biological validation were taken from that paper**. The active and passive channels here are schematic. Source-supported physiological validation, calibration, named tissue force/strain, and inter-joint dynamics cannot be inferred from numerical closure. No SOTA claim.
+
+## Reproduction and qualification
+Run `sh verify.sh` (C++17 compiler, pthread, UBSan). Two exact included upstream header pins are checked before compiling. Optimized and sanitized executables must emit identical reports. The native test covers five synthetic ordinary motion families, same-sign and cross-neutral travel, pose holds, elastic loops, positive/negative effort balance, reordered axis inputs, no double count, v0.5 flux closure, zero-effort sleep mapping, rejected inputs, 2,400 disabled-state comparisons against unmodified v0.5, and 1,200 replay steps from a genuine 192-byte v0.5 checkpoint. It compares decoded state/checkpoint bytes, not compiler-dependent object padding. Checksums are identification, not cryptographic authentication. Floating-point bit identity on other architectures is not established. See `proof/test.log` for measured host residuals.

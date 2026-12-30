@@ -1,0 +1,1 @@
+Independent planar-ray samples=23325 nonempty rays=2263 max_depth_rounding_mm=0.499792 exact_worker_replays=150 hidden mutation exact=1 reveal changes=1 rgb_delta_roundtrips=100 corrupt_rejected=100 lattice rays=311

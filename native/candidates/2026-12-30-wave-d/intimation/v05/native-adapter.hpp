@@ -1,0 +1,60 @@
+#pragma once
+#include "gait.hpp"
+#include "style35.hpp"
+inline V rv(ri::P p){return {float(p.x),float(p.y),float(p.z)};}
+inline V pv(pe::P p){return {float(p.x),float(p.y),float(p.z)};}
+inline V worldLocal(V p,float yaw){return {p.x*cosf(yaw)+p.z*sinf(yaw),p.y,p.z*cosf(yaw)-p.x*sinf(yaw)};}
+inline V blendV(V a,V b,float t){return (a*(1-t)+b*t).normal();}
+inline teef_char::BodyPose ordinaryPose(const ri::Sample&s,unsigned who,unsigned style=0){
+ const auto&S=teef_human::population[who].seg;const auto&st=s.state;teef_char::BodyPose p{};p.root=rv(st.root);p.pelvis={float(st.root.x),float(st.pelvis),float(st.root.z)};p.right={float(cos(st.yaw)),0,float(-sin(st.yaw))};p.forward={float(sin(st.yaw)),0,float(cos(st.yaw))};p.up=Y;
+ float h=.5f*(S[4].a.y+S[25].a.y),shoulderY=.5f*(S[1].a.y+S[22].a.y);V origin=p.pelvis-Y*h;
+ double leg=.5*(ri::profiles[who].leg[0].upper+ri::profiles[who].leg[0].lower+ri::profiles[who].leg[1].upper+ri::profiles[who].leg[1].lower), mix=ri::clamp((st.velocity.flat()/leg-1.25)/.42,0,1);
+ // The last full double-support tick is immediately followed by a swing tick,
+ // not an extra zero-phase frame. Close the visual support interval without
+ // counting the final tick twice, at the actual caller's fixed timestep.
+ const double phase=st.swing>=0?ri::phaseOf(st):(st.next==0?.5:0.)+.10*ri::clamp(st.dual/std::max(.025,.10-st.lastDt),0.,1.);float w=float(st.motionWeight);
+ auto sample=[&](int i,double ph,double m,bool centred=false){return pe::sampleStyle(style,i,ph,m,centred);};
+ p.rollingShoe=true;p.handClose=.18f; // relaxed non-fist art choice, not captured finger motion
+ for(int k=0;k<2;k++){
+  auto f=sample(k==0?pe::foot0:pe::foot1,phase,mix);
+  // Align absolute ankle-to-toe direction against the performer's midstance, not
+  // an arbitrary axis on the shoe. Bound toe-marker noise and art-rig overrotation.
+  auto neutral=sample(k==0?pe::foot0:pe::foot1,k==0?.23:.73,mix);
+  float raw=float(atan2(-f.y,f.z)-atan2(-neutral.y,neutral.z));
+  float theta=(raw>.48f?.48f+.26f*tanhf((raw-.48f)/.26f):raw<-.32f?-.32f-.13f*tanhf((-raw-.32f)/.13f):raw)*w;
+  const auto&foot=st.feet[k];const auto&legp=ri::profiles[who].leg[k];
+  V n=rv(s.groundNormal[k]),fw={float(sin(foot.heading)),0,float(cos(foot.heading))};fw=(fw-n*n.dot(fw)).normal();
+  const auto roll=teef_human::shoeCache().sol[who][k].eval(theta);
+  V plane{float(foot.p.x),float(s.groundHeight[k]),float(foot.p.z)};
+  float lift=float(std::max(0.,foot.p.y-s.groundHeight[k]-legp.sole));
+  p.shoeUp[k]=n;p.shoeForward[k]=fw;p.footPitch[k]=theta;
+  p.legs[k][2]=plane+n*(roll.height+lift)+fw*roll.advance;
+  p.soleFloor[k]=plane.y;
+ }
+ // Transfer the recorded lateral pelvis excursion (bounded for the art rig).
+ // Then solve the common vertical reach interval against the new physical shoe origins.
+ float lateral=clamp(float(sample(pe::hip,phase,mix,true).x*leg),-.035f,.035f)*w;
+ p.pelvis=p.pelvis+p.right*lateral;float ceiling=1e7f;
+ for(int k=0;k<2;k++){auto &l=ri::profiles[who].leg[k];V hip=rv(s.hips[k])+p.right*lateral;
+  V d=hip-p.legs[k][2];float r=float(l.upper+l.lower-.00151);
+  float dz=sqrtf(max(.000001f,r*r-d.x*d.x-d.z*d.z));
+  ceiling=std::min(ceiling,p.legs[k][2].y+dz-(hip.y-p.pelvis.y));}
+ p.pelvis.y=std::min(p.pelvis.y,ceiling);origin=p.pelvis-Y*h;
+ V tor=pv(sample(pe::torso,phase,mix,true)),ss=pv(sample(pe::shoulderAxis,phase,mix,true)),hf=pv(sample(pe::headForward,phase,mix,true)),hu=pv(sample(pe::headUp,phase,mix,true));
+ p.naturalWalk=true;p.torsoYaw=-ss.z*w;p.torsoPitch=tor.z*w;p.torsoRoll=-tor.x*w;
+ p.headYaw=hf.x*w;p.headPitch=-hf.y*w;p.headRoll=-hu.x*w;p.headPivotY=shoulderY+.075f;
+ auto tq=teef_human::Quat::spin(Y,p.torsoYaw).then(teef_human::Quat::spin(V{1,0,0},p.torsoPitch)).then(teef_human::Quat::spin(V{0,0,1},p.torsoRoll));
+ auto toWorld=[&](V v){return origin+worldLocal(v,float(st.yaw));};
+ auto upper=[&](V v){return Y*h+tq.apply(v-Y*h);};
+ p.chest=toWorld(upper(Y*(h+.30f)));p.neck=toWorld(upper(Y*p.headPivotY));p.exposure=1;p.detail=1;
+ for(int si=0;si<2;si++){int j=1+si*21,k=S[j].a.x<0?0:1;int sign=k==0?-1:1;
+  V shoulder=toWorld(upper(S[j].a));float u=(S[j+1].a-S[j].a).length(),l=(S[j+2].a-S[j+1].a).length();
+  auto upperArm=blendV({sign*.11f,-1,0},pv(sample(k==0?pe::upperarm0:pe::upperarm1,phase,mix)),w);
+  auto foreArm=blendV({sign*.04f,-1,.12f},pv(sample(k==0?pe::forearm0:pe::forearm1,phase,mix)),w);
+  p.arms[k][0]=shoulder;p.arms[k][1]=shoulder+worldLocal(upperArm,float(st.yaw))*u;p.arms[k][2]=p.arms[k][1]+worldLocal(foreArm,float(st.yaw))*l;
+  p.legs[k][0]=rv(s.hips[k])+(p.pelvis-V{float(st.root.x),float(st.pelvis),float(st.root.z)});const auto&legp=ri::profiles[who].leg[k];
+  V thigh=pv(sample(k==0?pe::thigh0:pe::thigh1,phase,mix));
+  p.legs[k][1]=p.legs[k][0]+worldLocal(blendV({0,-1,.25f},thigh,w),float(st.yaw))*float(legp.upper);
+ }
+ return p;
+}

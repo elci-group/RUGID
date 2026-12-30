@@ -1,0 +1,85 @@
+--- a/patched/human-pose.hpp
++++ b/patched/human-pose.hpp
+@@ -9,5 +9,5 @@
+  bool naturalWalk=false;
+  float torsoYaw=0,torsoPitch=0,torsoRoll=0,headYaw=0,headPitch=0,headRoll=0,headPivotY=0;
+- float footPitch[2]{},soleFloor[2]{};
++ float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false;V shoeUp[2]{},shoeForward[2]{};
+  float exposure=1,detail=1,handClose=0,handGuard=0;
+  float forearmRoll[2]{},breadth=1,legBuild=1,handScale=1;
+--- a/patched/human-render.hpp
++++ b/patched/human-render.hpp
+@@ -1,3 +1,4 @@
+ #pragma once
++#include <stdexcept>
+ #include "human-pose.hpp"
+ #include "tissue-topology.hpp"
+@@ -29,4 +30,5 @@
+  auditShoeInit=true;
+ }
++#include "walk-sole.hpp"
+ // Render-only interval: true link lengths, fixed baseline wrist points and
+ // connected feasible interval containing zero. No authored motion changes.
+@@ -134,9 +136,13 @@
+ struct NaturalWalkAudit {double maxLengthError=0,maxFootError=0,maxWristError=0,maxShoulderError=0,minSole=1e9;uint64_t lengthChecks=0,feet=0,wrists=0,vertices=0,nonfinite=0,headVertices=0;V headPoint{};};
+ inline NaturalWalkAudit walkAudit;
++// Test bypass is after actual native skinning, before raster. Indexed source shoe vertices only.
++inline bool contactAuditOnly=false;inline std::array<std::vector<V>,2> emittedShoe;
+ #endif
+-inline void draw(Frame&f,const teef_char::BodyPose&pose,unsigned who,bool flatFeet=false){
++inline void draw(Frame&f,const teef_char::BodyPose&input,unsigned who,bool flatFeet=false){
+  if(!load())return;
+- who%=10;Person&p=population[who];auto&S=p.seg;float dist=(f.eye-pose.root).length();
+- int lod=auditMode?0:dist<10.5f?0:dist<31?1:2;Lod&m=p.lod[lod];std::array<Link,43> links{};
++ who%=10;Person&p=population[who];auto&S=p.seg;float dist=(f.eye-input.root).length();
++ int lod=auditMode?0:dist<10.5f?0:dist<31?1:2;teef_char::BodyPose farPose{};bool farShoe=lod&&input.naturalWalk&&input.rollingShoe&&!input.tissue;
++ if(farShoe){farPose=input;fitShoeLod(farPose,who,lod);}
++ const auto&pose=farShoe?farPose:input;Lod&m=p.lod[lod];std::array<Link,43> links{};
+  V r=pose.right.normal(),up=pose.up.normal(),fw=pose.forward.normal();r=(r-up*up.dot(r)).normal();fw=(fw-r*r.dot(fw)-up*up.dot(fw)).normal();
+  auto axis=[&](V v){return r*v.x+up*v.y+fw*v.z;};
+@@ -252,5 +258,10 @@
+    links[b]=attach(restA,restElbow,a,mid); links[b+1]=attach(restElbow,wrist,mid,end);
+    V restDir=S[b+2].b-wrist;
+-   if(leg){Quat q{};links[b+2]={q,end-wrist};}
++   if(leg){Quat q{};
++    if(natural&&pose.rollingShoe){
++     auto local=[&](V v){return V{v.dot(r),v.dot(up),v.dot(fw)};};
++     V n=local(pose.shoeUp[k]),z=local(pose.shoeForward[k]);auto a=Quat::arc(Y,n);V wz=a.apply({0,0,1});float twist=atan2f(n.dot(cross(wz,z)),wz.dot(z));
++     q=Quat::spin(V{1,0,0},pose.footPitch[k]).then(a).then(Quat::spin(n,twist));}
++    links[b+2]={q,end-q.apply(wrist)};}
+    else{
+     V fore=(end-mid).normal();float guard=clamp(pose.handGuard);
+@@ -268,5 +279,5 @@
+     V inward={-sign,.03f,0};if(flex.dot(inward)<0)digitAxis=digitAxis*-1.f;
+     for(int d=0;d<5;d++){Link parent=links[b+2];for(int k2=0;k2<3;k2++){int n=finger0+3*d+k2;V ax=d==0?(digitAxis+initial*(.62f*sign)).normal():digitAxis;
+-      float ang=clamp(pose.handClose)*(d==0?.40f:k2==2?.77f:1.03f); auto nq=Quat::spin(ax,ang).then(parent.q);
++      float ang=clamp(pose.handClose)*(d==0?.40f:k2==2?.77f:1.03f); if(natural&&pose.rollingShoe)ang*=.66f+.11f*d;auto nq=Quat::spin(ax,ang).then(parent.q);
+       V np=parent.at(S[n].a);links[n]={nq,np-nq.apply(S[n].a)};parent=links[n];}}
+    }
+@@ -274,5 +285,5 @@
+  }
+  // Point-equivalent swing-foot orientation, bounded by real shoe-surface clearance.
+- if(natural){
++ if(natural&&!pose.rollingShoe){
+    auditBuildShoe();
+    for(int si=0;si<2;si++){int j=1+si*21,k=S[j].a.x<0?0:1,b=j+5;
+@@ -445,6 +456,11 @@
+  pts.reserve(m.v.size()+(topologyNear?5*seam::maxVertices:0));
+  V worldKey=V{-.45f,.76f,-.45f}.normal();
++ auto*shoeTags=natural&&pose.rollingShoe?&shoeCache().tag[who][lod]:nullptr;size_t vertexIndex=0;
+  for(auto &v:m.v){
+    V point{},norm{};for(int k=0;k<4&&v.weight[k];k++){float wt=v.weight[k]/255.f;const auto&l=links[v.joint[k]];if(natural&&v.joint[k]==0){point=point+upperAt(v.p)*wt;norm=norm+upperN(v.p,v.n)*wt;}else{point=point+l.at(v.p)*wt;norm=norm+l.q.apply(v.n)*wt;}}
++   // Treat footwear as rigid cupped shoes, not lower-leg skin: native geometry,
++   // UVs, bindings on every non-shoe vertex and the opt-out are untouched.
++   unsigned shoe=shoeTags?(*shoeTags)[vertexIndex]:0;++vertexIndex;
++   if(shoe){point=links[shoe].at(v.p);norm=links[shoe].q.apply(v.n);}
+    float optical=1.f,crease=0;
+    if(damaged){
+@@ -475,4 +491,7 @@
+ 
+  }
++#ifdef RUGID_WALK_QA
++ if(natural&&contactAuditOnly){auditBuildShoe();for(int k=0;k<2;k++){emittedShoe[k].clear();for(auto i:auditShoe[who][lod][k])emittedShoe[k].push_back(pts[i].p);}return;}
++#endif
+  if(auditMode){
+   auditBuildShoe();

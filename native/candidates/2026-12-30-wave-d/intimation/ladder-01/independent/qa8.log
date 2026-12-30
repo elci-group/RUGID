@@ -1,0 +1,13 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+source triangle candidates 23887039 SAT tests 49325 interiorHit at 1mm 6131
+rig 8 missing -1 done 1 blocked 0 rejected 0 transitions 23 skips 0 poses 2181 sourceVertices 15016185 heldAnchorPairs 2179 heldSourceContacts 6618 maxEndpointResidual 2.50233057e-07 maxHeldDrift 4.9151248e-07 maxHandGap 8.94069672e-08 maxSoleGap 1.71363354e-07 maxWristBend 55.35160 peakElbowPlaneStep 0.94727 kneeFlex 26.71863 106.95445 vertexOverlapOver1mm 0 arm 0 leg 0 other 0 maxPen 0.000000 worst tick -1 lod -1 rung -1 joint 0 v=(0.000000 0.000000 0.000000)

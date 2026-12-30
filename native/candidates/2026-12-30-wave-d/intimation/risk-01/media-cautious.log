@@ -1,0 +1,2 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+policy=CAUTIOUS seed=396 actor=8 end=3727 finished=1 terminal_loss=0 no_route=0 stages_chosen=4 gates_crossed=4 delays=0 mobility=0 lost=0 accepted_ticks=3849 near_vertices=59990514 distance_m=33.395436 goal=(0,27.20000) final=(0.11512,27.11426) physical_clearance_m=0.446083427 obstacle_AABB_overlap=0 minimum_sole_gap=0 planted_slip=0 rejected=0 blocked_ticks=0 frames=263 native_texmat_samples=3877577 luminar_rays=4308992 luminar_hits=1210300 max_source_length_residue_m=3.87430191e-07

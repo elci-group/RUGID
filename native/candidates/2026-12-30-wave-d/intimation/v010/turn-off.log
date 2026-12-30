@@ -1,0 +1,14 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+sign=-1 turn=0 steps=14 root=(-4.324224,2.743694) first=0.000000 yaw=-1.570000 maxYawRate=1.3034848 maxFootYawRate=2.2046950 lockLag=0.5032774 maxHead=0.0340388 maxTrunk=0.0754175 innerSteps=2 outerSteps=3 inside=0.9445715 outside=1.0363011 turnEff=0.0000000 locks=587 rejected=0
+sign=-1 turn=1 steps=14 root=(-3.535334,3.115278) first=0.000000 yaw=-1.545922 maxYawRate=0.5656165 maxFootYawRate=1.6999460 lockLag=0.4896692 maxHead=0.1971584 maxTrunk=0.1376140 innerSteps=2 outerSteps=3 inside=0.8326227 outside=0.9602055 turnEff=0.2000000 locks=582 rejected=0
+sign=1 turn=0 steps=14 root=(4.311695,2.753464) first=0.000000 yaw=1.570000 maxYawRate=1.4421350 maxFootYawRate=2.2046950 lockLag=0.5021414 maxHead=0.0340388 maxTrunk=0.0754175 innerSteps=3 outerSteps=2 inside=0.9675367 outside=1.0267714 turnEff=0.0000000 locks=587 rejected=0
+sign=1 turn=1 steps=14 root=(3.449729,3.102915) first=0.000000 yaw=1.546678 maxYawRate=0.5462684 maxFootYawRate=1.6999443 lockLag=0.4233510 maxHead=0.2009661 maxTrunk=0.1344458 innerSteps=3 outerSteps=2 inside=0.8857052 outside=0.9388556 turnEff=0.2000000 locks=583 rejected=0

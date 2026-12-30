@@ -1,0 +1,1 @@
+{"version":"retina/0.1","tick":0,"sampled_rays":311,"eye":[0.00000,1.45000,0.00000],"observations":[{"surface":12,"samples":35,"foveal":35,"transmitted":35,"rgb":[30,73,154],"observed_point_m":[0.00000,1.45000,3.80008],"mean_range_m":3.81400,"confidence":0.74902}],"unresolved_regions":"unknown_without_sample_evidence","coverage":"bounded_angular_samples"}

@@ -1,0 +1,98 @@
+{
+  "checks": {
+    "analytic_short_long_profiles": 16,
+    "speed_evidence_gate_fail_closed": 1,
+    "date_gate_fail_closed": 1,
+    "source_stop_exact_arrival_departure": 496,
+    "phase_continuity": 484,
+    "repeat_quarter_seconds": 66006,
+    "graham_source_corridor_samples": 295
+  },
+  "trips": [
+    {
+      "operator": "IF",
+      "journey": 106683,
+      "line": "55",
+      "status": "PREVIEW_CAP_REQUIRED",
+      "stop_calls": 52,
+      "preview_max_speed_m_s": 8.9408,
+      "source_start_seconds": 32820,
+      "source_finish_seconds": 37020,
+      "preview_finish_seconds": 37020.0,
+      "finish_delay_seconds": 0.0,
+      "maximum_stop_delay_seconds": 2.936979,
+      "graham_source_corridor_quarter_second_samples": 0
+    },
+    {
+      "operator": "IF",
+      "journey": 108028,
+      "line": "N55",
+      "status": "PREVIEW_CAP_REQUIRED",
+      "stop_calls": 78,
+      "preview_max_speed_m_s": 8.9408,
+      "source_start_seconds": 87900,
+      "source_finish_seconds": 91920,
+      "preview_finish_seconds": 91920.0,
+      "finish_delay_seconds": 0.0,
+      "maximum_stop_delay_seconds": 127.438586,
+      "graham_source_corridor_quarter_second_samples": 0
+    },
+    {
+      "operator": "LG",
+      "journey": 145696,
+      "line": "106",
+      "status": "PREVIEW_CAP_REQUIRED",
+      "stop_calls": 35,
+      "preview_max_speed_m_s": 7.02513809,
+      "source_start_seconds": 32520,
+      "source_finish_seconds": 35040,
+      "preview_finish_seconds": 35040.0,
+      "finish_delay_seconds": 0.0,
+      "maximum_stop_delay_seconds": 0.0,
+      "graham_source_corridor_quarter_second_samples": 0
+    },
+    {
+      "operator": "BE",
+      "journey": 26485,
+      "line": "104",
+      "status": "PREVIEW_CAP_REQUIRED",
+      "stop_calls": 22,
+      "preview_max_speed_m_s": 8.9408,
+      "source_start_seconds": 26040,
+      "source_finish_seconds": 27300,
+      "preview_finish_seconds": 27300.0,
+      "finish_delay_seconds": 0.0,
+      "maximum_stop_delay_seconds": 11.512763,
+      "graham_source_corridor_quarter_second_samples": 0
+    },
+    {
+      "operator": "MN",
+      "journey": 761957,
+      "line": "38",
+      "status": "PREVIEW_CAP_REQUIRED",
+      "stop_calls": 33,
+      "preview_max_speed_m_s": 7.13567638,
+      "source_start_seconds": 32400,
+      "source_finish_seconds": 34680,
+      "preview_finish_seconds": 34680.0,
+      "finish_delay_seconds": 0.0,
+      "maximum_stop_delay_seconds": 0.0,
+      "graham_source_corridor_quarter_second_samples": 295
+    },
+    {
+      "operator": "MN",
+      "journey": 796589,
+      "line": "428",
+      "status": "DIAGNOSTIC_ONLY_HOLD_UNVERIFIED_HIGH_SPEED_GEOMETRY",
+      "stop_calls": 28,
+      "preview_max_speed_m_s": 8.9408,
+      "source_start_seconds": 24000,
+      "source_finish_seconds": 26220,
+      "preview_finish_seconds": 26220.0,
+      "finish_delay_seconds": 0.0,
+      "maximum_stop_delay_seconds": 145.133245,
+      "graham_source_corridor_quarter_second_samples": 0
+    }
+  ],
+  "note": "Longitudinal arclength preview; no lateral dynamics, collisions, stops Y or native route/legal authorization."
+}

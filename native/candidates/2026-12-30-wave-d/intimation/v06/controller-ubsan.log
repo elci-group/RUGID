@@ -1,0 +1,19 @@
+start timing=0 phase=0.0384208 target -0.1071 0.6100
+FIRST timing=0 injected=-1 detected=-1 response=-1 landed=33 planShift=0.00000 discrepancy=0.00000 maxDiff=0.00000 finalShift=0.00000 late=0 planned=1 maxStep=0.03550
+END timing=0 steps=5 z=2.452 observed=0 responseTicks=0 late=0 deliberate=1 blocked=0 deferredSteps=0
+start timing=3 phase=0.0384208 target -0.0851 0.6600
+FIRST timing=3 injected=10 detected=11 response=25 landed=34 planShift=0.00000 discrepancy=0.02003 maxDiff=0.01400 finalShift=0.01400 late=4 planned=0 maxStep=0.03783
+END timing=3 steps=5 z=2.443 observed=0 responseTicks=3 late=4 deliberate=0 blocked=0 deferredSteps=0
+start timing=9 phase=0.0384208 target -0.0851 0.6600
+FIRST timing=9 injected=16 detected=17 response=27 landed=34 planShift=0.00000 discrepancy=0.02003 maxDiff=0.00833 finalShift=0.00833 late=4 planned=0 maxStep=0.03783
+END timing=9 steps=5 z=2.443 observed=0 responseTicks=2 late=4 deliberate=0 blocked=0 deferredSteps=0
+start timing=17 phase=0.0384208 target -0.0851 0.6600
+FIRST timing=17 injected=24 detected=25 response=-1 landed=34 planShift=0.00000 discrepancy=0.02003 maxDiff=0.00000 finalShift=0.00000 late=0 planned=0 maxStep=0.03824
+END timing=17 steps=5 z=2.443 observed=0 responseTicks=0 late=0 deliberate=0 blocked=0 deferredSteps=1
+start timing=23 phase=0.0384208 target -0.0851 0.6600
+FIRST timing=23 injected=30 detected=31 response=-1 landed=35 planShift=0.00000 discrepancy=0.02003 maxDiff=0.00000 finalShift=0.00000 late=0 planned=0 maxStep=0.03824
+END timing=23 steps=5 z=2.431 observed=0 responseTicks=0 late=0 deliberate=0 blocked=0 deferredSteps=1
+start timing=103 phase=0.0384208 target -0.0851 0.6600
+FIRST timing=103 injected=10 detected=-1 response=-1 landed=35 planShift=0.00000 discrepancy=0.00087 maxDiff=0.00000 finalShift=0.00000 late=0 planned=0 maxStep=0.03822
+END timing=103 steps=5 z=2.430 observed=0 responseTicks=0 late=0 deliberate=0 blocked=0 deferredSteps=0
+PASS predicted selection, delayed early>mid correction, late deferral, sub-deadband rejection

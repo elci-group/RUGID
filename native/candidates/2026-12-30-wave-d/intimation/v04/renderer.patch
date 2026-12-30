@@ -1,0 +1,122 @@
+--- a/human-pose.hpp
++++ b/human-pose.hpp
+@@ -5,6 +5,10 @@
+  V centre,root,forward,right,up,pelvis,chest,neck;
+  V arms[2][3],legs[2][3];
+  V fabric,trousers,skin;
++ // Opt-in ordinary walking visual point-equivalence; original poses default exact.
++ bool naturalWalk=false;
++ float torsoYaw=0,torsoPitch=0,torsoRoll=0,headYaw=0,headPitch=0,headRoll=0,headPivotY=0;
++ float footPitch[2]{},soleFloor[2]{};
+  float exposure=1,detail=1,handClose=0,handGuard=0;
+  float forearmRoll[2]{},breadth=1,legBuild=1,handScale=1;
+  int style=0;
+--- a/human-render.hpp
++++ b/human-render.hpp
+@@ -130,6 +130,10 @@
+    pose.visualPelvisValid=true;pose.visualPelvisRequested=requested;pose.visualPelvisDown=choice;
+  }
+ };
++#ifdef RUGID_WALK_QA
++struct NaturalWalkAudit {double maxLengthError=0,maxFootError=0,maxWristError=0,maxShoulderError=0,minSole=1e9;uint64_t lengthChecks=0,feet=0,wrists=0,vertices=0,nonfinite=0,headVertices=0;V headPoint{};};
++inline NaturalWalkAudit walkAudit;
++#endif
+ inline void draw(Frame&f,const teef_char::BodyPose&pose,unsigned who,bool flatFeet=false){
+  if(!load())return;
+  who%=10;Person&p=population[who];auto&S=p.seg;float dist=(f.eye-pose.root).length();
+@@ -222,16 +226,30 @@
+  }
+  if(auditMode)printf("PELVIS,%d,%d,%u,%.7f,%.7f\n",auditTick,auditActor,who,requestedDown,pelvisDown);
+  auto inv=[&](V v){v=v-origin;return V{v.dot(r),v.dot(up),v.dot(fw)};};
++ // Ordinary visual pose: twist and lean torso about the actual hip centre,
++ // stabilise head independently about measured source-relative neck level.
++ // This is source-mesh skin deformation and not a physical collision update.
++ const bool natural=pose.naturalWalk&&!pose.tissue;
++ const float shoulderY=.5f*(S[1].a.y+S[22].a.y);
++ const V pivot{0,hipY,0},neckPivot{0,pose.headPivotY,0};
++ auto tq=Quat::spin(Y,pose.torsoYaw).then(Quat::spin(V{1,0,0},pose.torsoPitch)).then(Quat::spin(V{0,0,1},pose.torsoRoll));
++ auto hq=Quat::spin(Y,pose.headYaw).then(Quat::spin(V{1,0,0},pose.headPitch)).then(Quat::spin(V{0,0,1},pose.headRoll));
++ auto ease=[](float t){t=clamp(t,0.f,1.f);return t*t*(3-2*t);};
++ auto torsoAt=[&](V v){float w=ease((v.y-hipY)/max(.08f,shoulderY-hipY));return v+(tq.apply(v-pivot)+pivot-v)*w;};
++ auto upperAt=[&](V v){V t=torsoAt(v);float w=ease((v.y-pose.headPivotY+.035f)/.085f);return t+(torsoAt(neckPivot)+hq.apply(v-neckPivot)-t)*w;};
++ auto upperN=[&](V v,V n){float w=ease((v.y-hipY)/max(.08f,shoulderY-hipY));V t=n+(tq.apply(n)-n)*w;float a=ease((v.y-pose.headPivotY+.035f)/.085f);return t+(hq.apply(n)-t)*a;};
++
+  for(int si=0;si<2;si++){int j=1+si*21;float sign=S[j].a.x<0?-1:1;int k=sign<0?0:1;
+   for(int leg=0;leg<2;leg++){
+    int b=j+leg*3;const V*target=leg?pose.legs[k]:pose.arms[k];
+    V a=S[b].a,restElbow=S[b+1].a,wrist=S[b+2].a;
++   const V restA=a;if(natural&&!leg)a=torsoAt(a);
+    // Transfer offsets, not idealised absolute skeleton lengths, around each master shoulder/hip.
+    V end=leg?inv(target[2]):a+V{(target[2]-target[0]).dot(r),(target[2]-target[0]).dot(up),(target[2]-target[0]).dot(fw)};
+    if(!leg&&calibrated)end=anchorLocal[k];
+    V hint=a+V{(target[1]-target[0]).dot(r),(target[1]-target[0]).dot(up),(target[1]-target[0]).dot(fw)};
+-   V mid=ik(a,end,hint,(restElbow-a).length(),(wrist-restElbow).length());
+-   links[b]=attach(a,restElbow,a,mid); links[b+1]=attach(restElbow,wrist,mid,end);
++   V mid=ik(a,end,hint,(restElbow-restA).length(),(wrist-restElbow).length());
++   links[b]=attach(restA,restElbow,a,mid); links[b+1]=attach(restElbow,wrist,mid,end);
+    V restDir=S[b+2].b-wrist;
+    if(leg){Quat q{};links[b+2]={q,end-wrist};}
+    else{
+@@ -254,6 +272,18 @@
+    }
+   }
+  }
++ // Point-equivalent swing-foot orientation, bounded by real shoe-surface clearance.
++ if(natural){
++   auditBuildShoe();
++   for(int si=0;si<2;si++){int j=1+si*21,k=S[j].a.x<0?0:1,b=j+5;
++     float desired=pose.footPitch[k];if(fabsf(desired)<1e-5f)continue;
++     const V rest=S[b].a,ankle=links[b].at(rest);const Link neutral=links[b];
++     auto minY=[&](){float mn=1e6f;for(unsigned vi:auditShoe[who][lod][k]){const auto&v=m.v[vi];V pt{};for(int n=0;n<4&&v.weight[n];n++)pt=pt+links[v.joint[n]].at(v.p)*(v.weight[n]/255.f);mn=std::min(mn,(origin+axis(pt)).y);}return mn;};
++     const float baseline=minY();
++     for(float factor:{1.f,.75f,.5f,.25f,0.f}){auto q=Quat::spin(V{1,0,0},desired*factor);links[b]={q,ankle-q.apply(rest)};
++       if(minY()>=std::min(baseline,pose.soleFloor[k])-.00001f)break;links[b]=neutral;}
++   }
++ }
+  // Isolated renderer-only correction. Evaluate actual skinned shoe
+  // vertices before rasterization. No hit/collider/root/upper-body changes.
+  if(soleMode && !flatFeet && auditFloor){
+@@ -392,6 +422,21 @@
+      if(auditMode)printf("PITCH,%d,%d,%u,%d,%.7f,%.7f,%.7f,%.7f\n",auditTick,auditActor,who,k,prePitch,minErr,chosen,refScore-score);
+    }
+  }
++#ifdef RUGID_WALK_QA
++ if(natural){
++  for(int si=0;si<2;si++){int j=1+si*21,k=S[j].a.x<0?0:1;
++   for(int leg=0;leg<2;leg++){int b=j+leg*3;
++    V a=links[b].at(S[b].a),m=links[b].at(S[b+1].a),e=links[b+1].at(S[b+2].a);
++    walkAudit.maxLengthError=std::max(walkAudit.maxLengthError,double(fabsf((m-a).length()-(S[b+1].a-S[b].a).length())));
++    walkAudit.maxLengthError=std::max(walkAudit.maxLengthError,double(fabsf((e-m).length()-(S[b+2].a-S[b+1].a).length())));walkAudit.lengthChecks+=2;
++    V endpoint=origin+axis(links[b+2].at(S[b+2].a)),want=leg?pose.legs[k][2]:pose.arms[k][2];
++    if(leg){walkAudit.maxFootError=std::max(walkAudit.maxFootError,double((endpoint-want).length()));walkAudit.feet++;}
++    else{walkAudit.maxWristError=std::max(walkAudit.maxWristError,double((endpoint-want).length()));walkAudit.wrists++;walkAudit.maxShoulderError=std::max(walkAudit.maxShoulderError,double((origin+axis(a)-pose.arms[k][0]).length()));}
++   }
++  }
++  walkAudit.headPoint=origin+axis(upperAt(V{0,pose.headPivotY+.15f,.085f}));
++ }
++#endif
+  struct P {V p,n;float optical=1,crease=0;};std::vector<P> pts;
+  const auto* injury=pose.tissue;const bool damaged=injury&&injury->live();
+  const bool topologyNear=damaged&&dist<3.8f&&lod==0&&seam::enabled;
+@@ -400,7 +445,7 @@
+  pts.reserve(m.v.size()+(topologyNear?5*seam::maxVertices:0));
+  V worldKey=V{-.45f,.76f,-.45f}.normal();
+  for(auto &v:m.v){
+-   V point{},norm{};for(int k=0;k<4&&v.weight[k];k++){float wt=v.weight[k]/255.f;const auto&l=links[v.joint[k]];point=point+l.at(v.p)*wt;norm=norm+l.q.apply(v.n)*wt;}
++   V point{},norm{};for(int k=0;k<4&&v.weight[k];k++){float wt=v.weight[k]/255.f;const auto&l=links[v.joint[k]];if(natural&&v.joint[k]==0){point=point+upperAt(v.p)*wt;norm=norm+upperN(v.p,v.n)*wt;}else{point=point+l.at(v.p)*wt;norm=norm+l.q.apply(v.n)*wt;}}
+    float optical=1.f,crease=0;
+    if(damaged){
+      // The approved mesh's dominant rig link assigns the broad game zone.
+@@ -422,6 +467,12 @@
+      }
+    }
+    pts.push_back({origin+axis(point),axis(norm).normal(),optical,crease});
++#ifdef RUGID_WALK_QA
++ if(natural){auto q=pts.back().p;walkAudit.vertices++;if(!std::isfinite(q.x)||!std::isfinite(q.y)||!std::isfinite(q.z))walkAudit.nonfinite++;
++ if(v.p.y>pose.headPivotY+.10f&&v.joint[0]==0)walkAudit.headVertices++;
++ }
++#endif
++
+  }
+  if(auditMode){
+   auditBuildShoe();

@@ -1,0 +1,16 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"RUGID ordinary adult joint catalogue 0.1",
+ "type":"object","additionalProperties":false,
+ "required":["schema","neutral","coordinate_contract","scope","sources","observations","joints"],
+ "properties":{
+  "schema":{"const":"rugid.joint-catalogue/0.1"},"neutral":{"type":"string"},"coordinate_contract":{"type":"string"},"scope":{"type":"string"},
+  "sources":{"type":"object","additionalProperties":{"type":"object","required":["url","method"],"properties":{"url":{"type":"string","format":"uri"},"method":{"type":"string"},"protocol":{"type":"string","format":"uri"}},"additionalProperties":false}},
+  "observations":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"required":["source","statistic","unit","values","conditions"],"properties":{"source":{"type":"string"},"statistic":{"type":"string"},"unit":{"enum":["deg","mm","ratio"]},"conditions":{"type":"string"},"values":{"oneOf":[{"type":"number"},{"type":"object","additionalProperties":{"type":"number"}}]}}}},
+  "joints":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"required":["family","control","axes","evidence","ownership","native_slot","notes"],"properties":{
+    "family":{"type":"string"},"control":{"enum":["aggregate","authored","hold","derived","locked_for_animation"]},
+    "axes":{"type":"object","maxProperties":3,"additionalProperties":{"type":"object","required":["unit","visual_envelope"],"additionalProperties":false,"properties":{"unit":{"enum":["deg","mm"]},"visual_envelope":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}}}}},
+    "evidence":{"type":"array","items":{"type":"string"},"uniqueItems":true},"ownership":{"type":"string"},"native_slot":{"type":["null","integer"],"minimum":0,"maximum":42},"notes":{"type":"string"}
+  }}}
+ }
+}

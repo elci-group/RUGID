@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "50mph:offset_aware_lower_bound_exceeds_threshold": 659,
+    "50mph:offset_aware_lower_bound_exceeds_threshold:dated": 3906,
+    "70mph:route_arclength_only_exceeds_threshold": 825,
+    "70mph:route_arclength_only_exceeds_threshold:dated": 5518,
+    "50mph:route_arclength_only_exceeds_threshold": 483,
+    "50mph:route_arclength_only_exceeds_threshold:dated": 3045,
+    "50mph:source_stop_straight_exceeds_threshold_only": 73,
+    "50mph:source_stop_straight_exceeds_threshold_only:dated": 432,
+    "70mph:source_stop_straight_exceeds_threshold_only": 139,
+    "70mph:source_stop_straight_exceeds_threshold_only:dated": 641,
+    "70mph:offset_aware_lower_bound_exceeds_threshold": 1,
+    "70mph:offset_aware_lower_bound_exceeds_threshold:dated": 14
+  },
+  "raw_source_offsets_plus_2mm_rounding_margin": true,
+  "interpretation": "A lower bound above threshold survives the particular inferred centreline stop snap offsets; no statement about actual vehicle travel or perfect source accuracy."
+}

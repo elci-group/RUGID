@@ -1,0 +1,15 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+kind=0 lod=0 poses=2400 sourceVertices=2728800 regionsKnown=38400 regionsTotal=38400 stancePairs=2890 unknownAirborneContact=1850 detected=0 ready=0 response=0 peakTargetShift=0 peakConfidence=0.974077983 peakHeadCorrection=0.00821177453 minKneeForward=0.0235386118 minClear=-2.23517418e-08 forceError=8.08427103e-09 nearKneeSnapshotVsNative=1.12461817e-06 boneChecks=19200 boneError=4.17232513e-07 nonfinite=0 rejected=0
+kind=1 lod=0 poses=2400 sourceVertices=2728800 regionsKnown=38400 regionsTotal=38400 stancePairs=2890 unknownAirborneContact=1850 detected=0 ready=0 response=0 peakTargetShift=0 peakConfidence=0.973719315 peakHeadCorrection=0.00821177453 minKneeForward=0.0232715514 minClear=-2.98023224e-08 forceError=4.43640147e-09 nearKneeSnapshotVsNative=1.0062422e-06 boneChecks=19200 boneError=4.17232513e-07 nonfinite=0 rejected=0
+kind=2 lod=0 poses=2400 sourceVertices=2728800 regionsKnown=38400 regionsTotal=38400 stancePairs=2890 unknownAirborneContact=1849 detected=0 ready=0 response=0 peakTargetShift=0 peakConfidence=0.972578579 peakHeadCorrection=0.00821177453 minKneeForward=0.0232724566 minClear=-4.09781933e-08 forceError=9.09494702e-13 nearKneeSnapshotVsNative=1.05619699e-06 boneChecks=19200 boneError=4.17232513e-07 nonfinite=0 rejected=0
+kind=3 lod=0 poses=2400 sourceVertices=2728800 regionsKnown=38400 regionsTotal=38400 stancePairs=2890 unknownAirborneContact=1850 detected=236 ready=136 response=40 peakTargetShift=0.0214910349 peakConfidence=0.974065725 peakHeadCorrection=0.00821177453 minKneeForward=0.02353983 minClear=-3.7252903e-08 forceError=3.3581955e-09 nearKneeSnapshotVsNative=1.09908058e-06 boneChecks=19200 boneError=4.17232513e-07 nonfinite=0 rejected=0

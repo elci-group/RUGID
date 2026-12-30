@@ -1,0 +1,10 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "type":"object","required":["schema","catalogue_sha256","purpose","quality_contract","sources","channels","records"],"additionalProperties":false,
+ "properties":{
+  "schema":{"const":"rugid.ordinary-sensory-map/0.1"},"catalogue_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"purpose":{"type":"string"},"quality_contract":{"type":"string"},
+  "sources":{"type":"object","additionalProperties":{"type":"object","required":["url","finding"],"properties":{"url":{"type":"string","format":"uri"},"finding":{"type":"string"}},"additionalProperties":false}},
+  "channels":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"required":["kind","region","pathway","value","phase","role","evidence","adapter","status"],"properties":{"kind":{"enum":["afferent","efferent","context"]},"region":{"type":"string"},"pathway":{"type":"string"},"value":{"type":"string"},"phase":{"type":"string"},"role":{"type":"string"},"evidence":{"type":"array","items":{"type":"string"},"uniqueItems":true},"adapter":{"type":"string"},"status":{"enum":["authored_proxy","source_informed_proxy"]}}}},
+  "records":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"required":["status","sense","motor","owner","native_slot"],"properties":{"status":{"enum":["direct","derived","hold"]},"sense":{"type":"array","items":{"type":"string"},"uniqueItems":true},"motor":{"type":"array","items":{"type":"string"},"uniqueItems":true},"owner":{"type":["null","string"]},"native_slot":{"type":["null","integer"],"minimum":1,"maximum":42}}}}
+ }
+}

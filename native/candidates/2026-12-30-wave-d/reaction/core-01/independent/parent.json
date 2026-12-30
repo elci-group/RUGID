@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "variant": 0,
+      "poses": 2025,
+      "commits": [
+        288,
+        629,
+        967
+      ],
+      "external_rescue_tick": 1650,
+      "first_gate": 1650,
+      "max_x": 0.391917722,
+      "min_x": -0.0568193759,
+      "vertices": 31561650
+    },
+    {
+      "variant": 1,
+      "poses": 2021,
+      "commits": [
+        288,
+        629,
+        966
+      ],
+      "external_rescue_tick": 1650,
+      "first_gate": 1650,
+      "max_x": 0.0549276699,
+      "min_x": -0.37304888,
+      "vertices": 31499306
+    },
+    {
+      "variant": 2,
+      "poses": 1851,
+      "commits": [
+        288
+      ],
+      "external_rescue_tick": 1650,
+      "first_gate": null,
+      "max_x": 0.391917722,
+      "min_x": -0.006969538,
+      "vertices": 28849686
+    },
+    {
+      "variant": 3,
+      "poses": 1851,
+      "commits": [
+        288,
+        629,
+        967
+      ],
+      "external_rescue_tick": null,
+      "first_gate": null,
+      "max_x": 0.391917722,
+      "min_x": -0.006969538,
+      "vertices": 28849686
+    },
+    {
+      "variant": 4,
+      "poses": 1851,
+      "commits": [
+        288
+      ],
+      "external_rescue_tick": 1650,
+      "first_gate": null,
+      "max_x": 0.391917722,
+      "min_x": -0.006969538,
+      "vertices": 28849686
+    }
+  ],
+  "poses": 9599,
+  "vertices": 149610014,
+  "exact_initial_prefix_ticks": 112,
+  "native_media_permuted_replay_exact": true,
+  "archive_members": 36
+}

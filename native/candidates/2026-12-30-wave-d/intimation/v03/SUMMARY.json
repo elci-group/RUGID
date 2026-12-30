@@ -1,0 +1,95 @@
+{
+  "scope": "ordinary art locomotion only, fixed-step fitted source limb geometry, not physical force dynamics or production game test",
+  "headless_ticks": 24000,
+  "replayed_tick_count": 24000,
+  "ordinary_fixture_count": 40,
+  "profiles": 10,
+  "fixtures": {
+    "flat walk": {
+      "distance_range_m": [
+        7.57468991171,
+        7.88499850105
+      ],
+      "completed_step_range": [
+        19,
+        19
+      ],
+      "max_observed_root_accel_m_s2": 2.8000000440055572,
+      "max_stop_drift_after_9.17s_m": 0,
+      "double_support_ticks": 1806,
+      "stance_anchor_checks": 7616,
+      "max_stance_anchor_slip_m": 0.0,
+      "min_target_sole_clearance_m": 0.0,
+      "max_reach_excess_m": 0.0,
+      "max_pelvis_per_tick_m": 0.00999717,
+      "obstructed_root_clearance_m": null
+    },
+    "turn": {
+      "distance_range_m": [
+        5.138619058468214,
+        5.28288327914347
+      ],
+      "completed_step_range": [
+        19,
+        19
+      ],
+      "max_observed_root_accel_m_s2": 2.800000060998517,
+      "max_stop_drift_after_9.17s_m": 0,
+      "double_support_ticks": 1817,
+      "stance_anchor_checks": 7627,
+      "max_stance_anchor_slip_m": 0.0,
+      "min_target_sole_clearance_m": 0.0,
+      "max_reach_excess_m": 0.0,
+      "max_pelvis_per_tick_m": 0.01,
+      "obstructed_root_clearance_m": null
+    },
+    "rolling slope": {
+      "distance_range_m": [
+        7.11734650324,
+        7.37047322807
+      ],
+      "completed_step_range": [
+        19,
+        19
+      ],
+      "max_observed_root_accel_m_s2": 2.80000004400236,
+      "max_stop_drift_after_9.17s_m": 0,
+      "double_support_ticks": 1820,
+      "stance_anchor_checks": 7630,
+      "max_stance_anchor_slip_m": 0.0,
+      "min_target_sole_clearance_m": -1.38778e-17,
+      "max_reach_excess_m": 0.0,
+      "max_pelvis_per_tick_m": 0.00741085,
+      "obstructed_root_clearance_m": null
+    },
+    "blocked ordinary step": {
+      "distance_range_m": [
+        1.14116398148,
+        1.14424461463
+      ],
+      "completed_step_range": [
+        4,
+        4
+      ],
+      "max_observed_root_accel_m_s2": 2.800000044000761,
+      "max_stop_drift_after_9.17s_m": 0,
+      "double_support_ticks": 5104,
+      "stance_anchor_checks": 11064,
+      "max_stance_anchor_slip_m": 0.0,
+      "min_target_sole_clearance_m": 0.0,
+      "max_reach_excess_m": 0.0,
+      "max_pelvis_per_tick_m": 0.00995473,
+      "obstructed_root_clearance_m": 0.20575538537000004
+    }
+  },
+  "native": {
+    "ik_checks": 48000,
+    "max_ik_residual_m": 2.68221e-07,
+    "controlled_stance_pairs": 15203,
+    "max_new_ankle_slip_m": 4.80548e-07,
+    "max_old_raw_fixture_ankle_slip_m": 0.0217296,
+    "sum_new_ankle_slip_m": 0.000345704,
+    "sum_old_raw_fixture_ankle_slip_m": 143.102
+  },
+  "ubsan_exact": true
+}

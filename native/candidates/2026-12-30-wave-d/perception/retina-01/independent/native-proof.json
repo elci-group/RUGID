@@ -1,0 +1,12 @@
+{
+  "blocked_mutated_trace_exact_sha256": "6798f78b7cab49993faec4599658c46b42f11bafd5e2816449f2f70797a35e46",
+  "pre_event_exact_ticks": 120,
+  "first_observed_and_command_tick": 120,
+  "blocked_displacement_m": 0,
+  "revealed_final_position_m": [
+    -0.006683262507,
+    3.320697492
+  ],
+  "revealed_min_clearance_m": 0.4616483688,
+  "native_ticks_per_variant": 650
+}

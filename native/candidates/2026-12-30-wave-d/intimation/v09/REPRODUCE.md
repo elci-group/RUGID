@@ -1,0 +1,8 @@
+Start with the exact expanded 0.4–0.8 candidate chain (0.8.1 included by this release's native-sensory.hpp replacement). Apply prior renderer patches; overlay this archive in a separate test folder.
+- sha256sum -c renderer-inputs-09.sha256; patch --fuzz=0 -p1 <renderer-v08-v09.patch; sha256sum -c renderer-outputs-09.sha256.
+- Set pinned RUGID_MERGED, RUGID_BASE, original TEEF_HUMAN_BANK, TEEF_TEXMAT_BANK and TEEF_TEXMAT=1.
+- sh build09.sh native-turn-check; ./native-turn-check 0; ./native-turn-check 1 1; ./native-turn-check 2 1. Optional second arg 0 selects preceding baseline; 1 selects revised. Both directions and plane/grade fixtures. Actual near A/B uses same voluntary input, not forced matched positions.
+- sh build09.sh turn-guard; ./turn-guard checks exact turn replay, world planted-pivot refusal, corrected source packet sides, thigh shaft rotation A/B and unchanged joint endpoints.
+- sh build09.sh sensory-check; ./sensory-check verifies prior 0.8 when turn mode inactive with correct 0.8.1 L/R bindings. g++ -std=c++17 -O2 -pthread probe.cpp -o probe; ./probe trace.csv compares previous headless. sh build09.sh legacy-check; ./legacy-check raw | sha256sum compares previous nonwalking RGB/depth.
+- sh build09.sh capture09; ./capture09 uses FFmpeg libx264/drawtext/default fonts. Silent. Overlay drawn from actual native pose and turn-controller outputs.
+- The exact independent normal-turn header and joint-orientation.json are included. Their independent documentation is TURN-SIDECAR-REFERENCE.md and ORIENTATION-REFERENCE.md. Native endpoint proxy conversion is included in patched/orientation-native.hpp, original bank matched on entry. Reproduce JSON→header with generate-orientation.py; not a reconstruction of hidden anatomy.

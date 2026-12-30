@@ -1,0 +1,96 @@
+--- a/patched/human-pose.hpp
++++ b/patched/human-pose.hpp
+@@ -5,6 +5,10 @@
+ struct BodyPose {
+  V centre,root,forward,right,up,pelvis,chest,neck;
+  V arms[2][3],legs[2][3];
++ // Opt-in, ordinary object handling only. World space parcel frame/positions.
++ bool workTask=false; V workRight{1,0,0},workForward{0,0,1},workCentre{},workHalf{.125f,.101f,.112f};
++ float workAim[2]{},workCurl[2]{},workAdvance[2]{},workLift[2]{},workPitch=0,workTwist=0,workGaze=0;
++ unsigned workStage=0;double workKg=0,workLoadFraction=0;
+  V fabric,trousers,skin;
+  // Opt-in ordinary walking visual point-equivalence; original poses default exact.
+  bool naturalWalk=false;
+--- a/patched/human-render.hpp
++++ b/patched/human-render.hpp
+@@ -33,8 +33,12 @@
+ #include "walk-ground.hpp"
+ #include "walk-knee.hpp"
+ #include "orientation-native.hpp"
++#include "task-native.hpp"
+ // Render-only interval: true link lengths, fixed baseline wrist points and
+ // connected feasible interval containing zero. No authored motion changes.
++#ifdef RUGID_WALK_QA
++inline std::vector<V>*taskSurfaceAudit=nullptr;
++#endif
+ struct VisualPelvis {
+  static float upperBound(V delta,V direction,float lo,float hi){
+    const double A=double(direction.dot(direction)),B=double(delta.dot(direction));
+@@ -169,7 +173,14 @@
+   groundAudit.valid=false;groundAudit.invalid=9;emittedShoe[0].clear();emittedShoe[1].clear();
+ #endif
+   return;}}
+- const auto&pose=(farShoe||groundFit||hinge)?farPose:input;Lod&m=p.lod[lod];std::array<Link,43> links{};
++ if(input.workTask){if(!farShoe&&!groundFit&&!hinge)farPose=input;
++  if(!taskNativeSolve(farPose,who,lod)){ 
++#ifdef RUGID_WALK_QA
++   groundAudit.valid=false;groundAudit.invalid=11;
++#endif
++   return;}
++ }
++ const auto&pose=(input.workTask||farShoe||groundFit||hinge)?farPose:input;Lod&m=p.lod[lod];std::array<Link,43> links{};
+  V r=pose.right.normal(),up=pose.up.normal(),fw=pose.forward.normal();r=(r-up*up.dot(r)).normal();fw=(fw-r*r.dot(fw)-up*up.dot(fw)).normal();
+  auto axis=[&](V v){return r*v.x+up*v.y+fw*v.z;};
+  float hipY=.5f*(S[4].a.y+S[25].a.y);
+@@ -267,9 +278,10 @@
+  auto tq=Quat::spin(Y,pose.torsoYaw).then(Quat::spin(V{1,0,0},pose.torsoPitch)).then(Quat::spin(V{0,0,1},pose.torsoRoll));
+  auto hq=Quat::spin(Y,pose.headYaw).then(Quat::spin(V{1,0,0},pose.headPitch)).then(Quat::spin(V{0,0,1},pose.headRoll));
+  auto ease=[](float t){t=clamp(t,0.f,1.f);return t*t*(3-2*t);};
+- auto torsoAt=[&](V v){float w=ease((v.y-hipY)/max(.08f,shoulderY-hipY));return v+(tq.apply(v-pivot)+pivot-v)*w;};
+- auto upperAt=[&](V v){V t=torsoAt(v);float w=ease((v.y-pose.headPivotY+.035f)/.085f);return t+(torsoAt(neckPivot)+hq.apply(v-neckPivot)-t)*w;};
+- auto upperN=[&](V v,V n){float w=ease((v.y-hipY)/max(.08f,shoulderY-hipY));V t=n+(tq.apply(n)-n)*w;float a=ease((v.y-pose.headPivotY+.035f)/.085f);return t+(hq.apply(n)-t)*a;};
++ TaskSurface taskForm(pose,p);
++ auto torsoAt=[&](V v){if(pose.workTask)return taskForm.at(v);float w=ease((v.y-hipY)/max(.08f,shoulderY-hipY));return v+(tq.apply(v-pivot)+pivot-v)*w;};
++ auto upperAt=[&](V v){if(pose.workTask)return taskForm.upper(v);V t=torsoAt(v);float w=ease((v.y-pose.headPivotY+.035f)/.085f);return t+(torsoAt(neckPivot)+hq.apply(v-neckPivot)-t)*w;};
++ auto upperN=[&](V v,V n){if(pose.workTask)return taskForm.normal(v,n);float w=ease((v.y-hipY)/max(.08f,shoulderY-hipY));V t=n+(tq.apply(n)-n)*w;float a=ease((v.y-pose.headPivotY+.035f)/.085f);return t+(hq.apply(n)-t)*a;};
+ 
+  for(int si=0;si<2;si++){int j=1+si*21;float sign=S[j].a.x<0?-1:1;int k=sign<0?0:1;
+   for(int leg=0;leg<2;leg++){
+@@ -302,13 +314,14 @@
+     V orient=q.apply(axisAcross);orient=(orient-handAim*orient.dot(handAim)).normal();
+     V desired={-.25f*sign,.84f,.22f};desired=(desired-handAim*desired.dot(handAim)).normal();
+     if(guard>.01f&&desired.length()>.1f){float ang=atan2f(handAim.dot(cross(orient,desired)),clamp(orient.dot(desired),-1.f,1.f));q=q.then(Quat::spin(handAim,guard*ang));}
++    if(pose.workTask){auto&goal=taskPoseCache().goal[who][lod][k];q=taskSlerp(q,goal.q,taskS(pose.workAim[k]/.66f));}
+     links[b+2]={q,end-q.apply(wrist)};
+     V digitAxis=axisAcross.normal();V initial=(S[finger0+3].b-S[finger0+3].a).normal();
+     V flex=cross(digitAxis,initial).normal();
+     V palm=(S[finger0].a-S[finger0+6].a).normal(); // bend towards palm side; MH palms face torso in A pose
+     V inward={-sign,.03f,0};if(flex.dot(inward)<0)digitAxis=digitAxis*-1.f;
+     for(int d=0;d<5;d++){Link parent=links[b+2];for(int k2=0;k2<3;k2++){int n=finger0+3*d+k2;V ax=d==0?(digitAxis+initial*(.62f*sign)).normal():digitAxis;
+-      float ang=clamp(pose.handClose)*(d==0?.40f:k2==2?.77f:1.03f); if(natural&&pose.rollingShoe)ang*=.66f+.11f*d;auto nq=Quat::spin(ax,ang).then(parent.q);
++      float ang=clamp(pose.workTask?pose.workCurl[k]:pose.handClose)*(d==0?.40f:k2==2?.77f:1.03f); if(natural&&pose.rollingShoe)ang*=.66f+.11f*d;auto nq=Quat::spin(ax,ang).then(parent.q);
+       V np=parent.at(S[n].a);links[n]={nq,np-nq.apply(S[n].a)};parent=links[n];}}
+    }
+   }
+@@ -516,6 +529,7 @@
+    }
+    pts.push_back({origin+axis(point),axis(norm).normal(),optical,crease});
+ #ifdef RUGID_WALK_QA
++ if(pose.workTask&&taskSurfaceAudit)taskSurfaceAudit->push_back(pts.back().p);
+  if(natural){auto q=pts.back().p;walkAudit.vertices++;if(!std::isfinite(q.x)||!std::isfinite(q.y)||!std::isfinite(q.z))walkAudit.nonfinite++;
+  if(v.p.y>pose.headPivotY+.10f&&v.joint[0]==0)walkAudit.headVertices++;
+  }
+@@ -592,6 +606,13 @@
+    f.tri(light(face.i[0],mat,dst[0]),light(face.i[1],mat,dst[1]),light(face.i[2],mat,dst[2]),drawTex);
+  }
+  ++submissions[who];drawnTris[who]+=m.f.size();for(unsigned j=0;j<activeSeams;j++)drawnTris[who]+=patches[j].plan->count;
++ if(natural&&pose.workTask){
++  const V c=pose.workCentre,x=pose.workRight*pose.workHalf.x,y=Y*pose.workHalf.y,z=pose.workForward*pose.workHalf.z;
++  f.box(c,x,y,z,{152,113,76});V u=pose.workRight*.018f,h=Y*.0009f;
++  f.face(c+y-u-z+h,c+y+u-z+h,c+y+u+z+h,c+y-u+z+h,{209,182,125});
++  V e=c+z+pose.workForward*.0009f-Y*.008f,t=pose.workRight*.042f,v=Y*.021f;
++  f.face(e-t-v,e+t-v,e+t+v,e-t+v,{223,223,207});
++ }
+  if(natural&&pose.payloadMass>0){
+   // Rigid illustrative parcel carried with the common two-handle pose.
+   // Not an inventory/grasp, contact-force or material-qualification claim.

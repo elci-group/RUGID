@@ -1,0 +1,1348 @@
+{
+  "human-01": [
+    {
+      "name": "H01.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H01.brows",
+      "atlas_bytes_sha256": "9a6b83ff7f7e5b08e7fb599d6d7af0b66c8408d8531df7b637e169356bfb7f8a",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow001/eyebrow001.png",
+        "source_sha256": "0ceddeebe7ac0a86c472ec6dd77fa11fb33b295836f58426c86e30f340915737",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H01.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H01.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H01.outfit.001",
+      "atlas_bytes_sha256": "90f1ca96324035c4609b7ac9b722590cd8234c1b1698c35be457c0efd47821c2",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H01.joggers",
+      "atlas_bytes_sha256": "efd414ba8cb57e4c93536bbfef93f3e8ec8a8d4eb835c744e2cb0d8d913f5a87",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H01.trainers",
+      "atlas_bytes_sha256": "fb9597fc9620163c8e2c80e41ec653b087057b88c07a574fa6e5c0a5e6e0828c",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H01.skin",
+      "atlas_bytes_sha256": "36aec1d1ee5d5a4390acdb27710e420b0a1cbb8e2151161b7aaaf866783ae58d",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/young_african_male/young_darkskinned_male_diffuse.jpg",
+        "source_sha256": "c997f4aeb4b98a6dff796ca5b715d1d6e3318003578d91d2b103bd0789ad724d",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H01.jersey underlayer",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.ribbed binding",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.doubleknit contrast panels",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.brushed zip slider",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.zip tape",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.ankle-knit--1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.ankle-knit-1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.stretch balaclava",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.webbing",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H01.woven crossbody",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    }
+  ],
+  "human-02": [
+    {
+      "name": "H02.hair",
+      "atlas_bytes_sha256": "c90e2e7937995fb2d3d6ef3e1a3dbb38a9bd1870dcf57748ebbe5ad1b6d09072",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/bob01/bob01_diffuse.png",
+        "source_sha256": "5c0dee8a6bc63bb69239947dcb55c1314f6b0d3bfc41024d8f483dbcc49aeb42",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H02.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H02.brows",
+      "atlas_bytes_sha256": "983f4c0753550e1a51f7a61bafdf0235aeaab84054511fda7f5204524cd9edfc",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow005/eyebrow005.png",
+        "source_sha256": "2079aabd28c4356d2a038d716790c1c7ac47c516658dee639383774e964f28f8",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H02.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H02.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H02.outfit.001",
+      "atlas_bytes_sha256": "ff19cb8f7fa87297cf349bb4522555fe41e8e663129a4d69f135821c8f3416d0",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H02.joggers",
+      "atlas_bytes_sha256": "76b86b558cdaf529245afaa2285548bb2baabe176de3bcfc89060b78e171aad1",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H02.trainers",
+      "atlas_bytes_sha256": "84284d2cf445621ce87ae5a6fba269887838246f084915db8d530ba69e104187",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H02.skin",
+      "atlas_bytes_sha256": "ad7a712fa0b12a2822a6be5936fc0a332a8e934b175477988239587875f73fb4",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/young_asian_female/young_lightskinned_female_diffuse3.jpg",
+        "source_sha256": "5ada62f4f139cf56c5e4f7d1b47bc972cbc21dcd270fa7e054e774dda53e81c3",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H02.doubleknit contrast panels",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H02.reflective seam",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H02.zip tape",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H02.brushed zip slider",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H02.ankle-knit--1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H02.ankle-knit-1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H02.webbing",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H02.woven crossbody",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    }
+  ],
+  "human-03": [
+    {
+      "name": "H03.hair",
+      "atlas_bytes_sha256": "e3f6211d0a6f78b9a29a115af4546f163a8878e4afd229917915afbf64edd3c8",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/short03/short03_diffuse.png",
+        "source_sha256": "cc194d4c3e0d1aa79f4d3a93916be9df3ed827db016e98ba4f1897650f491f79",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H03.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H03.brows",
+      "atlas_bytes_sha256": "9a6b83ff7f7e5b08e7fb599d6d7af0b66c8408d8531df7b637e169356bfb7f8a",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow001/eyebrow001.png",
+        "source_sha256": "0ceddeebe7ac0a86c472ec6dd77fa11fb33b295836f58426c86e30f340915737",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H03.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H03.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H03.outfit.001",
+      "atlas_bytes_sha256": "162ed0d489676515f0de20258aeedf0e1ad6011b0c69cc5dcdaab68f300d75f7",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H03.joggers",
+      "atlas_bytes_sha256": "5302bab1a8dbf70b03d8541a7743128ba31feb0205f781b06e74fcfffe0e5df7",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H03.trainers",
+      "atlas_bytes_sha256": "fb9597fc9620163c8e2c80e41ec653b087057b88c07a574fa6e5c0a5e6e0828c",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H03.skin",
+      "atlas_bytes_sha256": "3301904d1763691bbc9e7b82ccfd6c7f5d503bc40f408a6f92191c1c3a5740a4",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.jpg",
+        "source_sha256": "af7043361140011514e9271b365b4d741780335f0620c1dd1f35250b3d3898a8",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H03.jersey underlayer",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H03.ribbed binding",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H03.doubleknit contrast panels",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H03.brushed zip slider",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H03.zip tape",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H03.ankle-knit--1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H03.ankle-knit-1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    }
+  ],
+  "human-04": [
+    {
+      "name": "H04.hair",
+      "atlas_bytes_sha256": "046dc87c1d1a3b70752a245806343f46a577a88299e5c8d3adefe4f8d97b4bfc",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/ponytail01/ponytail01_diffuse.png",
+        "source_sha256": "70e09e648bf3bc4159cbbbd8dbf8dde64cf1f8a87b7f4efcf07b14fbb8efe55a",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H04.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H04.brows",
+      "atlas_bytes_sha256": "983f4c0753550e1a51f7a61bafdf0235aeaab84054511fda7f5204524cd9edfc",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow005/eyebrow005.png",
+        "source_sha256": "2079aabd28c4356d2a038d716790c1c7ac47c516658dee639383774e964f28f8",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H04.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H04.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H04.outfit.001",
+      "atlas_bytes_sha256": "072c5bb339816892fff97832860b8db16c6671bbb7e0ac4c91357337bc2a627f",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H04.joggers",
+      "atlas_bytes_sha256": "8fda3b0b5e5885577bf8f9d3a88abc6d443d55d3899b5c2501ecd641c4d5209f",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H04.trainers",
+      "atlas_bytes_sha256": "fb9597fc9620163c8e2c80e41ec653b087057b88c07a574fa6e5c0a5e6e0828c",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H04.skin",
+      "atlas_bytes_sha256": "759d2792420f6951b12ee5dd239d6e7642df87207859b425a264fce806007660",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/young_african_female/young_darkskinned_female_diffuse.jpg",
+        "source_sha256": "a7f9c3f557a3fc373712dfb425e683eeec3b585bb91762e4b4df3a2ab0743db0",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H04.doubleknit contrast panels",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H04.reflective seam",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H04.zip tape",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H04.brushed zip slider",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H04.ankle-knit--1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H04.ankle-knit-1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H04.webbing",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H04.woven crossbody",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    }
+  ],
+  "human-05": [
+    {
+      "name": "H05.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H05.brows",
+      "atlas_bytes_sha256": "9a6b83ff7f7e5b08e7fb599d6d7af0b66c8408d8531df7b637e169356bfb7f8a",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow001/eyebrow001.png",
+        "source_sha256": "0ceddeebe7ac0a86c472ec6dd77fa11fb33b295836f58426c86e30f340915737",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H05.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H05.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H05.outfit.001",
+      "atlas_bytes_sha256": "d79bb02a5ede1b2785e956684e6aa69b99e0925ecd0e3aa95e11d17ca8cf743e",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H05.joggers",
+      "atlas_bytes_sha256": "03e86518bcfd4609f974f76f4e7c3a6da934a170ea7c933c2448e1c771f99e6a",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H05.trainers",
+      "atlas_bytes_sha256": "84284d2cf445621ce87ae5a6fba269887838246f084915db8d530ba69e104187",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H05.skin",
+      "atlas_bytes_sha256": "f4ed7d0841d0c4224b6475329c8ceb7dff3d4fde46cbf0a7fb7fcf284f37d734",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/young_asian_male/young_lightskinned_male_diffuse3.jpg",
+        "source_sha256": "e9839f85e8e8645f143072cbb2995975dca203c3f3b6e4741f12218d3db94069",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H05.jersey underlayer",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H05.ribbed binding",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H05.doubleknit contrast panels",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H05.brushed zip slider",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H05.zip tape",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H05.ankle-knit--1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H05.ankle-knit-1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H05.stretch balaclava",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    }
+  ],
+  "human-06": [
+    {
+      "name": "H06.hair",
+      "atlas_bytes_sha256": "611cef3ab3450de306bce37d6de22cb0fce834f3337458f632056c7df5a57a30",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/bob02/bob02_diffuse.png",
+        "source_sha256": "ad4ec467066050c0b1e156c76b146af5c20da737b28455fafb5078fa6a7d982d",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H06.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H06.brows",
+      "atlas_bytes_sha256": "983f4c0753550e1a51f7a61bafdf0235aeaab84054511fda7f5204524cd9edfc",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow005/eyebrow005.png",
+        "source_sha256": "2079aabd28c4356d2a038d716790c1c7ac47c516658dee639383774e964f28f8",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H06.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H06.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H06.outfit.001",
+      "atlas_bytes_sha256": "e4b0a421324ea316a1a4388ca67d7271fb8016e65ed2ad1c2091b75609d34a02",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H06.joggers",
+      "atlas_bytes_sha256": "281c67bd2b1481dd050f934d00dc6eec296ca172106eb1e73283f476d1da2568",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H06.trainers",
+      "atlas_bytes_sha256": "fb9597fc9620163c8e2c80e41ec653b087057b88c07a574fa6e5c0a5e6e0828c",
+      "size": 256,
+      "original": null
+    },
+    {
+      "name": "H06.skin",
+      "atlas_bytes_sha256": "0e911845675482dc267e93909b82e63995b37624edabc13de398f4f8c6db30f6",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/middleage_caucasian_female/middleage_lightskinned_female_diffuse.jpg",
+        "source_sha256": "18ca9daf194658df7179af28d7c770e84db39d2c30f3cfd7fc653b866a82778d",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H06.doubleknit contrast panels",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H06.reflective seam",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H06.zip tape",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H06.brushed zip slider",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H06.ankle-knit--1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H06.ankle-knit-1",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H06.webbing",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    },
+    {
+      "name": "H06.woven crossbody",
+      "atlas_bytes_sha256": null,
+      "size": 0,
+      "original": null
+    }
+  ],
+  "human-07": [
+    {
+      "name": "H07.outfit",
+      "atlas_bytes_sha256": "0c5a74bf481647e3823ad75b1703a7002453466c4dc75737dc139e5311c43162",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/male_casualsuit05/male_casualsuit05_diffuse.png",
+        "source_sha256": "71310db38a3717b0e423e3970b5abc862b2cd65c80d3758e4079fc5338e8c633",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H07.shoes",
+      "atlas_bytes_sha256": "d7ffc0fd0d84247b40bc96b592c768bd35afe4d329af3704c9052d71ae0ac025",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/shoes05/shoes05_diffuse.png",
+        "source_sha256": "86da66e9a8f9a521dac22a86a8cc11e848efbec9254d7d0e448a0196d7999e28",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H07.hair",
+      "atlas_bytes_sha256": "d8136c0ef7d86451ea386f5bace9fdcaba8603a3e5aac064714f75b06d23b716",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/short02/short02_diffuse.png",
+        "source_sha256": "46f7b2972d1afdbeddc27c56c59e6530160a838d3a038e4ab56eb30b86ef1f1c",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H07.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H07.brows",
+      "atlas_bytes_sha256": "9a6b83ff7f7e5b08e7fb599d6d7af0b66c8408d8531df7b637e169356bfb7f8a",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow001/eyebrow001.png",
+        "source_sha256": "0ceddeebe7ac0a86c472ec6dd77fa11fb33b295836f58426c86e30f340915737",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H07.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H07.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H07.skin",
+      "atlas_bytes_sha256": "c659f666430504e0b705a5e551a359e7e278ca37a54af3a875b5363bc4e89bcc",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/middleage_african_male/middleage_darkskinned_male_diffuse.jpg",
+        "source_sha256": "88ba4f0b5af251fe52872511018a02df3f0db799ca0e925c025d15b7e8ad1439",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    }
+  ],
+  "human-08": [
+    {
+      "name": "H08.outfit",
+      "atlas_bytes_sha256": "fe20aa212e46a6ff0dcba552b7c21c62c0da4dd3026921fc112fab9f328ca1e0",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/female_elegantsuit01/female_elegantsuit01_diffuse.png",
+        "source_sha256": "ebdc0ed4f97e3febb70adcfbe87503cb24d8b1586b6ed46172bb6431bee0f9cf",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H08.shoes",
+      "atlas_bytes_sha256": "c92ee6e8f3ebce5634c0758503717c62a28a31079d287b8be73f28374d1d8165",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/shoes02/shoes02_diffuse.png",
+        "source_sha256": "3bb064a9a3da9f899830c03d4e9584ad86480a10f03bff9e3a003013f7da2528",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H08.hair",
+      "atlas_bytes_sha256": "31e0c1a9e82c77687620bde5d08f24219114719ed667accc87fd87e2efc4a432",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/braid01/braid01_diffuse.png",
+        "source_sha256": "e511d2ffac1c468dce1d8a4ebe49adda71f21cb645fe5ed951fb23b25873e1e1",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H08.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H08.brows",
+      "atlas_bytes_sha256": "983f4c0753550e1a51f7a61bafdf0235aeaab84054511fda7f5204524cd9edfc",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow005/eyebrow005.png",
+        "source_sha256": "2079aabd28c4356d2a038d716790c1c7ac47c516658dee639383774e964f28f8",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H08.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H08.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H08.skin",
+      "atlas_bytes_sha256": "8f893cd83b326a6eea13b80197602918ae8251d9d1137796ec21da23e53d988d",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/young_caucasian_female/young_lightskinned_female_diffuse.jpg",
+        "source_sha256": "92affef2c565ceeb21da58c0024b1b72ae008934268a4f80a31dd5aa5ca7ad90",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    }
+  ],
+  "human-09": [
+    {
+      "name": "H09.outfit",
+      "atlas_bytes_sha256": "b5f8460104fc4e5ac3b2f4566ef2ebe73687452f6f5ae239897c9c7c1d0d97c5",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/male_casualsuit04/TEEF-male_casualsuit04.jpg",
+        "source_sha256": "5e9423d482c9c03f200072965ca63f4afb04396ef4bd9556402db66895abd458",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H09.shoes",
+      "atlas_bytes_sha256": "9c50462ddb74bf8db294f287149a04301b844ab82b2e7570e1ace35dea2b0206",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/shoes06/shoes06_diffuse.png",
+        "source_sha256": "41a7aebb2e6479740fb30fdb040c86ba84e6cb38a132a0136351013be8732cba",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H09.hair",
+      "atlas_bytes_sha256": "051cd752e330e12ad31837b63b9fa207f159ba2b55ba2e91e5a936dceb0c01ac",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/short04/short04_diffuse.png",
+        "source_sha256": "a316bb2fa42bb434e433e2a2b350a3d317820dfa860df53b393a527b6deee3ea",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H09.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H09.brows",
+      "atlas_bytes_sha256": "9a6b83ff7f7e5b08e7fb599d6d7af0b66c8408d8531df7b637e169356bfb7f8a",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow001/eyebrow001.png",
+        "source_sha256": "0ceddeebe7ac0a86c472ec6dd77fa11fb33b295836f58426c86e30f340915737",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H09.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H09.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H09.skin",
+      "atlas_bytes_sha256": "4e6192320cf840e810c54e4a7592148a34798921dc4c84bb29ac47c9d0030bf1",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/middleage_asian_male/middleage_lightskinned_male_diffuse2.jpg",
+        "source_sha256": "e0c8c950787b54402d903ceca2cc6445eafbfdf7829e6c02b89a3b4b8ffd4df5",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    }
+  ],
+  "human-10": [
+    {
+      "name": "H10.outfit",
+      "atlas_bytes_sha256": "6a3a124fd8e619af03b346bf29be84dacdfc0fa00a4ef25a7f5ed876d394e748",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
+        "source_sha256": "d8d2bed9fdcd4d6638e0c4f02ae82c0215698fc32fcc92d9c17b933843d7ea40",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H10.shoes",
+      "atlas_bytes_sha256": "84b65c082d3e5408f53d90f1a6e07d0ed3d3755bd6beff3e2eb62b7c17cec582",
+      "size": 256,
+      "original": {
+        "zip_member": "src/clothes/shoes03/shoes03_diffuse.png",
+        "source_sha256": "0add23284d8cc91958afcce55404f1b9c51c9703970a9cc0f6b10f6b0ea05dcd",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H10.hair",
+      "atlas_bytes_sha256": "3b48f86893ae0784e35a162f34337e911aa1e6f7afc6a1f293c6eabb1a41dafa",
+      "size": 256,
+      "original": {
+        "zip_member": "src/hair/short01/short01_diffuse.png",
+        "source_sha256": "521dad1ac8a4542e2b97fc28b3ce12fd46222ea7b9e5c0930e84625a290c0479",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H10.eyes",
+      "atlas_bytes_sha256": "c11219ecddad24d0f1e99e858688fcf91c46a1f9c5473a89b9ae47ccfbd99676",
+      "size": 256,
+      "original": {
+        "zip_member": "src/brown_eye.png",
+        "source_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+        "original_px": [
+          1024,
+          1024
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H10.brows",
+      "atlas_bytes_sha256": "983f4c0753550e1a51f7a61bafdf0235aeaab84054511fda7f5204524cd9edfc",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyebrows/eyebrow005/eyebrow005.png",
+        "source_sha256": "2079aabd28c4356d2a038d716790c1c7ac47c516658dee639383774e964f28f8",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H10.lashes",
+      "atlas_bytes_sha256": "76b92ff7df9bb476c473a56cd393f727892334ced21a6064a2846c47134aee5c",
+      "size": 256,
+      "original": {
+        "zip_member": "src/eyelashes/eyelashes01/eyelashes01.png",
+        "source_sha256": "d1306281c6201609d8e3583363e2abb6da1cd901fc02dc2780203df38efb15c6",
+        "original_px": [
+          512,
+          512
+        ],
+        "alpha_source": true
+      }
+    },
+    {
+      "name": "H10.teeth",
+      "atlas_bytes_sha256": "4fda85fcdfd056d01102efc7e4782ea8d1ec3779675dc153a3f91b075db39079",
+      "size": 256,
+      "original": {
+        "zip_member": "src/teeth/teeth_base/teeth.png",
+        "source_sha256": "13f74f95f9a7c8dc993bd7ad5f9c49ce52c72ada9031d41f93b328dd60a93bd9",
+        "original_px": [
+          768,
+          768
+        ],
+        "alpha_source": false
+      }
+    },
+    {
+      "name": "H10.skin",
+      "atlas_bytes_sha256": "401ef3d326463c0f0a9e1196f43cd7f1671f9e58519d050827d0c4554d4083cc",
+      "size": 1024,
+      "original": {
+        "zip_member": "src/skins/young_caucasian_male/young_lightskinned_male_diffuse.jpg",
+        "source_sha256": "5337e5a6e3e5c28dc3af90dbdd453ba1c2f47538d090b596345d57039e41a841",
+        "original_px": [
+          2048,
+          2048
+        ],
+        "alpha_source": true
+      }
+    }
+  ]
+}

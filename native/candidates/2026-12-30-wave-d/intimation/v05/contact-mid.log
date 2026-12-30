@@ -1,0 +1,15 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+mode=0 grade=0 frames=2760 steps=80 lengthChecks=22080 lenError=1.13248825e-06 wristError=2.92001943e-07 ankleError=1.4919776e-07 headVertices=3870072 nonfinite=0 soles=827724 planted=3463 stancePairs=3363 matched=3359 turnPairs=1190 minClear=-0.010253191 maxStanceGap=0.00911775231 rmsStanceGap=0.00406355813 below10um=2546 rmsSlip=0.0012640972 maxSlip=0.00539465295 maxSurfaceYawDelta=0.042676568 pitchLo=0 pitchHi=0 maxHeelStep=0.0677167177 maxPelvisLower=2.97149302e-08
+mode=0 grade=1 frames=2760 steps=80 lengthChecks=22080 lenError=2.62260437e-06 wristError=2.92001943e-07 ankleError=1.40577271e-07 headVertices=3870072 nonfinite=0 soles=827724 planted=3449 stancePairs=3349 matched=3343 turnPairs=1190 minClear=-0.0143700254 maxStanceGap=0.00207365819 rmsStanceGap=0.00784874725 below10um=3806 rmsSlip=0.00136085009 maxSlip=0.0053970376 maxSurfaceYawDelta=0.0452492833 pitchLo=0 pitchHi=0 maxHeelStep=0.0652142018 maxPelvisLower=5.93773812e-08
+mode=1 grade=0 frames=2760 steps=80 lengthChecks=22080 lenError=7.74860382e-07 wristError=2.73142803e-07 ankleError=1.44664114e-07 headVertices=3870072 nonfinite=0 soles=827724 planted=3463 stancePairs=3363 matched=3182 turnPairs=1190 minClear=-1.11758709e-07 maxStanceGap=1.04308128e-07 rmsStanceGap=3.68590191e-08 below10um=0 rmsSlip=4.33103841e-07 maxSlip=7.86419969e-06 maxSurfaceYawDelta=3.57627869e-06 pitchLo=-0.420645326 pitchHi=0.629782438 maxHeelStep=0.0696996301 maxPelvisLower=0.0132730076
+mode=1 grade=1 frames=2760 steps=80 lengthChecks=22080 lenError=1.49011612e-06 wristError=2.66560079e-07 ankleError=1.40577271e-07 headVertices=3870072 nonfinite=0 soles=827724 planted=3449 stancePairs=3349 matched=3163 turnPairs=1190 minClear=-1.14273914e-07 maxStanceGap=1.14794694e-07 rmsStanceGap=3.92200046e-08 below10um=0 rmsSlip=4.84220133e-07 maxSlip=7.74904311e-06 maxSurfaceYawDelta=3.57627869e-06 pitchLo=-0.420645326 pitchHi=0.629782438 maxHeelStep=0.0693569854 maxPelvisLower=0.0121255142

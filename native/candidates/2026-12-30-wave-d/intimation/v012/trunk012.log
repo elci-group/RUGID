@@ -1,0 +1,2 @@
+source_torso_weighted_vertex_samples=11572560 signed_jacobian_min=0.775153041 max=1.18439484 nonpositive=0 nonfinite=0 local_axis_stretch_min=0.791710794 max=1.24967408 lower_hip_delta_m=0 upper_delta_m=0.184844792 worst_actor=0 lod=0 tick=324 v=(0.0457 1.2832 0.2248)
+max_stretch actor=9 lod=1 tick=324 v=(-0.1626 1.2716 -0.0882), min_stretch actor=0 lod=0 tick=324 v=(-0.0079 1.2133 0.2482)

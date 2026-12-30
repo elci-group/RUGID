@@ -1,0 +1,842 @@
+{
+  "source_sha256": "6dff6240ed7e04cdec329536f7c694262f8bddada046c35eaf324b6f3ddf301e",
+  "checks": [
+    {
+      "check": "zero nonmanifold or inconsistent closed geometry",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "zero degenerate triangles",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "all meshes role classified",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "projected decal misses",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL art12.4.1 width",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FL art12.4.2 diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FL continuous slick tread endpoint ring radius",
+      "observed_error": 1.6305635930358164e-07,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FL actual continuous central tread faces",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL actual 330mm bead interface",
+      "observed_error": 3.624599898000014e-09,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FL Art11.3 disc diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FL Art11.3 disc thickness",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 0 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 1 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 2 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 3 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 4 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 5 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 6 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 7 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FL spoke 8 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR art12.4.1 width",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FR art12.4.2 diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FR continuous slick tread endpoint ring radius",
+      "observed_error": 1.6305635930358164e-07,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FR actual continuous central tread faces",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR actual 330mm bead interface",
+      "observed_error": 3.624599898000014e-09,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FR Art11.3 disc diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FR Art11.3 disc thickness",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 0 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 1 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 2 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 3 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 4 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 5 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 6 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 7 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "FR spoke 8 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL art12.4.1 width",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RL art12.4.2 diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RL continuous slick tread endpoint ring radius",
+      "observed_error": 1.8608874191583524e-07,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RL actual continuous central tread faces",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL actual 330mm bead interface",
+      "observed_error": 9.331138084434087e-10,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RL Art11.3 disc diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RL Art11.3 disc thickness",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 0 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 1 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 2 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 3 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 4 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 5 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 6 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 7 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RL spoke 8 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR art12.4.1 width",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RR art12.4.2 diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RR continuous slick tread endpoint ring radius",
+      "observed_error": 1.8608874191583524e-07,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RR actual continuous central tread faces",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR actual 330mm bead interface",
+      "observed_error": 9.331138084434087e-10,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RR Art11.3 disc diameter",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RR Art11.3 disc thickness",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 0 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 1 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 2 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 3 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 4 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 5 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 6 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 7 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "RR spoke 8 spin-parent misbinding",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "wheelbase 3.46 authored",
+      "observed_error": 2.1457672083613488e-08,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "selected tyre-inclusive nominal check",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "Art3.2.3 front and rear overhang",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "Art3.2.1 height bodywork reference plane",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "selected ahead axle width",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "Art3.2.2 between axles bodywork width",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "Selected lower rear width 1050mm",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "selected rear wing width proxy",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "Art3.13 width .300",
+      "observed_error": 1.1920928966180355e-08,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "Art3.13 thickness .010",
+      "observed_error": 2.0861625673468387e-09,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "Art3.13 longitudinal start/end",
+      "observed_error": 5.960464477539063e-08,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "seven actual proxy apertures",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "Skid proxy void/solid scoped ray checks",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "Art5.1 swept nominal displacement 1590\u20131600cc",
+      "observed_error": 0.0,
+      "tolerance": 1e-06,
+      "pass": true
+    },
+    {
+      "check": "six separate liner objects",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "24 valve stems",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "eight representative forward gears",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "25 poses fixed fixed wing exact",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "wishbone outer-ball closure",
+      "observed_error": 3.816559456248789e-07,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    {
+      "check": "chassis hinge drift",
+      "observed_error": 9.06402249678704e-08,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    {
+      "check": "rigid wishbone length invariant",
+      "observed_error": 1.1496560137214118e-07,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    {
+      "check": "FL wheel spin 2pi",
+      "observed_error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    {
+      "check": "FR wheel spin 2pi",
+      "observed_error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    {
+      "check": "RL wheel spin 2pi",
+      "observed_error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    {
+      "check": "RR wheel spin 2pi",
+      "observed_error": 1.7484556025237907e-07,
+      "tolerance": 1e-05,
+      "pass": true
+    },
+    {
+      "check": "front wing span <=1.8",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "rear wing span <=.95",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "front delta sweep at least 0.30m",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "DRS actual articulated movement",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "DRS closed return",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "2017 single centreline thin wall tailpipe actual length",
+      "observed_error": 2.3841857904605135e-08,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "2017 single centreline thin wall tailpipe setback",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "2017 single centreline thin wall tailpipe nominal bore area",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "2017 single centreline thin wall tailpipe all material height and centreline bound",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "2017 separate circular wastegate outlet actual length",
+      "observed_error": 2.3841857904605135e-08,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "2017 separate circular wastegate outlet setback",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "2017 separate circular wastegate outlet nominal bore area",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "2017 separate circular wastegate outlet all material height and centreline bound",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "FL 2017 Art12.4.4 mounting width",
+      "observed_error": 1.0013580298284808e-08,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "check": "FL 2017 Art12.4.4 lip OD",
+      "observed_error": 3.0199629175164944e-07,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "FR 2017 Art12.4.4 mounting width",
+      "observed_error": 1.0013580298284808e-08,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "check": "FR 2017 Art12.4.4 lip OD",
+      "observed_error": 3.0199629175164944e-07,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "RL 2017 Art12.4.4 mounting width",
+      "observed_error": 1.0204315170625478e-08,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "check": "RL 2017 Art12.4.4 lip OD",
+      "observed_error": 2.382937075440239e-07,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "RR 2017 Art12.4.4 mounting width",
+      "observed_error": 1.0204315170625478e-08,
+      "tolerance": 0.0005,
+      "pass": true
+    },
+    {
+      "check": "RR 2017 Art12.4.4 lip OD",
+      "observed_error": 2.382937075440239e-07,
+      "tolerance": 0.001,
+      "pass": true
+    },
+    {
+      "check": "rear assembly bodyword height <=800mm relative ref plane",
+      "observed_error": 0.0,
+      "tolerance": 2e-06,
+      "pass": true
+    },
+    {
+      "check": "sharkfin actual source plate",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "four layered turning louvres per side",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    },
+    {
+      "check": "no halo characteristic of 2017",
+      "observed_error": 0.0,
+      "tolerance": 0.0,
+      "pass": true
+    }
+  ],
+  "roles": {
+    "composite.carbon_epoxy": 60,
+    "paint.lacquer_stack": 33,
+    "composite.skid_block": 1,
+    "titanium.exhaust": 9,
+    "alloy.magnesium": 95,
+    "paint.logo": 12,
+    "steel.machined": 90,
+    "polymer.seat_foam": 4,
+    "hybrid.energy_storage_enclosure": 2,
+    "alloy.aluminium_brake_caliper": 4,
+    "carbon_carbon.brake_disc": 4,
+    "rubber.sidewall_marking": 8,
+    "rubber.tyre_slick": 5,
+    "copper.conductor": 2,
+    "glass.mirror_reflector": 2,
+    "rubber.fuel_bladd": 1,
+    "optical.led_lens": 1,
+    "glass.display_cover": 1,
+    "polymer.control_switch": 10
+  },
+  "mesh_count": 344,
+  "triangles": 75006,
+  "bad_closed_objects": [],
+  "degenerate_triangles": 0,
+  "decal_projection_misses": {
+    "CINDER team mark -1": 0,
+    "CINDER team mark 1": 0,
+    "Nose competition number 53": 0,
+    "Number 53 front endplate -1": 0,
+    "Number 53 front endplate 1": 0,
+    "OHM ALONE main sponsor -1": 0,
+    "OHM ALONE main sponsor 1": 0,
+    "RUCKUS rear wing -1": 0,
+    "RUCKUS rear wing 1": 0,
+    "Secondary nose sponsor PEDAL OFF": 0,
+    "SKIDMARK engine cover sponsor -1": 0,
+    "SKIDMARK engine cover sponsor 1": 0
+  },
+  "bounds_m": [
+    [
+      -2.194999933242798,
+      -0.9984999895095825,
+      0.0
+    ],
+    [
+      2.8399999141693115,
+      0.9984999895095825,
+      0.9890000224113464
+    ]
+  ],
+  "wheels": [
+    {
+      "name": "FL",
+      "centre_m": [
+        1.7599999904632568,
+        0.800000011920929,
+        0.3319999873638153
+      ],
+      "radius_m": 0.3320000821043314,
+      "width_m": 0.37699997425079346,
+      "rotor_od_m": 0.27400013080834373,
+      "rotor_thickness_m": 0.02799999713897705,
+      "slick": true
+    },
+    {
+      "name": "FR",
+      "centre_m": [
+        1.7599999904632568,
+        -0.800000011920929,
+        0.3319999873638153
+      ],
+      "radius_m": 0.3320000821043314,
+      "width_m": 0.37699997425079346,
+      "rotor_od_m": 0.27400013080834373,
+      "rotor_thickness_m": 0.02799999713897705,
+      "slick": true
+    },
+    {
+      "name": "RL",
+      "centre_m": [
+        -1.699999988079071,
+        0.7650000154972076,
+        0.3330000042915344
+      ],
+      "radius_m": 0.3330000842427583,
+      "width_m": 0.46299999952316284,
+      "rotor_od_m": 0.2740001332951578,
+      "rotor_thickness_m": 0.02799999713897705,
+      "slick": true
+    },
+    {
+      "name": "RR",
+      "centre_m": [
+        -1.699999988079071,
+        -0.7650000154972076,
+        0.3330000042915344
+      ],
+      "radius_m": 0.3330000842427583,
+      "width_m": 0.46299999952316284,
+      "rotor_od_m": 0.2740001332951578,
+      "rotor_thickness_m": 0.02799999713897705,
+      "slick": true
+    }
+  ],
+  "wheelbase_m": 3.459999978542328,
+  "front_track_m": 1.600000023841858,
+  "rear_track_m": 1.5300000309944153,
+  "skid_hole_rays": 224,
+  "V6_nominal_cc": 1598.0,
+  "max_bump_m": 0.027223676443099976,
+  "max_steer_deg": 12.000000333930423,
+  "articulation_errors_m": [
+    3.816559456248789e-07,
+    9.06402249678704e-08,
+    1.1496560137214118e-07
+  ],
+  "geometry": {
+    "frontal_projected_m2": 1.4215566918269622,
+    "front_wing_plan_projection_m2": 0.7735302870438006,
+    "front_span_m": 1.7879999876022339,
+    "rear_wing_plan_projection_m2": 0.3422341260179098,
+    "rear_span_m": 0.9459999799728394,
+    "step_floor_plan_projection_m2": 3.547114682249817,
+    "projection_sampling_mm": 3.003003003003003
+  },
+  "front_delta_sweep_m": 0.34553980827331543,
+  "drs_max_vertex_displacement_m": 0.05618923399039261,
+  "scope": "Selected neutral dimensions and authored rig, not full clipping/templates, dynamic tyre loads, DRS collision and gaps, full skid drawing or homologation. No CFD or calibrated materials."
+}

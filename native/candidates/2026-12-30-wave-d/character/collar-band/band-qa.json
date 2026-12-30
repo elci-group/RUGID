@@ -1,0 +1,36 @@
+{
+ "old_meshes_exact": 48,
+ "packed_images_exact": 21,
+ "new_objects": 2,
+ "pose_band_skin_intersection_candidates": {
+  "idle": {
+   "0": 0,
+   "1": 0
+  },
+  "walk": {
+   "0": 0,
+   "1": 0
+  },
+  "run": {
+   "0": 0,
+   "1": 0
+  },
+  "sit": {
+   "0": 0,
+   "1": 0
+  },
+  "reach": {
+   "0": 0,
+   "1": 0
+  },
+  "reach_left": {
+   "0": 0,
+   "1": 0
+  },
+  "shoulder_twist": {
+   "0": 0,
+   "1": 0
+  }
+ },
+ "scope": "Added band only; all prior fit mesh signatures exact. Ordinary pose fixture only. No independent neck rig."
+}

@@ -1,0 +1,53 @@
+--- a/patched/human-pose.hpp
++++ b/patched/human-pose.hpp
+@@ -1,3 +1,4 @@
+ #pragma once
++#include <functional>
+ #include "tissue-texmat.hpp"
+ namespace teef_char {
+@@ -10,4 +11,7 @@
+  float torsoYaw=0,torsoPitch=0,torsoRoll=0,headYaw=0,headPitch=0,headRoll=0,headPivotY=0;
+  float footPitch[2]{},soleFloor[2]{};bool rollingShoe=false;V shoeUp[2]{},shoeForward[2]{};
++ // Opt-in local height-field ordinary walking, caller-owned synchronous query.
++ const std::function<float(V)>* floorQuery=nullptr;
++ float soleLift[2]{},copTarget[2]{};double supportShare[2]{},bodyWeight=0;
+  float exposure=1,detail=1,handClose=0,handGuard=0;
+  float forearmRoll[2]{},breadth=1,legBuild=1,handScale=1;
+--- a/patched/human-render.hpp
++++ b/patched/human-render.hpp
+@@ -31,4 +31,5 @@
+ }
+ #include "walk-sole.hpp"
++#include "walk-ground.hpp"
+ // Render-only interval: true link lengths, fixed baseline wrist points and
+ // connected feasible interval containing zero. No authored motion changes.
+@@ -137,5 +138,5 @@
+ inline NaturalWalkAudit walkAudit;
+ // Test bypass is after actual native skinning, before raster. Indexed source shoe vertices only.
+-inline bool contactAuditOnly=false;inline std::array<std::vector<V>,2> emittedShoe;
++inline bool contactAuditOnly=false;inline GroundReport groundAudit;inline std::array<std::vector<V>,2> emittedShoe;
+ #endif
+ inline void draw(Frame&f,const teef_char::BodyPose&input,unsigned who,bool flatFeet=false){
+@@ -144,5 +145,21 @@
+  int lod=auditMode?0:dist<10.5f?0:dist<31?1:2;teef_char::BodyPose farPose{};bool farShoe=lod&&input.naturalWalk&&input.rollingShoe&&!input.tissue;
+  if(farShoe){farPose=input;fitShoeLod(farPose,who,lod);}
+- const auto&pose=farShoe?farPose:input;Lod&m=p.lod[lod];std::array<Link,43> links{};
++ bool groundFit=input.naturalWalk&&input.rollingShoe&&!input.tissue&&input.floorQuery;
++ if(groundFit){
++  if(!farShoe)farPose=input;
++  GroundReport report;
++  if(!resolveGround(farPose,who,lod,report)){
++#ifdef RUGID_WALK_QA
++   groundAudit={};groundAudit.invalid=1;
++   emittedShoe[0].clear();emittedShoe[1].clear();
++#endif
++   // No unsafe approximation is displayed on the opt-in path. Caller must
++   // reject an unsupported pose and keep the previous supported state.
++   return;}
++#ifdef RUGID_WALK_QA
++  groundAudit=std::move(report);
++#endif
++ }
++ const auto&pose=(farShoe||groundFit)?farPose:input;Lod&m=p.lod[lod];std::array<Link,43> links{};
+  V r=pose.right.normal(),up=pose.up.normal(),fw=pose.forward.normal();r=(r-up*up.dot(r)).normal();fw=(fw-r*r.dot(fw)-up*up.dot(fw)).normal();
+  auto axis=[&](V v){return r*v.x+up*v.y+fw*v.z;};

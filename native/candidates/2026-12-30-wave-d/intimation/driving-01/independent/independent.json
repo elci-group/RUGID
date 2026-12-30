@@ -1,0 +1,124 @@
+{
+  "door_FL_new_pair_flags": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      77
+    ],
+    [
+      14,
+      103
+    ],
+    [
+      21,
+      115
+    ],
+    [
+      28,
+      107
+    ],
+    [
+      35,
+      55
+    ],
+    [
+      42,
+      32
+    ]
+  ],
+  "door_FR_new_pair_flags": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      74
+    ],
+    [
+      14,
+      96
+    ],
+    [
+      21,
+      110
+    ],
+    [
+      28,
+      116
+    ],
+    [
+      35,
+      69
+    ],
+    [
+      42,
+      56
+    ]
+  ],
+  "cases": {
+    "0": {
+      "ticks": 426,
+      "recompute_max_abs_residual": 5.56521619898831e-08,
+      "distance_m": 8.40125942028267,
+      "final_x": 2.018668422078873,
+      "final_z": 7.052700114942324,
+      "goal_error": 0.05590896258963407,
+      "min_wheel_normal_N": 4736.9281,
+      "max_wheel_normal_N": 6754.28763,
+      "peak_speed": 1.64998006,
+      "interlock": false
+    },
+    "1": {
+      "ticks": 748,
+      "recompute_max_abs_residual": 5.5737178428216794e-08,
+      "distance_m": 8.34882727347378,
+      "final_x": 1.9940984292278459,
+      "final_z": 7.006737404655454,
+      "goal_error": 0.00895662654519438,
+      "min_wheel_normal_N": 4841.43755,
+      "max_wheel_normal_N": 6656.03098,
+      "peak_speed": 0.825,
+      "interlock": false
+    },
+    "2": {
+      "ticks": 100,
+      "recompute_max_abs_residual": 0.0,
+      "distance_m": 0.0,
+      "final_x": 0.0,
+      "final_z": -1.01666,
+      "goal_error": 8.262374813308822,
+      "min_wheel_normal_N": 5341.19179,
+      "max_wheel_normal_N": 6147.29837,
+      "peak_speed": 0.0,
+      "interlock": true
+    },
+    "3": {
+      "ticks": 100,
+      "recompute_max_abs_residual": 0.0,
+      "distance_m": 0.0,
+      "final_x": 0.0,
+      "final_z": -1.01666,
+      "goal_error": 8.262374813308822,
+      "min_wheel_normal_N": 5341.19179,
+      "max_wheel_normal_N": 6147.29837,
+      "peak_speed": 0.0,
+      "interlock": true
+    },
+    "4": {
+      "ticks": 426,
+      "recompute_max_abs_residual": 5.56521619898831e-08,
+      "distance_m": 8.40125942028267,
+      "final_x": 2.018668422078873,
+      "final_z": 7.052700114942324,
+      "goal_error": 0.05590896258963407,
+      "min_wheel_normal_N": 4736.9281,
+      "max_wheel_normal_N": 6754.28763,
+      "peak_speed": 1.64998006,
+      "interlock": false
+    }
+  }
+}

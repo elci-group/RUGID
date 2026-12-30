@@ -1,0 +1,88 @@
+{
+  "source_title": "FIA 2014 Formula One Technical Regulations, 23 January 2014, 89 pp",
+  "source_url": "https://www.fia.com/sites/default/files/regulation/file/1-2014%20TECHNICAL%20REGULATIONS%202014-01-23.pdf",
+  "pdf_sha256": "3f76b3c755799da4faf8b4fcabab9750976040bd4a6ce2425f383f8eef4f2681",
+  "source_scope": "Physical downloaded PDF, inspected text and Drawing 1 p76. Selected measurements, not whole rulebook or amendments; no claims about homologation Appendix 3 energy diagram p87 also visually inspected.",
+  "selected_controls": {
+    "3.3_width_excluding_tyres_m": 1.8,
+    "3.4.1_front_wing_max_m": 1.65,
+    "3.4.1_between_axles_body_width_m": 1.4,
+    "3.6_height_above_reference_m": 0.95,
+    "3.7.1_outer_body_height_range_m": [
+      0.075,
+      0.275
+    ],
+    "3.13_plank_width_thickness_m": [
+      0.3,
+      0.01
+    ],
+    "3.14_front_rear_overhang_m": [
+      1.2,
+      0.6
+    ],
+    "4.1_mass_excluding_fuel_kg": 691,
+    "4.2_front_rear_minimum_kg": [
+      314,
+      370
+    ],
+    "5.1_engine_displacement_cc": [
+      1590,
+      1600
+    ],
+    "5.1_engine_rpm_cap": 15000,
+    "5.1_cylinder_count": 6,
+    "5.1_bank_angle_deg": 90,
+    "5.1_fuel_mass_flow_cap_kg_h": 100,
+    "5.1.5_lower_rpm_mass_flow": "0.009*N+5.5 kg/h below 10500rpm",
+    "5.2.3_MGU_K_torque_max_Nm": 200,
+    "5.8.3_tailpipe_exit_area_m2": [
+      0.0075,
+      0.014
+    ],
+    "5.8.4_tailpipe_exit_mm_behind_axle": [
+      170,
+      185
+    ],
+    "9.6_forward_gears": 8,
+    "12.4_front_rear_width_mm": [
+      [
+        305,
+        355
+      ],
+      [
+        365,
+        380
+      ]
+    ],
+    "12.4_dry_diameter_max_mm": 660,
+    "15.4.3_nose_section_minimum_mm2": 9000,
+    "15.4.3_nose_section_height_range_mm": [
+      135,
+      250
+    ],
+    "15.4.3_centroid_max_height_mm": 185,
+    "15.4.3_min_forward_distance_mm": 750,
+    "Appendix3_energy_store_range_J": 4000000,
+    "Appendix3_MGU_K_max_W": 120000,
+    "Appendix3_ES_to_MGU_K_per_lap_J": 4000000,
+    "Appendix3_MGU_K_to_ES_per_lap_J": 2000000
+  },
+  "reference": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes_F1_W05_frontwings.jpg",
+    "download": "https://live.staticflickr.com/7330/13125080083_e7b71ff80f_o.jpg",
+    "author": "J.H. Sohn",
+    "date": "2014-03-15",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "download_sha256": "174819f0775aaf7ad6a8a359f5c07430650b29d2896ba7cab25e949ffb0a3f8f",
+    "observed": "low sculpted nose and multi-element narrow front wing/rearward overlapping cascade reference, no copied logo or photo pixels. Flickr download 1024x683."
+  },
+  "secondary_reference_metadata": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nico_Rosberg_%E2%80%93_2014_British_Grand_Prix_%E2%80%93_Qualifying_on_Saturday.jpg",
+    "author": "Jake Archibald",
+    "license": "CC BY 2.0",
+    "date": "2014-07-05",
+    "scope": "Attribution/title metadata consulted; image not downloaded."
+  },
+  "rights": "No FIA PDF or source photograph redistributed; model fictional Cinder Motor Works No.32, using original markings. Physical measured reference data not claimed."
+}

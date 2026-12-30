@@ -1,0 +1,303 @@
+{
+  "scope": "native stationary parcel fixture; candidate, not whole title or console",
+  "arms": 57600,
+  "poses": 28800,
+  "mesh_vertices": 217042560,
+  "contact_samples": 29100,
+  "shoe_samples_bitwise": 14549760,
+  "leg_endpoints_bitwise": 172800,
+  "triangle_box_candidates": 2250924480,
+  "SAT_narrow": 2574,
+  "SAT_interior_hits_20um": 0,
+  "legacy_digest": "8de67bbf0e7d0df45797d6b39d2e9c96fdf6698d01abaf3aa1642c7b8f8f5d08",
+  "before": {
+    "elbow_flex_deg": {
+      "min": 7.90959,
+      "max": 129.106394,
+      "witness": [
+        5,
+        2,
+        1,
+        1,
+        246
+      ]
+    },
+    "wrist_fore_to_hand_deg": {
+      "min": 1e-06,
+      "max": 136.308236,
+      "witness": [
+        1,
+        1,
+        0,
+        1,
+        81
+      ]
+    },
+    "elbow_plane_speed_deg_s": {
+      "min": 0.0,
+      "max": 7374.452384,
+      "witness": [
+        7,
+        2,
+        0,
+        1,
+        82
+      ]
+    },
+    "upper_roll_plus_swing_speed_deg_s": {
+      "min": 0.0,
+      "max": 6234.750519,
+      "witness": [
+        5,
+        2,
+        1,
+        0,
+        83
+      ]
+    },
+    "elbow_local_speed_deg_s": {
+      "min": 0.0,
+      "max": 10774.305894,
+      "witness": [
+        5,
+        2,
+        0,
+        1,
+        83
+      ]
+    },
+    "wrist_local_speed_deg_s": {
+      "min": 0.0,
+      "max": 7258.428115,
+      "witness": [
+        1,
+        2,
+        0,
+        1,
+        82
+      ]
+    },
+    "peak_wrist_local_twist_deg": {
+      "min": 0.000429,
+      "max": 53.700405,
+      "witness": [
+        1,
+        2,
+        0,
+        1,
+        374
+      ]
+    },
+    "peak_wrist_local_swing_deg": {
+      "min": 0.654762,
+      "max": 129.118561,
+      "witness": [
+        1,
+        0,
+        0,
+        1,
+        81
+      ]
+    },
+    "elbow_hinge_axis_drift_deg": {
+      "min": 0.000889,
+      "max": 179.93874,
+      "witness": [
+        3,
+        2,
+        0,
+        1,
+        76
+      ]
+    },
+    "elbow_lateral_outside_shoulder_m": {
+      "min": -0.132018,
+      "max": 0.268935,
+      "witness": [
+        4,
+        2,
+        1,
+        0,
+        81
+      ]
+    },
+    "forearm_world_speed_deg_s": {
+      "min": 0.0,
+      "max": 8459.282248,
+      "witness": [
+        1,
+        2,
+        0,
+        1,
+        82
+      ]
+    },
+    "hand_world_speed_deg_s": {
+      "min": 0.0,
+      "max": 2191.588166,
+      "witness": [
+        4,
+        2,
+        0,
+        1,
+        388
+      ]
+    },
+    "elbow_plane_flip_step_deg": {
+      "min": 0.0,
+      "max": 122.90754,
+      "witness": [
+        7,
+        2,
+        0,
+        1,
+        82
+      ]
+    }
+  },
+  "after": {
+    "elbow_flex_deg": {
+      "min": 7.90959,
+      "max": 126.70467,
+      "witness": [
+        2,
+        2,
+        1,
+        0,
+        80
+      ]
+    },
+    "wrist_fore_to_hand_deg": {
+      "min": 0.646193,
+      "max": 45.851061,
+      "witness": [
+        1,
+        1,
+        1,
+        1,
+        251
+      ]
+    },
+    "elbow_plane_speed_deg_s": {
+      "min": 0.0,
+      "max": 158.868645,
+      "witness": [
+        5,
+        2,
+        0,
+        1,
+        382
+      ]
+    },
+    "upper_roll_plus_swing_speed_deg_s": {
+      "min": 0.0,
+      "max": 262.950581,
+      "witness": [
+        0,
+        2,
+        1,
+        0,
+        394
+      ]
+    },
+    "elbow_local_speed_deg_s": {
+      "min": 0.0,
+      "max": 457.840833,
+      "witness": [
+        5,
+        2,
+        1,
+        0,
+        395
+      ]
+    },
+    "wrist_local_speed_deg_s": {
+      "min": 0.0,
+      "max": 91.449696,
+      "witness": [
+        1,
+        2,
+        1,
+        1,
+        298
+      ]
+    },
+    "peak_wrist_local_twist_deg": {
+      "min": 0.0,
+      "max": 1.2e-05,
+      "witness": [
+        3,
+        2,
+        1,
+        1,
+        264
+      ]
+    },
+    "peak_wrist_local_swing_deg": {
+      "min": 0.0,
+      "max": 53.054332,
+      "witness": [
+        1,
+        1,
+        1,
+        1,
+        251
+      ]
+    },
+    "elbow_hinge_axis_drift_deg": {
+      "min": 0.0,
+      "max": 0.000179,
+      "witness": [
+        4,
+        0,
+        0,
+        0,
+        34
+      ]
+    },
+    "elbow_lateral_outside_shoulder_m": {
+      "min": -0.026949,
+      "max": 0.191629,
+      "witness": [
+        4,
+        2,
+        0,
+        1,
+        371
+      ]
+    },
+    "forearm_world_speed_deg_s": {
+      "min": 0.0,
+      "max": 216.678362,
+      "witness": [
+        1,
+        1,
+        1,
+        1,
+        406
+      ]
+    },
+    "hand_world_speed_deg_s": {
+      "min": 0.0,
+      "max": 243.037097,
+      "witness": [
+        1,
+        1,
+        0,
+        1,
+        395
+      ]
+    },
+    "elbow_plane_flip_step_deg": {
+      "min": 0.0,
+      "max": 2.647811,
+      "witness": [
+        5,
+        2,
+        0,
+        1,
+        382
+      ]
+    }
+  }
+}

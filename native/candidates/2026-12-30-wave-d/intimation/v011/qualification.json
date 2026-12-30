@@ -1,0 +1,42 @@
+{
+  "version": "0.11",
+  "status": "HOST_CANDIDATE_HOLD",
+  "reference": "See REFERENCES.md; no calibrated human ground truth",
+  "scope": "stationary mirrored bench transfer; 60 Hz exact frame samples",
+  "measures": {
+    "poses": 28800,
+    "lowerEndpointsBitwise": 172800,
+    "shoePointsBitwise": 14549760,
+    "skinVerticesChecked": 24842880,
+    "contactSamples": 29100,
+    "contactWithin4mm": 29100,
+    "all mesh vertices": 217042560,
+    "armLengthError": 2.68220901e-07,
+    "maxAbsContactGap": 9.65595245e-06,
+    "maxBoxInside": 8.41915607e-07,
+    "maxTableInside": 0.0,
+    "loadError": 7.99360578e-13,
+    "maxWristSpeed": 1.44755983,
+    "shoulderAdvanceDiff": 0.033747,
+    "sourceTriangleBoxBroadPhaseCandidates": 2250924480,
+    "triangleBoxNarrowPhaseTests": 774
+  },
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "384"
+      }
+    ],
+    "format": {
+      "duration": "16.000000",
+      "size": "473425"
+    }
+  }
+}

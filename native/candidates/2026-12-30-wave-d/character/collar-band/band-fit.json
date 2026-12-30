@@ -1,0 +1,28 @@
+[
+ {
+  "lod": 0,
+  "mesh": "H03 authored continuous binding LOD0",
+  "vertices": 1792,
+  "triangles": 3584,
+  "skin_overlap": 0,
+  "garment_join_overlap": 361,
+  "top_range_m": [
+   1.526,
+   1.529
+  ],
+  "nominal_vertical_height_m": 0.014
+ },
+ {
+  "lod": 1,
+  "mesh": "H03 authored continuous binding LOD1",
+  "vertices": 1120,
+  "triangles": 2240,
+  "skin_overlap": 0,
+  "garment_join_overlap": 364,
+  "top_range_m": [
+   1.526,
+   1.529
+  ],
+  "nominal_vertical_height_m": 0.014
+ }
+]

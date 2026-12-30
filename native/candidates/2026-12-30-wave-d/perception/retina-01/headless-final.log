@@ -1,0 +1,9 @@
+independent_triangle_oracle rays=32004 matched=32004 hits=16057 empty=15943 max_depth_residual_m=3.5527136788e-15
+queries hidden=occluded evidence=2 visible=visible evidence=3 away=out_of_view unsampled=unknown hidden_mutation_bytes_exact=1
+low_transmission_hidden_invariance=1 thin_off_grid_unknown=1 beyond_range_unknown=1
+slab transmission first=11 rear=12 conf=191 flags=7 cap_first=20 cap_rear=0 cap_flags=21 gaze_away=out_of_view
+perception frames=240 rays_per_frame=311 zones=169/96/46 byte_packets=1966080 delta_bytes=760245 1_4_8_worker_exact=1 exact_decode_and_context=1 elapsed_ms=270.309
+image_rgb_bytes=57600 image_sample_values=311 sparse_delta_bytes=71 invalid_inputs_rejected=17 image_exact=1
+host_boxes=120 workers=1 frames=60 median_ms=0.570794 p95_ms=0.622861 digest_sum=624ec630510e744a
+host_boxes=120 workers=4 frames=60 median_ms=0.238773 p95_ms=0.454402 digest_sum=624ec630510e744a
+host_boxes=120 workers=8 frames=60 median_ms=0.566708 p95_ms=1.130912 digest_sum=624ec630510e744a

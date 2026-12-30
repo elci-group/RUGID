@@ -1,0 +1,4728 @@
+{
+ "coordinate_contract": "Right and left share physiological signs; incisal gap positive opens; pronation positive, ankle dorsiflexion positive, shoulder/hip internal rotation positive; axial trunk and neck positive left. Inputs SI radians/metres. Stored envelopes deg/mm. Disabled gate is transparent. Unknown/fixed or derived channels cannot silently take input.",
+ "joints": {
+  "ac.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "acromioclavicular",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.L"
+  },
+  "ac.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "acromioclavicular",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.R"
+  },
+  "ankle.L": {
+   "axes": {
+    "dorsiflexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -48,
+      13
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "ankle.dorsiflexion",
+    "ankle.plantarflexion"
+   ],
+   "family": "ankle_complex",
+   "native_slot": 27,
+   "notes": "Gross plantar/dorsiflexion on available shoe slot. Compound foot roll is not a calibrated talocrural angle.",
+   "ownership": "ankle.L"
+  },
+  "ankle.R": {
+   "axes": {
+    "dorsiflexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -48,
+      13
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "ankle.dorsiflexion",
+    "ankle.plantarflexion"
+   ],
+   "family": "ankle_complex",
+   "native_slot": 6,
+   "notes": "Gross plantar/dorsiflexion on available shoe slot. Compound foot roll is not a calibrated talocrural angle.",
+   "ownership": "ankle.R"
+  },
+  "atlas_axis_lateral.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "atlantoaxial_lateral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "atlas_axis_lateral.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "atlantoaxial_lateral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "atlas_axis_median": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "atlantoaxial_median",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "calcaneocuboid.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "calcaneocuboid.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.1.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.1.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.10.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.10.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.11.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.11.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.12.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.12.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.2.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.2.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.3.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.3.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.4.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.4.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.5.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.5.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.6.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.6.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.7.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.7.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.8.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.8.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.9.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costochondral.9.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costochondral",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.1.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.1.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.10.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.10.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.2.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.2.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.3.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.3.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.4.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.4.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.5.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.5.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.6.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.6.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.7.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.7.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.8.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.8.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.9.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costotransverse.9.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "costotransverse",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.1.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.1.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.10.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.10.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.11.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.11.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.12.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.12.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.2.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.2.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.3.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.3.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.4.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.4.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.5.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.5.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.6.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.6.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.7.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.7.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.8.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.8.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.9.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "costovertebral.9.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "rib_head",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "cricoarytenoid.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "laryngeal_cartilage",
+   "native_slot": null,
+   "notes": "Paired laryngeal cartilage joints; no phonation or independent cartilaginous rig.",
+   "ownership": ""
+  },
+  "cricoarytenoid.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "laryngeal_cartilage",
+   "native_slot": null,
+   "notes": "Paired laryngeal cartilage joints; no phonation or independent cartilaginous rig.",
+   "ownership": ""
+  },
+  "cricothyroid.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "laryngeal_cartilage",
+   "native_slot": null,
+   "notes": "Paired laryngeal cartilage joints; no phonation or independent cartilaginous rig.",
+   "ownership": ""
+  },
+  "cricothyroid.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "laryngeal_cartilage",
+   "native_slot": null,
+   "notes": "Paired laryngeal cartilage joints; no phonation or independent cartilaginous rig.",
+   "ownership": ""
+  },
+  "cuboideonavicular_variable.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "cuboideonavicular_variable.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "cuneocuboid.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "cuneocuboid.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "cuneonavicular.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "cuneonavicular.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "disc.C2_C3": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "disc.C3_C4": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "disc.C4_C5": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "disc.C5_C6": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "disc.C6_C7": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "disc.C7_T1": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "disc.L1_L2": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.L2_L3": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.L3_L4": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.L4_L5": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.L5_S1": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T10_T11": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T11_T12": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T12_L1": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T1_T2": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T2_T3": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T3_T4": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T4_T5": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T5_T6": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T6_T7": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T7_T8": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T8_T9": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "disc.T9_T10": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "interbody",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "distal_radioulnar.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "distal_radioulnar",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "forearm.L"
+  },
+  "distal_radioulnar.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "distal_radioulnar",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "forearm.R"
+  },
+  "elbow.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      140
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "elbow.flexion",
+    "elbow.extension"
+   ],
+   "family": "elbow_flexion",
+   "native_slot": 23,
+   "notes": "",
+   "ownership": "elbow.L"
+  },
+  "elbow.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      140
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "elbow.flexion",
+    "elbow.extension"
+   ],
+   "family": "elbow_flexion",
+   "native_slot": 2,
+   "notes": "",
+   "ownership": "elbow.R"
+  },
+  "facet.C2_C3.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C2_C3.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C3_C4.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C3_C4.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C4_C5.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C4_C5.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C5_C6.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C5_C6.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C6_C7.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C6_C7.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C7_T1.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.C7_T1.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "facet.L1_L2.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L1_L2.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L2_L3.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L2_L3.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L3_L4.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L3_L4.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L4_L5.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L4_L5.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L5_S1.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.L5_S1.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T10_T11.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T10_T11.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T11_T12.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T11_T12.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T12_L1.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T12_L1.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T1_T2.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T1_T2.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T2_T3.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T2_T3.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T3_T4.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T3_T4.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T4_T5.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T4_T5.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T5_T6.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T5_T6.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T6_T7.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T6_T7.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T7_T8.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T7_T8.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T8_T9.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T8_T9.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T9_T10.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "facet.T9_T10.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "zygapophyseal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "trunk"
+  },
+  "forearm.L": {
+   "axes": {
+    "pronation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -80,
+      75
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "forearm.supination",
+    "forearm.pronation"
+   ],
+   "family": "forearm_rotation",
+   "native_slot": null,
+   "notes": "One shared rotation through proximal and distal radioulnar joints; no independently weighted radius or ulna.",
+   "ownership": "forearm.L"
+  },
+  "forearm.R": {
+   "axes": {
+    "pronation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -80,
+      75
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "forearm.supination",
+    "forearm.pronation"
+   ],
+   "family": "forearm_rotation",
+   "native_slot": null,
+   "notes": "One shared rotation through proximal and distal radioulnar joints; no independently weighted radius or ulna.",
+   "ownership": "forearm.R"
+  },
+  "glenohumeral.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "glenohumeral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.L"
+  },
+  "glenohumeral.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "glenohumeral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.R"
+  },
+  "hip.L": {
+   "axes": {
+    "abduction": {
+     "unit": "deg",
+     "visual_envelope": [
+      -20,
+      40
+     ]
+    },
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -16,
+      125
+     ]
+    },
+    "internal_rotation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -35,
+      30
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "hip.flexion",
+    "hip.extension"
+   ],
+   "family": "hip",
+   "native_slot": 25,
+   "notes": "",
+   "ownership": ""
+  },
+  "hip.R": {
+   "axes": {
+    "abduction": {
+     "unit": "deg",
+     "visual_envelope": [
+      -20,
+      40
+     ]
+    },
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -16,
+      125
+     ]
+    },
+    "internal_rotation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -35,
+      30
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "hip.flexion",
+    "hip.extension"
+   ],
+   "family": "hip",
+   "native_slot": 4,
+   "notes": "",
+   "ownership": ""
+  },
+  "humeroradial.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "humeroradial",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "elbow.L"
+  },
+  "humeroradial.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "humeroradial",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "elbow.R"
+  },
+  "humeroulnar.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "humeroulnar",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "elbow.L"
+  },
+  "humeroulnar.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "humeroulnar",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "elbow.R"
+  },
+  "incudomallear.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "auditory_articulation",
+   "native_slot": null,
+   "notes": "Acoustic micromotion outside authoring rig.",
+   "ownership": ""
+  },
+  "incudomallear.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "auditory_articulation",
+   "native_slot": null,
+   "notes": "Acoustic micromotion outside authoring rig.",
+   "ownership": ""
+  },
+  "incudostapedial.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "auditory_articulation",
+   "native_slot": null,
+   "notes": "Acoustic micromotion outside authoring rig.",
+   "ownership": ""
+  },
+  "incudostapedial.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "auditory_articulation",
+   "native_slot": null,
+   "notes": "Acoustic micromotion outside authoring rig.",
+   "ownership": ""
+  },
+  "index.cmc.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "index.cmc.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "index.dip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 33,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "index.dip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 12,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "index.mcp.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 31,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "index.mcp.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 10,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "index.pip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 32,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "index.pip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 11,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "intercarpal.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "intercarpal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.L"
+  },
+  "intercarpal.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "intercarpal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.R"
+  },
+  "interchondral.6_7.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interchondral.6_7.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interchondral.7_8.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interchondral.7_8.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interchondral.8_9.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interchondral.8_9.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interchondral.9_10.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interchondral.9_10.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "interchondral_variable",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intercoccygeal.group": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intercoccygeal",
+   "native_slot": null,
+   "notes": "Variable segment number and fusion; group only.",
+   "ownership": ""
+  },
+  "intercuneiform.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intercuneiform.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetacarpal.2_3.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetacarpal.2_3.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetacarpal.3_4.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetacarpal.3_4.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetacarpal.4_5.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetacarpal.4_5.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.1_2.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.1_2.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.2_3.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.2_3.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.3_4.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.3_4.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.4_5.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "intermetatarsal.4_5.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "intermetatarsal_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "interosseous.forearm.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "radioulnar_syndesmosis",
+   "native_slot": null,
+   "notes": "Interosseous membrane links radius and ulna; no independent voluntary coordinate.",
+   "ownership": ""
+  },
+  "interosseous.forearm.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "radioulnar_syndesmosis",
+   "native_slot": null,
+   "notes": "Interosseous membrane links radius and ulna; no independent voluntary coordinate.",
+   "ownership": ""
+  },
+  "interosseous.leg.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tibiofibular_syndesmosis",
+   "native_slot": null,
+   "notes": "Interosseous membrane links tibia and fibula; no independent voluntary coordinate.",
+   "ownership": ""
+  },
+  "interosseous.leg.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tibiofibular_syndesmosis",
+   "native_slot": null,
+   "notes": "Interosseous membrane links tibia and fibula; no independent voluntary coordinate.",
+   "ownership": ""
+  },
+  "jaw": {
+   "axes": {
+    "opening_gap": {
+     "unit": "mm",
+     "visual_envelope": [
+      0,
+      40
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "jaw.open"
+   ],
+   "family": "mandible",
+   "native_slot": null,
+   "notes": "Incisal separation channel. No translation-to-hinge mapping or native actor jaw segment.",
+   "ownership": "jaw"
+  },
+  "knee.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      130
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "knee.flexion",
+    "knee.extension"
+   ],
+   "family": "knee_complex",
+   "native_slot": 26,
+   "notes": "Neutral voluntary profile deliberately forbids reverse flexion. Passive extension can exceed neutral in healthy adults. Coupled axial and sliding motion not a second free hinge.",
+   "ownership": "knee.L"
+  },
+  "knee.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      130
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "knee.flexion",
+    "knee.extension"
+   ],
+   "family": "knee_complex",
+   "native_slot": 5,
+   "notes": "Neutral voluntary profile deliberately forbids reverse flexion. Passive extension can exceed neutral in healthy adults. Coupled axial and sliding motion not a second free hinge.",
+   "ownership": "knee.R"
+  },
+  "little.cmc.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "little.cmc.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "little.dip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 42,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "little.dip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 21,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "little.mcp.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 40,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "little.mcp.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 19,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "little.pip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 41,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "little.pip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 20,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "manubriosternal": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternal_articulation",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "midcarpal.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "midcarpal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.L"
+  },
+  "midcarpal.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "midcarpal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.R"
+  },
+  "middle.cmc.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "middle.cmc.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "middle.dip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 36,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "middle.dip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 15,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "middle.mcp.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 34,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "middle.mcp.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 13,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "middle.pip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 35,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "middle.pip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 14,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "neck": {
+   "axes": {
+    "bend_left": {
+     "unit": "deg",
+     "visual_envelope": [
+      -45,
+      45
+     ]
+    },
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -45,
+      45
+     ]
+    },
+    "turn_left": {
+     "unit": "deg",
+     "visual_envelope": [
+      -80,
+      80
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "neck.sagittal",
+    "neck.frontal",
+    "neck.standard"
+   ],
+   "family": "cervical_region",
+   "native_slot": null,
+   "notes": "",
+   "ownership": "neck"
+  },
+  "occiput_atlas.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "atlantooccipital",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "occiput_atlas.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "atlantooccipital",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "neck"
+  },
+  "patellofemoral.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "patellofemoral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "knee.L"
+  },
+  "patellofemoral.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "patellofemoral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "knee.R"
+  },
+  "pisotriquetral.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "pisotriquetral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.L"
+  },
+  "pisotriquetral.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "pisotriquetral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.R"
+  },
+  "proximal_radioulnar.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "proximal_radioulnar",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "forearm.L"
+  },
+  "proximal_radioulnar.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "proximal_radioulnar",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "forearm.R"
+  },
+  "pubic_symphysis": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "pelvic_symphysis",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "radiocarpal.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "radiocarpal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.L"
+  },
+  "radiocarpal.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "radiocarpal",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "wrist.R"
+  },
+  "ring.cmc.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "ring.cmc.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "finger_carpometacarpal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "ring.dip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 39,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "ring.dip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.dip"
+   ],
+   "family": "finger.dip",
+   "native_slot": 18,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "ring.mcp.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 37,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "ring.mcp.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    },
+    "spread": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      12
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.mcp"
+   ],
+   "family": "finger.mcp",
+   "native_slot": 16,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "ring.pip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 38,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "ring.pip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      95
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "finger.pip"
+   ],
+   "family": "finger.pip",
+   "native_slot": 17,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "sacral.S1_S2": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "adult_fused_sacrum",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "sacral.S2_S3": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "adult_fused_sacrum",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "sacral.S3_S4": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "adult_fused_sacrum",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "sacral.S4_S5": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "adult_fused_sacrum",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "sacrococcygeal": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sacrococcygeal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sacroiliac.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sacroiliac",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sacroiliac.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sacroiliac",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sc.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "sternoclavicular",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.L"
+  },
+  "sc.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "sternoclavicular",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.R"
+  },
+  "scapulothoracic.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "functional_scapular_glide",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.L"
+  },
+  "scapulothoracic.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "functional_scapular_glide",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "shoulder.R"
+  },
+  "shoulder.L": {
+   "axes": {
+    "abduction": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      165
+     ]
+    },
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -35,
+      165
+     ]
+    },
+    "internal_rotation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -65,
+      65
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "shoulder.flexion",
+    "shoulder.rhythm"
+   ],
+   "family": "shoulder_complex",
+   "native_slot": 22,
+   "notes": "One swing coordinate basis; two elevation directions are NOT two separate 165\u00b0 rotations. Combined swing cone policy.",
+   "ownership": "shoulder.L"
+  },
+  "shoulder.R": {
+   "axes": {
+    "abduction": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      165
+     ]
+    },
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -35,
+      165
+     ]
+    },
+    "internal_rotation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -65,
+      65
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "shoulder.flexion",
+    "shoulder.rhythm"
+   ],
+   "family": "shoulder_complex",
+   "native_slot": 1,
+   "notes": "One swing coordinate basis; two elevation directions are NOT two separate 165\u00b0 rotations. Combined swing cone policy.",
+   "ownership": "shoulder.R"
+  },
+  "stapes_oval_window.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "auditory_articulation",
+   "native_slot": null,
+   "notes": "Acoustic micromotion outside authoring rig.",
+   "ownership": ""
+  },
+  "stapes_oval_window.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "auditory_articulation",
+   "native_slot": null,
+   "notes": "Acoustic micromotion outside authoring rig.",
+   "ownership": ""
+  },
+  "sternocostal.1.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.1.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.2.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.2.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.3.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.3.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.4.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.4.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.5.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.5.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.6.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.6.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.7.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "sternocostal.7.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternocostal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "subtalar.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "subtalar.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "suture.conchomaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.conchomaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.coronal.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.coronal.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.ethmoidomaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.ethmoidomaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.frontomaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.frontomaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.frontozygomatic.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.frontozygomatic.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.intermaxillary": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.internasal": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.lacrimomaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.lacrimomaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.lambdoid.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.lambdoid.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.median_palatal": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.nasomaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.nasomaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.palatomaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.palatomaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sagittal": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenofrontal.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenofrontal.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenoparietal.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenoparietal.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenosquamous.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenosquamous.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenozygomatic.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.sphenozygomatic.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.squamous.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.squamous.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.vomeromaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.vomeromaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.zygomaticomaxillary.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "suture.zygomaticomaxillary.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "craniofacial_suture",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "talocrural.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "ankle_hinge",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "ankle.L"
+  },
+  "talocrural.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "ankle_hinge",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "ankle.R"
+  },
+  "talonavicular.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "talonavicular.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hind_midfoot",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.1.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.1.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.2.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.2.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.3.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.3.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.4.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.4.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.5.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tarsometatarsal.5.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "tarsometatarsal",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "thumb.cmc.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      35
+     ]
+    },
+    "palmar_abduction": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      45
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [],
+   "family": "thumb_cmc",
+   "native_slot": 28,
+   "notes": "Stylized saddle; opposition rotation and subject-specific axes not calibrated.",
+   "ownership": ""
+  },
+  "thumb.cmc.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      35
+     ]
+    },
+    "palmar_abduction": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      45
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [],
+   "family": "thumb_cmc",
+   "native_slot": 7,
+   "notes": "Stylized saddle; opposition rotation and subject-specific axes not calibrated.",
+   "ownership": ""
+  },
+  "thumb.ip.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "thumb.ip"
+   ],
+   "family": "thumb.ip",
+   "native_slot": 30,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "thumb.ip.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      0,
+      70
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "thumb.ip"
+   ],
+   "family": "thumb.ip",
+   "native_slot": 9,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "thumb.mcp.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "thumb.mcp"
+   ],
+   "family": "thumb.mcp",
+   "native_slot": 29,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "thumb.mcp.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -10,
+      80
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "thumb.mcp"
+   ],
+   "family": "thumb.mcp",
+   "native_slot": 8,
+   "notes": "Visual range authored; cited task averages are not limits. Spread sign means away from avatar midline, not world X.",
+   "ownership": ""
+  },
+  "tibiofemoral.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "tibiofemoral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "knee.L"
+  },
+  "tibiofemoral.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "tibiofemoral",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "knee.R"
+  },
+  "tibiofibular_distal.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "distal_tibiofibular_syndesmosis",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tibiofibular_distal.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "distal_tibiofibular_syndesmosis",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tibiofibular_proximal.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "proximal_tibiofibular",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tibiofibular_proximal.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "proximal_tibiofibular",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tmj.L": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "temporomandibular",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "jaw"
+  },
+  "tmj.R": {
+   "axes": {},
+   "control": "derived",
+   "evidence": [],
+   "family": "temporomandibular",
+   "native_slot": null,
+   "notes": "Driven by parent aggregate; independent input prohibited.",
+   "ownership": "jaw"
+  },
+  "toe1.ip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hallux_ip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe1.ip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hallux_ip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe1.mtp.L": {
+   "axes": {
+    "dorsiflexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      45
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "hallux.passive"
+   ],
+   "family": "hallux_mtp",
+   "native_slot": null,
+   "notes": "Unbound. Authored range only; no direct shoe/toe linkage.",
+   "ownership": ""
+  },
+  "toe1.mtp.R": {
+   "axes": {
+    "dorsiflexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -12,
+      45
+     ]
+    }
+   },
+   "control": "authored",
+   "evidence": [
+    "hallux.passive"
+   ],
+   "family": "hallux_mtp",
+   "native_slot": null,
+   "notes": "Unbound. Authored range only; no direct shoe/toe linkage.",
+   "ownership": ""
+  },
+  "toe1.sesamoid.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hallux_sesamoid_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe1.sesamoid.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "hallux_sesamoid_complex",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe2.dip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe2.dip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe2.mtp.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe2.mtp.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe2.pip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe2.pip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe3.dip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe3.dip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe3.mtp.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe3.mtp.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe3.pip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe3.pip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe4.dip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe4.dip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe4.mtp.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe4.mtp.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe4.pip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe4.pip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe5.dip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe5.dip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_dip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe5.mtp.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe5.mtp.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_mtp",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe5.pip.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "toe5.pip.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "lesser_toe_pip",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.1.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.1.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.2.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.2.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.3.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.3.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.4.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.4.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.5.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.5.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.6.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.6.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.7.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.7.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.8.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.mandibular.8.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.1.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.1.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.2.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.2.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.3.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.3.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.4.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.4.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.5.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.5.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.6.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.6.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.7.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.7.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.8.L": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "tooth.maxillary.8.R": {
+   "axes": {},
+   "control": "locked_for_animation",
+   "evidence": [],
+   "family": "gomphosis",
+   "native_slot": null,
+   "notes": "No independently driven ordinary-animation DOF; not a claim of zero biological micromotion.",
+   "ownership": ""
+  },
+  "trunk": {
+   "axes": {
+    "bend_left": {
+     "unit": "deg",
+     "visual_envelope": [
+      -30,
+      30
+     ]
+    },
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -30,
+      90
+     ]
+    },
+    "turn_left": {
+     "unit": "deg",
+     "visual_envelope": [
+      -30,
+      30
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "trunk.standard"
+   ],
+   "family": "thoracolumbar_region",
+   "native_slot": null,
+   "notes": "",
+   "ownership": "trunk"
+  },
+  "uncovertebral.group.L": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "uncovertebral",
+   "native_slot": null,
+   "notes": "Cervical uncovertebral articulations grouped; population, age and levels vary.",
+   "ownership": ""
+  },
+  "uncovertebral.group.R": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "uncovertebral",
+   "native_slot": null,
+   "notes": "Cervical uncovertebral articulations grouped; population, age and levels vary.",
+   "ownership": ""
+  },
+  "wrist.L": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -60,
+      54
+     ]
+    },
+    "radial_deviation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -40,
+      17
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "wrist.functional"
+   ],
+   "family": "wrist_complex",
+   "native_slot": 24,
+   "notes": "",
+   "ownership": "wrist.L"
+  },
+  "wrist.R": {
+   "axes": {
+    "flexion": {
+     "unit": "deg",
+     "visual_envelope": [
+      -60,
+      54
+     ]
+    },
+    "radial_deviation": {
+     "unit": "deg",
+     "visual_envelope": [
+      -40,
+      17
+     ]
+    }
+   },
+   "control": "aggregate",
+   "evidence": [
+    "wrist.functional"
+   ],
+   "family": "wrist_complex",
+   "native_slot": 3,
+   "notes": "",
+   "ownership": "wrist.R"
+  },
+  "xiphisternal": {
+   "axes": {},
+   "control": "hold",
+   "evidence": [],
+   "family": "sternal_articulation",
+   "native_slot": null,
+   "notes": "Individual segment mobility/independent bind not calibrated; do not apply commanded motion.",
+   "ownership": ""
+  }
+ },
+ "neutral": "Adult anatomical rest except named forearm mid-pronation and numerical gait-neutral knee. Labelled local coordinates, not a world-space Euler decomposition.",
+ "observations": {
+  "ankle.dorsiflexion": {
+   "conditions": "seated",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 12.7,
+    "men45_69": 11.9,
+    "women20_44": 13.8,
+    "women45_69": 11.6
+   }
+  },
+  "ankle.plantarflexion": {
+   "conditions": "seated",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 54.6,
+    "men45_69": 49.4,
+    "women20_44": 62.1,
+    "women45_69": 56.5
+   }
+  },
+  "elbow.extension": {
+   "conditions": "supine; positive here denotes past neutral extension",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 0.8,
+    "men45_69": -0.7,
+    "women20_44": 4.7,
+    "women45_69": 3.6
+   }
+  },
+  "elbow.flexion": {
+   "conditions": "supine",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 144.6,
+    "men45_69": 143.5,
+    "women20_44": 150,
+    "women45_69": 148.3
+   }
+  },
+  "finger.dip": {
+   "conditions": "11 daily activities; finger aggregates not per digit or sex",
+   "source": "hume",
+   "statistic": "average_functional_flexion",
+   "unit": "deg",
+   "values": 39
+  },
+  "finger.mcp": {
+   "conditions": "11 daily activities; finger aggregates not per digit or sex",
+   "source": "hume",
+   "statistic": "average_functional_flexion",
+   "unit": "deg",
+   "values": 61
+  },
+  "finger.pip": {
+   "conditions": "11 daily activities; finger aggregates not per digit or sex",
+   "source": "hume",
+   "statistic": "average_functional_flexion",
+   "unit": "deg",
+   "values": 60
+  },
+  "forearm.pronation": {
+   "conditions": "seated",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 76.9,
+    "men45_69": 77.7,
+    "women20_44": 82,
+    "women45_69": 80.8
+   }
+  },
+  "forearm.supination": {
+   "conditions": "seated",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 85,
+    "men45_69": 82.4,
+    "women20_44": 90.6,
+    "women45_69": 87.2
+   }
+  },
+  "hallux.passive": {
+   "conditions": "non-weightbearing control group, n=15; not a toe-off target",
+   "source": "hallux",
+   "statistic": "mean_passive_dorsiflexion",
+   "unit": "deg",
+   "values": {
+    "control_mean": 55,
+    "control_sd": 10.7
+   }
+  },
+  "hip.extension": {
+   "conditions": "side lying",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 17.4,
+    "men45_69": 13.5,
+    "women20_44": 18.1,
+    "women45_69": 16.7
+   }
+  },
+  "hip.flexion": {
+   "conditions": "supine",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 130.4,
+    "men45_69": 127.2,
+    "women20_44": 133.8,
+    "women45_69": 130.8
+   }
+  },
+  "jaw.open": {
+   "conditions": "male subgroup, 21\u201370 years; no translation to an individual angle",
+   "source": "jaw",
+   "statistic": "mean_maximum_interincisal_distance",
+   "unit": "mm",
+   "values": {
+    "men_mean": 51.3,
+    "men_sd": 8.3
+   }
+  },
+  "knee.extension": {
+   "conditions": "supine; positive here denotes past neutral extension",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 1.0,
+    "men45_69": 0.5,
+    "women20_44": 1.6,
+    "women45_69": 1.2
+   }
+  },
+  "knee.flexion": {
+   "conditions": "supine",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 137.7,
+    "men45_69": 132.9,
+    "women20_44": 141.9,
+    "women45_69": 137.8
+   }
+  },
+  "neck.frontal": {
+   "conditions": "young adults actively side-bending; includes both directions",
+   "source": "neck",
+   "statistic": "total_sweep",
+   "unit": "deg",
+   "values": {
+    "men": 77,
+    "women": 91
+   }
+  },
+  "neck.sagittal": {
+   "conditions": "young adults actively flexing and extending; includes both directions",
+   "source": "neck",
+   "statistic": "total_sweep",
+   "unit": "deg",
+   "values": {
+    "men": 130,
+    "women": 136
+   }
+  },
+  "neck.standard": {
+   "conditions": "whole cervical region relative to torso; not C1-C2 or isolated head",
+   "source": "spine_std",
+   "statistic": "reference_convention",
+   "unit": "deg",
+   "values": {
+    "extension": 45,
+    "flexion": 45,
+    "rotation": 80,
+    "side_bend": 45
+   }
+  },
+  "shoulder.flexion": {
+   "conditions": "supine; shoulder complex, not isolated glenohumeral",
+   "source": "cdc",
+   "statistic": "group_mean_passive_endpoint",
+   "unit": "deg",
+   "values": {
+    "men20_44": 168.8,
+    "men45_69": 164,
+    "women20_44": 172,
+    "women45_69": 168.1
+   }
+  },
+  "shoulder.rhythm": {
+   "conditions": "unconstrained overhead reach; depends on task, angle and phase",
+   "source": "shoulder",
+   "statistic": "glenohumeral_elevation_over_scapular_upward_rotation",
+   "unit": "ratio",
+   "values": {
+    "lowering": 2.7,
+    "raising": 2.3
+   }
+  },
+  "thumb.ip": {
+   "conditions": "11 daily activities; finger aggregates not per digit or sex",
+   "source": "hume",
+   "statistic": "average_functional_flexion",
+   "unit": "deg",
+   "values": 18
+  },
+  "thumb.mcp": {
+   "conditions": "11 daily activities; finger aggregates not per digit or sex",
+   "source": "hume",
+   "statistic": "average_functional_flexion",
+   "unit": "deg",
+   "values": 21
+  },
+  "trunk.standard": {
+   "conditions": "whole thoracolumbar region relative to pelvis; not individual vertebral discs",
+   "source": "spine_std",
+   "statistic": "reference_convention",
+   "unit": "deg",
+   "values": {
+    "extension": 30,
+    "flexion": 90,
+    "rotation": 30,
+    "side_bend": 30
+   }
+  },
+  "wrist.functional": {
+   "conditions": "two-plane wrist electrogoniometry during daily tasks",
+   "source": "ryu",
+   "statistic": "task_battery_directional_maxima",
+   "unit": "deg",
+   "values": {
+    "extension": 60,
+    "flexion": 54,
+    "radial_deviation": 17,
+    "ulnar_deviation": 40
+   }
+  }
+ },
+ "schema": "rugid.joint-catalogue/0.1",
+ "scope": "Ordinary game motion only. Ranges in axes are policy, NOT measured individual maxima; no subject-specific model. Sparse profiles; absent axes are not independently drivable. Typical adult structural families, not a claim of every anatomical variant. Rib cartilage attachments, carpal/tarsal rows, craniofacial sutures and variable fusions are grouped or canonical; tooth positions include optional third molars.",
+ "sources": {
+  "cdc": {
+   "method": "Examiner passive end range, standard goniometer, degrees. Group means; these are not gait curves, biological limits, or percentile intervals.",
+   "protocol": "https://stacks.cdc.gov/view/cdc/153157/cdc_153157_DS1.pdf",
+   "url": "https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html"
+  },
+  "hallux": {
+   "method": "Non-weight-bearing passive measurement in matched controls; static results do not predict walking maximum.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/16915976/"
+  },
+  "hume": {
+   "method": "Electrogoniometry and standard measurements, 11 daily activities. Average functional postures, NOT maximum motion.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/2324451/"
+  },
+  "jaw": {
+   "method": "Indian adults 21\u201370; calibrated ruler interincisal distance during maximum opening. Distance, not condylar angle.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23997482/"
+  },
+  "neck": {
+   "method": "Head/cervical active whole-region motion; young adults, three-dimensional measurement. Total sweep, not each direction or each vertebra.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/11853078/"
+  },
+  "ryu": {
+   "method": "Biaxial electrogoniometer, battery of daily tasks; envelope needed for this task set only.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/1861019/"
+  },
+  "shoulder": {
+   "method": "Bone-fixed sensors, unconstrained overhead reaching. Global ratios for raising and lowering are descriptive and differ by phase, not universal per-frame constraints.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/"
+  },
+  "spine_std": {
+   "method": "38 CFR 4.71a, spine Note (2). A regional convention, not a population measurement or intervertebral limit.",
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-part4.pdf"
+  }
+ }
+}

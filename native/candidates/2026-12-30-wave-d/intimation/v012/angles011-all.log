@@ -1,0 +1,15 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+elbow_flex_deg min 7.909590 max 129.106394 actor 5 lod 2 mirror 1 side 1 tick 246
+wrist_fore_to_hand_deg min 0.000001 max 136.308236 actor 1 lod 1 mirror 0 side 1 tick 81
+elbow_plane_speed_deg_s min 0.000000 max 7374.452384 actor 7 lod 2 mirror 0 side 1 tick 82
+upper_roll_plus_swing_speed_deg_s min 0.000000 max 6234.750519 actor 5 lod 2 mirror 1 side 0 tick 83
+elbow_local_speed_deg_s min 0.000000 max 10774.305894 actor 5 lod 2 mirror 0 side 1 tick 83
+wrist_local_speed_deg_s min 0.000000 max 7258.428115 actor 1 lod 2 mirror 0 side 1 tick 82
+peak_wrist_local_twist_deg min 0.000429 max 53.700405 actor 1 lod 2 mirror 0 side 1 tick 374
+peak_wrist_local_swing_deg min 0.654762 max 129.118561 actor 1 lod 0 mirror 0 side 1 tick 81
+elbow_hinge_axis_drift_deg min 0.000889 max 179.938740 actor 3 lod 2 mirror 0 side 1 tick 76
+elbow_lateral_outside_shoulder_m min -0.132018 max 0.268935 actor 4 lod 2 mirror 1 side 0 tick 81
+forearm_world_speed_deg_s min 0.000000 max 8459.282248 actor 1 lod 2 mirror 0 side 1 tick 82
+hand_world_speed_deg_s min 0.000000 max 2191.588166 actor 4 lod 2 mirror 0 side 1 tick 388
+elbow_plane_flip_step_deg min 0.000000 max 122.907540 actor 7 lod 2 mirror 0 side 1 tick 82
+arm_poses 57600

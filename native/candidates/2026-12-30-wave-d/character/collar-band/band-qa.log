@@ -1,0 +1,6 @@
+{'idle': {0: 0, 1: 0}, 'walk': {0: 0, 1: 0}, 'run': {0: 0, 1: 0}, 'sit': {0: 0, 1: 0}, 'reach': {0: 0, 1: 0}, 'reach_left': {0: 0, 1: 0}, 'shoulder_twist': {0: 0, 1: 0}}
+Blender 4.3.2
+Read blend: "/tmp/sol-h03-collar-wave05/TEEF-H03-Leon-Collar-Fit.blend"
+Read blend: "/tmp/sol-h03-collar-wave05/TEEF-H03-Leon-Collar-Band.blend"
+
+Blender quit

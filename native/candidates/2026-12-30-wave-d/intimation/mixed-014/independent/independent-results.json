@@ -1,0 +1,343 @@
+{
+  "trace-1-0.csv": {
+    "samples": 2132,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.108269231,
+      0.0,
+      15.9567052
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6994141171,
+    "max_root_tick_delta": 0.013368020413537627,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 885,
+    "first_gate_motion_tick": 1167,
+    "gate_open_resume_tick": 1303,
+    "parcel_motion_span_xyz_m": [
+      0.20269372289999998,
+      0.1914795600000001,
+      0.029085159999999277
+    ],
+    "max_reported_sampled_penetration_m": 8.04662704e-07,
+    "rejected": 0
+  },
+  "trace-1-1.csv": {
+    "samples": 2161,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.104847932,
+      0.0,
+      15.9495776
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6935320241999999,
+    "max_root_tick_delta": 0.013254651526505772,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 887,
+    "first_gate_motion_tick": 1169,
+    "gate_open_resume_tick": 1305,
+    "parcel_motion_span_xyz_m": [
+      0.1705948596,
+      0.16466199999999986,
+      0.02423953999999995
+    ],
+    "max_reported_sampled_penetration_m": 7.30156898e-07,
+    "rejected": 0
+  },
+  "trace-1-2.csv": {
+    "samples": 2139,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.109995516,
+      0.0,
+      15.9588256
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6993592283000001,
+    "max_root_tick_delta": 0.01331204023830458,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 885,
+    "first_gate_motion_tick": 1167,
+    "gate_open_resume_tick": 1303,
+    "parcel_motion_span_xyz_m": [
+      0.1816194874,
+      0.17386687000000012,
+      0.025964739999999153
+    ],
+    "max_reported_sampled_penetration_m": 7.5250864e-07,
+    "rejected": 0
+  },
+  "trace-1-3.csv": {
+    "samples": 2139,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.108124402,
+      0.0,
+      15.9525914
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6939851881,
+    "max_root_tick_delta": 0.013333476280524703,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 887,
+    "first_gate_motion_tick": 1169,
+    "gate_open_resume_tick": 1305,
+    "parcel_motion_span_xyz_m": [
+      0.1771245819,
+      0.17012309999999986,
+      0.025164600000000092
+    ],
+    "max_reported_sampled_penetration_m": 5.88595867e-07,
+    "rejected": 0
+  },
+  "trace-1-4.csv": {
+    "samples": 2132,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.108446996,
+      0.0,
+      15.9550169
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6991875874,
+    "max_root_tick_delta": 0.013382239682472867,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 885,
+    "first_gate_motion_tick": 1167,
+    "gate_open_resume_tick": 1303,
+    "parcel_motion_span_xyz_m": [
+      0.2072015699,
+      0.19524513999999993,
+      0.02977274999999935
+    ],
+    "max_reported_sampled_penetration_m": 6.78002834e-07,
+    "rejected": 0
+  },
+  "trace-1-5.csv": {
+    "samples": 2165,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.104134047,
+      0.0,
+      15.9514246
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6925591341999999,
+    "max_root_tick_delta": 0.013244512557590064,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 887,
+    "first_gate_motion_tick": 1169,
+    "gate_open_resume_tick": 1305,
+    "parcel_motion_span_xyz_m": [
+      0.1639047938,
+      0.15905307999999985,
+      0.0234375
+    ],
+    "max_reported_sampled_penetration_m": 6.03497028e-07,
+    "rejected": 0
+  },
+  "trace-1-6.csv": {
+    "samples": 2134,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.108871509,
+      0.0,
+      15.9571307
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6991403234,
+    "max_root_tick_delta": 0.013354743268240064,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 885,
+    "first_gate_motion_tick": 1167,
+    "gate_open_resume_tick": 1303,
+    "parcel_motion_span_xyz_m": [
+      0.197352998,
+      0.18701875,
+      0.028266909999999257
+    ],
+    "max_reported_sampled_penetration_m": 8.04662704e-07,
+    "rejected": 0
+  },
+  "trace-1-7.csv": {
+    "samples": 2160,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.105045289,
+      0.0,
+      15.9501139
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6943738013999999,
+    "max_root_tick_delta": 0.013256831041202838,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 887,
+    "first_gate_motion_tick": 1169,
+    "gate_open_resume_tick": 1305,
+    "parcel_motion_span_xyz_m": [
+      0.1735066692,
+      0.16710925,
+      0.024526599999999732
+    ],
+    "max_reported_sampled_penetration_m": 6.78002834e-07,
+    "rejected": 0
+  },
+  "trace-1-8.csv": {
+    "samples": 2141,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.110860078,
+      0.0,
+      15.9580408
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.6976266197,
+    "max_root_tick_delta": 0.013355682290550196,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 886,
+    "first_gate_motion_tick": 1168,
+    "gate_open_resume_tick": 1304,
+    "parcel_motion_span_xyz_m": [
+      0.1861865632,
+      0.17768645999999988,
+      0.02661323999999965
+    ],
+    "max_reported_sampled_penetration_m": 6.70552254e-07,
+    "rejected": 0
+  },
+  "trace-1-9.csv": {
+    "samples": 2097,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      0.109028056,
+      0.0,
+      15.9578582
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 0.695967809,
+    "max_root_tick_delta": 0.013347838648953904,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 845,
+    "first_gate_motion_tick": 1127,
+    "gate_open_resume_tick": 1263,
+    "parcel_motion_span_xyz_m": [
+      0.18536366140000002,
+      0.17692697000000002,
+      0.027266499999999638
+    ],
+    "max_reported_sampled_penetration_m": 6.85453415e-07,
+    "rejected": 0
+  },
+  "trace-0-8.csv": {
+    "samples": 2140,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "finish": [
+      -0.108152944,
+      0.0,
+      15.9528517
+    ],
+    "max_elevation": 0.46,
+    "range_lateral": 1.2743032959999998,
+    "max_root_tick_delta": 0.013355682290550196,
+    "planted_anchor_drift": [
+      0.0,
+      0.0
+    ],
+    "station_root_drift": 0.0,
+    "first_bilateral_contact_tick": 886,
+    "first_gate_motion_tick": 1168,
+    "gate_open_resume_tick": 1304,
+    "parcel_motion_span_xyz_m": [
+      0.1861865857,
+      0.17768645999999988,
+      0.0266132300000006
+    ],
+    "max_reported_sampled_penetration_m": 6.92903996e-07,
+    "rejected": 0
+  }
+}

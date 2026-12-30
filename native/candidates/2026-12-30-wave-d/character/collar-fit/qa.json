@@ -1,0 +1,1737 @@
+{
+ "before": {
+  "master_sha256": "dfec584caa2b6176702440f8ccc08c2624499085fee6468f6aaef2e15cad9778",
+  "poses": {
+   "idle": {
+    "0": {
+     "overlap_total": 387,
+     "collar_overlap": 287,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       338,
+       238
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.000003695487976
+    },
+    "1": {
+     "overlap_total": 308,
+     "collar_overlap": 208,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       87,
+       54
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       187,
+       120
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.0000025033950806
+    },
+    "2": {
+     "overlap_total": 215,
+     "collar_overlap": 107,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       81,
+       40
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       107,
+       40
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.0000016689300537
+    }
+   },
+   "walk": {
+    "0": {
+     "overlap_total": 393,
+     "collar_overlap": 293,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       344,
+       244
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.217394472360611
+    },
+    "1": {
+     "overlap_total": 305,
+     "collar_overlap": 207,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       94,
+       57
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       177,
+       116
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.1942870020866403
+    },
+    "2": {
+     "overlap_total": 212,
+     "collar_overlap": 110,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       74,
+       38
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       107,
+       41
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       31,
+       31
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.2433126688003535
+    }
+   },
+   "run": {
+    "0": {
+     "overlap_total": 395,
+     "collar_overlap": 295,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       344,
+       244
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       51,
+       51
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.4505289840698237
+    },
+    "1": {
+     "overlap_total": 349,
+     "collar_overlap": 217,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       136,
+       65
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       179,
+       118
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.380008063316346
+    },
+    "2": {
+     "overlap_total": 217,
+     "collar_overlap": 111,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       79,
+       39
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       107,
+       41
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       31,
+       31
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.4895677804946899
+    }
+   },
+   "sit": {
+    "0": {
+     "overlap_total": 387,
+     "collar_overlap": 287,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       338,
+       238
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.2909870994091033
+    },
+    "1": {
+     "overlap_total": 298,
+     "collar_overlap": 197,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       85,
+       48
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       179,
+       115
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.2832601785659792
+    },
+    "2": {
+     "overlap_total": 216,
+     "collar_overlap": 106,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       86,
+       40
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       103,
+       39
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.7741549253463744
+    }
+   },
+   "reach": {
+    "0": {
+     "overlap_total": 387,
+     "collar_overlap": 287,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       336,
+       236
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       51,
+       51
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.4103200280666346
+    },
+    "1": {
+     "overlap_total": 323,
+     "collar_overlap": 205,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       108,
+       55
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       181,
+       116
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.3894738841056826
+    },
+    "2": {
+     "overlap_total": 232,
+     "collar_overlap": 112,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       89,
+       38
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       116,
+       47
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.2118901300430296
+    }
+   },
+   "reach_left": {
+    "0": {
+     "overlap_total": 385,
+     "collar_overlap": 285,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       336,
+       236
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.2335321235656738
+    },
+    "1": {
+     "overlap_total": 358,
+     "collar_overlap": 215,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       149,
+       67
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       175,
+       114
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.2184066748619082
+    },
+    "2": {
+     "overlap_total": 221,
+     "collar_overlap": 109,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       91,
+       43
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       103,
+       39
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.1791486358642578
+    }
+   },
+   "shoulder_twist": {
+    "0": {
+     "overlap_total": 387,
+     "collar_overlap": 287,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       340,
+       240
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       47,
+       47
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.0566781759262085
+    },
+    "1": {
+     "overlap_total": 343,
+     "collar_overlap": 226,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       126,
+       72
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       183,
+       120
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.05218403339386
+    },
+    "2": {
+     "overlap_total": 210,
+     "collar_overlap": 105,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       73,
+       37
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       110,
+       41
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.0482217741012574
+    }
+   }
+  },
+  "images": 21,
+  "materials": 16,
+  "independent_neck": false,
+  "head_bones": []
+ },
+ "after": {
+  "master_sha256": "90490e3e21db4d2aa338f30dfd9ebd54669ef28cd90a9c5dcd68ea20cd19df9f",
+  "poses": {
+   "idle": {
+    "0": {
+     "overlap_total": 337,
+     "collar_overlap": 236,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       288,
+       187
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.000003695487976
+    },
+    "1": {
+     "overlap_total": 214,
+     "collar_overlap": 124,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       30,
+       2
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       150,
+       88
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.0000025033950806
+    },
+    "2": {
+     "overlap_total": 215,
+     "collar_overlap": 107,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       81,
+       40
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       107,
+       40
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.0000016689300537
+    }
+   },
+   "walk": {
+    "0": {
+     "overlap_total": 337,
+     "collar_overlap": 236,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       288,
+       187
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.2174017786979672
+    },
+    "1": {
+     "overlap_total": 237,
+     "collar_overlap": 142,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       47,
+       14
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       156,
+       94
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.1942870020866403
+    },
+    "2": {
+     "overlap_total": 212,
+     "collar_overlap": 110,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       74,
+       38
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       107,
+       41
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       31,
+       31
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.2433126688003535
+    }
+   },
+   "run": {
+    "0": {
+     "overlap_total": 341,
+     "collar_overlap": 240,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       290,
+       189
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       51,
+       51
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.450589680671689
+    },
+    "1": {
+     "overlap_total": 279,
+     "collar_overlap": 150,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       85,
+       17
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       160,
+       99
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.380008063316346
+    },
+    "2": {
+     "overlap_total": 217,
+     "collar_overlap": 111,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       79,
+       39
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       107,
+       41
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       31,
+       31
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.4895677804946899
+    }
+   },
+   "sit": {
+    "0": {
+     "overlap_total": 333,
+     "collar_overlap": 232,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       284,
+       183
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.290999805927276
+    },
+    "1": {
+     "overlap_total": 214,
+     "collar_overlap": 122,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       32,
+       2
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       148,
+       86
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.2832601785659792
+    },
+    "2": {
+     "overlap_total": 216,
+     "collar_overlap": 106,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       86,
+       40
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       103,
+       39
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.7741549253463744
+    }
+   },
+   "reach": {
+    "0": {
+     "overlap_total": 337,
+     "collar_overlap": 236,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       286,
+       185
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       51,
+       51
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.4103806138038606
+    },
+    "1": {
+     "overlap_total": 242,
+     "collar_overlap": 134,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       64,
+       18
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       144,
+       82
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.3894743299484256
+    },
+    "2": {
+     "overlap_total": 232,
+     "collar_overlap": 112,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       89,
+       38
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       116,
+       47
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.2118901300430296
+    }
+   },
+   "reach_left": {
+    "0": {
+     "overlap_total": 333,
+     "collar_overlap": 230,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       284,
+       181
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       49,
+       49
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.2335374593734738
+    },
+    "1": {
+     "overlap_total": 269,
+     "collar_overlap": 126,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       87,
+       6
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       148,
+       86
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.2186305785179143
+    },
+    "2": {
+     "overlap_total": 221,
+     "collar_overlap": 109,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       91,
+       43
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       103,
+       39
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.1791486358642578
+    }
+   },
+   "shoulder_twist": {
+    "0": {
+     "overlap_total": 337,
+     "collar_overlap": 237,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.joggers \u00b7 LOD0": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD0": [
+       290,
+       190
+      ],
+      "H03.ribbed binding \u00b7 LOD0": [
+       47,
+       47
+      ],
+      "H03.trainers \u00b7 LOD0": [
+       0,
+       0
+      ]
+     },
+     "vertices": 14120,
+     "p99_stretch": 1.0566781759262085
+    },
+    "1": {
+     "overlap_total": 258,
+     "collar_overlap": 147,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD1": [
+       66,
+       17
+      ],
+      "H03.joggers \u00b7 LOD1": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD1": [
+       158,
+       96
+      ],
+      "H03.ribbed binding \u00b7 LOD1": [
+       34,
+       34
+      ],
+      "H03.trainers \u00b7 LOD1": [
+       0,
+       0
+      ]
+     },
+     "vertices": 3443,
+     "p99_stretch": 1.0519639086723331
+    },
+    "2": {
+     "overlap_total": 210,
+     "collar_overlap": 105,
+     "counts": {
+      "H03.ankle-knit--1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.ankle-knit-1 \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.doubleknit contrast panels \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.jersey underlayer \u00b7 LOD2": [
+       73,
+       37
+      ],
+      "H03.joggers \u00b7 LOD2": [
+       0,
+       0
+      ],
+      "H03.outfit.001 \u00b7 LOD2": [
+       110,
+       41
+      ],
+      "H03.ribbed binding \u00b7 LOD2": [
+       27,
+       27
+      ],
+      "H03.trainers \u00b7 LOD2": [
+       0,
+       0
+      ]
+     },
+     "vertices": 845,
+     "p99_stretch": 1.0482217741012574
+    }
+   }
+  },
+  "images": 21,
+  "materials": 16,
+  "independent_neck": false,
+  "head_bones": [],
+  "source_preserved": {
+   "objects": 48,
+   "vertices": 18408,
+   "topology_uv_weights_material_provenance_exact": true,
+   "packed_images_exact": true,
+   "node_materials_exact": true,
+   "changed_positions": 710
+  }
+ },
+ "notes": "BVH overlap candidates, not exact signed collision volume. Seven ordinary shoulder/arm-body fixtures, all three LODs. Native rig has no independent neck bone, therefore separate neck turn fit not demonstrated."
+}

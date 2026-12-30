@@ -1,0 +1,59 @@
+{
+  "cases": 5,
+  "source_approach_poses": 1659,
+  "source_fixture_poses": 1800,
+  "source_vertices": 53911974,
+  "max_wrist_error_m": 4.21468478e-08,
+  "max_ankle_error_m": 2.98023224e-08,
+  "max_segment_error_m": 2.68220901e-07,
+  "min_sampled_exterior_clearance": 0.199377477,
+  "independent_state_replay": [
+    {
+      "case": 0,
+      "ticks": 426,
+      "max_independent_mechanical_state_error": 5.56521619898831e-08,
+      "min_modeled_normal_N": 4736.9281,
+      "max_column_rotation_rad": 1.16,
+      "max_drive_stroke": 1.0,
+      "distance": 8.40125942028267
+    },
+    {
+      "case": 1,
+      "ticks": 748,
+      "max_independent_mechanical_state_error": 5.5737178428216794e-08,
+      "min_modeled_normal_N": 4841.43755,
+      "max_column_rotation_rad": 1.16,
+      "max_drive_stroke": 0.25,
+      "distance": 8.34882727347378
+    },
+    {
+      "case": 2,
+      "ticks": 100,
+      "max_independent_mechanical_state_error": 0.0,
+      "min_modeled_normal_N": 5341.19179,
+      "max_column_rotation_rad": 0.0,
+      "max_drive_stroke": 0.0,
+      "distance": 0.0
+    },
+    {
+      "case": 3,
+      "ticks": 100,
+      "max_independent_mechanical_state_error": 0.0,
+      "min_modeled_normal_N": 5341.19179,
+      "max_column_rotation_rad": 0.0,
+      "max_drive_stroke": 0.0,
+      "distance": 0.0
+    },
+    {
+      "case": 4,
+      "ticks": 426,
+      "max_independent_mechanical_state_error": 5.56521619898831e-08,
+      "min_modeled_normal_N": 4736.9281,
+      "max_column_rotation_rad": 1.16,
+      "max_drive_stroke": 1.0,
+      "distance": 8.40125942028267
+    }
+  ],
+  "negative_interlock_cases": 2,
+  "donor_entry": "HOLD"
+}

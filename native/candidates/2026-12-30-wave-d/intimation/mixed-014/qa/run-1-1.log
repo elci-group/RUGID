@@ -1,0 +1,3 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+success=1 variant=1 actor=1 dock_tick=803 contact_tick=887 transfer_tick=962 unlock_tick=1168 open_tick=1305 finish_tick=2114 root=(0.10485,0.00000,15.94958) goal_error=0.145182 height=0.46000 lateral_range=0.69353 steps=58 rejected=0 blocked=0 poses=2161 vertices=35967684 penetration=0.00000073 overlap=0 contact_samples=445 within4mm=445 gap=0.000001773 groundgap=0.000000000 planted_drift=0.000000000 segment_error=0.000000328 max_tick_root_delta=0.0132546 frames=0 texmat=0 luminar=0 occluded=0
+triangle_tests=29822388 narrow=0 intersecting=0 worst_depth=0.00000000 deck_shoe_edge_min=0.665902

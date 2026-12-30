@@ -1,0 +1,19 @@
+HUMAN 01 levels=26374,5839,1398 material_slots=18
+HUMAN 02 levels=26556,6237,1768 material_slots=17
+HUMAN 03 levels=26295,5725,1142 material_slots=16
+HUMAN 04 levels=26525,6231,1771 material_slots=17
+HUMAN 05 levels=26327,5723,1181 material_slots=16
+HUMAN 06 levels=26465,6215,1771 material_slots=17
+HUMAN 07 levels=26241,5616,993 material_slots=8
+HUMAN 08 levels=26244,5618,993 material_slots=8
+HUMAN 09 levels=26242,5620,995 material_slots=8
+HUMAN 10 levels=26241,5619,994 material_slots=8
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+actor=3 payload=0 mode=0 speedMean=0.830886275 speedStd=0.273707925 speedMin=0.23725107 speedMax=1.25 low=8 straightPath=2.1989994 timeTo2m=2.68333333 jerkRMS=66.0883134 jerkPeak=336 filteredCOMSpeedMean=0.849917728 filteredCOMSpeedStd=0.202556958 COMdemandError=0.165445978 COMcaptureError=0.174058577 staticCOMCOP=0.163452501 rejected=0
+actor=3 payload=0 mode=1 speedMean=0.890270223 speedStd=0.0300815342 speedMin=0.811396661 speedMax=0.933398759 low=0 straightPath=2.18753656 timeTo2m=2.8 jerkRMS=8.84811716 jerkPeak=15 filteredCOMSpeedMean=0.891226735 filteredCOMSpeedStd=0.06646757 COMdemandError=0.0925916384 COMcaptureError=0.155974342 staticCOMCOP=0.0974119752 rejected=0
+actor=3 payload=8 mode=0 speedMean=0.830886275 speedStd=0.273707925 speedMin=0.23725107 speedMax=1.25 low=8 straightPath=2.1989994 timeTo2m=2.68333333 jerkRMS=66.0883134 jerkPeak=336 filteredCOMSpeedMean=0.849934384 filteredCOMSpeedStd=0.206830652 COMdemandError=0.167199083 COMcaptureError=0.198368912 staticCOMCOP=0.138197459 rejected=0
+actor=3 payload=8 mode=1 speedMean=0.809118078 speedStd=0.0930605668 speedMin=0.56022812 speedMax=0.890415966 low=0 straightPath=2.02543101 timeTo2m=2.98333333 jerkRMS=8.40788388 jerkPeak=15 filteredCOMSpeedMean=0.80628152 filteredCOMSpeedStd=0.0811689814 COMdemandError=0.100644322 COMcaptureError=0.158874583 staticCOMCOP=0.0522355762 rejected=0
+actor=8 payload=0 mode=0 speedMean=0.835884111 speedStd=0.275033276 speedMin=0.238209888 speedMax=1.25 low=8 straightPath=2.21663894 timeTo2m=2.65 jerkRMS=66.6830458 jerkPeak=336 filteredCOMSpeedMean=0.857054819 filteredCOMSpeedStd=0.206348811 COMdemandError=0.166313164 COMcaptureError=0.184958126 staticCOMCOP=0.151394304 rejected=0
+actor=8 payload=0 mode=1 speedMean=0.896479054 speedStd=0.0292381899 speedMin=0.821277726 speedMax=0.936862427 low=0 straightPath=2.20323682 timeTo2m=2.78333333 jerkRMS=8.76010651 jerkPeak=15 filteredCOMSpeedMean=0.900899406 filteredCOMSpeedStd=0.0585911562 COMdemandError=0.113196293 COMcaptureError=0.171965335 staticCOMCOP=0.0853405185 rejected=0
+actor=8 payload=8 mode=0 speedMean=0.835884111 speedStd=0.275033276 speedMin=0.238209888 speedMax=1.25 low=8 straightPath=2.21663894 timeTo2m=2.65 jerkRMS=66.6830458 jerkPeak=336 filteredCOMSpeedMean=0.855691406 filteredCOMSpeedStd=0.210885835 COMdemandError=0.172414935 COMcaptureError=0.212990291 staticCOMCOP=0.126230302 rejected=0
+actor=8 payload=8 mode=1 speedMean=0.815660163 speedStd=0.0917102878 speedMin=0.569246809 speedMax=0.89417908 low=0 straightPath=2.04180875 timeTo2m=2.96666667 jerkRMS=8.52386827 jerkPeak=15 filteredCOMSpeedMean=0.819216517 filteredCOMSpeedStd=0.0902279717 COMdemandError=0.11976061 COMcaptureError=0.176637919 staticCOMCOP=0.0448351498 rejected=0

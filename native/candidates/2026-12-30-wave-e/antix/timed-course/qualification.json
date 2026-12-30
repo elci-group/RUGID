@@ -1,0 +1,317 @@
+{
+  "cases": [
+    {
+      "mode": 0,
+      "complete": true,
+      "ticks": 758,
+      "seconds": 12.633333333333333,
+      "first_finish_zone_tick": 757,
+      "cleared": 4,
+      "misses": 0,
+      "denied": 0,
+      "attempts": 4,
+      "active_ticks": 307,
+      "moving_active_ticks": 307,
+      "mesh_gap_min": 0.6601280685131931,
+      "max_speed": 0.9399011094118153,
+      "events": [
+        {
+          "tick": 165,
+          "token": 0,
+          "outcome": 1,
+          "phase": 6,
+          "start": 82
+        },
+        {
+          "tick": 288,
+          "token": 1,
+          "outcome": 1,
+          "phase": 28,
+          "start": 201
+        },
+        {
+          "tick": 478,
+          "token": 2,
+          "outcome": 1,
+          "phase": 5,
+          "start": 398
+        },
+        {
+          "tick": 599,
+          "token": 3,
+          "outcome": 1,
+          "phase": 0,
+          "start": 546
+        }
+      ],
+      "trace_sha256": "8617ffb68280301e92f820652ffb4cd4c23830cecb3fa1b0211a2bc5a499c0b9"
+    },
+    {
+      "mode": 1,
+      "complete": true,
+      "ticks": 1309,
+      "seconds": 21.816666666666666,
+      "first_finish_zone_tick": 1308,
+      "cleared": 4,
+      "misses": 0,
+      "denied": 0,
+      "attempts": 4,
+      "active_ticks": 216,
+      "moving_active_ticks": 90,
+      "mesh_gap_min": 0.6335462418539292,
+      "max_speed": 0.9390278078530369,
+      "events": [
+        {
+          "tick": 159,
+          "token": 0,
+          "outcome": 1,
+          "phase": 0,
+          "start": 106
+        },
+        {
+          "tick": 357,
+          "token": 1,
+          "outcome": 1,
+          "phase": 0,
+          "start": 304
+        },
+        {
+          "tick": 562,
+          "token": 2,
+          "outcome": 1,
+          "phase": 0,
+          "start": 509
+        },
+        {
+          "tick": 721,
+          "token": 3,
+          "outcome": 1,
+          "phase": 19,
+          "start": 668
+        }
+      ],
+      "trace_sha256": "5ed441c15904e4b47e077e357f4b7e463258099a88572a21d68c88c666d09d58"
+    },
+    {
+      "mode": 2,
+      "complete": false,
+      "ticks": 2400,
+      "seconds": 40.0,
+      "first_finish_zone_tick": 756,
+      "cleared": 3,
+      "misses": 18,
+      "denied": 0,
+      "attempts": 22,
+      "active_ticks": 1313,
+      "moving_active_ticks": 389,
+      "mesh_gap_min": 0.6601945896648764,
+      "max_speed": 0.9400088737401613,
+      "events": [
+        {
+          "tick": 159,
+          "token": 0,
+          "outcome": 1,
+          "phase": 0,
+          "start": 74
+        },
+        {
+          "tick": 288,
+          "token": 1,
+          "outcome": 1,
+          "phase": 28,
+          "start": 178
+        },
+        {
+          "tick": 478,
+          "token": 2,
+          "outcome": 1,
+          "phase": 5,
+          "start": 384
+        },
+        {
+          "tick": 548,
+          "token": 3,
+          "outcome": 2,
+          "phase": 52,
+          "start": 496
+        },
+        {
+          "tick": 652,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 599
+        },
+        {
+          "tick": 755,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 702
+        },
+        {
+          "tick": 858,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 805
+        },
+        {
+          "tick": 961,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 908
+        },
+        {
+          "tick": 1064,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1011
+        },
+        {
+          "tick": 1167,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1114
+        },
+        {
+          "tick": 1270,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1217
+        },
+        {
+          "tick": 1373,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1320
+        },
+        {
+          "tick": 1476,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1423
+        },
+        {
+          "tick": 1579,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1526
+        },
+        {
+          "tick": 1682,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1629
+        },
+        {
+          "tick": 1785,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1732
+        },
+        {
+          "tick": 1888,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1835
+        },
+        {
+          "tick": 1991,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 1938
+        },
+        {
+          "tick": 2094,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 2041
+        },
+        {
+          "tick": 2197,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 2144
+        },
+        {
+          "tick": 2300,
+          "token": 3,
+          "outcome": 2,
+          "phase": 53,
+          "start": 2247
+        }
+      ],
+      "trace_sha256": "be692400d43ceb4466800001d54b88a51c7b03068d13a471a262cf1444c59142"
+    },
+    {
+      "mode": 3,
+      "complete": true,
+      "ticks": 753,
+      "seconds": 12.55,
+      "first_finish_zone_tick": 752,
+      "cleared": 4,
+      "misses": 0,
+      "denied": 1,
+      "attempts": 5,
+      "active_ticks": 312,
+      "moving_active_ticks": 312,
+      "mesh_gap_min": 0.6622263920751403,
+      "max_speed": 0.9399011094118153,
+      "events": [
+        {
+          "tick": 165,
+          "token": 0,
+          "outcome": 3,
+          "phase": 6,
+          "start": 82
+        },
+        {
+          "tick": 329,
+          "token": 0,
+          "outcome": 1,
+          "phase": 0,
+          "start": 276
+        },
+        {
+          "tick": 379,
+          "token": 1,
+          "outcome": 1,
+          "phase": 22,
+          "start": 342
+        },
+        {
+          "tick": 478,
+          "token": 2,
+          "outcome": 1,
+          "phase": 5,
+          "start": 397
+        },
+        {
+          "tick": 599,
+          "token": 3,
+          "outcome": 1,
+          "phase": 0,
+          "start": 546
+        }
+      ],
+      "trace_sha256": "d0a80a02ba68797e98596128ce24e8c0d0376e7bc55dd1ffa83cb4f955ba5726"
+    }
+  ],
+  "total_native_ticks": 5220,
+  "time_saving_pct": 42.09320091673033,
+  "scope": "fictional timed digital tokens, ordinary native traversal, no firearms, no targeting/ballistics/tactics, no real human sprint or global optimality"
+}

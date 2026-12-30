@@ -1,0 +1,138 @@
+{
+  "runs": [
+    {
+      "mode": 0,
+      "ticks": 804,
+      "projected_steps": 1001,
+      "choice": "1",
+      "result": "feasible",
+      "finished": true,
+      "exact_selected_replay": true,
+      "minimum_native_mesh_clearance_m": 0.687698914195312,
+      "mesh_vertices": 12531144
+    },
+    {
+      "mode": 1,
+      "ticks": 819,
+      "projected_steps": 1016,
+      "choice": "0",
+      "result": "feasible",
+      "finished": true,
+      "exact_selected_replay": true,
+      "minimum_native_mesh_clearance_m": 0.7070267831257051,
+      "mesh_vertices": 12764934
+    },
+    {
+      "mode": 2,
+      "ticks": 804,
+      "projected_steps": 1623,
+      "choice": "1",
+      "result": "feasible",
+      "finished": true,
+      "exact_selected_replay": true,
+      "minimum_native_mesh_clearance_m": 0.687698914195312,
+      "mesh_vertices": 12531144
+    },
+    {
+      "mode": 3,
+      "ticks": 197,
+      "projected_steps": 0,
+      "choice": "-1",
+      "result": "blocked",
+      "finished": false,
+      "exact_selected_replay": false,
+      "minimum_native_mesh_clearance_m": 1.025982755200403,
+      "mesh_vertices": 3070442
+    },
+    {
+      "mode": 4,
+      "ticks": 816,
+      "projected_steps": 1984,
+      "choice": "1",
+      "result": "feasible",
+      "finished": true,
+      "exact_selected_replay": true,
+      "minimum_native_mesh_clearance_m": 0.6886481269423985,
+      "mesh_vertices": 12718176
+    },
+    {
+      "mode": 5,
+      "ticks": 197,
+      "projected_steps": 0,
+      "choice": "-1",
+      "result": "blocked",
+      "finished": false,
+      "exact_selected_replay": false,
+      "minimum_native_mesh_clearance_m": 1.025982755200403,
+      "mesh_vertices": 3070442
+    },
+    {
+      "mode": 6,
+      "ticks": 120,
+      "projected_steps": 80,
+      "choice": "-1",
+      "result": "unknown",
+      "finished": false,
+      "exact_selected_replay": false,
+      "minimum_native_mesh_clearance_m": 2.8792000025510784,
+      "mesh_vertices": 1870320
+    },
+    {
+      "mode": 7,
+      "ticks": 190,
+      "projected_steps": 1127,
+      "choice": "1",
+      "result": "unknown",
+      "finished": false,
+      "exact_selected_replay": false,
+      "minimum_native_mesh_clearance_m": 2.054351663589477,
+      "mesh_vertices": 2961340
+    },
+    {
+      "mode": 8,
+      "ticks": 120,
+      "projected_steps": 394,
+      "choice": "-1",
+      "result": "unknown",
+      "finished": false,
+      "exact_selected_replay": false,
+      "minimum_native_mesh_clearance_m": 2.8792000025510784,
+      "mesh_vertices": 1870320
+    },
+    {
+      "mode": 9,
+      "ticks": 804,
+      "projected_steps": 1001,
+      "choice": "1",
+      "result": "feasible",
+      "finished": true,
+      "exact_selected_replay": true,
+      "minimum_native_mesh_clearance_m": 0.687698914195312,
+      "mesh_vertices": 12531144
+    },
+    {
+      "mode": 10,
+      "ticks": 197,
+      "projected_steps": 1001,
+      "choice": "1",
+      "result": "blocked",
+      "finished": false,
+      "exact_selected_replay": false,
+      "minimum_native_mesh_clearance_m": 1.045929294054287,
+      "mesh_vertices": 3070442
+    }
+  ],
+  "total_executed_ticks": 5068,
+  "total_proposal_ticks": 9227,
+  "native_mesh_vertices": 78989848,
+  "checks": [
+    "Independent canonical bitwise FNV recomputation from CSV state fields",
+    "All accepted mesh AABB clearances positive",
+    "Exact reversed projection ordering",
+    "Hidden terrain substitution leaves initial estimates exactly unchanged",
+    "Identical prefix before observed cue",
+    "Urgent bypass exact to disabled mode",
+    "Unknown/horizon and both-blocked hold",
+    "Stable terrain chosen branch replay exact"
+  ]
+}

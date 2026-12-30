@@ -1,0 +1,123 @@
+--- prior/race/race.hpp
++++ candidate/race/race.hpp
+@@ -26,11 +26,13 @@
+  template<class T,class=void>struct GroundGrip{static double get(const T&){return 1.;}};
+  template<class T>struct GroundGrip<T,std::void_t<decltype(std::declval<T>().gripScale)>>{static double get(const T& t){return double(t.gripScale);}};
+ #include "bus-torque.hpp"
++#include "tx-range-extender.hpp"
+ #include "ice-native.hpp"
+ #include "ice-control.hpp"
+ #include "mini-manual-spec.hpp"
+ #include "ice-transmission.hpp"
+ struct Vehicle {
++ TxRangeExtender rex{};
+  terra_boing::Setup cfg{};State state{};Input last{};Output bo{};
+  bool txCandidate=false; unsigned txTcTicks=0,txAbsTicks=0; double txHighSpeedSlip=0.,txPredictError=0.;
+  bool terraDriver75=false;terra::Loaded terraLoaded{};
+@@ -77,6 +79,11 @@
+   b.ratio=9.5;b.gear=.96;b.motor=.93;b.maxDriveMotorNm=255.;b.maxDriveW=110000./b.motor;b.maxMotorRPM=11500.;b.maxRegenMotorNm=140.;b.maxChargeW=45000.;b.rad=.345;b.wheelJ=1.50;b.rotorJ=.055;b.brakeForceN=2305.*9.80665*.95;b.diffLimitNm=0.;b.transferBudgetNm=0.;
+   if(!b.validate())return false;*this=pending;return true;
+  }
++ bool configureTaxiTX2017Rex(const char* verifiedMasterSha,double soc,double fuelL=32.4,bool loaded=true){
++  Vehicle pending=*this;
++  if(!pending.configureTaxiTX2017(verifiedMasterSha,soc,loaded)||!pending.rex.configure(fuelL))return false;
++  *this=pending;return true;
++ }
+  bool configureGenericIce(bool assistEnabled=false){if(ticks||candidateBus||transmission.miniManual)return false;candidateIce=true;controlledIce=assistEnabled;multiIce=false;transmission.miniManual=false;return true;}
+  bool configureTransmission(){if(!configureGenericIce(true))return false;multiIce=true;transmission.miniManual=false;return true;}
+  bool configureMiniManual(const char* verifiedMeshSha){
+@@ -129,6 +136,9 @@
+  V hub(int i)const{double a=i<2?cfg.front:-cfg.rear;double s=wheelSide(i);return pos()+heading()*float(a)+heading().side()*float(s);}
+  double speed()const{return hypot(U,W);}
+  template<class Ground>bool advance(const InputCmd&cmd,const Course&c,Ground ground){
++   // The DC offer is transient internal authority: never accept externally
++   // staged source joules in an existing vehicle or in a subsequent tick.
++   if(bus.sourceOfferJ!=0.)return false;
+    if(candidateIce){
+      if(!std::isfinite(cmd.steer)||!std::isfinite(cmd.throttle)||!std::isfinite(cmd.brake)||cmd.direction!=1)return false;
+      Vehicle pending=*this;if(!pending.advanceImpl(cmd,c,ground))return false;*this=pending;return true;
+@@ -145,7 +155,16 @@
+         pending.bus.direction=cmd.direction;
+       }
+    }
++   if(pending.rex.enabled){
++      if(!pending.txCandidate||!pending.bus.controlled||
++         !pending.rex.prepare(step,pending.bus.stored,pending.bus.capacity))return false;
++      pending.bus.sourceOfferJ=pending.rex.offeredJ;
++   }
+    if(!pending.advanceImpl(cmd,c,ground))return false;
++   if(pending.rex.enabled){
++      if(!pending.rex.accept(step,pending.bus.sourceDirectJ,pending.bus.sourcePackJ,pending.bus.returnedRegenJ))return false;
++      pending.bus.sourceOfferJ=0.;
++   }
+    *this=pending;return true;
+  }
+  private:
+--- prior/race/bus-torque.hpp
++++ candidate/race/bus-torque.hpp
+@@ -10,6 +10,9 @@
+  double driveWork=0,regenWork=0,frictionWork=0,batteryDelta=0,loss=0,residual=0,whResidual=0,contactWork=0;
+  double cumulativeDischarge=0,cumulativeCharge=0,cumulativeLoss=0,cumulativeFriction=0,peakDraw=0,peakCharge=0;
+  double initialStored=stored;
++ // Optional DC-link source offer; default zero retains exact EV behavior.
++ double sourceOfferJ=0., sourceDirectJ=0., sourcePackJ=0., returnedRegenJ=0.;
++
+  unsigned calls=0,accounted=0;bool valid=true;
+  // Pilot05 is explicit and default-off. Generic limited-slip hypothesis, not
+  // an OEM differential rating: coupling opposes actual excess wheel-speed
+@@ -23,7 +26,7 @@
+  bool validate()const{return valid&&std::isfinite(capacity+stored+ratio+gear+motor+brakeForceN+maxMotorRPM+maxDriveMotorNm+maxRegenMotorNm+maxDriveW+maxChargeW+wheelJ+rotorJ+rad)&&brakeForceN>0&&maxMotorRPM>=0&&capacity>0&&stored>=0&&stored<=capacity&&ratio>0&&gear>0&&gear<=1&&motor>0&&motor<=1&&maxDriveMotorNm>=0&&maxRegenMotorNm>=0&&maxDriveW>=0&&maxChargeW>=0&&wheelJ>0&&rotorJ>=0&&rad>0;}
+  double inertia(int i)const{return wheelJ+(i>=2?rotorJ*ratio*ratio*.5:0.);}
+  void request(double throttle,double brake,const double* omega,double dt){
+-  calls++;accounted=0;driveWork=regenWork=frictionWork=batteryDelta=loss=residual=whResidual=contactWork=0;
++  calls++;accounted=0;sourceDirectJ=sourcePackJ=returnedRegenJ=0.;driveWork=regenWork=frictionWork=batteryDelta=loss=residual=whResidual=contactWork=0;
+   for(int i=0;i<4;i++)drive[i]=regen[i]=fric[i]=0;
+   throttle=std::clamp(throttle,0.,1.);brake=std::clamp(brake,0.,1.);const double eff=gear*motor;
+   double maxw=std::max(std::abs(omega[2]),std::abs(omega[3]));
+@@ -94,7 +97,7 @@
+       }
+       allocatePair(regenTotal,availL,availR,regen[2],regen[3]);
+       for(int i=0;i<4;i++)fric[i]=std::max(0.,requestedBrake[i]-regen[i]);
+-   }else if(throttle>0.&&stored>0.&&direction!=0){
++   }else if(throttle>0.&&(stored>0.||sourceOfferJ>0.)&&direction!=0){
+       const double omegaMotor=maxw*ratio;
+    const double speedFactor=maxMotorRPM>0.?std::clamp((maxMotorRPM*6.283185307179586/60.-omegaMotor)/(maxMotorRPM*6.283185307179586/60.*.06),0.,1.):1.;
+    const double mechanical=maxDriveMotorNm*ratio*gear*speedFactor;
+@@ -107,7 +110,7 @@
+       // 100 Nm under the 350 Nm illustrative clutch limit for transients.
+       const double transferBudget=std::min(transferBudgetNm,.5*std::abs(longLimit[2]-longLimit[3]));
+       const double feasibleAxle=2.*(std::min(longLimit[2],longLimit[3])+transferBudget);
+-      const double total=std::min({throttle*mechanical*reverseAuthority,maxDriveW*eff/wbound,stored*eff/(dt*wbound),longLimit[2]+longLimit[3],feasibleAxle});
++      const double total=std::min({throttle*mechanical*reverseAuthority,maxDriveW*eff/wbound,(stored+sourceOfferJ)*eff/(dt*wbound),longLimit[2]+longLimit[3],feasibleAxle});
+       const double worstSignedOmega=std::min(direction*omega[2],direction*omega[3]);
+       // Motor request is only a nonnegative work input. Do not drive into
+       // substantial backward axle spin even with a near-static body.
+@@ -152,6 +155,28 @@
+  bool settle(double dt){
+   if(accounted!=4||!valid)return false;
+   const double eff=gear*motor;double drawn=driveWork/eff;double returned=regenWork*eff;
++  if(sourceOfferJ>0.){
++   if(!std::isfinite(sourceOfferJ)||sourceOfferJ<0.)return false;
++   sourceDirectJ=std::min(drawn,sourceOfferJ);
++   const double batteryDraw=drawn-sourceDirectJ;
++   const double room=std::max(0.,capacity-stored+batteryDraw-returned);
++   // Regenerative energy gets priority at the shared pack charge port.
++   sourcePackJ=std::min({sourceOfferJ-sourceDirectJ,room,
++                        std::max(0.,maxChargeW*dt-returned)});
++   returnedRegenJ=returned;
++   const double source=sourceDirectJ+sourcePackJ;
++   const double charge=returned+sourcePackJ;
++   batteryDelta=charge-batteryDraw; loss=drawn-driveWork+regenWork-returned;
++   residual=driveWork-regenWork+batteryDelta+loss-source;
++   if(!std::isfinite(batteryDelta+loss)||loss<0||std::abs(residual)>1e-8||
++      stored+batteryDelta<-.00001||stored+batteryDelta>capacity+.00001||
++      drawn/dt>maxDriveW+1e-5||charge/dt>maxChargeW+1e-5)return false;
++   stored+=batteryDelta;cumulativeDischarge+=batteryDraw;cumulativeCharge+=charge;
++   cumulativeLoss+=loss;cumulativeFriction+=frictionWork;
++   peakDraw=std::max(peakDraw,batteryDraw/dt);peakCharge=std::max(peakCharge,charge/dt);
++   return true;
++  }
++  returnedRegenJ=returned;
+   batteryDelta=returned-drawn; loss=drawn-driveWork+regenWork-returned;
+   residual=driveWork-regenWork+batteryDelta+loss;
+   if(!std::isfinite(batteryDelta+loss)||loss<0||std::abs(residual)>1e-8||stored+batteryDelta<-.00001||stored+batteryDelta>capacity+.00001||drawn/dt>maxDriveW+1e-5||returned/dt>maxChargeW+1e-5)return false;

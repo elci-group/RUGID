@@ -1,0 +1,13 @@
+--- original/multifleet.hpp
++++ candidate/multifleet.hpp
+@@ -39,7 +39,9 @@
+     unsigned tag=paint[size_t(&t-faces.data())];
+     if(tag){tex=tag==2||f.forceMattePaint?Frame::CAR_PAINT_MATTE:tag==3?Frame::CAR_PAINT_SOLID:Frame::CAR_PAINT_GLOSS;col=base;}
+    }
+-   auto q=[&](int j){return Point{f.camera(p[j]),t.p[j][3],t.p[j][4],col};};if(spSourceVerified&&f.spSourceAxes)f.tri(q(0),q(2),q(1),tex,.03f);else f.tri(q(0),q(1),q(2),tex,.03f);
++   auto q=[&](int j){return Point{f.camera(p[j]),t.p[j][3],t.p[j][4],col};};const float det=(t.p[1][3]-t.p[0][3])*(t.p[2][4]-t.p[0][4])-(t.p[1][4]-t.p[0][4])*(t.p[2][3]-t.p[0][3]);
++   bool tyre=spSourceVerified&&name=="Sprinter"&&t.role==80&&t.wheel>=1&&t.wheel<=4&&!t.lamp&&!t.pad[0]&&!t.pad[1]&&fabsf(det)>=1e-6f&&f.spTyreActive();
++   if(spSourceVerified&&f.spSourceAxes)f.tri(q(0),q(2),q(1),tex,.03f,tyre?Frame::SP_TYRE_TAG:-1);else f.tri(q(0),q(1),q(2),tex,.03f);
+   }
+  }
+ };

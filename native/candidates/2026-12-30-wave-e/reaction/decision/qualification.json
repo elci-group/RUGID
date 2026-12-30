@@ -1,0 +1,160 @@
+{
+  "same_prefix_ticks_0_to_1_2_4_7": 119,
+  "changed_cue_prefix_0_to_3": 155,
+  "late_gate_change_prefix_1_to_5": 260,
+  "reordered_exact": true,
+  "variants": {
+    "0": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 0,
+      "final_choice": 0,
+      "cost_engagement": 16.16,
+      "cost_retreat": 16.175,
+      "observed_risks": [
+        0.62,
+        0.9
+      ],
+      "effort_weight": 1.5,
+      "actual_cost": 40.414,
+      "reserve": 59.586,
+      "exit_tick": 864,
+      "contact_ticks": 183,
+      "physical_steps": 12,
+      "sha256": "4c179f092cedfa135681f553bb6fe764e36c7c179b639cb06f2422b9aed15134"
+    },
+    "1": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 1,
+      "final_choice": 1,
+      "cost_engagement": 16.16,
+      "cost_retreat": 13.375,
+      "observed_risks": [
+        0.62,
+        0.55
+      ],
+      "effort_weight": 1.5,
+      "actual_cost": 38.9503333,
+      "reserve": 61.0496667,
+      "exit_tick": 667,
+      "contact_ticks": 0,
+      "physical_steps": 18,
+      "sha256": "ae26f3dc3172ce8a858a3ce0f4df6f331fc5ddfc1becf70ce0dcc13ede9fcf62"
+    },
+    "2": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 1,
+      "final_choice": 1,
+      "cost_engagement": 17.36,
+      "cost_retreat": 17.15,
+      "observed_risks": [
+        0.62,
+        0.9
+      ],
+      "effort_weight": 3.0,
+      "actual_cost": 50.778,
+      "reserve": 49.222,
+      "exit_tick": 667,
+      "contact_ticks": 0,
+      "physical_steps": 18,
+      "sha256": "2bdf00c1a1086c81798eb4836559d734579ef19c251414f81f4e2ea3c0de0ab2"
+    },
+    "3": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 0,
+      "final_choice": 1,
+      "cost_engagement": 16.16,
+      "cost_retreat": 16.175,
+      "observed_risks": [
+        0.62,
+        0.9
+      ],
+      "effort_weight": 1.5,
+      "actual_cost": 39.6998333,
+      "reserve": 60.3001667,
+      "exit_tick": 739,
+      "contact_ticks": 0,
+      "physical_steps": 18,
+      "sha256": "deb440237adeb121aac49a7e0d5876bae7bd5f83f4bad023533c2285207c498b"
+    },
+    "4": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 2,
+      "final_choice": 2,
+      "cost_engagement": -1.0,
+      "cost_retreat": -1.0,
+      "observed_risks": [
+        0.62,
+        0.9
+      ],
+      "effort_weight": 1.5,
+      "actual_cost": 95.92533333,
+      "reserve": 4.07466667,
+      "exit_tick": null,
+      "contact_ticks": 0,
+      "physical_steps": 0,
+      "sha256": "25da49f3db19fde58c4e7cbceea73758476b547c630a2ed13c05d65797881154"
+    },
+    "5": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 1,
+      "final_choice": 1,
+      "cost_engagement": 16.16,
+      "cost_retreat": 13.375,
+      "observed_risks": [
+        0.62,
+        0.55
+      ],
+      "effort_weight": 1.5,
+      "actual_cost": 87.7370833,
+      "reserve": 12.2629167,
+      "exit_tick": null,
+      "contact_ticks": 0,
+      "physical_steps": 16,
+      "sha256": "e5689e5cdb7283e198894ff21e0dfe54a3dc59aa916dfa9b492d3fce29f24b90"
+    },
+    "6": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 0,
+      "final_choice": 0,
+      "cost_engagement": 16.16,
+      "cost_retreat": 16.175,
+      "observed_risks": [
+        0.62,
+        0.9
+      ],
+      "effort_weight": 1.5,
+      "actual_cost": 40.414,
+      "reserve": 59.586,
+      "exit_tick": 864,
+      "contact_ticks": 183,
+      "physical_steps": 12,
+      "sha256": "4c179f092cedfa135681f553bb6fe764e36c7c179b639cb06f2422b9aed15134"
+    },
+    "7": {
+      "source2_first_observation": 119,
+      "first_decision": 119,
+      "initial_choice": 1,
+      "final_choice": 1,
+      "cost_engagement": -1.0,
+      "cost_retreat": 16.175,
+      "observed_risks": [
+        0.62,
+        0.9
+      ],
+      "effort_weight": 1.5,
+      "actual_cost": 50.778,
+      "reserve": 49.222,
+      "exit_tick": 667,
+      "contact_ticks": 0,
+      "physical_steps": 18,
+      "sha256": "5971bbf6fed8199fed5dbadb315c3a35bbcc4232b2800265841272b3af028a85"
+    }
+  }
+}

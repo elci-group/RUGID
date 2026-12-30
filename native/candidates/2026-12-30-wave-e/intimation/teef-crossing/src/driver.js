@@ -1,0 +1,28 @@
+/* New TEEF scene binding; data path: simulation -> TEEF roadPoint -> source/primary records -> same drawFrame. */
+const renderState={ready:false,error:'',mode:'track',draws:0,receipt:null};window.teefChamber=renderState;
+let roster={},skinSource=null,skinRig=null,skinBytes=null,lastPose='',walkFace=0,route={len:12,segs:[{a:[0,0],b:[0,12],s:0,e:12,len:12,ya:.123,yb:.123}]};
+const groundMemo=new Map();function pos2(x,y){const q=roadPoint(route,x*1.13,3.5-y),key=x+','+y;let groundY=groundMemo.get(key);if(groundY===undefined){groundY=height(q[0],q[1],q[3]);if(groundMemo.size>4096)groundMemo.clear();groundMemo.set(key,groundY)}return [q[0],groundY,q[1]]};function allowStep(x,y){if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>9||y<3||y>4)return false;const q=pos2(x,y);return inside(q[0],q[2])&&Number.isFinite(q[1])&&Math.abs(q[1]-.12)<.20}
+function rec(id,asset,pose,moving=false){return {id,m:roster[asset],pose:toPose(pose),primary:true,moving}}
+async function boot(){meta={bounds:[-3,-2,3,11.5],texmat:{layers:78,size:64},lightRows:[[-1,.75,1.3,4,.8,.31,.93,.81],[0,1.05,6.2,5,1,.95,.36,.13],[0,2.2,9.2,4,1,.48,.95,.31]]};astral=await json('assets/astral.json');await loadMaterials();
+ // No imported street bake is presented as yard lighting: direct Teef dynamic sunlight and actor shadows are real.
+ lumTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,lumTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ const [yard,block]=await Promise.all([unpack('assets/chamber.bin.gz'),unpack('assets/hackney-context.bin.gz')]);let bytes=new Uint8Array(yard.byteLength+block.byteLength);bytes.set(new Uint8Array(yard));bytes.set(new Uint8Array(block),yard.byteLength);world=mesh(bytes.buffer);indexGround(yard);
+ const names=['skitter','bulwark','wisp','foldshield','spindle','chime','replica','field-ring','defense-ring'];const packs=await Promise.all(names.map(k=>unpack('assets/'+k+'.bin.gz')));names.forEach((k,i)=>{roster[k]=mesh(packs[i],true);roster[k].name=k;actorMeshes.push(roster[k])});
+ skinSource=await unpack('assets/Human-09-LOD0.bin.gz');let rawRig=await unpack('assets/Human-09-LOD0.rig.gz');skinRig=window.TEEF_H09.bind(skinSource,rawRig);skinBytes=new Uint8Array(skinSource.slice(0));roster.human=mesh(skinSource,true);roster.human.name='H09';actorMeshes.push(roster.human);time=13.25;p=[0,.12,5.1];first=false;renderState.ready=true;
+ renderState.receipt={engine:'TEEF Hackney WebGL2',triangles:{h09:roster.human.n/3,authorYard:yard.byteLength/48,hackney:block.byteLength/48},texmatLayers:matLayers,supportTriangles:groundEntries,sourceSkin:true,frame:0};window.dispatchEvent(new Event('teef-ready'))}
+function renderScene(box,mode,alias){if(!renderState.ready)return;let w=box.w, cn=canvas;const rect=cn.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,1.65),ww=Math.max(16,Math.min(1600,Math.round(rect.width*ratio))),hh=Math.max(16,Math.min(1000,Math.round(rect.height*ratio)));if(cn.width!==ww||cn.height!==hh){cn.width=ww;cn.height=hh}
+ const hero=pos2(w.p.x,w.p.y),cr=pos2(w.creature.x,w.creature.y),af=pos2(w.body.x,w.body.y),speed=Math.hypot(w.p.vx,w.p.vy),actualSpeed=box.actualSpeed??speed;
+ if(w.t===0)walkFace=0;else if(speed>.10)walkFace=Math.atan2(w.p.vy,w.p.vx);let call={distance:w.travel*1.13,speed:actualSpeed*1.13,contact:w.contact,motor:w.motor,time:w.t,carried:w.carried};let ph=[box.visualSerial,w.t,w.motor,w.carried].join('/');if(ph!==lastPose){skinRig.update(call,skinBytes);gl.bindBuffer(gl.ARRAY_BUFFER,roster.human.vbo);gl.bufferSubData(gl.ARRAY_BUFFER,0,skinBytes);lastPose=ph}
+ let records=[rec('subject-h09','human',[...hero,walkFace],speed>.01)];
+ const cid=['skitter','bulwark','wisp'][w.fi],eid=['foldshield','spindle','chime','replica'][w.bi];
+ let face=Math.atan2(hero[0]-cr[0],hero[2]-cr[2])+Math.PI,hover=w.fi===2?.03+.1*Math.sin(w.t*3.3): w.fi===0?.016*(1+Math.sin(w.t*16)):.02*Math.sin(w.t*5);
+ records.push(rec('guardian-'+cid,cid,[cr[0],cr[1]+hover,cr[2],face],true));
+ if(w.charge>.34)records.push(rec('aura','field-ring',[cr[0],cr[1]+.012,cr[2],w.t*.25],true));
+ if(w.bi!==4){if(w.carried){af[0]=hero[0]+Math.cos(walkFace)*.31+Math.sin(walkFace)*.15;af[1]=hero[1]+1.02;af[2]=hero[2]+Math.cos(walkFace)*.19-Math.sin(walkFace)*.31}
+ let aangle=w.motor===1?w.t*7:walkFace;records.push(rec('unknown-relic',alias?'replica':eid,[af[0],af[1]+(w.motor===2?.02*Math.sin(w.t*20):0),af[2],aangle],w.carried));if(w.motor>=0)records.push(rec('ward-response','defense-ring',[hero[0],hero[1]+.22+.40*((w.t*1.8)%1),hero[2],w.t],true))}
+ let target,eye,fov;let z=hero[2];if(mode==='wide'){target=[0,.86,4.9];eye=[-7.15,4.3,3.8];fov=63}
+ else if(mode==='eye'){eye=[hero[0],hero[1]+1.58,hero[2]+.24];target=[hero[0]*.25,.92,Math.max(hero[2]+2.8,cr[2])];fov=72;records[0].primary=false}
+ else {let dz=clamp((cr[2]-z)*.34,-.3,1.2);target=[.02,.92,z+dz];eye=[-3.05,2.10,z-2.8];fov=59}
+ let result=drawFrame(w.t,0,{skipUI:true,records,camera:{eye,target},fov,width:ww,height:hh});let receipt=renderState.receipt;receipt.frame=++renderState.draws;receipt.visible=records.filter(r=>r.primary).map(r=>r.id);receipt.luminarSource=!!result.source.active;receipt.shadowCasterTris=result.source.triangles;receipt.aura=w.charge;receipt.goalReached=w.done==='escaped';receipt.routePoint=hero;receipt.rig=skinRig.diagnostics;receipt.camera=mode;receipt.width=ww;receipt.height=hh;receipt.gpuError=gl.getError();
+}
+window.TEEFBoxEngine={draw:renderScene,allowStep,state:renderState};boot().catch(e=>{renderState.error=e.message;console.error('TEEF scene load',e);window.dispatchEvent(new Event('teef-failed'))});

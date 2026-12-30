@@ -1,0 +1,93 @@
+{
+  "0": {
+    "sha256": "00f2ade04a87776e3356246d56a9ae7e61c54c31eb490083ccf625dfc02e6aa7",
+    "ticks": 1645,
+    "first_grasp_fragment": 754,
+    "first_grasp_cassette": 329,
+    "cassette_choice": 2,
+    "first_gate_motion": 1535,
+    "rescue_completed": true,
+    "final_integrity": 100.0,
+    "peak_outstanding": 3,
+    "preemptions": 1,
+    "commitment_deferral": true
+  },
+  "1": {
+    "sha256": "449ce3e9d952b2f84077518e9d889f9b05f3b3b7ce0104074e23a137d632234f",
+    "ticks": 1890,
+    "first_grasp_fragment": 194,
+    "first_grasp_cassette": 588,
+    "cassette_choice": 3,
+    "first_gate_motion": null,
+    "rescue_completed": false,
+    "final_integrity": 40.72,
+    "peak_outstanding": 3,
+    "preemptions": 0,
+    "commitment_deferral": false
+  },
+  "2": {
+    "sha256": "9ca50ffb796ac55e669ab8cf23aa7d66da49352bee81e553e56ea220db3d00e3",
+    "ticks": 1890,
+    "first_grasp_fragment": 194,
+    "first_grasp_cassette": null,
+    "cassette_choice": -1,
+    "first_gate_motion": null,
+    "rescue_completed": false,
+    "final_integrity": 3.48,
+    "peak_outstanding": 3,
+    "preemptions": 0,
+    "commitment_deferral": true
+  },
+  "3": {
+    "sha256": "27633306c1cb360b7549f70c94dd80a7b9d5515f14b113ad3441b7cd909de18b",
+    "ticks": 1890,
+    "first_grasp_fragment": 754,
+    "first_grasp_cassette": 329,
+    "cassette_choice": 2,
+    "first_gate_motion": null,
+    "rescue_completed": false,
+    "final_integrity": 100.0,
+    "peak_outstanding": 3,
+    "preemptions": 1,
+    "commitment_deferral": true
+  },
+  "4": {
+    "sha256": "07de4643f849e937ce319408fd3f78e5f25c15da64f47d5440f5512bf18b6eaf",
+    "ticks": 1890,
+    "first_grasp_fragment": null,
+    "first_grasp_cassette": null,
+    "cassette_choice": -1,
+    "first_gate_motion": null,
+    "rescue_completed": false,
+    "final_integrity": 3.48,
+    "peak_outstanding": 4,
+    "preemptions": 1,
+    "commitment_deferral": false
+  },
+  "5": {
+    "sha256": "00f2ade04a87776e3356246d56a9ae7e61c54c31eb490083ccf625dfc02e6aa7",
+    "ticks": 1645,
+    "first_grasp_fragment": 754,
+    "first_grasp_cassette": 329,
+    "cassette_choice": 2,
+    "first_gate_motion": 1535,
+    "rescue_completed": true,
+    "final_integrity": 100.0,
+    "peak_outstanding": 3,
+    "preemptions": 1,
+    "commitment_deferral": true
+  },
+  "6": {
+    "sha256": "113c97aaded329b2b08fa1e13e116ea60853c8fef3e847e669dc7fb6420a348b",
+    "ticks": 1890,
+    "first_grasp_fragment": 760,
+    "first_grasp_cassette": 329,
+    "cassette_choice": 3,
+    "first_gate_motion": null,
+    "rescue_completed": false,
+    "final_integrity": 3.48,
+    "peak_outstanding": 3,
+    "preemptions": 1,
+    "commitment_deferral": false
+  }
+}

@@ -1,0 +1,10 @@
+# Source provenance: ELBIO-T009-V01
+Local occurrence (not a survey or a tagged individual):
+- London Wildlife Trust, Wildlife at Woodberry Wetlands: hawthorn dominates the site's hedgerows. https://www.wildlondon.org.uk/nature-reserves/woodberry-wetlands/wildlife
+- Newham SINC Review October 2022, page 107, Site NeL12 Newham Way Footpath: specifically records Crataegus monogyna in scrub. https://www.newham.gov.uk/downloads/file/5423/newham-sinc-review-reg-18-#page=107
+- LWT species profile: native thorny shrub, spring flowers, autumn and winter haws, deeper lobed foliage distinguishes it from Midland hawthorn. https://www.wildlondon.org.uk/wildlife-explorer/trees-and-shrubs/common-hawthorn
+- Kew POWO accepted species Crataegus monogyna Jacq., native temperate distribution includes Great Britain. https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:723820-1
+Morphology:
+- Webb et al., Flora of New Zealand IV (1988), https://www.nzflora.info/factsheet/Taxon/Crataegus-monogyna.html: naturalised examples give leaf length and width broad envelope 25–70 mm, 3–7 lobes with occasional distal teeth, petiole 5–25 mm, axillary spine lengths up to 12–20 mm, reddish-brown young wood turning grey as it ages; foliage greener above/paler below; 5–18 mm flowering pedicel; fruit 7–11 mm, shiny deep red, broadly ovoid to spherical with persistent reflexed sepals. Applied as morphology guidance not measured local individuals; fruit pedicel chord values approximate and not exact flowering stage data.
+- This late-summer/early-autumn bearing branch represents one original design informed by these descriptive facts, not a full shrub, no reproductive longitudinal cross section or guessed seed tissue. Flowers not combined with ripe fruit. Lobe count is authored outline lobe topology, not a specimen identification test.
+- Two independently licensed actual visual reference photographs inspected (see attribution record). Photos provide observed shape, woody color, green/red fruit coloration, clustered pedicels, deflexed calyx, natural broad lobes. No photo pixels are used in model, render, review or packaged proof.

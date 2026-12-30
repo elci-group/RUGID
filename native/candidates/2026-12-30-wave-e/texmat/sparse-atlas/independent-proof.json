@@ -1,0 +1,8 @@
+{
+  "admitted_face_mip_rectangles": 11671,
+  "covered_tap_rectangle_texel_memberships": 2855568,
+  "retained_source_texels_exact": 187413,
+  "retained_source_channel_bytes_exact": 1124478,
+  "grid_entries": 21848,
+  "sparse_sha256": "bbb794001b23313a479b8854a52be56d63f2733cdcddcdda7fe9faf58fcc9944"
+}

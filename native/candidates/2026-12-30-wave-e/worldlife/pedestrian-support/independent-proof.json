@@ -1,0 +1,13 @@
+{
+  "routes": 5,
+  "support_checks": 22286,
+  "continuous_convex_support_legs": 2026,
+  "exact_shared_portals": 1013,
+  "min_portal_m": 0.6697998046875,
+  "max_surface_residual_m": 6.394884621840902e-14,
+  "min_barycentric": -0.0,
+  "all_world_transformed_triangle_tests": 2386,
+  "static_sweep_intersections": 0,
+  "total_route_m": 1935.891958700307,
+  "scope": "point support proven for each segment by convexity; independent fixed H06 radial prism .12..1.70m; no shoe/temporal or dynamic collision qualification"
+}

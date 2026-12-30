@@ -1,0 +1,46 @@
+--- /tmp/car1000-wave04-agent/native/adapter/render-piccadilly.hpp	2026-12-29 20:02:55.121760615 +0000
++++ render-piccadilly.hpp	2026-12-30 07:20:50.963966461 +0000
+@@ -33,7 +33,23 @@
+ #include "east_london.hpp"
+ inline int adW=896,adH=352;
+ inline std::vector<unsigned char> adPixels(896*352*3);
++#include "cover-normal.hpp"
+ struct Frame{
++ a2cover::Atlas a2CoverAtlas;bool a2Cover=false; static constexpr int A2_COVER_TAG=-15015;
++ std::vector<uint8_t> a2CoverMask;std::array<uint64_t,1440> a2CoverSamples{};
++ bool enableA2Cover(bool on,const char*path=nullptr){a2Cover=on&&a2CoverAtlas.load(path);return a2Cover;}
++ bool a2CoverActive()const{return a2Cover&&useLuminar&&texmatActive()&&a2CoverAtlas.valid();}
++ V finishA2Cover(V rgb0,const TexMatTerms&t,float u,float v,float footprint,int band){
++   if(!std::isfinite(u)||!std::isfinite(v)||!std::isfinite(footprint))return rgb0;
++   float q[3];a2CoverAtlas.sample(u,v,footprint,q);V n{q[0],q[1],q[2]};constexpr float rough=.6f;
++   float delta=clamp(n.dot(t.incident))-clamp(t.incident.z);
++   float wide=sq(sq(clamp(n.dot(t.halfway)))),flat=sq(sq(clamp(t.halfway.z)));
++   float shiny=mix(sq(sq(wide))-sq(sq(flat)),wide-flat,rough);
++   float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f,0.f,1.f);
++   ++texmatShaded[band];++a2CoverSamples[band];
++   return rgb0*(1.f+delta*(.29f+.70f*t.direct))+V{1.f,.90f,.73f}*(shiny*(1.f-rough)*reflect*t.direct*(10.f+11.f*wet));
++ }
++
+  bool a2Glass=true,a2DropFilm=false,a2SkipGlass=false,a2CabinMarker=false;
+  std::vector<uint8_t> a2PaneTouched,a2FilmSeen; std::array<uint64_t,1440> a2Laminated{},a2Tempered{};
+  static constexpr int A2_LAMINATED=157,A2_TEMPERED=158;
+@@ -529,6 +545,7 @@
+          ++(lam?a2Laminated:a2Tempered)[lo/lines];if(smp)++texmatShaded[lo/lines];if(!a2PaneTouched.empty())a2PaneTouched[i]=1;continue;
+        }
+        if(!paintVisible.empty())paintVisible[i]=0;
++       if(!a2CoverMask.empty())a2CoverMask[i]=0;
+        if(fullFX){fullEmission[i]=0;wetVisible[i]=0;}
+        if(t.tex==129){if(fullFX)fullEmission[i]=1;float u=clamp((l.u+du*f)*depthM,0.f,.99999f),v=clamp((l.v+dv*f)*depthM,0.f,.99999f);int j=(int(v*adH)*adW+int(u*adW))*3;image[i]=scenePixel(rgb(adPixels[j],adPixels[j+1],adPixels[j+2]));depth[i]=z;continue;}
+        if(t.tex==CAR_LAMP){if(fullFX)fullEmission[i]=1;image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;}
+@@ -554,7 +571,10 @@
+        }
+        // Vehicle bank role 79 / VEHICLE_OPAQUE_GLASS is deliberately an opaque
+        // depth writer, never routed to BRIXTON_GLASS. Original TexMat roughness/specular intact.
+-       if(t.tex>=CAR_FIRST&&t.tex<=CAR_LAST){const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));if(texmatActive()){rgb0=finishDieselTexmat(rgb0,t.material,78+t.tex-CAR_FIRST,u,v,footprint,lo/lines);++carMaterialPixels[lo/lines];}image[i]=scenePixel(pack(brixtonShade(rgb0,world,t.normal,lo/lines)));depth[i]=z;continue;}
++       if(t.tex>=CAR_FIRST&&t.tex<=CAR_LAST){const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));if(texmatActive()){if(t.dltPatch==A2_COVER_TAG&&t.tex==CAR_FIRST+3&&a2CoverActive()){
++         float fp=max(hypotf(640.f*ux,480.f*vx),hypotf(640.f*uy,480.f*vy));rgb0=finishA2Cover(rgb0,t.material,u,v,fp,lo/lines);if(!a2CoverMask.empty())a2CoverMask[i]=1;
++        }else rgb0=finishDieselTexmat(rgb0,t.material,78+t.tex-CAR_FIRST,u,v,footprint,lo/lines);
++        ++carMaterialPixels[lo/lines];}image[i]=scenePixel(pack(brixtonShade(rgb0,world,t.normal,lo/lines)));depth[i]=z;continue;}
+        if(t.tex==BRIXTON_EMIT){V em=brixtonTransport?(rgb0.z>rgb0.x?V{8,45,255}:V{255,205,110}):rgb0*.32f;if(!brixtonEmission.empty())brixtonEmission[i]=rgb0.z>rgb0.x?1:2;image[i]=scenePixel(pack(em));depth[i]=z;continue;}
+        // Opt-in district glazing: transparent front faces are composited after
+        // opaque depth-tested surfaces; no house-window albedo or depth write.

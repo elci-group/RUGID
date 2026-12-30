@@ -1,0 +1,8 @@
+{
+  "queries_per_pass": 200000,
+  "alternating_order_passes": 7,
+  "dense_median_ms": 47.0261,
+  "sparse_median_ms": 59.9846,
+  "ratio_sparse_to_dense": 1.2755597423558407,
+  "scope": "single-threaded randomized source triangle UV/mip queries; not full renderer or PS4"
+}

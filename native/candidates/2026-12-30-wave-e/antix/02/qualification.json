@@ -1,0 +1,177 @@
+{
+  "runs": [
+    {
+      "mode": 0,
+      "ticks": 804,
+      "complete": 1,
+      "local": 13,
+      "strategic": 1,
+      "local_reviews_per_min": 58.21,
+      "review_gap_ms": [
+        1000.0,
+        1000.0
+      ],
+      "forecast_steps": 2811,
+      "valid_prediction_ticks": 804,
+      "exact_prediction_ticks": 804,
+      "phase_advanced": 0,
+      "mesh_vertices": 12531144,
+      "min_mesh_gap_m": 0.687699,
+      "max_residual_m": 0.0,
+      "held": false,
+      "candidate": 1
+    },
+    {
+      "mode": 1,
+      "ticks": 804,
+      "complete": 1,
+      "local": 24,
+      "strategic": 1,
+      "local_reviews_per_min": 107.46,
+      "review_gap_ms": [
+        250.0,
+        1000.0
+      ],
+      "forecast_steps": 3214,
+      "valid_prediction_ticks": 804,
+      "exact_prediction_ticks": 804,
+      "phase_advanced": 5,
+      "mesh_vertices": 12531144,
+      "min_mesh_gap_m": 0.687699,
+      "max_residual_m": 0.0,
+      "held": false,
+      "candidate": 1
+    },
+    {
+      "mode": 2,
+      "ticks": 849,
+      "complete": 1,
+      "local": 25,
+      "strategic": 2,
+      "local_reviews_per_min": 106.01,
+      "review_gap_ms": [
+        250.0,
+        1000.0
+      ],
+      "forecast_steps": 4332,
+      "valid_prediction_ticks": 837,
+      "exact_prediction_ticks": 837,
+      "phase_advanced": 5,
+      "mesh_vertices": 13232514,
+      "min_mesh_gap_m": 0.576812,
+      "max_residual_m": 0.0,
+      "held": false,
+      "candidate": 0
+    },
+    {
+      "mode": 3,
+      "ticks": 202,
+      "complete": 0,
+      "local": 2,
+      "strategic": 2,
+      "local_reviews_per_min": 35.64,
+      "review_gap_ms": [
+        366.67,
+        1000.0
+      ],
+      "forecast_steps": 1474,
+      "valid_prediction_ticks": 190,
+      "exact_prediction_ticks": 190,
+      "phase_advanced": 0,
+      "mesh_vertices": 3148372,
+      "min_mesh_gap_m": 2.05477,
+      "max_residual_m": 0.0,
+      "held": true,
+      "candidate": 0
+    },
+    {
+      "mode": 4,
+      "ticks": 197,
+      "complete": 0,
+      "local": 7,
+      "strategic": 1,
+      "local_reviews_per_min": 127.92,
+      "review_gap_ms": [
+        250.0,
+        1000.0
+      ],
+      "forecast_steps": 1721,
+      "valid_prediction_ticks": 197,
+      "exact_prediction_ticks": 176,
+      "phase_advanced": 1,
+      "mesh_vertices": 3070442,
+      "min_mesh_gap_m": 1.04593,
+      "max_residual_m": 0.0197966,
+      "held": false,
+      "candidate": 1
+    },
+    {
+      "mode": 5,
+      "ticks": 819,
+      "complete": 1,
+      "local": 25,
+      "strategic": 1,
+      "local_reviews_per_min": 109.89,
+      "review_gap_ms": [
+        250.0,
+        1000.0
+      ],
+      "forecast_steps": 3252,
+      "valid_prediction_ticks": 819,
+      "exact_prediction_ticks": 819,
+      "phase_advanced": 5,
+      "mesh_vertices": 12764934,
+      "min_mesh_gap_m": 0.707027,
+      "max_residual_m": 0.0,
+      "held": false,
+      "candidate": 0
+    },
+    {
+      "mode": 6,
+      "ticks": 197,
+      "complete": 0,
+      "local": 13,
+      "strategic": 1,
+      "local_reviews_per_min": 237.56,
+      "review_gap_ms": [
+        250.0,
+        266.67
+      ],
+      "forecast_steps": 951,
+      "valid_prediction_ticks": 197,
+      "exact_prediction_ticks": 197,
+      "phase_advanced": 0,
+      "mesh_vertices": 3070442,
+      "min_mesh_gap_m": 1.02598,
+      "max_residual_m": 0.0,
+      "held": false,
+      "candidate": 0
+    },
+    {
+      "mode": 7,
+      "ticks": 804,
+      "complete": 1,
+      "local": 28,
+      "strategic": 1,
+      "local_reviews_per_min": 125.37,
+      "review_gap_ms": [
+        400.0,
+        500.0
+      ],
+      "forecast_steps": 4097,
+      "valid_prediction_ticks": 804,
+      "exact_prediction_ticks": 804,
+      "phase_advanced": 28,
+      "mesh_vertices": 12531144,
+      "min_mesh_gap_m": 0.687699,
+      "max_residual_m": 0.0,
+      "held": false,
+      "candidate": 1
+    }
+  ],
+  "total_native_ticks": 4676,
+  "total_forecast_ticks": 21852,
+  "total_unchanged_01_state_ticks": 3428,
+  "total_mesh_vertices": 72880136,
+  "checks": "cadence, observed-version latency, unknown cue interval, phase advance, all mesh clearance, prediction match, hidden mismatch, independent 0.1 per-tick state hashes"
+}

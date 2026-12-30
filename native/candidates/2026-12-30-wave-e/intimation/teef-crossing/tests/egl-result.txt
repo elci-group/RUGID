@@ -1,0 +1,24 @@
+b'llvmpipe (LLVM 19.1.7, 256 bits)' b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1'
+{
+  "checks": {
+    "shaderCompiles": 8,
+    "programLinks": 4,
+    "drawCalls": 33,
+    "framebuffers": 2
+  },
+  "captures": {
+    "ready": {
+      "colors": 5408,
+      "sha256": "063bbb339057cf56432ccb68dd7f02830dd83845a227ecbf52433f33b4937204"
+    },
+    "encounter": {
+      "colors": 4205,
+      "sha256": "083f35e8051e372e935899640e7701c4417d1633e05d3295f40a88767cc7ad79"
+    },
+    "exit": {
+      "colors": 4631,
+      "sha256": "2120b0fbd566f571091e65d1c418b465e3d5478c60996eb657c2fb20d31697c1"
+    }
+  },
+  "commands": 891
+}

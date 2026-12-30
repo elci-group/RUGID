@@ -1,0 +1,125 @@
+{
+  "runs": [
+    {
+      "mode": 0,
+      "ticks": 804,
+      "won": 1,
+      "lost": 0,
+      "peak": 13,
+      "spend": 5,
+      "accepted": 5,
+      "rejected": 0,
+      "moving_action_ticks": 288,
+      "action_ticks": 292,
+      "prediction_steps": 4047,
+      "exact_ack_predictions": 5,
+      "mesh_vertices": 12531144,
+      "min_gap": 0.683097,
+      "sources": [
+        14,
+        14,
+        13,
+        13
+      ]
+    },
+    {
+      "mode": 1,
+      "ticks": 1126,
+      "won": 0,
+      "lost": 1,
+      "peak": 22,
+      "spend": 6,
+      "accepted": 6,
+      "rejected": 0,
+      "moving_action_ticks": 101,
+      "action_ticks": 324,
+      "prediction_steps": 4860,
+      "exact_ack_predictions": 6,
+      "mesh_vertices": 17549836,
+      "min_gap": 0.703049,
+      "sources": [
+        19,
+        19,
+        19,
+        19
+      ]
+    },
+    {
+      "mode": 2,
+      "ticks": 316,
+      "won": 0,
+      "lost": 1,
+      "peak": 22,
+      "spend": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "moving_action_ticks": 0,
+      "action_ticks": 0,
+      "prediction_steps": 0,
+      "exact_ack_predictions": 0,
+      "mesh_vertices": 4925176,
+      "min_gap": 0.687399,
+      "sources": [
+        6,
+        6,
+        5,
+        5
+      ]
+    },
+    {
+      "mode": 3,
+      "ticks": 804,
+      "won": 1,
+      "lost": 0,
+      "peak": 19,
+      "spend": 6,
+      "accepted": 5,
+      "rejected": 1,
+      "moving_action_ticks": 327,
+      "action_ticks": 331,
+      "prediction_steps": 3510,
+      "exact_ack_predictions": 6,
+      "mesh_vertices": 12531144,
+      "min_gap": 0.674031,
+      "sources": [
+        14,
+        14,
+        13,
+        13
+      ]
+    },
+    {
+      "mode": 4,
+      "ticks": 805,
+      "won": 1,
+      "lost": 0,
+      "peak": 19,
+      "spend": 5,
+      "accepted": 5,
+      "rejected": 0,
+      "moving_action_ticks": 240,
+      "action_ticks": 294,
+      "prediction_steps": 0,
+      "exact_ack_predictions": 0,
+      "mesh_vertices": 12546730,
+      "min_gap": 0.674073,
+      "sources": [
+        14,
+        14,
+        13,
+        13
+      ]
+    }
+  ],
+  "actual_ticks": 3855,
+  "prediction_ticks": 12417,
+  "exact_acknowledgements": 17,
+  "mesh_vertices": 60084030,
+  "checks": [
+    "independent score conservation, four source counters and limited credits",
+    "exact conditional result time, body state and pressure at acknowledged event",
+    "native obstacle clearance; no physical rejected poses",
+    "movement overlap and wait-only controls",
+    "one denied result; successful continuation"
+  ]
+}

@@ -1,0 +1,20 @@
+Creature | Relic | Exits / Trials | Crossings | Blocked runs
+Skitter | Foldshield | 12/12 | 12 | 12
+Skitter | Halo spindle | 12/12 | 12 | 12
+Skitter | Chime ward | 12/12 | 12 | 12
+Skitter | Inert replica | 0/12 | 12 | 12
+Skitter | Empty chamber | 0/12 | 12 | 12
+Bulwark | Foldshield | 12/12 | 12 | 12
+Bulwark | Halo spindle | 12/12 | 12 | 12
+Bulwark | Chime ward | 0/12 | 12 | 12
+Bulwark | Inert replica | 0/12 | 12 | 12
+Bulwark | Empty chamber | 0/12 | 12 | 12
+Blink wisp | Foldshield | 12/12 | 12 | 12
+Blink wisp | Halo spindle | 12/12 | 12 | 12
+Blink wisp | Chime ward | 12/12 | 12 | 12
+Blink wisp | Inert replica | 0/12 | 12 | 12
+Blink wisp | Empty chamber | 0/12 | 12 | 12
+{"replays":180,"aliasTransitions":111168,"observations":222336,"forcedEncounters":180,"controls":72,"escapes":96}
+Seed 2486 / Foldshield best moves: compress, twist, tap
+Counterfactuals passed: no-motor failure, unlabelled mechanism permutation changes selected move 0→2, inert-with-original-label fails, blinded gauge learns 0 effects.
+PASS

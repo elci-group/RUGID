@@ -1,0 +1,333 @@
+{
+  "exact_nearest_anchor_checks": 381,
+  "exact_rational_shortlist_comparisons": 429,
+  "exact_source_anchor_role_checks": 31,
+  "source_side_probes_rational_and_native": 180,
+  "native_kerb_station_checks": 45,
+  "native_route_terrain_valid_anchors": 129,
+  "native_terrain_max_independent_residual_m": 2.2887999975296225e-06,
+  "native_kerb_height_max_independent_residual_m": 2.026004221278299e-06,
+  "browser_minus_native_same_role_probe_range_m": [
+    -0.01377062497301651,
+    0.0037443545363018416
+  ],
+  "median_browser_minus_native_m": -0.004953277400211675,
+  "9_source_kerb_diagnostics": [
+    {
+      "atco": "4900005944Q1",
+      "native_kerb_station_base_top_y_m": [
+        [
+          18.2011203766,
+          18.3071212769
+        ],
+        [
+          18.2120609283,
+          18.3180618286
+        ],
+        [
+          18.2298107147,
+          18.335811615
+        ],
+        [
+          18.2475605011,
+          18.3535614014
+        ],
+        [
+          18.2653121948,
+          18.3713130951
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090029999976,
+        0.10600090029999976
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.012931554636885778,
+        0.003061105447802248
+      ],
+      "anchor_wave09_marker_preview": true,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490003314R",
+      "native_kerb_station_base_top_y_m": [
+        [
+          17.031999588,
+          17.1380004883
+        ],
+        [
+          17.031999588,
+          17.1380004883
+        ],
+        [
+          17.031999588,
+          17.1380004883
+        ],
+        [
+          17.031999588,
+          17.1380004883
+        ],
+        [
+          17.031999588,
+          17.1380004883
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090029999976,
+        0.10600090029999976
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.013000488300001223,
+        0.0030002594121079085
+      ],
+      "anchor_wave09_marker_preview": true,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490006090E",
+      "native_kerb_station_base_top_y_m": [
+        [
+          18.6319999695,
+          18.7380008698
+        ],
+        [
+          18.6319999695,
+          18.7380008698
+        ],
+        [
+          18.6319999695,
+          18.7380008698
+        ],
+        [
+          18.6319999695,
+          18.7380008698
+        ],
+        [
+          18.6319999695,
+          18.7380008698
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090029999976,
+        0.10600090029999976
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.013002395630273611,
+        0.0030002593818352352
+      ],
+      "anchor_wave09_marker_preview": false,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490009645W",
+      "native_kerb_station_base_top_y_m": [
+        [
+          16.2407989502,
+          16.3467998505
+        ],
+        [
+          16.2361392975,
+          16.3421401978
+        ],
+        [
+          16.232000351,
+          16.3380012512
+        ],
+        [
+          16.232000351,
+          16.3380012512
+        ],
+        [
+          16.232000351,
+          16.3380012512
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090020000152,
+        0.10600090029999976
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.013000488260548337,
+        0.0033188558200869522
+      ],
+      "anchor_wave09_marker_preview": false,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490010160E1",
+      "native_kerb_station_base_top_y_m": [
+        [
+          15.1852502823,
+          15.2912502289
+        ],
+        [
+          15.1825695038,
+          15.2885694504
+        ],
+        [
+          15.179889679,
+          15.2858896255
+        ],
+        [
+          15.1772098541,
+          15.2832098007
+        ],
+        [
+          15.1745300293,
+          15.2805299759
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.105999946499999,
+        0.10599994660000078
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.013209696721219188,
+        0.0033565423836883213
+      ],
+      "anchor_wave09_marker_preview": true,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490012442N",
+      "native_kerb_station_base_top_y_m": [
+        [
+          17.3461074829,
+          17.4521083832
+        ],
+        [
+          17.3420295715,
+          17.4480304718
+        ],
+        [
+          17.3379020691,
+          17.4439029694
+        ],
+        [
+          17.3331451416,
+          17.4391460419
+        ],
+        [
+          17.3283882141,
+          17.4343891144
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090029999976,
+        0.10600090029999976
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.01377062497301651,
+        0.0037443545363018416
+      ],
+      "anchor_wave09_marker_preview": false,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490012569W",
+      "native_kerb_station_base_top_y_m": [
+        [
+          16.5180263519,
+          16.6240272522
+        ],
+        [
+          16.526594162,
+          16.6325950623
+        ],
+        [
+          16.5351600647,
+          16.641160965
+        ],
+        [
+          16.5437278748,
+          16.649728775
+        ],
+        [
+          16.5522956848,
+          16.6582965851
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090020000152,
+        0.10600090029999976
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.013354467721082841,
+        0.003343315096319799
+      ],
+      "anchor_wave09_marker_preview": false,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490014373LA",
+      "native_kerb_station_base_top_y_m": [
+        [
+          16.1068382263,
+          16.2128391266
+        ],
+        [
+          16.0985717773,
+          16.2045726776
+        ],
+        [
+          16.0903892517,
+          16.196390152
+        ],
+        [
+          16.0822048187,
+          16.188205719
+        ],
+        [
+          16.0740222931,
+          16.1800231934
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090029999976,
+        0.10600090030000331
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.013510253167577702,
+        0.003579227626165249
+      ],
+      "anchor_wave09_marker_preview": false,
+      "actual_placement_y": null
+    },
+    {
+      "atco": "490014373LB",
+      "native_kerb_station_base_top_y_m": [
+        [
+          16.4886436462,
+          16.5946445465
+        ],
+        [
+          16.4805793762,
+          16.5865802765
+        ],
+        [
+          16.4725494385,
+          16.5785503387
+        ],
+        [
+          16.4823608398,
+          16.5883617401
+        ],
+        [
+          16.4962310791,
+          16.6022319794
+        ]
+      ],
+      "kerb_height_range_m": [
+        0.10600090020000152,
+        0.10600090030000331
+      ],
+      "browser_minus_native_surface_range_m": [
+        -0.01356654199473084,
+        0.0037306713332228014
+      ],
+      "anchor_wave09_marker_preview": false,
+      "actual_placement_y": null
+    }
+  ],
+  "production_placements": 0
+}

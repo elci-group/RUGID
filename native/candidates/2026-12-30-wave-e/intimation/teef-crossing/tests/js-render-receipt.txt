@@ -1,0 +1,33 @@
+{
+  engine: 'TEEF Hackney WebGL2',
+  triangles: { h09: 26242, authorYard: 3508, hackney: 19000 },
+  texmatLayers: 78,
+  supportTriangles: 1156,
+  sourceSkin: true,
+  frame: 3,
+  visible: [
+    'subject-h09',
+    'guardian-skitter',
+    'unknown-relic',
+    'ward-response'
+  ],
+  luminarSource: true,
+  shadowCasterTris: 29222,
+  aura: 0.015,
+  goalReached: true,
+  routePoint: [ 0.0005857232127239875, 0.10499999672174454, 9.100254990499764 ],
+  rig: {
+    steps: 18,
+    acceptedDistance: 8.154567573565208,
+    sourceCorners: 78726,
+    maxClosure: 1.6653345369377348e-16,
+    soleAdjustment: 0.005482160020619631,
+    swing: -1
+  },
+  camera: 'wide',
+  width: 800,
+  height: 500,
+  gpuError: 0
+}
+Support-constrained runs { runs: 180, won: 96, entered: 180, rejectsBad: true }
+891 calls

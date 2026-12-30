@@ -1,0 +1,7 @@
+## Attribution
+
+Vehicle geometry, wheel and front-door joints, component UV coordinates and source artwork: **CARLA Team (Computer Vision Center)**, CARLA 0.9.16, blueprint `vehicle.mercedes.sprinter`. Project: https://carla.org/ ; release: https://github.com/carla-simulator/carla/releases/tag/0.9.16 ; official catalogue: https://carla.readthedocs.io/en/0.9.16/catalogue_vehicles/#mercedes-sprinter . CARLA labels its assets CC-BY separately from the MIT software. The pinned conversion record explicitly specifies Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ .
+
+Conversion of the cooked art to glTF, reconstructed PBR materials and downsampled maps: **SethKitchen / ThreeMojo**, https://github.com/SethKitchen/ThreeMojo . Source manifest commit e56864a37aaed8ce08d58b82741866e47cf6cbf2; exact entry and original archive URL/hash in source/record.json. The compact release contains the packed derivative, not a duplicate original ZIP. Original contains 11 members, individually pinned in QA/archive.json.
+
+TEEF changes: componentised editable geometry, assembly of left and right front leaves about the donor's joints, removable studio and reference collections, Porcelain Silver layered paint, transparent laminated and traffic-film glazing and separate polycarbonate optic covers. Includes native sample adapter and qualification only. Source attribution must accompany redistributed derivatives. Historical RUGID code and third-party rights remain separate; no manufacturer endorsement or vehicle trademark licence implied.

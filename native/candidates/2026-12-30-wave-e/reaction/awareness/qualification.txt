@@ -1,0 +1,12 @@
+steady_60s_counts near_same_risk=75 far_same_risk=50 low_same_range=40 high_same_range=82 near_small=42 distant_significant=76 low_sensory_magnitude=51 high_sensory_magnitude=56
+stabilized_second_60s_counts 72 48 38 78 42 74 51 54
+habituation_first_min=56 second_min=54 habituation=1
+changed_source_no_hidden_read=true event_immediate_tick=70 urgency 0.205468 -> 0.938 revisit=21
+approaching_source_60s far_minor=34 near_significant=142
+observer_motion moved_due 75 -> 57
+occlusion held_known=true expired_tick=201 rediscovered=340
+max_cue_latency_under_flood_ticks=7
+overload_budget=1 max_gap_ticks=120 bound=127 reorder_exact=true all_discovered_serviced=true
+configured_interval_4_to_60 actual_near_60s=153 hard_gap_bound=63
+undiscovered_queries=0
+invalid_cue_rejected_before_tick_mutation=true

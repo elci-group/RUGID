@@ -1,0 +1,40 @@
+{
+  "count": 18940,
+  "bytes": 1287920,
+  "crc": 3643294344,
+  "mask_crc": 1246818507,
+  "stats": {
+    "Wheel.Tyre": 1680,
+    "Wheel.SourceCover": 1600,
+    "Lamp.Cover": 864,
+    "Body.SourceTrim": 4104,
+    "Body.ContrastWhite": 2892,
+    "Body.Paint": 3514,
+    "Cabin.SourceInterior": 2170,
+    "Cabin.Steering": 248,
+    "Cabin.Seat": 756,
+    "Pane.TintFilm": 400,
+    "Windscreen.Laminate": 168,
+    "Lamp.Emitter": 544
+  },
+  "display_bounds": [
+    [
+      -2.238886594772339,
+      -0.004424361977726221,
+      -1.035194993019104
+    ],
+    [
+      2.2415502071380615,
+      2.03336763381958,
+      1.0341202020645142
+    ]
+  ],
+  "local_bbox_extent_m": [
+    4.4804368019104,
+    2.0377919957973063,
+    2.069315195083618
+  ],
+  "source_meshes": 2,
+  "original_triangle_count": 18940,
+  "source_components": 121
+}

@@ -1,0 +1,16 @@
+{
+  "Sprinter": {
+    "matched_bytes": 54513811,
+    "matches": true,
+    "six_frames": true,
+    "sha256": "0eecc890ad4c601fdd6ad7e761e56a3782d02bf26bc1c5dad2fede50778cc417",
+    "stream": "raw RGBA32, float32 opaque depth, submitted triangle camera-space positions, and original stdout header"
+  },
+  "CitroenC3": {
+    "matched_bytes": 49000088,
+    "matches": true,
+    "six_frames": true,
+    "sha256": "2f8a75521ca4644071ac592b3fe291363621a6ca7b4f707aad8a7af55cc0d72e",
+    "stream": "raw RGBA32, float32 opaque depth, submitted triangle camera-space positions, and original stdout header"
+  }
+}

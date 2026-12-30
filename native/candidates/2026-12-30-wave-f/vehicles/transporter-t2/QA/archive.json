@@ -1,0 +1,41 @@
+{
+  "archive_sha256": "b4b7e05ab470f0b75bb04b00a3eb357a473b58c1636c4d4ac008c2b1b07e721b",
+  "members": {
+    "vehicle.volkswagen.t2.bin": {
+      "size": 1208288,
+      "sha256": "9af71a590b4b22df44983890c00e79ed4f3b974c863f96cbb646b2066305cee1"
+    },
+    "vehicle.volkswagen.t2.gltf": {
+      "size": 37259,
+      "sha256": "76580b979eacde2f4991569e983dbb534f527e2495177116f36da22ba3c6f6cb"
+    },
+    "textures/T_8ColorMask_op.jpg": {
+      "size": 9677,
+      "sha256": "526aa5d856ac45ad5f7ec266a71b6aede30b9a125054dd30adcb0f86f84c9da1"
+    },
+    "textures/T_LicensePlate_d.jpg": {
+      "size": 59810,
+      "sha256": "c47a38052388f34b321cdb7ac3e2326c373d47733f0f7e1d390888a2ca438ff0"
+    },
+    "textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_BaseColor.jpg": {
+      "size": 17732,
+      "sha256": "5591c4bcc4fc474ca42adbea411abc895bb590f8b0283782c363f1a8dbcac84b"
+    },
+    "textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_Normal.png": {
+      "size": 465219,
+      "sha256": "5086975b95afc8aa0088c4e435a4a343509a5b3bbc52fb552fc3243c2d898f3b"
+    },
+    "textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_ORM.png": {
+      "size": 254531,
+      "sha256": "52ac67cc662522dda0b454acb50c2c2aeeb0c5bd3586d8aab6fc0baabde30f23"
+    },
+    "textures/Vh_Van_VolkswagenT2_CoverWheelMat_BaseColor.jpg": {
+      "size": 41611,
+      "sha256": "2528dc099f83d34e3de66ba8a795df0557dc3403bcb7f277131590ad28251c49"
+    },
+    "textures/Vh_Van_VolkswagenT2_TyreMat_Normal.png": {
+      "size": 164596,
+      "sha256": "682c2915d8cf36d087c55984d6d4ff61a65d4b76fe0d6b98d65901c50ab7ac00"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "slot": "C0271",
+  "asset_identity": "Volkswagen Transporter T2 classic LHD van (CARLA vehicle.volkswagen.t2; not modern T32 trim)",
+  "origin": "NEW",
+  "status": "STAGED_HOLD",
+  "blend_sha256": "2ad2a2a57ea4c7690a528284fca225fdbcf32dee3b674fc021c4ff66dd5a55bc",
+  "triangles": 18940,
+  "materials": 15,
+  "degenerate_geometry": 0,
+  "triangles_without_material": 0,
+  "triangles_without_active_uv": 0,
+  "collapsed_primary_uv": 900,
+  "packed_file_images": 6,
+  "used_external_file_images": 6,
+  "geometry_sha256": "b704a93932363447c7eb208f983efddb27a9f11dbbd0d4270b2734c3f8fb49a9",
+  "archive": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+  "qualification_gap": "No factory year/trim, real-time title/console proof, operational doors, dynamic suspension, lamp photometry or calibrated glass; source tyre/cabin faceting and UV0 collapses.",
+  "qualified_master_sha256": ""
+}

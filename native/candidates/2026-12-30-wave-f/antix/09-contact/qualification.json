@@ -1,0 +1,275 @@
+{
+  "version": "0.9",
+  "cases": {
+    "0": {
+      "bays": {
+        "1": {
+          "id": 1,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        },
+        "3": {
+          "id": 3,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        }
+      },
+      "raw_support_rows": 22344,
+      "peak_worker_slots": 48
+    },
+    "1": {
+      "bays": {
+        "1": {
+          "id": 1,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        },
+        "3": {
+          "id": 3,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        }
+      },
+      "raw_support_rows": 22344,
+      "peak_worker_slots": 48
+    },
+    "2": {
+      "bays": {
+        "1": {
+          "id": 1,
+          "first": 158,
+          "latch": 176,
+          "revoke": 178,
+          "commit": 238,
+          "lane": 2,
+          "finish": 987,
+          "holds": 60,
+          "prefix": 60,
+          "checked": 770,
+          "vertices": 15398968,
+          "recovery_slots": 811,
+          "gap": 0.439572,
+          "pose_and_accepted_trace": "6fc51e76f554c68753f84962083d3010be4cad9cd3cdfe75a9a5926912f4fd9e"
+        },
+        "3": {
+          "id": 3,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        }
+      },
+      "raw_support_rows": 22344,
+      "peak_worker_slots": 48
+    },
+    "3": {
+      "bays": {
+        "1": {
+          "id": 1,
+          "first": 158,
+          "latch": 176,
+          "revoke": 178,
+          "commit": -1,
+          "lane": -1,
+          "finish": -1,
+          "holds": 120,
+          "prefix": 0,
+          "checked": 20,
+          "vertices": 4644628,
+          "recovery_slots": 0,
+          "gap": 2.02609,
+          "pose_and_accepted_trace": "5ef0c7dcf784aad725b37c28b89443dec0b309c21eae994cd6fac6322e141792"
+        },
+        "3": {
+          "id": 3,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        }
+      },
+      "raw_support_rows": 22344,
+      "peak_worker_slots": 48
+    },
+    "4": {
+      "bays": {
+        "1": {
+          "id": 1,
+          "first": 158,
+          "latch": 176,
+          "revoke": 178,
+          "commit": -1,
+          "lane": -1,
+          "finish": -1,
+          "holds": 120,
+          "prefix": 0,
+          "checked": 20,
+          "vertices": 4644628,
+          "recovery_slots": 0,
+          "gap": 2.02609,
+          "pose_and_accepted_trace": "5ef0c7dcf784aad725b37c28b89443dec0b309c21eae994cd6fac6322e141792"
+        },
+        "3": {
+          "id": 3,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        }
+      },
+      "raw_support_rows": 22344,
+      "peak_worker_slots": 48
+    },
+    "5": {
+      "bays": {
+        "1": {
+          "id": 1,
+          "first": 158,
+          "latch": 176,
+          "revoke": 178,
+          "commit": -1,
+          "lane": -1,
+          "finish": -1,
+          "holds": 120,
+          "prefix": 0,
+          "checked": 20,
+          "vertices": 4644628,
+          "recovery_slots": 0,
+          "gap": 2.02609,
+          "pose_and_accepted_trace": "5ef0c7dcf784aad725b37c28b89443dec0b309c21eae994cd6fac6322e141792"
+        },
+        "3": {
+          "id": 3,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        }
+      },
+      "raw_support_rows": 22344,
+      "peak_worker_slots": 48
+    },
+    "6": {
+      "bays": {
+        "1": {
+          "id": 1,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        },
+        "3": {
+          "id": 3,
+          "first": 158,
+          "latch": -1,
+          "revoke": -1,
+          "commit": 158,
+          "lane": 1,
+          "finish": 910,
+          "holds": 0,
+          "prefix": 0,
+          "checked": 753,
+          "vertices": 14198846,
+          "recovery_slots": 0,
+          "gap": 0.425892,
+          "pose_and_accepted_trace": "f9f61840d172d9f8a8c74252d8becf9bcccf21613b2f084f71d0615bbb3bbb1b"
+        }
+      },
+      "raw_support_rows": 22344,
+      "peak_worker_slots": 48
+    }
+  },
+  "original_08_files_identical": 9,
+  "reversed_input_files_identical": 17,
+  "status": "PASS",
+  "sim_hz": 60
+}

@@ -1,0 +1,78 @@
+{
+  "award": {
+    "url": "https://www.delta-esourcing.com/delta/respondToList.html?noticeId=1022569816",
+    "http_status": 200,
+    "bytes": 15570,
+    "sha256": "63bffee30953b270f6a5abfab288babcaceffca30f3a96dd0d9e96d43e39b379"
+  },
+  "supplier_comparator": {
+    "url": "https://www.tipmaster.co.uk/product/daf-lf-7-5-ton-caged-tipper/",
+    "sha256": "510c420366618eca66e480b4a76d752038b72a72eac43b43acd7ae028f0f1a4d",
+    "bytes": 201216,
+    "body_spec": {
+      "chassis": "DAF LF Euro 6",
+      "engine": "3.8 litre diesel, 156 hp",
+      "transmission": "six-speed manual",
+      "wheelbase_m": 3.15,
+      "floor_and_headboard": "steel",
+      "side_structure": "steel box section",
+      "grid_nominal_m": 0.0508,
+      "body_drive": "underfloor electrohydraulic tipping",
+      "rear": "barn doors and 1000 kg stated dump-over tail lift",
+      "sheeting": "Harsh electric sheeting; rolled sheet only shown in model"
+    }
+  },
+  "hackney_confirmed": {
+    "contract": 27807,
+    "units": 12,
+    "vehicle_class": "7500kg caged tippers with tail lift",
+    "supplier": "DAF Trucks Limited",
+    "award_date": "2025-12-17",
+    "value_gbp": 1148700,
+    "publication_date": "2026-03-20",
+    "council_decision": "https://hackney.moderngov.co.uk/ieIssueDetails.aspx?IId=52802&Opt=3&PlanId=0",
+    "limit": "Award does not confirm the depicted LF/its supplier body, wheelbase, load rating, actual delivery or livery."
+  },
+  "images": [
+    {
+      "file": "Daf-LF-7.5-ton-Caged-Tipper-2.jpg",
+      "url": "https://www.tipmaster.co.uk/wp-content/uploads/2025/03/Daf-LF-7.5-ton-Caged-Tipper-2.jpg",
+      "bytes": 142591,
+      "sha256": "8541298fcf9d7c222c1fa1b6178a748d19d7d71f8b907bd28aa80eee8c9cea97",
+      "size": [
+        798,
+        466
+      ],
+      "disposition": "Viewed as reference only, not redistributed"
+    },
+    {
+      "file": "Daf-LF-7.5-ton-Caged-Tipper-3.jpg",
+      "url": "https://www.tipmaster.co.uk/wp-content/uploads/2025/03/Daf-LF-7.5-ton-Caged-Tipper-3.jpg",
+      "bytes": 88224,
+      "sha256": "59d24e946d6eb6f9395ee39a7e686a728e87d76483526556a37acf2f47beae8c",
+      "size": [
+        798,
+        466
+      ],
+      "disposition": "Viewed as reference only, not redistributed"
+    },
+    {
+      "file": "Daf-LF-7.5-ton-caged-tipper.jpg",
+      "url": "https://www.tipmaster.co.uk/wp-content/uploads/2025/03/Daf-LF-7.5-ton-caged-tipper.jpg",
+      "bytes": 87000,
+      "sha256": "ad43adb84172f31779b1d3e2b361cfb9c395a5de4a1329e76e010d1fcae83b5f",
+      "size": [
+        798,
+        466
+      ],
+      "disposition": "Viewed as reference only, not redistributed"
+    }
+  ],
+  "other_oem": {
+    "url": "https://www.daf.co.uk/api/feature/specsheet/download?filename=TSGBEN016F3802CAAA202545.pdf",
+    "status": 200,
+    "bytes": 879433,
+    "sha256": "99527bc1f48b1aa39342a5400b3a742c7b92b0eb695199921480abdeeeabf84e",
+    "exclusion": "The separate DAF XB 190 FA 7.5t OEM sheet is NOT a specification for this LF comparator or proven Hackney vehicle. No XB dimensions or powertrain figures imported."
+  }
+}

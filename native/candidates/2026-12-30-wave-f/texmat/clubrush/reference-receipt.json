@@ -1,0 +1,29 @@
+[
+  {
+    "i": 0,
+    "source": "https://commons.wikimedia.org/wiki/File:Schoenoplectus_lacustris_(L.)_Palla.JPG",
+    "downloaded_thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Schoenoplectus_lacustris_%28L.%29_Palla.JPG/1280px-Schoenoplectus_lacustris_%28L.%29_Palla.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sha256": "bdec862fbd98bc8f40ae78b90a5427862819cccafd9659bda841f31d113930d2",
+    "artist": "Show_ryu",
+    "license": "Public domain",
+    "usage": "visual measurement/morphology only; no image pixels reproduced"
+  },
+  {
+    "i": 1,
+    "source": "https://commons.wikimedia.org/wiki/File:Schoenoplectus_lacustris_sl20.jpg",
+    "downloaded_thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Schoenoplectus_lacustris_sl20.jpg/1280px-Schoenoplectus_lacustris_sl20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sha256": "9c77fb9bd4aad632799cb4d72f4d2ed223cd325a1ee34747af6ba4d8b1711274",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Stefan.lefnaer\" title=\"User:Stefan.lefnaer\">Stefan.lefnaer</a>",
+    "license": "CC BY-SA 4.0",
+    "usage": "visual measurement/morphology only; no image pixels reproduced"
+  },
+  {
+    "i": 2,
+    "source": "https://commons.wikimedia.org/wiki/File:Tufts_of_grass_and_lakeshore_bulrush.jpg",
+    "downloaded_thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Tufts_of_grass_and_lakeshore_bulrush.jpg/1280px-Tufts_of_grass_and_lakeshore_bulrush.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sha256": "a193207acd9fd9c8b2b6766410db4859be2a8245c51c7beb64e5020ecea92e11",
+    "artist": "<a href=\"//commons.wikimedia.org/wiki/User:W.carter\" title=\"User:W.carter\">W.carter</a>",
+    "license": "CC0",
+    "usage": "visual measurement/morphology only; no image pixels reproduced"
+  }
+]

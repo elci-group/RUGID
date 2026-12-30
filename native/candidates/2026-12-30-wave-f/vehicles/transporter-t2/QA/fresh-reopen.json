@@ -1,0 +1,95 @@
+{
+  "sha256": "2ad2a2a57ea4c7690a528284fca225fdbcf32dee3b674fc021c4ff66dd5a55bc",
+  "exact_original_local_XYZ_UV_faces": 18940,
+  "all_archive_UV_channels_tested": true,
+  "quantum": 1e-05,
+  "exact_native_source_float32_faces": 18940,
+  "archive_primitives": 20,
+  "component_count": 121,
+  "active_components": 121,
+  "hidden_source_components": 0,
+  "selected_geometry_sha256": "b704a93932363447c7eb208f983efddb27a9f11dbbd0d4270b2734c3f8fb49a9",
+  "active_roles": {
+    "Wheel.Tyre": 1680,
+    "Wheel.SourceCover": 1600,
+    "Lamp.Cover": 864,
+    "Body.SourceTrim": 4104,
+    "Body.ContrastWhite": 2892,
+    "Body.Paint": 3514,
+    "Cabin.SourceInterior": 2170,
+    "Cabin.Steering": 248,
+    "Cabin.Seat": 756,
+    "Pane.TintFilm": 400,
+    "Windscreen.Laminate": 168,
+    "Lamp.Emitter": 544
+  },
+  "all_source_materials_used": [
+    "BackGroundGrill_Mat",
+    "CarlaHeadLamps",
+    "CarlaTailLamps",
+    "MI_LicensePLate",
+    "PolishedAluminiumBlack_Inst",
+    "PolishedAluminiumWhite",
+    "PolishedAluminiumWhite_Inst",
+    "Rubber_Inst",
+    "TM | Tidepool teal \u00b7 substrate / primer / metallic base / clea",
+    "TM | automotive glass \u00b7 air interfaces + bulk tint",
+    "TM | cabin \u00b7 anthracite woven cloth",
+    "TM | headlamp \u00b7 clear moulded lens",
+    "Vh_Van_VolksWagenT2_WheelCover",
+    "White",
+    "plastiCbLACK"
+  ],
+  "invalid_material_triangles": 0,
+  "zero_area_triangles": 0,
+  "collapsed_uv_triangles": 900,
+  "packed_original_image_hashes": {
+    "T_LicensePlate_d.jpg": "c47a38052388f34b321cdb7ac3e2326c373d47733f0f7e1d390888a2ca438ff0",
+    "Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_BaseColor.jpg": "5591c4bcc4fc474ca42adbea411abc895bb590f8b0283782c363f1a8dbcac84b",
+    "Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_Normal.png": "5086975b95afc8aa0088c4e435a4a343509a5b3bbc52fb552fc3243c2d898f3b",
+    "Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_ORM.png": "52ac67cc662522dda0b454acb50c2c2aeeb0c5bd3586d8aab6fc0baabde30f23",
+    "Vh_Van_VolkswagenT2_CoverWheelMat_BaseColor.jpg": "2528dc099f83d34e3de66ba8a795df0557dc3403bcb7f277131590ad28251c49",
+    "Vh_Van_VolkswagenT2_TyreMat_Normal.png": "682c2915d8cf36d087c55984d6d4ff61a65d4b76fe0d6b98d65901c50ab7ac00"
+  },
+  "poses": [
+    {
+      "owner": "Wheel.Front.Left",
+      "angle": 37,
+      "vertices_moved": 504,
+      "max_rigid_error_m": 1.1920928955078125e-07,
+      "max_other_motion_m": 0,
+      "max_return_m": 0.0
+    },
+    {
+      "owner": "Wheel.Front.Right",
+      "angle": 37,
+      "vertices_moved": 506,
+      "max_rigid_error_m": 1.1920928955078125e-07,
+      "max_other_motion_m": 0,
+      "max_return_m": 0.0
+    },
+    {
+      "owner": "Wheel.Rear.Right",
+      "angle": 37,
+      "vertices_moved": 497,
+      "max_rigid_error_m": 1.1920928955078125e-07,
+      "max_other_motion_m": 0,
+      "max_return_m": 0.0
+    },
+    {
+      "owner": "Wheel.Rear.Left",
+      "angle": 37,
+      "vertices_moved": 498,
+      "max_rigid_error_m": 1.1920928955078125e-07,
+      "max_other_motion_m": 0,
+      "max_return_m": 0.0
+    }
+  ],
+  "door_sweep": {},
+  "dimensions_blender_xyz_m": [
+    4.4804368019104,
+    2.069315195083618,
+    2.0377919957973063
+  ],
+  "localised_optical_interfaces": 9
+}

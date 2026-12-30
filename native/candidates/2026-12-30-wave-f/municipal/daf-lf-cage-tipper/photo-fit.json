@@ -1,0 +1,36 @@
+{
+  "source": "Daf-LF-7.5-ton-Caged-Tipper-2.jpg",
+  "basis": "Stock image #2; manual near-side axle-centre horizontal pixels and intersections of longitudinal near-side top rail and lower bed edge. No extrinsics, exact coplanarity or distortion correction. Descriptive check, not survey. Errors include axle inset vs cage plane.",
+  "axle_px": [
+    202,
+    405
+  ],
+  "top_rail_px": [
+    [
+      227,
+      116
+    ],
+    [
+      535,
+      70
+    ]
+  ],
+  "bed_edge_px": [
+    [
+      227,
+      289
+    ],
+    [
+      535,
+      320
+    ]
+  ],
+  "vanishing_x_px": -465.0,
+  "relative_to_front_axle_m": {
+    "photo_front_approx": 0.4877167630057804,
+    "photo_rear_approx": 4.4955,
+    "model_front_post": 0.644,
+    "model_rear_post": 4.26
+  },
+  "direct_pitch_basis": "2 inch mesh from supplier; modelling interprets nominal aperture as 50.8 mm centre pitch. Actual wire diameter / clear aperture unknown."
+}

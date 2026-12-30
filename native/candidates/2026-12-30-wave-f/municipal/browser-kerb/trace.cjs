@@ -1,0 +1,18 @@
+/* Captures real JS entry point WebGL calls; native EGL replays them with actual GLSL and buffers. */
+const fs=require('fs'),path=require('path'),vm=require('vm'),z=require('zlib'),crypto=require('crypto'),D=path.join(__dirname,'dist'),T=path.join(__dirname,'gl-data');fs.mkdirSync(T,{recursive:true});let ops=[],idx=0;const gl=new Proxy({}, {get(o,n){if(n==='COLOR_BUFFER_BIT')return 16384;if(n==='DEPTH_BUFFER_BIT')return 256;if(n.toUpperCase()===n)return '$'+n;return(...args)=>{let result=null;
+ if(n.startsWith('create')||n==='getUniformLocation')result='@'+(++idx);
+ if(n==='getProgramParameter'||n==='getShaderParameter')result=true;
+ if(n==='checkFramebufferStatus')result='$FRAMEBUFFER_COMPLETE';if(n==='getError')result=0;
+ let mapped=args.map(a=>{if(!ArrayBuffer.isView(a))return a;if(a.byteLength<=256)return Array.from(a);let b=Buffer.from(a.buffer,a.byteOffset,a.byteLength),k=crypto.createHash('sha256').update(b).digest('hex');if(!fs.existsSync(path.join(T,k+'.gz')))fs.writeFileSync(path.join(T,k+'.gz'),z.gzipSync(b));return {'buffer':k,'n':b.length}});
+ ops.push([n,result,...mapped]);return result}}});
+const orig='/tmp/hackney-luminar-p0-stage/dist',s=fs.readFileSync(D+'/game-kerb.js','utf8'),between=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+const source=between('const clamp=','const sky=program(')+between('const vertex=','const depth=program(')+s.split('\n').find(l=>l.startsWith('const U='))+between('function mesh(','async function loadMaterials(');
+const data=n=>{let p=path.join(D,'assets',n);if(!fs.existsSync(p))p=path.join(orig,'assets',n);let b=z.gunzipSync(fs.readFileSync(p));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
+const read=n=>JSON.parse(fs.readFileSync(D+'/assets/'+n)),ids=z.gunzipSync(fs.readFileSync(__dirname+'/source-order.u32.gz')),ix=Array.from({length:ids.length/4},(_,i)=>ids.readUInt32LE(i*4)).indexOf(20848);
+let win=between("world=chunkMesh(wb);{",';if(!meta.terrain').replace('world=chunkMesh(wb);','');
+const cmd=new Function('gl','data','read','ix','ops','win', 'return (async()=>{'+source+`
+let pilotKerb,wb=data('world.bin.gz'),world=chunkMesh(wb),unpack=async n=>data(n.split('/').pop()),json=async n=>read(n.split('/').pop());`+win+`
+let b=new DataView(data('pilot27-kerb.bin.gz')),get=(i)=>[0,1,2].map(d=>b.getFloat32((ix*6+i)*16+4*d,true)),a=get(0),e=get(1),c=a.map((x,i)=>(x+e[i])/2),dx=e[0]-a[0],dz=e[2]-a[2],L=Math.hypot(dx,dz);
+let p=[c[0]+1.4*dz/L,c[1]+.3,c[2]-1.4*dx/L],m=mul(perspective(.85,1.6,.03,220),look(p,c));gl.useProgram(city);M(city,'vp',m);M(city,'lightVP',m);V(city,'eye',p);V(city,'sun',[.2,.89,.4]);V(city,'sunRGB',[1,.96,.88]);V(city,'fogRGB',[.51,.62,.72]);F(city,'ambient',.8);F(city,'solar',1);F(city,'day',1);F(city,'albedoActive',1);F(city,'matLayers',78);for(let [unit,key,file] of [[1,'matTex','texmat.bin.gz'],[2,'albTex','albedo.bin.gz']]){gl.activeTexture(gl['TEXTURE'+unit]);gl.bindTexture(gl.TEXTURE_2D_ARRAY,gl.createTexture());gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.RGBA8,64,64,78,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(data(file)));gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.uniform1i(U(city,key),unit)}
+gl.viewport(0,0,800,500);gl.enable(gl.DEPTH_TEST);for(let mode of ['off','on','repeat']){gl.clearColor(.2,.3,.4,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);F(city,'pilotKerbUV',0);draw(world);if(mode!='off'){F(city,'pilotKerbUV',1);draw(pilotKerb);F(city,'pilotKerbUV',0)}ops.push(['capture',mode])}
+})()`);cmd(gl,data,read,ix,ops,win).then(()=>fs.writeFileSync(T+'/commands.json',JSON.stringify(ops)));

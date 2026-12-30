@@ -1,0 +1,73 @@
+{
+  "coordinates": "source glTF x forward, y up, z right; source driver wheel is on left. No presumed UK RHD conversion.",
+  "mass_kg": 75,
+  "standard_gravity": 9.80665,
+  "weight_N": 735.49875,
+  "seat_source": {
+    "primitive": 11,
+    "group": 7,
+    "upward_cushion_samples": 12,
+    "sum_triangle_area_m2": 0.26179811683352217,
+    "centroid_vertical_cut_m": [
+      1.0,
+      1.06
+    ],
+    "up_normal_min": 0.75,
+    "area_centroid_xyz_m": [
+      1.107871150788942,
+      1.0280431509017944,
+      -0.4130143824404514
+    ],
+    "selected_surface_bounds_m": [
+      [
+        0.8523151278495789,
+        1.0280431509017944,
+        -0.6691207885742188
+      ],
+      [
+        1.3634272813796997,
+        1.0280431509017944,
+        -0.15690796077251434
+      ]
+    ]
+  },
+  "axles_x_m": [
+    1.16692,
+    -1.27674
+  ],
+  "track_z_m": [
+    -0.75925,
+    0.740364
+  ],
+  "wheelbase_m": 2.44366,
+  "wheel_order": [
+    "front left",
+    "front right",
+    "rear left",
+    "rear right"
+  ],
+  "added_load_N": [
+    552.0152178868802,
+    165.71086538220305,
+    13.66925729271521,
+    4.1034094382014015
+  ],
+  "total_added_front_N": 717.7260832690833,
+  "total_added_rear_N": 17.77266673091661,
+  "per_wheel_ranges_if_load_applied_at_any_sample_vertex_N": [
+    [
+      383.4181577018706,
+      38.513603133483755,
+      -55.59043783908587,
+      -23.756527946223827
+    ],
+    [
+      746.8843847778604,
+      319.18042831276256,
+      88.99948838227299,
+      38.03385021033762
+    ]
+  ],
+  "checked_point_loads": 37,
+  "method": "Passenger mass applied vertically through one declared area centroid of outward upward seat cushion triangles. Bilinear sharing across equal front/rear tracks is a game assumption; four corner reactions are not uniquely determined by rigid static equilibrium. Total, longitudinal and lateral moments independently checked at all selected vertices. No 3D passenger centre of mass, dynamic force, tyre coefficient, curb mass or engine/trim calibrated. Some hypothetical corner load positions lie forward of the front axle; negative rear load increments there are allowed. Not measured suspension loads; no live engine hookup."
+}

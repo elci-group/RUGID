@@ -1,0 +1,1214 @@
+{
+  "base_commit": "47916609e261c09013d97639eaee54989d133db4",
+  "groups": {
+    "antix/09-contact": 13,
+    "antix/concurrent-two-on-one": 13,
+    "intimation/shared-load-strength": 8,
+    "antix/adaptive-feedback": 8,
+    "vehicles/transporter-t2": 29,
+    "municipal/daf-lf-cage-tipper": 21,
+    "municipal/browser-kerb": 12,
+    "texmat/clubrush": 22,
+    "mapping/remote-road-profile": 7
+  },
+  "omitted": {},
+  "files": [
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/contact.cpp",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "contact.cpp",
+      "original_sha256": "6030fd286eebc8a6e44919816e46645740340af79551e1c3d852b1d58602e858",
+      "published_sha256": "6030fd286eebc8a6e44919816e46645740340af79551e1c3d852b1d58602e858",
+      "bytes": 8724
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/build.sh",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "build.sh",
+      "original_sha256": "d6cbfa510317f12730908287df615523f222285c6d0593431096fc8f24724faa",
+      "published_sha256": "d6cbfa510317f12730908287df615523f222285c6d0593431096fc8f24724faa",
+      "bytes": 609
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/run.sh",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "run.sh",
+      "original_sha256": "4dfaf485cdc91270fadafae631e9f0f425bff06f646d9f22b473b1597c00fc43",
+      "published_sha256": "4dfaf485cdc91270fadafae631e9f0f425bff06f646d9f22b473b1597c00fc43",
+      "bytes": 546
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/verify.py",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "verify.py",
+      "original_sha256": "a57d87ea29d4450e9f2173fcea0cc4e0041e4fc9156be470feaa19579b8e1f1d",
+      "published_sha256": "a57d87ea29d4450e9f2173fcea0cc4e0041e4fc9156be470feaa19579b8e1f1d",
+      "bytes": 7301
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/restore_evidence.py",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "restore_evidence.py",
+      "original_sha256": "f22b253b9a144860f7775538cafecb41427c115f7daaa9c3fef593e0b4004ee7",
+      "published_sha256": "f22b253b9a144860f7775538cafecb41427c115f7daaa9c3fef593e0b4004ee7",
+      "bytes": 700
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/README.md",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "README.md",
+      "original_sha256": "717b03bcc4ad1408bec16c9ab5ed700ba5fbb669be9ace71afedf49083205f98",
+      "published_sha256": "717b03bcc4ad1408bec16c9ab5ed700ba5fbb669be9ace71afedf49083205f98",
+      "bytes": 5751
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/legacy-reference.json",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "legacy-reference.json",
+      "original_sha256": "91c44822f4818826cb7a93e60b051e641c429219c99f82a48bdd64ffe798fbc3",
+      "published_sha256": "91c44822f4818826cb7a93e60b051e641c429219c99f82a48bdd64ffe798fbc3",
+      "bytes": 942
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/qualification.json",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "qualification.json",
+      "original_sha256": "0ee6f838db6808e03243793dd97537a4ef7f20a42150b118680eaac6529b9d62",
+      "published_sha256": "0ee6f838db6808e03243793dd97537a4ef7f20a42150b118680eaac6529b9d62",
+      "bytes": 7221
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/upstream08/broker-retina.cpp",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "upstream08/broker-retina.cpp",
+      "original_sha256": "8d2a7abeb586600f9ba1afd1fd5b104980c1003964c2915392bce98e436a57cf",
+      "published_sha256": "8d2a7abeb586600f9ba1afd1fd5b104980c1003964c2915392bce98e436a57cf",
+      "bytes": 24182
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/upstream08/contingency-reference.cpp",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "upstream08/contingency-reference.cpp",
+      "original_sha256": "eb66ae6901033d907314c22f40bc96e0a7b7c3b07de352920da253d9020f4322",
+      "published_sha256": "eb66ae6901033d907314c22f40bc96e0a7b7c3b07de352920da253d9020f4322",
+      "bytes": 11242
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/upstream08/observation-gate.hpp",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "upstream08/observation-gate.hpp",
+      "original_sha256": "f0882c54d145fb371eeb14f0a38d4a9b7067dcefd1e4f049cad42789c3842eb5",
+      "published_sha256": "f0882c54d145fb371eeb14f0a38d4a9b7067dcefd1e4f049cad42789c3842eb5",
+      "bytes": 1273
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/upstream08/scheduler.hpp",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "upstream08/scheduler.hpp",
+      "original_sha256": "0a99889a65e8a4c6161564552fba2932b827b5658ec15826ad2b8c224c5dc34d",
+      "published_sha256": "0a99889a65e8a4c6161564552fba2932b827b5658ec15826ad2b8c224c5dc34d",
+      "bytes": 1536
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/09-contact/evidence-aliases.json",
+      "source": "RUGID-Antix-0.9-Contact-Source-QA.zip",
+      "source_sha256": "287f271a6ab070f1fd2fd3433995629ab952f705eb6ec901a29fdb3cf89be947",
+      "member": "evidence-aliases.json",
+      "original_sha256": "d18aa0bceb5d80d1c637c7b15e60579e0237e2467fc0760e162a9f0a44a1e880",
+      "published_sha256": "d18aa0bceb5d80d1c637c7b15e60579e0237e2467fc0760e162a9f0a44a1e880",
+      "bytes": 16431
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/contest.cpp",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "contest.cpp",
+      "original_sha256": "fd939e3397650586b783d662c14cb9c41a7773f47158f8976b8d4e80cec28dd6",
+      "published_sha256": "fd939e3397650586b783d662c14cb9c41a7773f47158f8976b8d4e80cec28dd6",
+      "bytes": 15231
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/build.sh",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "build.sh",
+      "original_sha256": "c6ce41151eb7afd9b5250eb738244376f6fc477a48b33b6570f5728799b796ba",
+      "published_sha256": "c6ce41151eb7afd9b5250eb738244376f6fc477a48b33b6570f5728799b796ba",
+      "bytes": 502
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/run.sh",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "run.sh",
+      "original_sha256": "69c7e161140891d49bcc83f5d3b18a794bf031f9f43ffd9c13372d09e49636e7",
+      "published_sha256": "69c7e161140891d49bcc83f5d3b18a794bf031f9f43ffd9c13372d09e49636e7",
+      "bytes": 495
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/verify.py",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "verify.py",
+      "original_sha256": "31c6674a054319741ccf7e5d171d17b55eda6feae8d298f8720da9d9b120f105",
+      "published_sha256": "31c6674a054319741ccf7e5d171d17b55eda6feae8d298f8720da9d9b120f105",
+      "bytes": 3234
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/preview.py",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "preview.py",
+      "original_sha256": "0d36c1d42ca187b865b0c7925009377af6510b1bb0b7da970cf3a099b0131e0b",
+      "published_sha256": "0d36c1d42ca187b865b0c7925009377af6510b1bb0b7da970cf3a099b0131e0b",
+      "bytes": 3288
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/README.md",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "README.md",
+      "original_sha256": "0ee2c9836530a7a142a8f8c3526e171fb50618f75d6840fe4e307684e1c84a3d",
+      "published_sha256": "0ee2c9836530a7a142a8f8c3526e171fb50618f75d6840fe4e307684e1c84a3d",
+      "bytes": 3615
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/broker-retina-entry.hpp",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "broker-retina-entry.hpp",
+      "original_sha256": "fb6f9842d4a60c830baf80c17ea6d0c1b5b133b5fccc91f7796aa030ad2fd41d",
+      "published_sha256": "fb6f9842d4a60c830baf80c17ea6d0c1b5b133b5fccc91f7796aa030ad2fd41d",
+      "bytes": 24195
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/native-dependencies.sha256",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "native-dependencies.sha256",
+      "original_sha256": "7169e434925631dabad70fe141ee08227504fcf08d0bb230b526774c61a87579",
+      "published_sha256": "7169e434925631dabad70fe141ee08227504fcf08d0bb230b526774c61a87579",
+      "bytes": 8574
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/qualification.json",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "qualification.json",
+      "original_sha256": "39dcf610c1d04bc0f2747a8f72b2ee899a256a6856114ce8863fc8187372041f",
+      "published_sha256": "39dcf610c1d04bc0f2747a8f72b2ee899a256a6856114ce8863fc8187372041f",
+      "bytes": 3519
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/upstream08/broker-retina.cpp",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "upstream08/broker-retina.cpp",
+      "original_sha256": "8d2a7abeb586600f9ba1afd1fd5b104980c1003964c2915392bce98e436a57cf",
+      "published_sha256": "8d2a7abeb586600f9ba1afd1fd5b104980c1003964c2915392bce98e436a57cf",
+      "bytes": 24182
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/upstream08/contingency-reference.cpp",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "upstream08/contingency-reference.cpp",
+      "original_sha256": "eb66ae6901033d907314c22f40bc96e0a7b7c3b07de352920da253d9020f4322",
+      "published_sha256": "eb66ae6901033d907314c22f40bc96e0a7b7c3b07de352920da253d9020f4322",
+      "bytes": 11242
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/upstream08/observation-gate.hpp",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "upstream08/observation-gate.hpp",
+      "original_sha256": "f0882c54d145fb371eeb14f0a38d4a9b7067dcefd1e4f049cad42789c3842eb5",
+      "published_sha256": "f0882c54d145fb371eeb14f0a38d4a9b7067dcefd1e4f049cad42789c3842eb5",
+      "bytes": 1273
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/concurrent-two-on-one/upstream08/scheduler.hpp",
+      "source": "RUGID-Two-on-One-Source-QA.zip",
+      "source_sha256": "32bcb946ebd5f716db5251e0acc9380813014b5dac75cace3807c62991d9a056",
+      "member": "upstream08/scheduler.hpp",
+      "original_sha256": "0a99889a65e8a4c6161564552fba2932b827b5658ec15826ad2b8c224c5dc34d",
+      "published_sha256": "0a99889a65e8a4c6161564552fba2932b827b5658ec15826ad2b8c224c5dc34d",
+      "bytes": 1536
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/README.md",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "README.md",
+      "original_sha256": "056448a3126ee523aeb87acf1080b14030cb9a3df4227b76812ec0069bf63679",
+      "published_sha256": "056448a3126ee523aeb87acf1080b14030cb9a3df4227b76812ec0069bf63679",
+      "bytes": 4028
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/tug.cpp",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "tug.cpp",
+      "original_sha256": "2960d296136eee7d29f63a76455861dc43bfd71835277bf9e2754a7e7009a24b",
+      "published_sha256": "2960d296136eee7d29f63a76455861dc43bfd71835277bf9e2754a7e7009a24b",
+      "bytes": 14473
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/build.sh",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "build.sh",
+      "original_sha256": "dd6f39b1c476ec6b9494561aec7cad22b869df500c3a9a0328f2c0814fe7febb",
+      "published_sha256": "dd6f39b1c476ec6b9494561aec7cad22b869df500c3a9a0328f2c0814fe7febb",
+      "bytes": 494
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/run.sh",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "run.sh",
+      "original_sha256": "a897c5803c34d0eece3c5cf3533f77e02ff01e5f8af50ec729bf81e3aa5bd929",
+      "published_sha256": "a897c5803c34d0eece3c5cf3533f77e02ff01e5f8af50ec729bf81e3aa5bd929",
+      "bytes": 466
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/verify.py",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "verify.py",
+      "original_sha256": "d55b3ddab08eabf242ed41455f1183b1a904bdaf2a865788c36d91128bc30819",
+      "published_sha256": "d55b3ddab08eabf242ed41455f1183b1a904bdaf2a865788c36d91128bc30819",
+      "bytes": 2505
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/review.py",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "review.py",
+      "original_sha256": "ee93e4d857d7a373b93e7f8bfe5f8ea3841e3a8e1b4c54bb62870221c8f3f062",
+      "published_sha256": "ee93e4d857d7a373b93e7f8bfe5f8ea3841e3a8e1b4c54bb62870221c8f3f062",
+      "bytes": 5841
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/qualification.json",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "qualification.json",
+      "original_sha256": "4ef942f2de749953db1f45646d27e33f2e922445a5bcf455e82cb4c9e2d35ed4",
+      "published_sha256": "4ef942f2de749953db1f45646d27e33f2e922445a5bcf455e82cb4c9e2d35ed4",
+      "bytes": 3075
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/intimation/shared-load-strength/native-dependencies.sha256",
+      "source": "RUGID-Direct-Strength-Source-QA.zip",
+      "source_sha256": "ac13047ab6aabfdef7d45cb9070bfa019dfc2485793833725fa367f7df1fa5d5",
+      "member": "native-dependencies.sha256",
+      "original_sha256": "7169e434925631dabad70fe141ee08227504fcf08d0bb230b526774c61a87579",
+      "published_sha256": "7169e434925631dabad70fe141ee08227504fcf08d0bb230b526774c61a87579",
+      "bytes": 8574
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/README.md",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "README.md",
+      "original_sha256": "a9c36e63b0573d83036d3441973820ffaf52ef9cc28b95bb7d6830b60ef5c611",
+      "published_sha256": "a9c36e63b0573d83036d3441973820ffaf52ef9cc28b95bb7d6830b60ef5c611",
+      "bytes": 4582
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/feedback.cpp",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "feedback.cpp",
+      "original_sha256": "ca91f1f971a453273fd9b52d5c6d79e554ef3be1a2b35af9535b811c0460cc4a",
+      "published_sha256": "ca91f1f971a453273fd9b52d5c6d79e554ef3be1a2b35af9535b811c0460cc4a",
+      "bytes": 14336
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/build.sh",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "build.sh",
+      "original_sha256": "10079b58de7ae4fef8ce338f169a006f21899076a368e7f75a8c3e8764a932d3",
+      "published_sha256": "10079b58de7ae4fef8ce338f169a006f21899076a368e7f75a8c3e8764a932d3",
+      "bytes": 504
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/run.sh",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "run.sh",
+      "original_sha256": "0aa6a6184b92b8464160fa76bf2e3fca26629dc22e6cee1adc05c22c5fc65be2",
+      "published_sha256": "0aa6a6184b92b8464160fa76bf2e3fca26629dc22e6cee1adc05c22c5fc65be2",
+      "bytes": 482
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/verify.py",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "verify.py",
+      "original_sha256": "280df27e3a15ba4bc3c81e3b2a44ad1e1cb732116a6b3c212ae4c4874850f484",
+      "published_sha256": "280df27e3a15ba4bc3c81e3b2a44ad1e1cb732116a6b3c212ae4c4874850f484",
+      "bytes": 3916
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/review.py",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "review.py",
+      "original_sha256": "5f8ceb83e5d12a3d6c9f0507d6650aaf11253605a955ba9012c5c45d8e3b8078",
+      "published_sha256": "5f8ceb83e5d12a3d6c9f0507d6650aaf11253605a955ba9012c5c45d8e3b8078",
+      "bytes": 4872
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/native-dependencies.sha256",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "native-dependencies.sha256",
+      "original_sha256": "7169e434925631dabad70fe141ee08227504fcf08d0bb230b526774c61a87579",
+      "published_sha256": "7169e434925631dabad70fe141ee08227504fcf08d0bb230b526774c61a87579",
+      "bytes": 8574
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/antix/adaptive-feedback/qualification.json",
+      "source": "RUGID-Adaptive-Feedback-Source-QA.zip",
+      "source_sha256": "0b7e7fa69d7a02623a9263216564e4c821157b3bd1b25cd73af54c378a165d7d",
+      "member": "qualification.json",
+      "original_sha256": "57f4629f2e3eeb83d496b9b76ab730a19b8bab960194ce8cd016cfb72d796b15",
+      "published_sha256": "57f4629f2e3eeb83d496b9b76ab730a19b8bab960194ce8cd016cfb72d796b15",
+      "bytes": 1838
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/NOTICE.md",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "NOTICE.md",
+      "original_sha256": "8be8ed5ae428e5b06b38709b537ccffa4854208dcc8a3ee916b406fe3f09c79c",
+      "published_sha256": "8be8ed5ae428e5b06b38709b537ccffa4854208dcc8a3ee916b406fe3f09c79c",
+      "bytes": 1436
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/QA/75kg-static.json",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "QA/75kg-static.json",
+      "original_sha256": "ef03b28bee278dbdd2f01b4423bf6cef0e000009a7ff531e2f2e56e02fe0dc97",
+      "published_sha256": "ef03b28bee278dbdd2f01b4423bf6cef0e000009a7ff531e2f2e56e02fe0dc97",
+      "bytes": 2172
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/QA/archive.json",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "QA/archive.json",
+      "original_sha256": "9c86d6f8f75ac5a771635b5a0351b26bdd10327bde6c39a48ef1f2dbf3a2f455",
+      "published_sha256": "9c86d6f8f75ac5a771635b5a0351b26bdd10327bde6c39a48ef1f2dbf3a2f455",
+      "bytes": 1602
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/QA/candidate.json",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "QA/candidate.json",
+      "original_sha256": "5fc24d248843a78e03f3fd1a31b19dd883c106cb1b606cfe52931517fd4519b6",
+      "published_sha256": "5fc24d248843a78e03f3fd1a31b19dd883c106cb1b606cfe52931517fd4519b6",
+      "bytes": 882
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/QA/fresh-reopen.json",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "QA/fresh-reopen.json",
+      "original_sha256": "2c261a39a2b64bb9ad0fa759e14ba1abb18f0b981970419981153de77c598acd",
+      "published_sha256": "2c261a39a2b64bb9ad0fa759e14ba1abb18f0b981970419981153de77c598acd",
+      "bytes": 3210
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/QA/native-meta.json",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "QA/native-meta.json",
+      "original_sha256": "514e41adc09caf661aeac4c6aa78bade8ef1c3331f0eacb61a2e2bd01cc80d25",
+      "published_sha256": "514e41adc09caf661aeac4c6aa78bade8ef1c3331f0eacb61a2e2bd01cc80d25",
+      "bytes": 826
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/QA/previous-byte-regression.json",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "QA/previous-byte-regression.json",
+      "original_sha256": "24823a25fcc1fb0fa366100b2c359ef1701bf2af9372b51a432e7bef01879cec",
+      "published_sha256": "24823a25fcc1fb0fa366100b2c359ef1701bf2af9372b51a432e7bef01879cec",
+      "bytes": 601
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/README.md",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "README.md",
+      "original_sha256": "0d0a9f11dcc3581674aeecd6ae125a3d9b53c4b859ac046a8011672e937e6ae8",
+      "published_sha256": "0d0a9f11dcc3581674aeecd6ae125a3d9b53c4b859ac046a8011672e937e6ae8",
+      "bytes": 5589
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/native/adapter/multifleet.hpp",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "native/adapter/multifleet.hpp",
+      "original_sha256": "25c52f8967dbd427fde90c43b56ce39cd393531af82add4d1c6caad744f67532",
+      "published_sha256": "25c52f8967dbd427fde90c43b56ce39cd393531af82add4d1c6caad744f67532",
+      "bytes": 5863
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/native/adapter/native-glass-test.cpp",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "native/adapter/native-glass-test.cpp",
+      "original_sha256": "beaf545403d7eb43fde8fa12f21256d15990f6f8e8d9c4e2626ae6d70fd53274",
+      "published_sha256": "beaf545403d7eb43fde8fa12f21256d15990f6f8e8d9c4e2626ae6d70fd53274",
+      "bytes": 8405
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/native/adapter/render-piccadilly.hpp",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "native/adapter/render-piccadilly.hpp",
+      "original_sha256": "306f81aaa26affb179738ff7a698e27d76214a20c87906a859e64ef48842ba8f",
+      "published_sha256": "306f81aaa26affb179738ff7a698e27d76214a20c87906a859e64ef48842ba8f",
+      "bytes": 55447
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/native/host-pins.sha256",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "native/host-pins.sha256",
+      "original_sha256": "672471011b64d391e8b61bd9a78a2b2e4e2cefb9f9a5c3c490c47637aab6b6d5",
+      "published_sha256": "672471011b64d391e8b61bd9a78a2b2e4e2cefb9f9a5c3c490c47637aab6b6d5",
+      "bytes": 4381
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/native/run.sh",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "native/run.sh",
+      "original_sha256": "3210bb99edc749c8c24cc44e5791b376e8d1f75c9ca89b5868439c74f8e8af41",
+      "published_sha256": "3210bb99edc749c8c24cc44e5791b376e8d1f75c9ca89b5868439c74f8e8af41",
+      "bytes": 577
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/audit.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/audit.py",
+      "original_sha256": "f22cbf0c6bb9680ead0eb372860494c1e5d9d1d612c41f5727f033246c23e2a5",
+      "published_sha256": "f22cbf0c6bb9680ead0eb372860494c1e5d9d1d612c41f5727f033246c23e2a5",
+      "bytes": 6346
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/build.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/build.py",
+      "original_sha256": "188c6050076f11ad8c20ddc6df43348326f8213207435130d2d9916452784e61",
+      "published_sha256": "188c6050076f11ad8c20ddc6df43348326f8213207435130d2d9916452784e61",
+      "bytes": 10783
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/guard-test.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/guard-test.py",
+      "original_sha256": "5f51f9475bddc81760da2093930f10a1f166d58e0b7c3e6772ff675dd0c61f27",
+      "published_sha256": "5f51f9475bddc81760da2093930f10a1f166d58e0b7c3e6772ff675dd0c61f27",
+      "bytes": 1430
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/legacy-bytes.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/legacy-bytes.py",
+      "original_sha256": "09c94d4355902c5c27fb87676ed5840fbe0c982e682d40f7d85786589c1da0ba",
+      "published_sha256": "09c94d4355902c5c27fb87676ed5840fbe0c982e682d40f7d85786589c1da0ba",
+      "bytes": 1028
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/legacy-test.cpp",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/legacy-test.cpp",
+      "original_sha256": "a89d6b590900347211ffa4ed0c2935ba5b664027564cbc36c735119e93f70a4a",
+      "published_sha256": "a89d6b590900347211ffa4ed0c2935ba5b664027564cbc36c735119e93f70a4a",
+      "bytes": 3636
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/legacy-test.sh",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/legacy-test.sh",
+      "original_sha256": "3826e41911aa2b97dc5aee8d969a1bfb7d8c90118eb2ee60414e23f01fb015bf",
+      "published_sha256": "3826e41911aa2b97dc5aee8d969a1bfb7d8c90118eb2ee60414e23f01fb015bf",
+      "bytes": 904
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/native_cook.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/native_cook.py",
+      "original_sha256": "1c538aae9887788ab11fe3ae30f174d6af1add6c53b86645910cc230606729b9",
+      "published_sha256": "1c538aae9887788ab11fe3ae30f174d6af1add6c53b86645910cc230606729b9",
+      "bytes": 2233
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/occupancy.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/occupancy.py",
+      "original_sha256": "590a69e189883afa6862d62b9385c81b389e2d4e9dbbae0a4df98fc72047e14c",
+      "published_sha256": "590a69e189883afa6862d62b9385c81b389e2d4e9dbbae0a4df98fc72047e14c",
+      "bytes": 2793
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/owners.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/owners.py",
+      "original_sha256": "f0f88bb065fb03c89885a316f25d52dda36937644cfc1e22f9161dbe79b777f4",
+      "published_sha256": "f0f88bb065fb03c89885a316f25d52dda36937644cfc1e22f9161dbe79b777f4",
+      "bytes": 766
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/package.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/package.py",
+      "original_sha256": "04121155a5e498cdd5340c41a6bdccbccfa5ba79db4438b58edd06b99ad329ee",
+      "published_sha256": "04121155a5e498cdd5340c41a6bdccbccfa5ba79db4438b58edd06b99ad329ee",
+      "bytes": 1968
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/parts.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/parts.py",
+      "original_sha256": "9d931c48b3888ebd7cd6c3f1e2b701731d6281d66d4f58fedddd40ce2a05a705",
+      "published_sha256": "9d931c48b3888ebd7cd6c3f1e2b701731d6281d66d4f58fedddd40ce2a05a705",
+      "bytes": 1721
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/render.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/render.py",
+      "original_sha256": "6c63c317afaa38ae06101c76e90da4313ef56abfb985c871ddeec3b34a769cdd",
+      "published_sha256": "6c63c317afaa38ae06101c76e90da4313ef56abfb985c871ddeec3b34a769cdd",
+      "bytes": 1075
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/review.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/review.py",
+      "original_sha256": "c6de683e9d0e90b9bb9a0e3c7ad371b00401cc76304b84fcd728550f668ee344",
+      "published_sha256": "c6de683e9d0e90b9bb9a0e3c7ad371b00401cc76304b84fcd728550f668ee344",
+      "bytes": 1999
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/scripts/source_check.py",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "scripts/source_check.py",
+      "original_sha256": "f92f4ee754383e017ee609b9098977a74310cded290450cde1568a2cc38e8788",
+      "published_sha256": "f92f4ee754383e017ee609b9098977a74310cded290450cde1568a2cc38e8788",
+      "bytes": 1084
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/source/CARLA-0.9.16-README.md",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "source/CARLA-0.9.16-README.md",
+      "original_sha256": "476b7f7a4f3c32c682f7351b8e79af895b2e3fad8c41f9991ffa4b5bffaa002a",
+      "published_sha256": "476b7f7a4f3c32c682f7351b8e79af895b2e3fad8c41f9991ffa4b5bffaa002a",
+      "bytes": 8350
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/vehicles/transporter-t2/source/record.json",
+      "source": "TEEF-C0271-Transporter-T2-Wave08-HOLD.zip",
+      "source_sha256": "03ff08d0228fcd8dbb621602161384b889e41f27987412ba47c457f52b6b7331",
+      "member": "source/record.json",
+      "original_sha256": "cf7d7f3b5fadc0804bbd1df933c8d5449ca8fbd8d0399f076dd387edf8a3213a",
+      "published_sha256": "cf7d7f3b5fadc0804bbd1df933c8d5449ca8fbd8d0399f076dd387edf8a3213a",
+      "bytes": 3168
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/README.md",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "README.md",
+      "original_sha256": "c407c4ce43ebfb7f7d49ca0d0f9afb8fb62d2afd6ce599848d7d142db90d2d52",
+      "published_sha256": "c407c4ce43ebfb7f7d49ca0d0f9afb8fb62d2afd6ce599848d7d142db90d2d52",
+      "bytes": 4607
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/REPRODUCE.md",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "REPRODUCE.md",
+      "original_sha256": "84f50b92b002c6bd48951f2dbc9a0ef0e2a64df528774340e5f3a642b3f7852e",
+      "published_sha256": "84f50b92b002c6bd48951f2dbc9a0ef0e2a64df528774340e5f3a642b3f7852e",
+      "bytes": 2147
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/build.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "build.py",
+      "original_sha256": "094bf501a3909e09468fce58d3ecb5c85d19b34968dc3bb9e19e2367f9ba262c",
+      "published_sha256": "094bf501a3909e09468fce58d3ecb5c85d19b34968dc3bb9e19e2367f9ba262c",
+      "bytes": 18184
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/fix-source.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "fix-source.py",
+      "original_sha256": "7ac84cf9acfecee8b65b9964ec9524291349b1e1f8181635828dae82b3b669be",
+      "published_sha256": "7ac84cf9acfecee8b65b9964ec9524291349b1e1f8181635828dae82b3b669be",
+      "bytes": 2490
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/pose.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "pose.py",
+      "original_sha256": "30c48418591765a775a0eba372807407414af8f831f0731cc3871faf8f198912",
+      "published_sha256": "30c48418591765a775a0eba372807407414af8f831f0731cc3871faf8f198912",
+      "bytes": 1433
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/export-and-pose-qa.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "export-and-pose-qa.py",
+      "original_sha256": "a47bb115f02c5595bed502bac3c55fa8856bf6052b54a2498f27991d414bfcf7",
+      "published_sha256": "a47bb115f02c5595bed502bac3c55fa8856bf6052b54a2498f27991d414bfcf7",
+      "bytes": 6893
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/independent.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "independent.py",
+      "original_sha256": "f8b5900b00431fa46b4d3c6747cc663025eb9bbd1f00abbcbfbd45c2a29c3853",
+      "published_sha256": "f8b5900b00431fa46b4d3c6747cc663025eb9bbd1f00abbcbfbd45c2a29c3853",
+      "bytes": 2750
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/evidence.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "evidence.py",
+      "original_sha256": "217a44c9dc5a5f584baebd099beb0a6bf135e729b245215c11afecd813cbcb2e",
+      "published_sha256": "217a44c9dc5a5f584baebd099beb0a6bf135e729b245215c11afecd813cbcb2e",
+      "bytes": 3096
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/probe.cpp",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "probe.cpp",
+      "original_sha256": "e54a19b70fffc493eceda1f3a0b7b777bd53197dc39b67b8f79f4a9359e0ea6d",
+      "published_sha256": "e54a19b70fffc493eceda1f3a0b7b777bd53197dc39b67b8f79f4a9359e0ea6d",
+      "bytes": 4339
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/cook.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "cook.py",
+      "original_sha256": "8bc74c5def02a741775a59295d71fe0a9908b198f25a1d97c0405fdf7fb87a14",
+      "published_sha256": "8bc74c5def02a741775a59295d71fe0a9908b198f25a1d97c0405fdf7fb87a14",
+      "bytes": 1503
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/run-native.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "run-native.py",
+      "original_sha256": "95765a204f9860bed6c0c4332d9fb165d239bec232e2b334baa5757f7746ac07",
+      "published_sha256": "95765a204f9860bed6c0c4332d9fb165d239bec232e2b334baa5757f7746ac07",
+      "bytes": 1584
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/sanitizer.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "sanitizer.py",
+      "original_sha256": "863d9ac5d8fec53ebc9a7f44158a4659fa71e51c0142f120126a5098349c189f",
+      "published_sha256": "863d9ac5d8fec53ebc9a7f44158a4659fa71e51c0142f120126a5098349c189f",
+      "bytes": 913
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/review.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "review.py",
+      "original_sha256": "f5da2faa8a9d6d1ac1d3a971b2b84b1700f99391cd25945c791fed98f7f408fc",
+      "published_sha256": "f5da2faa8a9d6d1ac1d3a971b2b84b1700f99391cd25945c791fed98f7f408fc",
+      "bytes": 1026
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/make-sheet.py",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "make-sheet.py",
+      "original_sha256": "ed34cfecc962bc89a0b576552d94c2d4a70dd7b220f383ac0ce45df2ce115e12",
+      "published_sha256": "ed34cfecc962bc89a0b576552d94c2d4a70dd7b220f383ac0ce45df2ce115e12",
+      "bytes": 1633
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/photo-fit.json",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "photo-fit.json",
+      "original_sha256": "f880cc6d234b38a0f9608ad1a165ecd3d57c0408fa71923aa785014a90a5318d",
+      "published_sha256": "f880cc6d234b38a0f9608ad1a165ecd3d57c0408fa71923aa785014a90a5318d",
+      "bytes": 917
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/source-evidence.json",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "source-evidence.json",
+      "original_sha256": "2a40b4cb274c55a83a7ec65d4fc02ccce861790f6d09199f0325e9ef99edf2d4",
+      "published_sha256": "2a40b4cb274c55a83a7ec65d4fc02ccce861790f6d09199f0325e9ef99edf2d4",
+      "bytes": 3056
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/independent-motion.json",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "independent-motion.json",
+      "original_sha256": "9f6e3063c7540825dd3ab40194ac32963c0206f87b18f84a311ffd12cc3a4ef2",
+      "published_sha256": "9f6e3063c7540825dd3ab40194ac32963c0206f87b18f84a311ffd12cc3a4ef2",
+      "bytes": 1878
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/native-out.json",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "native-out.json",
+      "original_sha256": "5cd1f6626cd9a6f97265ecda3f264a641e7330aa971f9c8e7b36352889372bb4",
+      "published_sha256": "5cd1f6626cd9a6f97265ecda3f264a641e7330aa971f9c8e7b36352889372bb4",
+      "bytes": 1588
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/ubsan-proof.json",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "ubsan-proof.json",
+      "original_sha256": "bdce407e4cab10defa87afa3cf600674f178d7a7935be4c99f789b1234d01797",
+      "published_sha256": "bdce407e4cab10defa87afa3cf600674f178d7a7935be4c99f789b1234d01797",
+      "bytes": 796
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/native-dependencies.json",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "native-dependencies.json",
+      "original_sha256": "5716e06a26a59620fbbe88ea04166894d6a16d6e3cebfc2edc2b362ffbcb6f25",
+      "published_sha256": "5716e06a26a59620fbbe88ea04166894d6a16d6e3cebfc2edc2b362ffbcb6f25",
+      "bytes": 3883
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/daf-lf-cage-tipper/bank-qa.json",
+      "source": "TEEF-DAF-LF-7p5t-Cage-Tipper-Candidate.zip",
+      "source_sha256": "9bafb7548a4f652ee43431a74b26f79cf1f6a29994236357ce3bf161b29ef495",
+      "member": "bank-qa.json",
+      "original_sha256": "a46eb9f27833c631bc3e2abbc9fb3c165b7dae7655f741e9298278e0a93dee16",
+      "published_sha256": "a46eb9f27833c631bc3e2abbc9fb3c165b7dae7655f741e9298278e0a93dee16",
+      "bytes": 916
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/README.md",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "README.md",
+      "original_sha256": "2a4b7b706e69cd2ee6721e7450b56b6b4d76f1c096b9b97e1b1f0349ef91399f",
+      "published_sha256": "2a4b7b706e69cd2ee6721e7450b56b6b4d76f1c096b9b97e1b1f0349ef91399f",
+      "bytes": 2406
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/emit.cpp",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "emit.cpp",
+      "original_sha256": "2783241a892ada19d849370e6ba251832d93c7f1afabbe0b7547e7231317908e",
+      "published_sha256": "2783241a892ada19d849370e6ba251832d93c7f1afabbe0b7547e7231317908e",
+      "bytes": 918
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/build.py",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "build.py",
+      "original_sha256": "bb9abf0e80bfaf383a848b639d7761742ad5b7573f77c9f3de286bf73d48c7cf",
+      "published_sha256": "bb9abf0e80bfaf383a848b639d7761742ad5b7573f77c9f3de286bf73d48c7cf",
+      "bytes": 4579
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/extract.mjs",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "extract.mjs",
+      "original_sha256": "b3e87652130d848239cc6b58512e15190339fd8b3a6c74b0020f08b9696c5b2c",
+      "published_sha256": "b3e87652130d848239cc6b58512e15190339fd8b3a6c74b0020f08b9696c5b2c",
+      "bytes": 687
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/trace.cjs",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "trace.cjs",
+      "original_sha256": "2b1cfb52db4ba1397fce6fcaba881fc4ac9b8a3dbe3dadef36e66b72e334d2fa",
+      "published_sha256": "2b1cfb52db4ba1397fce6fcaba881fc4ac9b8a3dbe3dadef36e66b72e334d2fa",
+      "bytes": 3651
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/replay.py",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "replay.py",
+      "original_sha256": "d4cff022b1fe9c13e028ba2697b473df5f902336478385c94725490500b85da9",
+      "published_sha256": "d4cff022b1fe9c13e028ba2697b473df5f902336478385c94725490500b85da9",
+      "bytes": 5155
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/verify.py",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "verify.py",
+      "original_sha256": "418e68b0fa933681c5459cc7b2ad6ef4472397987cc9a2e676fcb7c960ceb110",
+      "published_sha256": "418e68b0fa933681c5459cc7b2ad6ef4472397987cc9a2e676fcb7c960ceb110",
+      "bytes": 2039
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/receipt.json",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "receipt.json",
+      "original_sha256": "923d62cb8af787357cdd5c259cc194f9687a1e327c2fa90c1c19e19510915bac",
+      "published_sha256": "923d62cb8af787357cdd5c259cc194f9687a1e327c2fa90c1c19e19510915bac",
+      "bytes": 599
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/seam-receipt.json",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "seam-receipt.json",
+      "original_sha256": "ad6f31c8d90becd92310e27c1428817c4f754a850dc494a032a0ba587f1b4b10",
+      "published_sha256": "ad6f31c8d90becd92310e27c1428817c4f754a850dc494a032a0ba587f1b4b10",
+      "bytes": 370
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/mesa-receipt.txt",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "mesa-receipt.txt",
+      "original_sha256": "6a3ec7f9e2a394c7b6372925576992cb0d766d5bb3913f474c2de4226d20e73f",
+      "published_sha256": "6a3ec7f9e2a394c7b6372925576992cb0d766d5bb3913f474c2de4226d20e73f",
+      "bytes": 602
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/dist/kerb.html",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "dist/kerb.html",
+      "original_sha256": "c85bd4fdaab417ae831626233f7b8ef3c81707be358970062b7525042a476160",
+      "published_sha256": "c85bd4fdaab417ae831626233f7b8ef3c81707be358970062b7525042a476160",
+      "bytes": 4495
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/municipal/browser-kerb/dist/game-kerb.js",
+      "source": "TEEF-Pilot27-Browser-Kerb-Wave11-HOLD.zip",
+      "source_sha256": "a2797d5e16dc47e09c077748a36015137a9c7d0cdd709e0ae83ec59442ffb1a5",
+      "member": "dist/game-kerb.js",
+      "original_sha256": "b5ebacdc477bedad75d02deb3d5e9beaff6fed6b3a1a3179d29c43d9de10ae63",
+      "published_sha256": "b5ebacdc477bedad75d02deb3d5e9beaff6fed6b3a1a3179d29c43d9de10ae63",
+      "bytes": 51071
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/README.md",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "README.md",
+      "original_sha256": "92d18f9350bf1c0a085e109247313b954ac6b4eea77bf614a42bfae9979940bc",
+      "published_sha256": "92d18f9350bf1c0a085e109247313b954ac6b4eea77bf614a42bfae9979940bc",
+      "bytes": 6238
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/source-LICENSE.md",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "source-LICENSE.md",
+      "original_sha256": "79d7cdf2dec3510aac205f055ac2f26b25ac16f63e19d72e203f96e4df5b6330",
+      "published_sha256": "79d7cdf2dec3510aac205f055ac2f26b25ac16f63e19d72e203f96e4df5b6330",
+      "bytes": 326
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/reference-receipt.json",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "reference-receipt.json",
+      "original_sha256": "6276f8f1f5617854accc97ba0156a4f58ee8cea364830108eae18b02498f71ee",
+      "published_sha256": "6276f8f1f5617854accc97ba0156a4f58ee8cea364830108eae18b02498f71ee",
+      "bytes": 1923
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/source-archive-pin.txt",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "source-archive-pin.txt",
+      "original_sha256": "d026eee4ac4cf7abd35095cb97181f664ea702ebd5b1bcc4cf002c76ffbb287a",
+      "published_sha256": "d026eee4ac4cf7abd35095cb97181f664ea702ebd5b1bcc4cf002c76ffbb287a",
+      "bytes": 107
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/native-dependencies.sha256",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "native-dependencies.sha256",
+      "original_sha256": "4f5fa405fd33fdefe45cfd8f65d92166fe3304e4a63c3cb1874d40745ce912a1",
+      "published_sha256": "4f5fa405fd33fdefe45cfd8f65d92166fe3304e4a63c3cb1874d40745ce912a1",
+      "bytes": 5746
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/export.py",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "export.py",
+      "original_sha256": "9700fa70fc7cfe035ed2a4b93d5c57d5283487081534bc15d5ea62ccab41f67f",
+      "published_sha256": "9700fa70fc7cfe035ed2a4b93d5c57d5283487081534bc15d5ea62ccab41f67f",
+      "bytes": 3782
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/verify-source.py",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "verify-source.py",
+      "original_sha256": "578c5fb05c900c8a52c9526d2636d9ad278e1f5aebf6a1bff0a1c29c6cf477f7",
+      "published_sha256": "578c5fb05c900c8a52c9526d2636d9ad278e1f5aebf6a1bff0a1c29c6cf477f7",
+      "bytes": 2935
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/cook_pages.py",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "cook_pages.py",
+      "original_sha256": "b27df5d98e2b8f958d6da17b9f9bdcb3f9906fe4253f9d5f1d07900caba4e691",
+      "published_sha256": "b27df5d98e2b8f958d6da17b9f9bdcb3f9906fe4253f9d5f1d07900caba4e691",
+      "bytes": 1094
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/patch.py",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "patch.py",
+      "original_sha256": "e69f90b9b3238acc13956986ccfb1845f7ae2b2e7c9cc6387a1529090b2bec31",
+      "published_sha256": "e69f90b9b3238acc13956986ccfb1845f7ae2b2e7c9cc6387a1529090b2bec31",
+      "bytes": 4032
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/render-clubrush.patch",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "render-clubrush.patch",
+      "original_sha256": "86f32c9b1ae228113f85edbddb287cce4517279f185f3a1fe729dac34e4455f7",
+      "published_sha256": "86f32c9b1ae228113f85edbddb287cce4517279f185f3a1fe729dac34e4455f7",
+      "bytes": 9730
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/candidate/clubrush.hpp",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "candidate/clubrush.hpp",
+      "original_sha256": "4bd70f3fc88fa851a0168f2c5fbb5f745cc761bd4e489a92c87fc8d7309a167c",
+      "published_sha256": "4bd70f3fc88fa851a0168f2c5fbb5f745cc761bd4e489a92c87fc8d7309a167c",
+      "bytes": 4096
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/probe.cpp",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "probe.cpp",
+      "original_sha256": "a358b6b6c24f52cc610ba83e19f83f5530186e74cd0dcb8eda6009d0ded1bb0b",
+      "published_sha256": "a358b6b6c24f52cc610ba83e19f83f5530186e74cd0dcb8eda6009d0ded1bb0b",
+      "bytes": 5148
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/bank-check.cpp",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "bank-check.cpp",
+      "original_sha256": "70a447dbcb146c69cdb620830d483160b3788036e2a85752493e212faf4b3b70",
+      "published_sha256": "70a447dbcb146c69cdb620830d483160b3788036e2a85752493e212faf4b3b70",
+      "bytes": 1531
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/build.sh",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "build.sh",
+      "original_sha256": "9a7278e34fae408897c0683ca038869e9519aeded5203ef65b53ff75bb8d19d8",
+      "published_sha256": "9a7278e34fae408897c0683ca038869e9519aeded5203ef65b53ff75bb8d19d8",
+      "bytes": 542
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/run-proof.py",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "run-proof.py",
+      "original_sha256": "33648e0086c67813c00287b964ef624368548c313b674887e4bf289f07dd14e6",
+      "published_sha256": "33648e0086c67813c00287b964ef624368548c313b674887e4bf289f07dd14e6",
+      "bytes": 4933
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/review.py",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "review.py",
+      "original_sha256": "23d4a3cb1b58c84267a266566e979e77fc98ba952dfcc3817b49a4985c38a356",
+      "published_sha256": "23d4a3cb1b58c84267a266566e979e77fc98ba952dfcc3817b49a4985c38a356",
+      "bytes": 1541
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/reproduce.sh",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "reproduce.sh",
+      "original_sha256": "ac55238bbf1e49decfcbfcf81d6cdb658fff1078c9723462d2416786274e1ec3",
+      "published_sha256": "ac55238bbf1e49decfcbfcf81d6cdb658fff1078c9723462d2416786274e1ec3",
+      "bytes": 999
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/export.json",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "export.json",
+      "original_sha256": "ac915d91e2237f8220cd5bfc7bfa10e6ce137940eb5e30f20dfc6cd56b1df0f1",
+      "published_sha256": "ac915d91e2237f8220cd5bfc7bfa10e6ce137940eb5e30f20dfc6cd56b1df0f1",
+      "bytes": 1731
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/independent-source.json",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "independent-source.json",
+      "original_sha256": "969c75852184d1507b871cd15896a5691b9de59a9cb7d864f9753f9f8d9996b9",
+      "published_sha256": "969c75852184d1507b871cd15896a5691b9de59a9cb7d864f9753f9f8d9996b9",
+      "bytes": 553
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/pages.json",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "pages.json",
+      "original_sha256": "64139768e1d66f5ac2a2a55e51ece5562ca7042dcbeaecd58f3ab0fcc424fc0a",
+      "published_sha256": "64139768e1d66f5ac2a2a55e51ece5562ca7042dcbeaecd58f3ab0fcc424fc0a",
+      "bytes": 899
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/native-proof.json",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "native-proof.json",
+      "original_sha256": "fd5e433338b2c5d7896d4bc13f8648ce6d147ae4a6a45837004cc6e151343c6e",
+      "published_sha256": "fd5e433338b2c5d7896d4bc13f8648ce6d147ae4a6a45837004cc6e151343c6e",
+      "bytes": 6213
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/texmat/clubrush/objects.json",
+      "source": "SOL-ClubRush-TexMat-W11-HOLD.zip",
+      "source_sha256": "2578b4c81d7df6f5f60d52dec41bd0c4db817b1a384881f5fa210cdffc065959",
+      "member": "objects.json",
+      "original_sha256": "9e67a026bed7d446287025ef27a5445cb5f0a5482c6ba1bade6a08718698d252",
+      "published_sha256": "9e67a026bed7d446287025ef27a5445cb5f0a5482c6ba1bade6a08718698d252",
+      "bytes": 2684
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/mapping/remote-road-profile/README.md",
+      "source": "TEEF-Luna-Remote-Profiles-Wave18-HOLD.zip",
+      "source_sha256": "c3c6c092c2eab2001b72269b8e72d110dd80b399347d134d91a2b3612c6202c5",
+      "member": "README.md",
+      "original_sha256": "f1e73d317512546928c311a2082e6af0f9e49823ccea7d21d9ae3b888c35d6d0",
+      "published_sha256": "f1e73d317512546928c311a2082e6af0f9e49823ccea7d21d9ae3b888c35d6d0",
+      "bytes": 1068
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/mapping/remote-road-profile/fetch.py",
+      "source": "TEEF-Luna-Remote-Profiles-Wave18-HOLD.zip",
+      "source_sha256": "c3c6c092c2eab2001b72269b8e72d110dd80b399347d134d91a2b3612c6202c5",
+      "member": "fetch.py",
+      "original_sha256": "27f1477ed29384233d442efea93ac423c11ad5ae1d5f48b9fe94328f6de7d1af",
+      "published_sha256": "27f1477ed29384233d442efea93ac423c11ad5ae1d5f48b9fe94328f6de7d1af",
+      "bytes": 2382
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/mapping/remote-road-profile/analyze18.py",
+      "source": "TEEF-Luna-Remote-Profiles-Wave18-HOLD.zip",
+      "source_sha256": "c3c6c092c2eab2001b72269b8e72d110dd80b399347d134d91a2b3612c6202c5",
+      "member": "analyze18.py",
+      "original_sha256": "7fb0c744c1878f0ebe09ffe5765574d2f13f648d75757d4a2800c1f55b922e11",
+      "published_sha256": "7fb0c744c1878f0ebe09ffe5765574d2f13f648d75757d4a2800c1f55b922e11",
+      "bytes": 10862
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/mapping/remote-road-profile/verify.py",
+      "source": "TEEF-Luna-Remote-Profiles-Wave18-HOLD.zip",
+      "source_sha256": "c3c6c092c2eab2001b72269b8e72d110dd80b399347d134d91a2b3612c6202c5",
+      "member": "verify.py",
+      "original_sha256": "c334aaba23c06ac82a4f002544256191b7695b274c96e3ed2a48a9a1483eb07b",
+      "published_sha256": "c334aaba23c06ac82a4f002544256191b7695b274c96e3ed2a48a9a1483eb07b",
+      "bytes": 4532
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/mapping/remote-road-profile/plot.py",
+      "source": "TEEF-Luna-Remote-Profiles-Wave18-HOLD.zip",
+      "source_sha256": "c3c6c092c2eab2001b72269b8e72d110dd80b399347d134d91a2b3612c6202c5",
+      "member": "plot.py",
+      "original_sha256": "224987b29897a4b99c47949f59cdf49dcdca622ff24b501aec1f2d00b60c3c33",
+      "published_sha256": "224987b29897a4b99c47949f59cdf49dcdca622ff24b501aec1f2d00b60c3c33",
+      "bytes": 1456
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/mapping/remote-road-profile/coverage-receipt.json",
+      "source": "TEEF-Luna-Remote-Profiles-Wave18-HOLD.zip",
+      "source_sha256": "c3c6c092c2eab2001b72269b8e72d110dd80b399347d134d91a2b3612c6202c5",
+      "member": "coverage-receipt.json",
+      "original_sha256": "42c560a667cedd14e041c807e44faaf18eab3674e458bb74c549641f5f686bd7",
+      "published_sha256": "42c560a667cedd14e041c807e44faaf18eab3674e458bb74c549641f5f686bd7",
+      "bytes": 3056
+    },
+    {
+      "path": "native/candidates/2026-12-30-wave-f/mapping/remote-road-profile/parent-verification.json",
+      "source": "TEEF-Luna-Remote-Profiles-Wave18-HOLD.zip",
+      "source_sha256": "c3c6c092c2eab2001b72269b8e72d110dd80b399347d134d91a2b3612c6202c5",
+      "member": "parent-verification.json",
+      "original_sha256": "df241d8f6e809f4708b79bfdc3570695fd46ab3e300ae6cc396743e2afb298ae",
+      "published_sha256": "df241d8f6e809f4708b79bfdc3570695fd46ab3e300ae6cc396743e2afb298ae",
+      "bytes": 1018
+    }
+  ]
+}

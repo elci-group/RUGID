@@ -1,0 +1,64 @@
+{
+  "tip": {
+    "independent_rigid_corner_comparisons": 116346,
+    "max_abs_m": 6.273647850107977e-07,
+    "per_owner_max_coordinate_error": {
+      "fixed": 0,
+      "02 Barn L Z hinge": 6.273647850107977e-07,
+      "02 Barn R Z hinge": 6.273647850107977e-07,
+      "01 Tipper body X hinge": 3.889241977361735e-07,
+      "Front L.hub": 0,
+      "Rear L.hub": 0,
+      "Front R.hub": 0,
+      "Rear R.hub": 0,
+      "04 Lift blade pitch": 0,
+      "03 Tail lift linkage X hinge": 0
+    },
+    "per_owner_corners": {
+      "fixed": 42414,
+      "02 Barn L Z hinge": 3996,
+      "02 Barn R Z hinge": 3996,
+      "01 Tipper body X hinge": 21000,
+      "Front L.hub": 8916,
+      "Rear L.hub": 12084,
+      "Front R.hub": 8916,
+      "Rear R.hub": 12084,
+      "04 Lift blade pitch": 2268,
+      "03 Tail lift linkage X hinge": 672
+    },
+    "unchanged_meshes": 236,
+    "moved_meshes": 63,
+    "exact_uv_triangles": 38782
+  },
+  "open": {
+    "independent_rigid_corner_comparisons": 116346,
+    "max_abs_m": 3.5573019907531034e-07,
+    "per_owner_max_coordinate_error": {
+      "fixed": 0,
+      "02 Barn L Z hinge": 3.5573019907531034e-07,
+      "02 Barn R Z hinge": 3.5573019907531034e-07,
+      "01 Tipper body X hinge": 0,
+      "Front L.hub": 0,
+      "Rear L.hub": 0,
+      "Front R.hub": 0,
+      "Rear R.hub": 0,
+      "04 Lift blade pitch": 2.4072369253502757e-07,
+      "03 Tail lift linkage X hinge": 2.3655479353124065e-07
+    },
+    "per_owner_corners": {
+      "fixed": 42414,
+      "02 Barn L Z hinge": 3996,
+      "02 Barn R Z hinge": 3996,
+      "01 Tipper body X hinge": 21000,
+      "Front L.hub": 8916,
+      "Rear L.hub": 12084,
+      "Front R.hub": 8916,
+      "Rear R.hub": 12084,
+      "04 Lift blade pitch": 2268,
+      "03 Tail lift linkage X hinge": 672
+    },
+    "unchanged_meshes": 264,
+    "moved_meshes": 35,
+    "exact_uv_triangles": 38782
+  }
+}

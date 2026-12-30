@@ -1,0 +1,1 @@
+{"commonTriangles": 0, "unique_new_tris": 45760, "seams": {"31": {"match": 10756, "unmatched": 35004, "max_abs_m": 0.011200904846191406, "median_m": -0.0030002593994140625, "over_25mm": 0}, "33": {"match": 12430, "unmatched": 33330, "max_abs_m": 0.04363822937011719, "median_m": 0.01300048828125, "over_25mm": 28}}, "changedPixels": 31545, "bounds": [0, 200, 799, 257]}

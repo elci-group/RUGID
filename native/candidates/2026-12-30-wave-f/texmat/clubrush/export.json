@@ -1,0 +1,53 @@
+{
+  "source_blend_sha256": "91861b21eac6260e4b39be8541173d5fcb0fddf6c16631325f6ffffb01988921",
+  "deployed_gzip_sha256": "03b95032c79e6fefadba3ac56d63651f7901fbf6adad1ae99241b7c45d977fe3",
+  "deployed_raw_sha256": "89b1da4990f6f2e328f312e28a8b1d5c69fb3a84d5fa8a79c43579675b9de01a",
+  "deployed_raw_crc32": 1636439124,
+  "deployed_raw_fnv64": 3371204462264368084,
+  "sidecar_sha256": "ffefe6931261a2058d1cc1e013a24dea9147b20f0ccd5a92f8afcdb9afa730d4",
+  "sidecar_payload_crc32": 1432993454,
+  "sidecar_payload_fnv64": 9468953719790135670,
+  "triangles": 39952,
+  "exact_geometry_rgba_corners": 119856,
+  "full_role_counts": {
+    "77": 4404,
+    "74": 2160,
+    "73": 2304,
+    "76": 53040,
+    "71": 8460,
+    "72": 6592,
+    "75": 81792
+  },
+  "eligible_role_counts": {
+    "77": 4404,
+    "74": 2160,
+    "73": 2304,
+    "76": 1152,
+    "71": 8460,
+    "72": 6592,
+    "75": 14880
+  },
+  "deployed_role_counts": {
+    "77": 4404,
+    "74": 2160,
+    "73": 2304,
+    "76": 1152,
+    "71": 8460,
+    "72": 6592,
+    "75": 14880
+  },
+  "source_role_names": {
+    "77": "Rhizome and fibrous root",
+    "74": "Basal papery dry sheaths",
+    "73": "Culm-like acute bract and short basal lamina",
+    "76": "Scarious glume margin / fertile filament",
+    "71": "Culm epidermal cuticle \u2022 dark green",
+    "72": "Branch peduncle / young culm green",
+    "75": "Chestnut imbricated spikelet glume"
+  },
+  "held": 0,
+  "min_determinant": 0.0029136016964912415,
+  "objects_retained": 61,
+  "source_identity_records_sha256": "21177a33382703e9c9b278c06d884287e1f00d0fc37e905640844cdf6acc0be0",
+  "note": "Exact reproduction of original browser subset: same ordered xyz and RGBA bytes. No missing glumes/filaments restored in this wave."
+}

@@ -1,0 +1,522 @@
+{
+  "legacy/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "legacy/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "legacy/a4-t158.rlt": [
+    "legacy/a2-t158.rlt",
+    "fd94f0375c652004e7d4438650a0635c9ee956e45104861634a7483273b9479a"
+  ],
+  "r0/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r0/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r0/initial.csv": [
+    "r2/initial.csv",
+    "7eae305a1318e4bb663ed3d932f53a4325e88435426d45a26e8746ac8e4e7cdb"
+  ],
+  "r0/watch-1-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r0/watch-1-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r0/watch-1-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r0/watch-1-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r0/watch-1-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r0/watch-1-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r0/watch-1-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r0/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r0/watch-3-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r0/watch-3-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r0/watch-3-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r0/watch-3-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r0/watch-3-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r0/watch-3-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r1/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r1/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r1/events.csv": [
+    "r0/events.csv",
+    "938ca6d7c7eaf78a9fe4521bf28e0715ab3a2c707cbf01753ec70949bfc6588e"
+  ],
+  "r1/initial.csv": [
+    "r2/initial.csv",
+    "7eae305a1318e4bb663ed3d932f53a4325e88435426d45a26e8746ac8e4e7cdb"
+  ],
+  "r1/result.txt": [
+    "r0/result.txt",
+    "3826b15c666853881d647c77e319fbf2cc5e47c502261d4e55d835d1090467bd"
+  ],
+  "r1/support.csv.gz": [
+    "r0/support.csv.gz",
+    "138b76e8847663b983480271cb1c8ff00ed0e00d0972f13420af1c30af36cbbc"
+  ],
+  "r1/ticks.csv.gz": [
+    "r0/ticks.csv.gz",
+    "6e569ab3d889b9abcd130d0819bebf4ad65c8ed8115f7a4c1dc4e55f1a772c0d"
+  ],
+  "r1/watch-1-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r1/watch-1-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r1/watch-1-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r1/watch-1-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r1/watch-1-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r1/watch-1-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r1/watch-1-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r1/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r1/watch-3-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r1/watch-3-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r1/watch-3-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r1/watch-3-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r1/watch-3-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r1/watch-3-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r2/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r2/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r3/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r3/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r3/initial.csv": [
+    "r2/initial.csv",
+    "7eae305a1318e4bb663ed3d932f53a4325e88435426d45a26e8746ac8e4e7cdb"
+  ],
+  "r3/support.csv.gz": [
+    "r2/support.csv.gz",
+    "c7cffe7027ce0282f4c37e771c93c926860887f4abaa4aa9b3866dc11ce2ee2b"
+  ],
+  "r3/watch-1-168-agent.jpg": [
+    "r2/watch-1-168-agent.jpg",
+    "029ea647c2c90120fd2f8fdb1335fc74f53bc4d95d9f6ca11b68b9ff21863856"
+  ],
+  "r3/watch-1-168-player.jpg": [
+    "r2/watch-1-168-player.jpg",
+    "c62c63799aac4ef2a58a0501fe90156083cefb3d375138e983dd89219d453728"
+  ],
+  "r3/watch-1-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r3/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r3/watch-3-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r3/watch-3-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r3/watch-3-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r3/watch-3-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r3/watch-3-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r3/watch-3-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r4/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r4/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r4/contact.csv": [
+    "r3/contact.csv",
+    "a11bdd89548ea9531ab66d787de6b0e4738b1574e89dfcc4e8b7d89f60fa5ce2"
+  ],
+  "r4/events.csv": [
+    "r3/events.csv",
+    "9abd19e5d4999ee86d3cda2bb7973e58487f12f3cc6f7280b5e14c2561af56cb"
+  ],
+  "r4/initial.csv": [
+    "r2/initial.csv",
+    "7eae305a1318e4bb663ed3d932f53a4325e88435426d45a26e8746ac8e4e7cdb"
+  ],
+  "r4/support.csv.gz": [
+    "r2/support.csv.gz",
+    "c7cffe7027ce0282f4c37e771c93c926860887f4abaa4aa9b3866dc11ce2ee2b"
+  ],
+  "r4/ticks.csv.gz": [
+    "r3/ticks.csv.gz",
+    "ad49b42839c0577a6b0e7d3bd66e4cb35bbd5bf60a11ec794f450acae50b576b"
+  ],
+  "r4/watch-1-168-agent.jpg": [
+    "r2/watch-1-168-agent.jpg",
+    "029ea647c2c90120fd2f8fdb1335fc74f53bc4d95d9f6ca11b68b9ff21863856"
+  ],
+  "r4/watch-1-168-player.jpg": [
+    "r2/watch-1-168-player.jpg",
+    "c62c63799aac4ef2a58a0501fe90156083cefb3d375138e983dd89219d453728"
+  ],
+  "r4/watch-1-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r4/watch-1-178-agent.jpg": [
+    "r3/watch-1-178-agent.jpg",
+    "67b126b6aad106b8df091fce0784fb89228b72f4ed03639375958251dbdb4cf5"
+  ],
+  "r4/watch-1-178.rlt": [
+    "r3/watch-1-178.rlt",
+    "209e4b7ca82149669810cf76aea9d1d0819780a31cba1c95ab379717301974a3"
+  ],
+  "r4/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r4/watch-3-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r4/watch-3-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r4/watch-3-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r4/watch-3-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r4/watch-3-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r4/watch-3-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r5/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r5/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r5/contact.csv": [
+    "r3/contact.csv",
+    "a11bdd89548ea9531ab66d787de6b0e4738b1574e89dfcc4e8b7d89f60fa5ce2"
+  ],
+  "r5/events.csv": [
+    "r3/events.csv",
+    "9abd19e5d4999ee86d3cda2bb7973e58487f12f3cc6f7280b5e14c2561af56cb"
+  ],
+  "r5/initial.csv": [
+    "r2/initial.csv",
+    "7eae305a1318e4bb663ed3d932f53a4325e88435426d45a26e8746ac8e4e7cdb"
+  ],
+  "r5/support.csv.gz": [
+    "r2/support.csv.gz",
+    "c7cffe7027ce0282f4c37e771c93c926860887f4abaa4aa9b3866dc11ce2ee2b"
+  ],
+  "r5/ticks.csv.gz": [
+    "r3/ticks.csv.gz",
+    "ad49b42839c0577a6b0e7d3bd66e4cb35bbd5bf60a11ec794f450acae50b576b"
+  ],
+  "r5/watch-1-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r5/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r5/watch-3-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r5/watch-3-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r5/watch-3-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r5/watch-3-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r5/watch-3-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r5/watch-3-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r6/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r6/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "r6/events.csv": [
+    "r0/events.csv",
+    "938ca6d7c7eaf78a9fe4521bf28e0715ab3a2c707cbf01753ec70949bfc6588e"
+  ],
+  "r6/initial.csv": [
+    "r2/initial.csv",
+    "7eae305a1318e4bb663ed3d932f53a4325e88435426d45a26e8746ac8e4e7cdb"
+  ],
+  "r6/result.txt": [
+    "r0/result.txt",
+    "3826b15c666853881d647c77e319fbf2cc5e47c502261d4e55d835d1090467bd"
+  ],
+  "r6/support.csv.gz": [
+    "r0/support.csv.gz",
+    "138b76e8847663b983480271cb1c8ff00ed0e00d0972f13420af1c30af36cbbc"
+  ],
+  "r6/ticks.csv.gz": [
+    "r0/ticks.csv.gz",
+    "6e569ab3d889b9abcd130d0819bebf4ad65c8ed8115f7a4c1dc4e55f1a772c0d"
+  ],
+  "r6/watch-1-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r6/watch-1-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r6/watch-1-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r6/watch-1-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r6/watch-1-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r6/watch-1-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r6/watch-1-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r6/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "r6/watch-3-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "r6/watch-3-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "r6/watch-3-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "r6/watch-3-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "r6/watch-3-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "r6/watch-3-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "r6/watch.csv": [
+    "r0/watch.csv",
+    "d13ba4183010ab6bb1ce19b5f8e88b39f7dcf595d855a5beabb0868a392f0451"
+  ],
+  "repeat/a1-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "repeat/a3-t158.rlt": [
+    "r2/a1-t158.rlt",
+    "a7109497be256bb374dd2c459360ee3694c597bc9b5223e54d87e71555e1f953"
+  ],
+  "repeat/contact.csv": [
+    "r2/contact.csv",
+    "a8aa4a30201da97038e43f5da271d3fcac8dabccf2659e279c7fc215a0f4c36d"
+  ],
+  "repeat/events.csv": [
+    "r2/events.csv",
+    "00932cf48db8d0808ec3eefdc7dbceb654ae13a82464311b56dbc35bcd10f5eb"
+  ],
+  "repeat/initial.csv": [
+    "r2/initial.csv",
+    "7eae305a1318e4bb663ed3d932f53a4325e88435426d45a26e8746ac8e4e7cdb"
+  ],
+  "repeat/support.csv.gz": [
+    "r2/support.csv.gz",
+    "c7cffe7027ce0282f4c37e771c93c926860887f4abaa4aa9b3866dc11ce2ee2b"
+  ],
+  "repeat/ticks.csv.gz": [
+    "r2/ticks.csv.gz",
+    "e69df626f7346e2c94809b7539eb0830079b88830db2e7013fbc12d4aedc3d0f"
+  ],
+  "repeat/watch-1-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "repeat/watch-1-178.rlt": [
+    "r2/watch-1-178.rlt",
+    "6bd1b38a95150c6694269f22c76185bd75f85bfc329ec0ff800248b068735d98"
+  ],
+  "repeat/watch-3-168.rlt": [
+    "r2/watch-1-168.rlt",
+    "a89c322e4515ae25f66412acd5f5d239ed99a4ae46ba2ac14ddaf7355d43b6e3"
+  ],
+  "repeat/watch-3-178.rlt": [
+    "r2/watch-3-178.rlt",
+    "9800194eb5ab0424d5a359821b8d0c1122d29f878d80eacc80571c1eb890414a"
+  ],
+  "repeat/watch-3-188.rlt": [
+    "r2/watch-3-188.rlt",
+    "e1601d29d5c1b46bc8b575c032918c784779458af232a25cb75c3cda1c104bb8"
+  ],
+  "repeat/watch-3-198.rlt": [
+    "r2/watch-3-198.rlt",
+    "0a48d24b254b63ad1437c07e6e156f5715e936fbed9be114bdc898d4e3a6791b"
+  ],
+  "repeat/watch-3-208.rlt": [
+    "r2/watch-3-208.rlt",
+    "7b186ac2a23956bf55ffed9d9f336c19717bbb776bc8ddc8ccb6e0b2d1439d8f"
+  ],
+  "repeat/watch-3-218.rlt": [
+    "r2/watch-3-218.rlt",
+    "f4f02da6c86ab664d54f759248cd94936766548e0b7576fc9593c25d14ef3037"
+  ],
+  "repeat/watch-3-228.rlt": [
+    "r2/watch-3-228.rlt",
+    "f59025212616ba7d10f65293a6cfb45e99ea84ed6756436eb2e9d6be0df37f2b"
+  ],
+  "repeat/watch.csv": [
+    "r2/watch.csv",
+    "3042c45a7d0c750521de1cabd28942ad6f1aae8deef16753d2aa68f4db6c6eef"
+  ]
+}

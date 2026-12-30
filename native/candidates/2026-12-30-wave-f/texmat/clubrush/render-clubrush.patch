@@ -1,0 +1,149 @@
+--- a/render.hpp
++++ b/render.hpp
+@@ -26,10 +26,11 @@
+  Point interpolate(const Point&b,float t)const{return {lerp(p,b.p,t),mix(u,b.u,t),mix(v,b.v,t),lerp(l,b.l,t)};}
+ };
+ struct TexMatTerms{V incident{},halfway{};float direct=0;};
+-struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};teef_furniture::Role legacyFurniture{};int wallMaterial=-1;};
++struct Tri{Point a,b,c;int tex;float lod;TexMatTerms material{};V normal{};teef_furniture::Role legacyFurniture{};uint8_t clubRushRole=0;int wallMaterial=-1;};
+ struct Glow{V p;float size;V c;};
+ #include "human-bank.hpp"
+ #include "human-texmat.hpp"
++#include "clubrush.hpp"
+ #include "luminar-mesh-shadow.hpp"
+ #include "east_london.hpp"
+ struct Frame{
+@@ -137,6 +138,16 @@
+  // cooked TxMat tiles in the historical stock bank. Never infer semantics
+  // from a mesh's orientation, paint colour, or whole-building identity.
+  bool wallTexmatEnabled=false;
++ clubrush::Bank clubRushBank;
++ bool useClubRushTexmat=false;
++ int clubRushSubmit=-1;
++
++#ifdef SOL_CLUBRUSH_PROBE
++ std::array<std::array<uint64_t,7>,1440> clubRushSamples{};
++ std::vector<uint8_t> clubRushMask;
++#endif
++ bool clubRushActive()const{return useClubRushTexmat&&clubRushBank.ready&&texmatActive();}
++
+  std::array<uint64_t,135> wallTexmatShaded{};
+  uint64_t wallTexmatPixels()const{uint64_t n=0;for(auto q:wallTexmatShaded)n+=q;return n;}
+  bool wallTexmatEligible(int id)const{return wallTexmatEnabled&&texmatActive()&&id>=8&&id<=10&&texmatBank.tile(unsigned(id));}
+@@ -216,6 +227,32 @@
+    const float shiny=mix(sq(sq(wide))-sq(sq(flat)),wide-flat,rough);
+    const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f,0.f,1.f);
+    return rgb0*((.74f+.26f*ao)*(1.f+delta*(.29f+.70f*t.direct)))+V{1.f,.90f,.73f}*(shiny*(1.f-rough)*reflect*t.direct*(10.f+11.f*wet));
++ } V finishClubRushTexmat(V rgb0,const TexMatTerms& t,unsigned id,float u,float v,float footprint,int band){
++   const float lod=clamp(log2f(max(1.f,footprint))+.65f,0.f,6.f);
++   const unsigned lo=unsigned(lod),hi=min(6u,lo+1u);float val[4]={};
++   for(unsigned layer=0;layer<2;layer++){
++     const unsigned m=layer?hi:lo,n=64u>>m;const auto* page=clubRushBank.tile(id,m);
++     if(!page)return rgb0;
++     const float fx=(u-floorf(u))*n-.5f,fy=(v-floorf(v))*n-.5f;
++     const int ix=int(floorf(fx)),iy=int(floorf(fy));
++     const unsigned x0=unsigned(ix)&(n-1),x1=(x0+1)&(n-1),y0=unsigned(iy)&(n-1),y1=(y0+1)&(n-1);
++     const float tx=fx-floorf(fx),ty=fy-floorf(fy),lw=layer?lod-lo:1.f-(lod-lo);
++     const unsigned taps[]={y0*n+x0,y0*n+x1,y1*n+x0,y1*n+x1};
++     const float ws[]={(1-tx)*(1-ty),tx*(1-ty),(1-tx)*ty,tx*ty};
++     for(unsigned k=0;k<4;k++)for(unsigned c=0;c<4;c++)val[c]+=lw*ws[k]*page[taps[k]*4+c];
++   }
++   ++texmatShaded[band];
++   
++#ifdef SOL_CLUBRUSH_PROBE
++   if(id>=71&&id<=77) ++clubRushSamples[band][id-71];
++#endif
++   const float nx=(val[0]-128.f)/127.f,ny=(val[1]-128.f)/127.f;
++   const float nz=sqrtf(max(0.f,1.f-nx*nx-ny*ny)),ao=val[3]/255.f,rough=val[2]/255.f;
++   const V n{nx,ny,nz};const float delta=clamp(n.dot(t.incident))-clamp(t.incident.z);
++   const float wide=sq(sq(clamp(n.dot(t.halfway)))),flat=sq(sq(clamp(t.halfway.z)));
++   const float shiny=mix(sq(sq(wide))-sq(sq(flat)),wide-flat,rough);
++   const float reflect=clamp(max(rgb0.x,max(rgb0.y,rgb0.z))/150.f,0.f,1.f);
++   return rgb0*((.74f+.26f*ao)*(1.f+delta*(.29f+.70f*t.direct)))+V{1.f,.90f,.73f}*(shiny*(1.f-rough)*reflect*t.direct*(10.f+11.f*wet));
+  }
+  std::vector<U> sky;
+  // Offline-cooked clay material: colour, normal XY, roughness, occlusion.
+@@ -457,11 +494,11 @@
+  Point project(Point a)const{
+     float k=1/a.p.z;a.p={cx+a.p.x*focus*k,cy+a.p.y*focus*k,k};a.u*=k;a.v*=k;a.l=a.l*k;return a;
+  }
+- void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,teef_furniture::Role legacyFurniture={},int wallMaterial=-1){
++ void bin(Point a,Point b,Point c,int tex,float lod,TexMatTerms material,V normal,teef_furniture::Role legacyFurniture={},int wallMaterial=-1,int clubRushRole=-1){
+    if(a.p.y>b.p.y)std::swap(a,b);if(a.p.y>c.p.y)std::swap(a,c);if(b.p.y>c.p.y)std::swap(b,c);
+    if(c.p.y<0||a.p.y>=height||c.p.y-a.p.y<.04f||max(a.p.x,max(b.p.x,c.p.x))<0||min(a.p.x,min(b.p.x,c.p.x))>width)return;
+    int from=max(0,int(a.p.y)/lines),to=min((height-1)/lines,int(c.p.y)/lines);
+-   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,legacyFurniture,wallMaterial});
++   int i=tris.size();tris.push_back({a,b,c,tex,lod,material,normal,legacyFurniture,uint8_t(clubRushRole>=71?clubRushRole:0),wallMaterial});
+    for(int k=from;k<=to;k++)bins[k].push_back(i);
+  }
+  void tri(Point a,Point b,Point c,int tex=SOLID,float lod=0,int wallMaterial=-1){
+@@ -473,18 +510,31 @@
+       fabsf((b.u-a.u)*(c.v-a.v)-(b.v-a.v)*(c.u-a.u))>=.000001f)
+       role=furnitureSubmit;
+    if(role!=teef_furniture::Role::None)wallMaterial=-1;
+-   const auto material=role!=teef_furniture::Role::None?texmatTerms(a,b,c,int(page)):
++   const auto det=(b.u-a.u)*(c.v-a.v)-(b.v-a.v)*(c.u-a.u);
++   const int clubRushRole=clubRushActive()&&tex==SOLID&&role==teef_furniture::Role::None&&clubRushSubmit>=71&&clubRushSubmit<=77&&std::isfinite(det)&&fabsf(det)>=1e-6f?clubRushSubmit:-1;
++   const auto material=clubRushRole>=71?texmatTerms(a,b,c,clubRushRole):role!=teef_furniture::Role::None?texmatTerms(a,b,c,int(page)):
+       (wallMaterial>=0||(humanTexmatActive()&&teef_human::surface(tex))||(tex>=50&&tex<66)||(tex>=DIESEL_FIRST&&tex<=DIESEL_LAST)||tex==NARROW_CLAY||(tex>=HIGHBURY_FIRST&&tex<=HIGHBURY_LAST)||(tex>=HACKNEY_FIRST&&tex<=HACKNEY_LAST)?texmatTerms(a,b,c,tex):TexMatTerms{});
+    V nc=cross(b.p-a.p,c.p-a.p).normal();if(nc.dot(a.p)>0)nc=nc*-1.f;V normal=right*nc.x-up*nc.y+forward*nc.z;
+    constexpr float near=.148f;
+-   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role,wallMaterial);return;}
++   if(a.p.z>=near&&b.p.z>=near&&c.p.z>=near){bin(project(a),project(b),project(c),tex,lod,material,normal,role,wallMaterial,clubRushRole);return;}
+    if(max(a.p.z,max(b.p.z,c.p.z))<near)return;
+    Point v[3]={a,b,c},clip[5];int n=0;
+    for(int k=0;k<3;k++){
+     Point u=v[k],w=v[(k+1)%3];if(u.p.z>=near)clip[n++]=project(u);
+     if((u.p.z>=near)!=(w.p.z>=near))clip[n++]=project(u.interpolate(w,(near-u.p.z)/(w.p.z-u.p.z)));
+    }
+-   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,role,wallMaterial);
++   for(int k=2;k<n;k++)bin(clip[0],clip[k-1],clip[k],tex,lod,material,normal,role,wallMaterial,clubRushRole);
++ }
++ // Source-bound role and UV override only this primitive; all normal
++ // SOLID receivers, draw ordering, depth, fog and scene tint stay unchanged.
++ void submitClubRush(Point a,Point b,Point c,const clubrush::Role*r,float lod=.03f){
++   struct Restore{int&v;int old;~Restore(){v=old;}} restore{clubRushSubmit,clubRushSubmit};
++   clubRushSubmit=-1;
++   if(clubRushActive()&&r&&r->role>=71&&r->role<=77){
++     clubRushSubmit=int(r->role);
++     a.u=r->uv[0][0];a.v=r->uv[0][1];b.u=r->uv[1][0];b.v=r->uv[1][1];c.u=r->uv[2][0];c.v=r->uv[2][1];
++   }
++   tri(a,b,c,SOLID,lod);
+  }
+  void face(V a,V b,V c,V d,V col,int tex=SOLID,float u=1,float v=1,float lod=.2f){
+    Point l={camera(a),0,0,col},r={camera(b),u,0,col},p={camera(c),u,v,col},q={camera(d),0,v,col};
+@@ -522,7 +572,7 @@
+  void scan(const Tri&t,int lo,int hi){
+    const Point &a=t.a,&b=t.b,&c=t.c;
+    float clayUy=0.f,clayVy=0.f,clayZy=0.f;
+-   if((humanTexmatActive()&&teef_human::surface(t.tex))||(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
++   if(t.clubRushRole>=71||(humanTexmatActive()&&teef_human::surface(t.tex))||(t.tex>=DIESEL_FIRST&&t.tex<=DIESEL_LAST)||t.tex==NARROW_CLAY||(t.tex>=HIGHBURY_FIRST&&t.tex<=HIGHBURY_LAST)||(t.tex>=HACKNEY_FIRST&&t.tex<=HACKNEY_LAST)){const float det=(b.p.x-a.p.x)*(c.p.y-a.p.y)-(c.p.x-a.p.x)*(b.p.y-a.p.y);
+      if(fabsf(det)>1e-8f){auto gy=[&](float A,float B,float C){return ((b.p.x-a.p.x)*(C-A)-(c.p.x-a.p.x)*(B-A))/det;};
+        clayUy=gy(a.u,b.u,c.u);clayVy=gy(a.v,b.v,c.v);clayZy=gy(a.p.z,b.p.z,c.p.z);}}
+    int y0=max(lo,(int)ceilf(a.p.y-.5f)),y1=min(hi,(int)ceilf(c.p.y-.5f));
+@@ -653,6 +703,9 @@
+          const float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));
+          if(t.tex==DIESEL_LAST&&!graffPhoto.empty())rgb0=mul(rgb0,graffAlbedo(u,v))*(1.f/255.f);
+          if(texmatActive())rgb0=finishDieselTexmat(rgb0,t.material,66+t.tex-DIESEL_FIRST,u,v,footprint,lo/lines);
++#ifdef SOL_CLUBRUSH_PROBE
++         if(!clubRushMask.empty())clubRushMask[i]=0;
++#endif
+          if(meshReceive&&useLuminar&&t.tex==meshReceiverTex)rgb0=meshShade(rgb0,world,t.normal);
+          image[i]=scenePixel(pack(rgb0));depth[i]=z;continue;
+        }
+@@ -736,6 +789,15 @@
+            }
+          }
+        }
++       if(t.clubRushRole>=71&&clubRushActive()){
++         const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
++         const float ux=(du-u*dz)*depthM,vx=(dv-v*dz)*depthM,uy=(clayUy-u*clayZy)*depthM,vy=(clayVy-v*clayZy)*depthM;
++         const float footprint=64.f*max(hypotf(ux,vx),hypotf(uy,vy));
++         rgb0=finishClubRushTexmat(rgb0,t.material,unsigned(t.clubRushRole),u,v,footprint,lo/lines);
++       }
++#ifdef SOL_CLUBRUSH_PROBE
++       if(!clubRushMask.empty())clubRushMask[i]=t.clubRushRole>=71?uint8_t(t.clubRushRole):0;
++#endif
+        if(useFurnitureTexmat&&texmatActive()&&t.legacyFurniture!=teef_furniture::Role::None){
+          const float u=(l.u+du*f)*depthM,v=(l.v+dv*f)*depthM;
+          const float footprint=t.lod*depthM*(1280.f/width);

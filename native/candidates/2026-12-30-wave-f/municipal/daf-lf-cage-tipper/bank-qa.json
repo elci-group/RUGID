@@ -1,0 +1,15 @@
+{
+  "isolated_roles": {
+    "71": "5782d13a6ebf5f454a478e70eef30840c39187fa88c2d7a34f460c89941de99e",
+    "72": "6347a0ba0d6e75b4745c4e3909973ebc5d0259fbf41eeeb1c3d8a6cd06dd372c",
+    "73": "39bda8ba42aa03af63e753c1f6b73fd5021575fc413da7d96d4f3169ab726c41",
+    "74": "9e0a3b35d0fea93a831adaa1f12bb1f87e9ba4eaa1fe82d7722af8d0919d4a4d",
+    "75": "c4d2fbe3ac6cc090c1f2c392ca87eeedc0453f2340f287762aacadb6f909ef75",
+    "76": "412d1e64833004b2abd2fa34d6e03fb202c342085fedb85e7ba39ff680ab9c38",
+    "77": "f2000bcef13e7bd83874d5bfea4a5f0ec053e9399a5a39d1d732054707966fe6"
+  },
+  "unchanged_prior_pages": 71,
+  "source_sha256": "ae3e4766a9d3ec2f25673ff37ffc56110e84c1e2c51d5ef4dbd698ffc02f512d",
+  "output_sha256": "b2cbece85870950aadaf9aec959f4df66f7a9257accfd27e3dd632886a6f00fa",
+  "material_scope": "DAF LF comparator isolated seven surface response proxies, not calibrated transparent glass or spectral transport"
+}

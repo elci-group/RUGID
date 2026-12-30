@@ -1,0 +1,189 @@
+{
+  "0": {
+    "ticks": 1020,
+    "finish_tick": 1019,
+    "latch_ticks": [
+      null,
+      null
+    ],
+    "observed_ticks": [
+      null,
+      null
+    ],
+    "forecast_checks": 24,
+    "three_body_vertices": 47708746,
+    "min_barrier_gap_m": 10.0,
+    "min_agent_gap_m": 3.1067311108112334,
+    "polls": [
+      19,
+      19
+    ],
+    "max_poll_delay_ticks": 1,
+    "held_ticks": 1,
+    "last_position": [
+      0.0024968338620880125,
+      12.79920334843589
+    ]
+  },
+  "1": {
+    "ticks": 1100,
+    "finish_tick": 1099,
+    "latch_ticks": [
+      176,
+      null
+    ],
+    "observed_ticks": [
+      180,
+      null
+    ],
+    "forecast_checks": 48,
+    "three_body_vertices": 51449386,
+    "min_barrier_gap_m": 0.3897732534326074,
+    "min_agent_gap_m": 3.1067311108112334,
+    "polls": [
+      19,
+      19
+    ],
+    "max_poll_delay_ticks": 1,
+    "held_ticks": 1,
+    "last_position": [
+      -0.0019123070279775166,
+      12.800272128509357
+    ]
+  },
+  "2": {
+    "ticks": 1100,
+    "finish_tick": 1099,
+    "latch_ticks": [
+      null,
+      176
+    ],
+    "observed_ticks": [
+      null,
+      181
+    ],
+    "forecast_checks": 48,
+    "three_body_vertices": 51449386,
+    "min_barrier_gap_m": 0.35924267846476876,
+    "min_agent_gap_m": 3.1116231382915758,
+    "polls": [
+      19,
+      19
+    ],
+    "max_poll_delay_ticks": 1,
+    "held_ticks": 1,
+    "last_position": [
+      -0.00638324512055016,
+      12.971227190709676
+    ]
+  },
+  "3": {
+    "ticks": 1154,
+    "finish_tick": 1153,
+    "latch_ticks": [
+      176,
+      176
+    ],
+    "observed_ticks": [
+      180,
+      181
+    ],
+    "forecast_checks": 49,
+    "three_body_vertices": 53974318,
+    "min_barrier_gap_m": 0.3357261355950589,
+    "min_agent_gap_m": 3.0324647769613238,
+    "polls": [
+      19,
+      19
+    ],
+    "max_poll_delay_ticks": 1,
+    "held_ticks": 1,
+    "last_position": [
+      0.05569378848757651,
+      12.929210320182912
+    ]
+  },
+  "4": {
+    "ticks": 381,
+    "finish_tick": null,
+    "latch_ticks": [
+      176,
+      176
+    ],
+    "observed_ticks": [
+      180,
+      null
+    ],
+    "forecast_checks": 25,
+    "three_body_vertices": 17830384,
+    "min_barrier_gap_m": 4.5638297653198245,
+    "min_agent_gap_m": 3.1083536982536315,
+    "polls": [
+      26,
+      26
+    ],
+    "max_poll_delay_ticks": 1,
+    "held_ticks": 201,
+    "last_position": [
+      0.001211964850954553,
+      2.1401148816671633
+    ]
+  },
+  "5": {
+    "ticks": 1154,
+    "finish_tick": 1153,
+    "latch_ticks": [
+      176,
+      176
+    ],
+    "observed_ticks": [
+      180,
+      181
+    ],
+    "forecast_checks": 49,
+    "three_body_vertices": 53974318,
+    "min_barrier_gap_m": 0.3357261355950589,
+    "min_agent_gap_m": 3.0324647769613238,
+    "polls": [
+      19,
+      19
+    ],
+    "max_poll_delay_ticks": 1,
+    "held_ticks": 1,
+    "last_position": [
+      0.05569378848757651,
+      12.929210320182912
+    ]
+  },
+  "6": {
+    "ticks": 1100,
+    "finish_tick": 1099,
+    "latch_ticks": [
+      176,
+      null
+    ],
+    "observed_ticks": [
+      180,
+      null
+    ],
+    "forecast_checks": 48,
+    "three_body_vertices": 51449386,
+    "min_barrier_gap_m": 0.3897732534326074,
+    "min_agent_gap_m": 3.1116231382915758,
+    "polls": [
+      19,
+      19
+    ],
+    "max_poll_delay_ticks": 1,
+    "held_ticks": 1,
+    "last_position": [
+      -0.0019123070279775166,
+      12.800272128509357
+    ]
+  },
+  "totals": {
+    "three_body_ticks": 21027,
+    "emitted_vertices": 327835924,
+    "forecast_matches": 291
+  }
+}

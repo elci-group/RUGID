@@ -1,0 +1,97 @@
+{
+  "0": {
+    "winner": "main",
+    "ticks": 104,
+    "seconds": 1.7333333333333334,
+    "final_position_m": -0.12000096475443882,
+    "simultaneous_three_force_ticks": 104,
+    "peak_main_force_N": 207.84378002711972,
+    "concurrent_opponent_force_N": 144.31545112359368,
+    "peak_main_tick": 38,
+    "max_force_residual_N": 1.9539925233402755e-14,
+    "max_body_moment_residual_Nm": 2.8421709430404007e-13,
+    "max_integration_energy_residual_J": 0.0001611939861371793,
+    "max_grip_surface_gap_m": 2.2351741790771484e-07,
+    "work_J": [
+      20.513441824512007,
+      -8.33134701685871,
+      -7.841267780572903
+    ]
+  },
+  "1": {
+    "winner": "opponents",
+    "ticks": 57,
+    "seconds": 0.95,
+    "final_position_m": 0.1201952460759186,
+    "simultaneous_three_force_ticks": 57,
+    "peak_main_force_N": 69.59597458333333,
+    "concurrent_opponent_force_N": 131.6260086841021,
+    "peak_main_tick": 44,
+    "max_force_residual_N": 1.9539925233402755e-14,
+    "max_body_moment_residual_Nm": 1.8474111129762605e-13,
+    "max_integration_energy_residual_J": 0.0002534469635388746,
+    "max_grip_surface_gap_m": 2.2351741790771484e-07,
+    "work_J": [
+      -6.516924839445279,
+      7.015394490888022,
+      6.6027242267181405
+    ]
+  },
+  "2": {
+    "winner": "main",
+    "ticks": 42,
+    "seconds": 0.7,
+    "final_position_m": -0.12324861528519987,
+    "simultaneous_three_force_ticks": 0,
+    "peak_main_force_N": 190.43575201856038,
+    "concurrent_opponent_force_N": 68.69153277449998,
+    "peak_main_tick": 35,
+    "max_force_residual_N": 3.552713678800501e-14,
+    "max_body_moment_residual_Nm": 1.9895196601282805e-13,
+    "max_integration_energy_residual_J": 0.0005925586532548183,
+    "max_grip_surface_gap_m": 2.2351741790771484e-07,
+    "work_J": [
+      18.227652221366043,
+      -6.806194876471312,
+      0.0
+    ]
+  },
+  "3": {
+    "winner": "opponents",
+    "ticks": 40,
+    "seconds": 0.6666666666666666,
+    "final_position_m": 0.12070000400081984,
+    "simultaneous_three_force_ticks": 0,
+    "peak_main_force_N": 0.0,
+    "concurrent_opponent_force_N": 3.7125000000000004,
+    "peak_main_tick": 0,
+    "max_force_residual_N": 4.085620730620576e-14,
+    "max_body_moment_residual_Nm": 9.947598300641403e-14,
+    "max_integration_energy_residual_J": 0.0006859424330909192,
+    "max_grip_surface_gap_m": 2.2351741790771484e-07,
+    "work_J": [
+      0.0,
+      6.186357199632747,
+      5.822453834948468
+    ]
+  },
+  "4": {
+    "winner": "opponents",
+    "ticks": 46,
+    "seconds": 0.7666666666666666,
+    "final_position_m": 0.12117463283322298,
+    "simultaneous_three_force_ticks": 45,
+    "peak_main_force_N": 36.400000000000006,
+    "concurrent_opponent_force_N": 122.06467761644436,
+    "peak_main_tick": 44,
+    "max_force_residual_N": 3.907985046680551e-14,
+    "max_body_moment_residual_Nm": 1.7053025658242404e-13,
+    "max_integration_energy_residual_J": 0.0004379153085561742,
+    "max_grip_surface_gap_m": 2.2351741790771484e-07,
+    "work_J": [
+      -3.099532296785902,
+      6.64220131268201,
+      6.251483588406596
+    ]
+  }
+}

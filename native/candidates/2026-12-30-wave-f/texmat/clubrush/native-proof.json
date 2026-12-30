@@ -1,0 +1,229 @@
+{
+  "views": [
+    {
+      "view": 0,
+      "stock_same_id_writes": 9604,
+      "changed_pixels": 7094,
+      "visible_role_pixels": 17317,
+      "max_channel_delta": 1,
+      "outside_role_changes": 0,
+      "by_role": {
+        "71": {
+          "visible": 12926,
+          "changed": 5198,
+          "writes": 20958
+        },
+        "72": {
+          "visible": 1706,
+          "changed": 905,
+          "writes": 2727
+        },
+        "73": {
+          "visible": 243,
+          "changed": 84,
+          "writes": 524
+        },
+        "74": {
+          "visible": 1552,
+          "changed": 584,
+          "writes": 3243
+        },
+        "75": {
+          "visible": 169,
+          "changed": 39,
+          "writes": 294
+        },
+        "76": {
+          "visible": 5,
+          "changed": 2,
+          "writes": 7
+        },
+        "77": {
+          "visible": 716,
+          "changed": 282,
+          "writes": 1680
+        }
+      },
+      "off_rgb_sha": "5ace73e4e780815785b12a59de2bc7d14254078cf5a8858666a89585100fc52a",
+      "on_rgb_sha": "e87f0ec8277a46750c042485a92f5e9f179d1bdbaad7a14be7a99fe518daff83",
+      "depth_sha": "35c3c8aefdf4989e837bfe4bb82159106a71500de740e9800db5bae39bcd3be4",
+      "mask_sha": "ad3ecea5c782895b418ea6788c1339a30b7f8beae343a3a417eec65fdf60ca57",
+      "dark_rgb_sha": "f5e9c143ef22698d1da5e093859fa9e8052e51ce7beda3455929c18a3078a514",
+      "legacy_off_exact": true,
+      "depth_exact": true,
+      "repeat_exact": true,
+      "ubsan_exact": true,
+      "luminar_off_exact": true
+    },
+    {
+      "view": 1,
+      "stock_same_id_writes": 17000,
+      "changed_pixels": 11918,
+      "visible_role_pixels": 25790,
+      "max_channel_delta": 4,
+      "outside_role_changes": 0,
+      "by_role": {
+        "71": {
+          "visible": 23,
+          "changed": 7,
+          "writes": 93
+        },
+        "72": {
+          "visible": 17992,
+          "changed": 8162,
+          "writes": 31532
+        },
+        "73": {
+          "visible": 2501,
+          "changed": 1774,
+          "writes": 4464
+        },
+        "74": {
+          "visible": 0,
+          "changed": 0,
+          "writes": 0
+        },
+        "75": {
+          "visible": 5274,
+          "changed": 1975,
+          "writes": 10050
+        },
+        "76": {
+          "visible": 0,
+          "changed": 0,
+          "writes": 0
+        },
+        "77": {
+          "visible": 0,
+          "changed": 0,
+          "writes": 0
+        }
+      },
+      "off_rgb_sha": "fdea1d20bf87f7746cda0ccb73d1609a8c13690b479cf88718ac03023b394da8",
+      "on_rgb_sha": "5af90dea4c4d7cbc9bac44b9c1927cf7be6410f254bcbfc23b945dafa7530511",
+      "depth_sha": "6f2ae6154cbbf27b7defbc28181779aeeb7365f1e887fd50a45536fdec4d76b0",
+      "mask_sha": "1d7d536bbe3c123a5cebbb551049bfe1dd230b91c0fa16111e182ba474e4aab6",
+      "dark_rgb_sha": "f883d26cc24358a70e14cc48b4ea981b57d8b71bc195b5e151c00b45ef696198",
+      "legacy_off_exact": true,
+      "depth_exact": true,
+      "repeat_exact": true,
+      "ubsan_exact": true,
+      "luminar_off_exact": true
+    },
+    {
+      "view": 2,
+      "stock_same_id_writes": 20790,
+      "changed_pixels": 170916,
+      "visible_role_pixels": 318475,
+      "max_channel_delta": 10,
+      "outside_role_changes": 0,
+      "by_role": {
+        "71": {
+          "visible": 154810,
+          "changed": 68155,
+          "writes": 262581
+        },
+        "72": {
+          "visible": 0,
+          "changed": 0,
+          "writes": 0
+        },
+        "73": {
+          "visible": 16593,
+          "changed": 7001,
+          "writes": 42653
+        },
+        "74": {
+          "visible": 128825,
+          "changed": 82122,
+          "writes": 333271
+        },
+        "75": {
+          "visible": 0,
+          "changed": 0,
+          "writes": 0
+        },
+        "76": {
+          "visible": 514,
+          "changed": 413,
+          "writes": 643
+        },
+        "77": {
+          "visible": 17733,
+          "changed": 13225,
+          "writes": 60877
+        }
+      },
+      "off_rgb_sha": "8bc0802800fa9b21f3b779731deeddae539f0b921eec0522ab0cb629c2b56e32",
+      "on_rgb_sha": "085fd2d11e98c8352c30d0ae17970293efbbbb3e15e2ee8a287f11d644d2cb33",
+      "depth_sha": "702567af0663c2db3b6cae1a25fda0a07f769546692d6e9694b586fb7f1bede0",
+      "mask_sha": "b251799b56c936d305f36348179a41ea48a7c9df96427bb29f04d2fda8f05095",
+      "dark_rgb_sha": "b2f09c4a7dc9250312b2c838dcc6a84d611aadc230d498211a083a80916d9f0b",
+      "legacy_off_exact": true,
+      "depth_exact": true,
+      "repeat_exact": true,
+      "ubsan_exact": true,
+      "luminar_off_exact": true
+    }
+  ],
+  "guards": [
+    {
+      "name": "raw_mutation",
+      "result": "binding=0 bank=1 ready=1 records=0"
+    },
+    {
+      "name": "role_header",
+      "result": "binding=0 bank=1 ready=1 records=0",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "role_payload",
+      "result": "binding=0 bank=1 ready=1 records=0",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "role_resigned",
+      "result": "binding=0 bank=1 ready=1 records=0",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "role_short",
+      "result": "binding=0 bank=1 ready=1 records=0",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "role_missing",
+      "result": "binding=0 bank=1 ready=1 records=0",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "bank_magic",
+      "result": "binding=1 bank=0 ready=0 records=39952",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "bank_payload",
+      "result": "binding=1 bank=0 ready=0 records=39952",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "bank_resigned",
+      "result": "binding=1 bank=0 ready=0 records=39952",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "bank_short",
+      "result": "binding=1 bank=0 ready=0 records=39952",
+      "legacy_fallback_exact": true
+    },
+    {
+      "name": "bank_missing",
+      "result": "binding=1 bank=0 ready=0 records=39952",
+      "legacy_fallback_exact": true
+    }
+  ],
+  "texmat_optout_exact": true,
+  "tri_record_bytes_original_and_candidate": 152,
+  "total_changed": 189928,
+  "total_writes": 775597
+}

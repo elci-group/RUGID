@@ -1,0 +1,66 @@
+{
+  "id": "carla.vehicle.volkswagen.t2",
+  "kind": "model",
+  "title": "Volkswagen T2 (CARLA)",
+  "license": "CC-BY-4.0",
+  "author": "CARLA Team (Computer Vision Center)",
+  "source": "https://github.com/carla-simulator/carla/releases/tag/0.9.16",
+  "provenance": "CARLA 0.9.16's own vehicle, from the cooked Windows release (CARLA_0.9.16.zip). UE Viewer (umodel) build 1590 exported the blueprint's skeletal body and its static glass and lights to glTF; assets/carla/tools/export/ merged them and rebuilt the materials. The uncooked carla-content repository holds the same meshes, but UE Viewer cannot read uncooked meshes.",
+  "changes": "Exported from Unreal Engine 4.26 to glTF 2.0; the body and its attachments merged into one file; materials rebuilt as glTF PBR from their Unreal parameters; textures scaled to at most 1024 pixels.",
+  "forward": "+x",
+  "files": [
+    {
+      "role": "archive",
+      "url": "https://drive.google.com/file/d/1qksVTz4UivygtgAPfe1d4WsVp49mlgvn/view?usp=sharing",
+      "sha256": "b4b7e05ab470f0b75bb04b00a3eb357a473b58c1636c4d4ac008c2b1b07e721b",
+      "path": "carla/vehicles/vehicle.volkswagen.t2.zip",
+      "extract": [
+        {
+          "role": "support",
+          "member": "vehicle.volkswagen.t2.bin",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/vehicle.volkswagen.t2.bin"
+        },
+        {
+          "role": "model",
+          "member": "vehicle.volkswagen.t2.gltf",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/vehicle.volkswagen.t2.gltf"
+        },
+        {
+          "role": "support",
+          "member": "textures/T_8ColorMask_op.jpg",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/textures/T_8ColorMask_op.jpg"
+        },
+        {
+          "role": "support",
+          "member": "textures/T_LicensePlate_d.jpg",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/textures/T_LicensePlate_d.jpg"
+        },
+        {
+          "role": "support",
+          "member": "textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_BaseColor.jpg",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_BaseColor.jpg"
+        },
+        {
+          "role": "support",
+          "member": "textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_Normal.png",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_Normal.png"
+        },
+        {
+          "role": "support",
+          "member": "textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_ORM.png",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/textures/Vh_Car_MercedesBenzCoupe_BackgroungGrillMat_ORM.png"
+        },
+        {
+          "role": "support",
+          "member": "textures/Vh_Van_VolkswagenT2_CoverWheelMat_BaseColor.jpg",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/textures/Vh_Van_VolkswagenT2_CoverWheelMat_BaseColor.jpg"
+        },
+        {
+          "role": "support",
+          "member": "textures/Vh_Van_VolkswagenT2_TyreMat_Normal.png",
+          "path": "carla/vehicles/vehicle.volkswagen.t2/textures/Vh_Van_VolkswagenT2_TyreMat_Normal.png"
+        }
+      ]
+    }
+  ]
+}

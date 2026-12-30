@@ -1,0 +1,55 @@
+{
+  "stowed-0": {
+    "hashes": {
+      "off": "e5f0aecc0f4722168bde0a6f77aa42fdc58432008278a95f293512de8259ef4d",
+      "on": "66811ba3d7cbcb1aa95a3b6321c25c2d4c8b023093205b8462fb9287e20a65aa"
+    },
+    "triangles": 38870,
+    "submitted": 38622,
+    "visible_pixels": 226498,
+    "matched_depth_changed_rgb": 131959,
+    "texmat_samples": 615228,
+    "width": 1280,
+    "height": 720
+  },
+  "stowed-1": {
+    "hashes": {
+      "off": "696a68dd1d7b070455ad345347382155ca48eb079b296753998eca833edde054",
+      "on": "c9889c2de65f7b0f09020fb3f0ef3fb2b59f11dd30381a219cc2d8989dbb83fc"
+    },
+    "triangles": 38870,
+    "submitted": 38801,
+    "visible_pixels": 263508,
+    "matched_depth_changed_rgb": 145590,
+    "texmat_samples": 538932,
+    "width": 1280,
+    "height": 720
+  },
+  "tip-2": {
+    "hashes": {
+      "off": "9d54940069b274525a62d457c424e5a0b32057545277b7cc42514c316fd0909b",
+      "on": "17c2d3c101fe6e36446ed9c7de6731ab61ab6f8f2ba8df1cd162558bc8f74558"
+    },
+    "triangles": 38870,
+    "submitted": 38772,
+    "visible_pixels": 201066,
+    "matched_depth_changed_rgb": 113489,
+    "texmat_samples": 494664,
+    "width": 1280,
+    "height": 720
+  },
+  "open-1": {
+    "hashes": {
+      "off": "f49b0c4326ccb1d02f7bdd18056781899a4cc01fa13c466f0d3bf0af083f91a8",
+      "on": "44487beddd7c81804fd439b7f7d0bc1cdd495d7b861055887135a0b9b5af2f52"
+    },
+    "triangles": 38870,
+    "submitted": 38727,
+    "visible_pixels": 231621,
+    "matched_depth_changed_rgb": 118817,
+    "texmat_samples": 484656,
+    "width": 1280,
+    "height": 720
+  },
+  "reject_corrupt_bank": true
+}

@@ -1,0 +1,14 @@
+{
+  "native_records": 25922,
+  "admitted": 22880,
+  "tris": 45760,
+  "crossBoundary": 0,
+  "repeat_edges": 0,
+  "groups": 54,
+  "geo": "23ccec2fa775a884bb31c6f960eb9df5912477f5f1cb14a46c11faadf49fc4d3",
+  "uv": "a21410f272c4e8e8231c8b2419b42a0d7e644c689673f82427b44a902368618c",
+  "baseJS": "c63b8498bd6859f5f2f33158c8ab7d906d4f83eed3ce483a8823029f3844614f",
+  "world": "3eac1168f5ffd9bbf6c3735b2fd507849491b369faafa81dc7017129d11f47a7",
+  "sourceRaw": "13387819dd88b4dd4677a16cd299b7b46d953eae8eb11b07e2205a1e5ffbfaa0",
+  "bank": "914a33d0a158452ef2d84af6c9169ed8787267ab601ac5b95e95cfde63fd4d32"
+}

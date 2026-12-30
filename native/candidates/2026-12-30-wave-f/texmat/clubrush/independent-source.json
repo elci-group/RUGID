@@ -1,0 +1,20 @@
+{
+  "source_objects": 61,
+  "ordered_source_triangle_ids": 39952,
+  "exact_source_xyz_rgba_uv_corners": 119856,
+  "independent_rational_determinants": 39952,
+  "min_exact_determinant": 0.0029136016964912415,
+  "max_abs_uv": 197.70660400390625,
+  "excluded_area_triangles_in_subset": 0,
+  "minimum_source_y_m": -0.13236571848392487,
+  "roles": {
+    "77": 4404,
+    "74": 2160,
+    "73": 2304,
+    "76": 1152,
+    "71": 8460,
+    "72": 6592,
+    "75": 14880
+  },
+  "source_raw_sha256": "89b1da4990f6f2e328f312e28a8b1d5c69fb3a84d5fa8a79c43579675b9de01a"
+}

@@ -1,0 +1,21 @@
+{
+  "all_8_native_images_identical": true,
+  "hashes": {
+    "stowed-0": {
+      "on": "66811ba3d7cbcb1aa95a3b6321c25c2d4c8b023093205b8462fb9287e20a65aa",
+      "off": "e5f0aecc0f4722168bde0a6f77aa42fdc58432008278a95f293512de8259ef4d"
+    },
+    "stowed-1": {
+      "on": "c9889c2de65f7b0f09020fb3f0ef3fb2b59f11dd30381a219cc2d8989dbb83fc",
+      "off": "696a68dd1d7b070455ad345347382155ca48eb079b296753998eca833edde054"
+    },
+    "tip-2": {
+      "on": "17c2d3c101fe6e36446ed9c7de6731ab61ab6f8f2ba8df1cd162558bc8f74558",
+      "off": "9d54940069b274525a62d457c424e5a0b32057545277b7cc42514c316fd0909b"
+    },
+    "open-1": {
+      "on": "44487beddd7c81804fd439b7f7d0bc1cdd495d7b861055887135a0b9b5af2f52",
+      "off": "f49b0c4326ccb1d02f7bdd18056781899a4cc01fa13c466f0d3bf0af083f91a8"
+    }
+  }
+}

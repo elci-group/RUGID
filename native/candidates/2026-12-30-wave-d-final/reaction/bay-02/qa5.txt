@@ -1,0 +1,4 @@
+TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)
+piece0 release_from_chute=36 impact=71 contacts=2 grip=-1 release_to_belt=-1 catch=-1 clamp_travel=0.000000 final=(-0.05274,1.10290,0.43292)
+piece1 release_from_chute=515 impact=542 contacts=2 grip=-1 release_to_belt=-1 catch=-1 clamp_travel=0.000000 final=(0.05273,1.30490,0.43292)
+variant=5 captured=0 safe_streak=0 unsafe_ticks=1244 opening=-1 rescued=0 finish=-1 bilateral_ticks=0 max_gap=0.000000000 max_grasp_step=0.00000000 skin_vertices=19950080 shocks=0 pauses=0 walker_rejects=0 frames=0 rays=0 texmat_pixels=0 human_samples=0

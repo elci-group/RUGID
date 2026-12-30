@@ -1,0 +1,87 @@
+{
+  "scope": "native observable region literacy and appearance-only material decision candidate",
+  "oracle_rays": 4182,
+  "native_depth_witnesses": 4182,
+  "source_pixel_texmat_samples": 9073092,
+  "native_frames": 31,
+  "exact_replay_cases": 15,
+  "opaque_hidden_text_bytes_exact": true,
+  "partial_hidden_text_bytes_exact": true,
+  "appearance_alias_bytes_exact": true,
+  "hidden_material_swap_bytes_exact": true,
+  "cases": [
+    {
+      "case": "blocked",
+      "result": "HOLD_UNREADABLE"
+    },
+    {
+      "case": "brushed-swap",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "coated-appearance",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "coated-hidden-substrate",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "flat-decoy",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "held-out-camera",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "hidden-mutation",
+      "result": "HOLD_UNREADABLE"
+    },
+    {
+      "case": "low-contrast",
+      "result": "HOLD_UNREADABLE"
+    },
+    {
+      "case": "material-blocked-swap",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "material-blocked",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "no-metadata",
+      "result": "HOLD_UNREADABLE"
+    },
+    {
+      "case": "oblique",
+      "result": "HOLD_UNREADABLE"
+    },
+    {
+      "case": "partial-hidden-mutation",
+      "result": "HOLD_UNREADABLE"
+    },
+    {
+      "case": "partial",
+      "result": "HOLD_UNREADABLE"
+    },
+    {
+      "case": "polymer-swap",
+      "result": "HOLD_MATERIAL_UNCERTAIN"
+    },
+    {
+      "case": "readable-move",
+      "result": "MOVE_TO_MARKED_PAD"
+    },
+    {
+      "case": "readable-wait",
+      "result": "WAIT_SIGN"
+    },
+    {
+      "case": "too-far",
+      "result": "HOLD_UNREADABLE"
+    }
+  ],
+  "test_log": "TEEF TexMat v1: on (75 cooked pages, 1703832 bytes resident)\ntemplate wood-effect appearance 0.0000 6.5171 6.3210 6.5165\ntemplate brushed-surface appearance 6.5171 0.0000 1.4041 3.5281\ntemplate coated-surface appearance 6.3210 1.4041 0.0000 3.1627\ntemplate polymer-like appearance 6.5165 3.5281 3.1627 0.0000\nblocked observed='' field=0 decision=HOLD_UNREADABLE glyphs=0 mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\nhidden-mutation observed='' field=0 decision=HOLD_UNREADABLE glyphs=0 mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\nreadable-move observed='MOVE' field=10040 decision=MOVE_TO_MARKED_PAD glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\nreadable-wait observed='WAIT' field=10040 decision=WAIT_SIGN glyphs=4 [W cov255 conf254 contrast203 dark18 light17] [A cov255 conf252 contrast204 dark18 light17] [I cov255 conf248 contrast204 dark15 light20] [T cov255 conf244 contrast203 dark11 light24] mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\nlow-contrast observed='????' field=10040 decision=HOLD_UNREADABLE glyphs=4 [? cov255 conf3 contrast1 dark0 light0] [? cov255 conf3 contrast1 dark0 light2] [? cov255 conf3 contrast1 dark0 light1] [? cov255 conf3 contrast1 dark0 light0] mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\nno-metadata observed='' field=0 decision=HOLD_UNREADABLE glyphs=0 mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\nbrushed-swap observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=brushed-surface appearance cov255 conf174 rms=0.000 margin=1.400\ncoated-appearance observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=coated-surface appearance cov255 conf174 rms=0.000 margin=1.400\ncoated-hidden-substrate observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=coated-surface appearance cov255 conf174 rms=0.000 margin=1.400\nflat-decoy observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=unknown appearance cov255 conf71 rms=2.010 margin=0.960\npolymer-swap observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=polymer-like appearance cov255 conf248 rms=0.000 margin=3.160\nmaterial-blocked observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=UNOBSERVED\nmaterial-blocked-swap observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast203 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf248 contrast204 dark13 light22] [E cov255 conf244 contrast203 dark18 light17] mat=UNOBSERVED\npartial x=0.00 observed= field=0\npartial x=0.22 observed=M? field=0\npartial x=0.44 observed=MOV? field=0\npartial x=0.66 observed=MOVE field=10040\npartial x=0.88 observed=MOVE field=10040\npartial x=1.10 observed=MOVE field=10040\npartial x=1.32 observed=MOVE field=10040\npartial x=1.54 observed=MOVE field=10040\npartial x=1.76 observed=MOVE field=10040\npartial observed='M?' field=0 decision=HOLD_UNREADABLE glyphs=2 [M cov255 conf254 contrast203 dark18 light17] [? cov204 conf201 contrast204 dark11 light17] mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\npartial-hidden-mutation observed='M?' field=0 decision=HOLD_UNREADABLE glyphs=2 [M cov255 conf254 contrast203 dark18 light17] [? cov204 conf201 contrast204 dark11 light17] mat=wood-effect appearance cov255 conf248 rms=0.000 margin=6.320\ntoo-far observed='????' field=0 decision=HOLD_UNREADABLE glyphs=4 [? cov255 conf82 contrast204 dark18 light17] [? cov255 conf82 contrast204 dark16 light19] [? cov255 conf82 contrast204 dark13 light22] [? cov255 conf82 contrast204 dark18 light17] mat=unknown appearance cov255 conf0 rms=0.000 margin=0.000\noblique observed='' field=0 decision=HOLD_UNREADABLE glyphs=0 mat=unknown appearance cov255 conf0 rms=0.000 margin=0.000\nheld-out-camera observed='MOVE' field=10040 decision=HOLD_MATERIAL_UNCERTAIN glyphs=4 [M cov255 conf254 contrast204 dark18 light17] [O cov255 conf252 contrast204 dark16 light19] [V cov255 conf249 contrast204 dark13 light22] [E cov255 conf245 contrast204 dark18 light17] mat=unknown appearance cov255 conf0 rms=3.950 margin=2.780\nindependent_region_oracle_rays=4182 native_depth_witnesses=4182 max_ray_residual_m=7.1054273576e-15 invalid_or_stale_rejected=6 partial_hidden_mutation_exact=1 occluded_material_swap_exact=1\nnative_frames=31 actual_texmat_pixel_samples=9073092 region_triangle_tests=335594 delta_replay_cases=15 appearance_equivalent_exact=1 hidden_text_exact=1 duplicate_appearance_ambiguous=1 partial_offset=0.220\n"
+}

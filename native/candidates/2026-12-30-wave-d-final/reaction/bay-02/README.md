@@ -1,0 +1,28 @@
+# RUGID Reaction | Bay 02
+A native, non-graphic game fixture for the Reaction controller. A fictional responder is cut off in the service bay. Two ember-effect vent fragments fall into the bay at different times. The external lift won't open until the obstruction clears, both objects reach the hopper, and the clear state has held for 45 ticks. This is a game dynamics fixture, not fire/rescue training, a fire model or a PPE claim.
+
+## What actually runs
+* One continuous 60 Hz simulation. Independent gravity steps, platform collision/restitution, supported rest, constrained bimanual handling, friction-limited conveyor acceleration, a second free fall and hopper contact. Trigger times and rescue availability are authored scenario inputs. A queue entry does not exist in the bay until released. No control pad, expiry timer, invisible clearance flag, object deletion or teleport is used to remove a fallen prop.
+* The labelled zone is an oriented bounding-volume overlap, computed directly from each live object's centre, extents and source frame. Reaction gets observations for sound, brightness and motion; it does not get direct control over the rescue signal. Signals are localized fixture sensors, not rendered Retina measurements. A threshold on shock temporarily defers the reach; attention steers head pitch/yaw.
+* The v0.12 constrained ordinary-parcel task drives the articulated arms; shoulder, elbow, wrist, two support feet and finger surface points derive from native source geometry. The constrained object's velocity follows the per-step hand target only after contact is witnessed on both rendered source-hand groups. Hand constraints persist throughout transfer; the free belt stage gets the actual released centre and velocity starts at rest. The small opposing-face residual corrects the hand target each tick. This is a bilateral position constraint with a force-free admission model, not an independently solved finger friction or general-purpose force-grasp simulator.
+* Rescue is an independent input available at tick 1110. A mechanical shutter rises and a game lift docks at the open side bay. The trial demonstrates access to the lift, not the agent walking onto it or treatment of a casualty.
+* The helmet, jacket with pockets and closure, sleeves and boot tops are newly constructed, non-certified game geometry. Sleeve placement follows the actual solved arm chain; cloth-tape colours are an art treatment, not calibrated reflectance. The H09 body, head and hands are the original source mesh. The unassisted idle/stance is native. Task phases and reach envelopes are authored; no prerecorded animation clip drives the interaction. The prop's visible ribs/cheeks use a simplified bounding box at grip and floor contact.
+* Native cameras cut between the hall and hand-level view plus a side view. 1280×720 offscreen host render, 24 fps encoded, one frame per three 60 Hz ticks (1.2× simulation time). Human TexMat and mesh-light receiver are active. Captions and event sonification are added afterward using the exported trace. No claim of PS4 performance or integration into the complete Teef title.
+* New visible scene: concrete hall, service steelwork, pipe runs, cable ladder, overhead lamps, shutter, lift, receiver table, roller conveyor, collection hopper and a fictional transfer chute. Only the validated work/prop/hopper planes and constraints are part of the fixture physics; the whole building isn't a general collision or structural failure simulation.
+
+## Build and run
+The reproducible target is the existing RUGID host development tree. The source bundle contains the new scene, localized renderer/wardrobe generation, original Reaction controller, test code, traces and dependency pins. Supply the existing RUGID v0.13/v0.12 header trees, ten TEEF human mesh banks and the cooked native TexMat bank whose hashes are listed; proprietary/project asset source banks have not been duplicated. From this folder:
+```sh
+./build.sh
+. /tmp/rugid-movement-v010-astra/env.sh
+for mode in 0 1 2 3 4 5; do ./line "$mode"; done
+python3 qualify.py
+./line 0 capture
+python3 deliver.py
+ffmpeg -i Reaction-Bay-02.mp4 -i bay.wav -vf subtitles=labels.ass -c:v libx264 -crf 18 -c:a aac -b:a 80k -movflags +faststart RUGID-Reaction-Bay-02.mp4
+```
+Modes: 0 base; 1 mirror; 2 deny the grasp witness (hands still reach); 3 remove rescue signal; 4 reverse incoming sensor order; 5 mask hazard observations (same falling objects). Debris is not hidden from the world by mode 5. The independent trace checker verifies gravity, finite contact-qualified steps, discharge, bounds, rescue gating, mirrored transfer and permutation-identical base replay.
+
+## Recorded result
+Base: releases 36/515, first impacts 71/545, source grips 194/666, belt releases 377/849 and hopper catches 478/950. The gate admitted rescue at 1110 and the lift docked at 1173. Both hands met their surfaces on 424 ticks, with the largest face residual 0.00182 mm. Maximum constrained motion was 6.83 mm per tick (not an instantaneous move to the target). Reversing the packet order reproduced the full base trace byte-for-byte. Denying grasp stopped both transfers; removing the rescue signal allowed both transfers but the shutter stayed shut. Masking the hazard channels left the falling fragments where they landed and no rescue was scored.
+Recorded native counters: 407 frames, 6,668,288 mesh-light rays, 43,623,324 human material samples. 718,731,606 total TexMat pixel writes include overdraw, not unique pixels. An independent source revision replaced an equivalent belt-progress clearance with an explicit protected-volume intersection. All six resulting traces compare byte-for-byte against capture-era traces; no scored or visible state changed.

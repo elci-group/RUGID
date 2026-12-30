@@ -1,0 +1,65 @@
+{
+  "reaction": [
+    {
+      "mode": 0,
+      "ticks": 1220,
+      "actual_clamped_ticks": 366,
+      "max_clamp_step_m": 0.006829667727122766,
+      "gate_begin": 1110
+    },
+    {
+      "mode": 1,
+      "ticks": 1220,
+      "actual_clamped_ticks": 366,
+      "max_clamp_step_m": 0.006829667727122766,
+      "gate_begin": 1110
+    },
+    {
+      "mode": 2,
+      "ticks": 1280,
+      "actual_clamped_ticks": 0,
+      "max_clamp_step_m": 0,
+      "gate_begin": null
+    },
+    {
+      "mode": 3,
+      "ticks": 1280,
+      "actual_clamped_ticks": 366,
+      "max_clamp_step_m": 0.006829667727122766,
+      "gate_begin": null
+    },
+    {
+      "mode": 4,
+      "ticks": 1220,
+      "actual_clamped_ticks": 366,
+      "max_clamp_step_m": 0.006829667727122766,
+      "gate_begin": 1110
+    },
+    {
+      "mode": 5,
+      "ticks": 1280,
+      "actual_clamped_ticks": 0,
+      "max_clamp_step_m": 0,
+      "gate_begin": null
+    }
+  ],
+  "retina_exact_pairs": [
+    [
+      "blocked",
+      "hidden-mutation"
+    ],
+    [
+      "partial",
+      "partial-hidden-mutation"
+    ],
+    [
+      "coated-appearance",
+      "coated-hidden-substrate"
+    ],
+    [
+      "material-blocked",
+      "material-blocked-swap"
+    ]
+  ],
+  "both_archive_crc": true
+}

@@ -1,0 +1,46 @@
+line.o: line.cpp render.hpp /tmp/sol-merge-1515/base/chase.hpp \
+ /tmp/sol-merge-1515/base/garage.hpp /tmp/sol-merge-1515/base/park.hpp \
+ /tmp/sol-merge-1515/base/tuning.hpp /tmp/sol-merge-1515/base/track.hpp \
+ /tmp/sol-merge-1515/base/water.hpp \
+ /tmp/sol-merge-1515/base/construction.hpp \
+ /tmp/sol-merge-1515/base/corner_balance.hpp \
+ /tmp/sol-merge-1515/base/fight_input.hpp \
+ /tmp/sol-merge-1515/base/pose.hpp /tmp/sol-merge-1515/base/impacts.hpp \
+ /tmp/sol-merge-1515/base/ambient.hpp /tmp/sol-merge-1515/base/combat.hpp \
+ /tmp/sol-merge-1515/base/hair_motion.hpp \
+ /tmp/sol-merge-1515/base/tissue-texmat.hpp \
+ /tmp/sol-merge-1515/base/tissue-cooked.hpp \
+ /tmp/sol-merge-1515/base/bike_transition.hpp \
+ /tmp/sol-merge-1515/base/street_detail.hpp \
+ /tmp/sol-merge-1515/base/texmat.hpp \
+ /tmp/sol-merge-1515/base/platform_map_io.hpp \
+ /tmp/sol-merge-1515/merged/furniture-material.hpp \
+ /tmp/sol-merge-1515/base/luminar.hpp \
+ /tmp/sol-merge-1515/base/luminar_moving.hpp \
+ /tmp/sol-merge-1515/base/luminar_character.hpp \
+ /tmp/sol-merge-1515/base/luminar_transport_scene.hpp \
+ /tmp/sol-merge-1515/base/luminar_transport.hpp \
+ /tmp/sol-merge-1515/base/brixton_lighting.hpp \
+ /tmp/sol-merge-1515/base/human-bank.hpp \
+ /tmp/sol-merge-1515/merged/human-texmat.hpp \
+ /tmp/sol-merge-1515/base/luminar-mesh-shadow.hpp \
+ /tmp/sol-merge-1515/base/east_london.hpp human-render.hpp \
+ /tmp/rugid-obstacle-v013/patched/human-pose.hpp \
+ /tmp/sol-merge-1515/base/tissue-topology.hpp \
+ /tmp/sol-merge-1515/base/tissue-seams.hpp \
+ /tmp/rugid-movement-v010-astra/patched/walk-sole.hpp \
+ /tmp/rugid-movement-v010-astra/patched/walk-ground.hpp \
+ /tmp/rugid-movement-v010-astra/patched/walk-knee.hpp \
+ /tmp/rugid-movement-v010-astra/patched/orientation-native.hpp \
+ /tmp/rugid-movement-v012-astra/patched/task-native.hpp \
+ /tmp/rugid-obstacle-v013/profiles.hpp /tmp/rugid-obstacle-v013/gait.hpp \
+ /tmp/rugid-movement-v010-astra/sensorimotor.hpp \
+ /tmp/rugid-movement-v010-astra/native-turn.hpp \
+ /tmp/rugid-movement-v010-astra/normal_turn.hpp \
+ /tmp/rugid-movement-v010-astra/balance-fields.hpp \
+ /tmp/rugid-movement-v010-astra/terrain-policy.hpp \
+ /tmp/rugid-obstacle-v013/native-sensory.hpp \
+ /tmp/rugid-obstacle-v013/native-adapter.hpp \
+ /tmp/rugid-obstacle-v013/native-balance.hpp \
+ /tmp/rugid-movement-v012-astra/work-task.hpp reaction.hpp bay.hpp \
+ coat.inc

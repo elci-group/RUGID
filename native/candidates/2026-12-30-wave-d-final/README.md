@@ -1,0 +1,2 @@
+# RUGID final 30 Dec source candidates
+Reaction Bay02 supersedes the pad-only demo; two falling fictional game props with contact-gated movement and rescue availability. Retina0.3 replaces OCR concept with authored visible-region confidence and calibrated visible TexMat appearance; no hidden composition or unobservable metadata. Host test candidates only, not full title deployment or certified dynamics. Source binaries, raw footage, traces and third-party assets are not redistributed.

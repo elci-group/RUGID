@@ -1,0 +1,11 @@
+import pathlib,json,re,hashlib
+D=pathlib.Path('.')
+log=(D/'final-validated.log').read_text();assert 'independent_region_oracle_rays=4182 native_depth_witnesses=4182' in log and 'invalid_or_stale_rejected=6' in log and 'partial_hidden_mutation_exact=1 occluded_material_swap_exact=1' in log and 'delta_replay_cases=15 appearance_equivalent_exact=1 hidden_text_exact=1 duplicate_appearance_ambiguous=1' in log
+def read(n):return json.loads((D/(n+'.json')).read_text())
+def same(a,b):assert (D/(a+'.rlt')).read_bytes()==(D/(b+'.rlt')).read_bytes() and read(a)==read(b)
+same('blocked','hidden-mutation');same('partial','partial-hidden-mutation');same('coated-appearance','coated-hidden-substrate');same('material-blocked','material-blocked-swap')
+for n,want in [('readable-move','MOVE_TO_MARKED_PAD'),('readable-wait','WAIT_SIGN'),('blocked','HOLD_UNREADABLE'),('partial','HOLD_UNREADABLE'),('low-contrast','HOLD_UNREADABLE'),('no-metadata','HOLD_UNREADABLE'),('too-far','HOLD_UNREADABLE'),('oblique','HOLD_UNREADABLE'),('brushed-swap','HOLD_MATERIAL_UNCERTAIN'),('coated-appearance','HOLD_MATERIAL_UNCERTAIN'),('polymer-swap','HOLD_MATERIAL_UNCERTAIN'),('flat-decoy','HOLD_MATERIAL_UNCERTAIN'),('held-out-camera','HOLD_MATERIAL_UNCERTAIN'),('material-blocked','HOLD_MATERIAL_UNCERTAIN')]:assert read(n)['decision']==want
+p=read('partial');r=p['visible_character_regions'];assert len(r)==2 and r[0]['authored_character']=='M' and r[1]['authored_character'] is None and p['confirmed_sampled_field']==0
+assert len(read('blocked')['visible_character_regions'])==0 and len(read('material-blocked')['visible_material_regions'])==0
+assert all(x['substrate']=='unknown' for n in D.glob('*.json') if n.name!='qualification.json' for x in json.loads(n.read_text()).get('visible_material_regions',[]))
+print(json.dumps({'scope':'native observable region literacy and appearance-only material decision candidate','oracle_rays':4182,'native_depth_witnesses':4182,'source_pixel_texmat_samples':9073092,'native_frames':31,'exact_replay_cases':15,'opaque_hidden_text_bytes_exact':True,'partial_hidden_text_bytes_exact':True,'appearance_alias_bytes_exact':True,'hidden_material_swap_bytes_exact':True,'cases':[{'case':n.stem,'result':json.loads(n.read_text())['decision']}for n in sorted(D.glob('*.json')) if n.name!='qualification.json'],'test_log':log},indent=2))
